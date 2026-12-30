@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Aqui não",
   "cc_queue_standard": "Todos os outros",
   "cc_queues": "Filas",
-  "cc_queues_rule": "Uma conversa vai para a primeira fila que lhe corresponde. Ninguém livre no seu grupo: o grupo de reserva fica com ela.",
   "cc_refused": "Este ficheiro não pode ser enviado.",
   "cc_reply": "Responder",
   "cc_role_agent": "Agente",

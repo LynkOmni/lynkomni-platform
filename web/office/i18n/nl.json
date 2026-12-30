@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Hier niet",
   "cc_queue_standard": "Alle anderen",
   "cc_queues": "Wachtrijen",
-  "cc_queues_rule": "Een gesprek gaat naar de eerste wachtrij waar het in past. Niemand vrij in de groep: de reservegroep neemt het over.",
   "cc_refused": "Dit bestand kan niet worden verzonden.",
   "cc_reply": "Antwoorden",
   "cc_role_agent": "Agent",

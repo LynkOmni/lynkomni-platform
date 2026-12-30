@@ -5031,7 +5031,6 @@
  "cc_people": "People",
  "cc_queue_standard": "Everyone else",
  "cc_queues": "Queues",
- "cc_queues_rule": "A conversation goes to the first queue it fits. Nobody free in its group: the fallback group takes it.",
  "cc_role_agent": "Agent",
  "cc_role_lead": "Team lead",
  "cc_role_observer": "Notes only",

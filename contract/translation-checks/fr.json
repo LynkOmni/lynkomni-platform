@@ -38,9 +38,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "2165621e27d0118ab5e8d9ea72d93b124a262267ee16e1081c6613ab2a8ca128",
-   "retranslated": 10,
-   "texts": 780
+   "fingerprint": "7cd029bf128f4ae49282fae4e2d8caf852add3f72389c29c15d2b53c688b5f6f",
+   "retranslated": 0,
+   "texts": 778
   },
   "assist": {
    "checks": [
@@ -150,9 +150,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "3e2e33fd9430c875745135932e2d9c7ae6142d10e839edea4be02a23bf5ab47b",
+   "fingerprint": "7de29d1b60ea2870272e58031caea52cd1dc26a52092e0fe431fa1c36a8b3bce",
    "retranslated": 0,
-   "texts": 197
+   "texts": 195
   },
   "checkout": {
    "checks": [
@@ -304,9 +304,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "e66a00196090b4971ba557355cb6049930937e1b6baf56e41367456c784a5ec2",
-   "retranslated": 28,
-   "texts": 130
+   "fingerprint": "a39db199e878ec126c76f7a42f4e5a7a2c8e585390fd62cd1d2c1ae8d69cac22",
+   "retranslated": 0,
+   "texts": 129
   },
   "kitchen-screen": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "6701f7f0363b058fa4295fe445a2f40645d72ca13fd47f8c564893ef3e9c84b8",
+   "fingerprint": "8be3c3efefbf579b4aaef13e5531d0c4b3a595e237a89617d3979217597f0107",
    "retranslated": 0,
-   "texts": 14723
+   "texts": 14646
   },
   "outlink": {
    "checks": [

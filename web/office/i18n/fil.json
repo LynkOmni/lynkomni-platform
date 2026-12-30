@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Hindi rito",
   "cc_queue_standard": "Lahat ng iba",
   "cc_queues": "Mga pila",
-  "cc_queues_rule": "Napupunta ang usapan sa unang pilang bagay dito. Walang bakante sa grupo nito: kukunin ito ng reserbang grupo.",
   "cc_refused": "Hindi maipapadala ang file na ito.",
   "cc_reply": "Sumagot",
   "cc_role_agent": "Ahente",

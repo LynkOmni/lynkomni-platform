@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Inte här",
   "cc_queue_standard": "Alla andra",
   "cc_queues": "Köer",
-  "cc_queues_rule": "Ett samtal hamnar i den första kö det passar i. Ingen ledig i gruppen: reservgruppen tar det.",
   "cc_refused": "Den här filen kan inte skickas.",
   "cc_reply": "Svara",
   "cc_role_agent": "Agent",

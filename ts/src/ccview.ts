@@ -606,7 +606,7 @@ export class CcView {
     const me = X.agent(this.who)!;
     const groups = CC_GROUPS.map((g) => [g, this.t(`cc_group_${g}`)] as [string, string]);
     const add = me.role === "lead" ? this.section("cc_add_queue", `<div class="acl-form">${this.select("ccQg", "qgroup", "cc_f_group", groups)}${this.select("ccQc", "qch", "sd_col_channel", [["", this.t("cc_any")], ...this.chans()])}${this.select("ccQl", "qlang", "cc_f_language", [["", this.t("cc_any")], ["en", "en"], ["fr", "fr"]])}${this.select("ccQf", "qfall", "cc_f_fallback", [["", this.t("sd_saved_none")], ...groups])}${this.select("ccQm", "qmode", "cc_f_mode", (CCV.assignment as readonly string[]).map((m) => [m, this.t(`cc_mode_${m}`)] as [string, string]))}</div><div class="acl-acts">${this.btn("addqueue", "cc_add_queue", "primary")}</div>`) : "";
-    return `${this.top("cht_queues")}${this.section("cc_queues", rows.length ? this.table(["cc_col_queue", "cc_col_when", "cc_col_groups", "cc_col_mode"], rows) : this.none(), "cc_queues_rule")}${add}${this.work.labelWords()}`;
+    return `${this.top("cht_queues")}${this.section("cc_queues", rows.length ? this.table(["cc_col_queue", "cc_col_when", "cc_col_groups", "cc_col_mode"], rows) : this.none())}${add}${this.work.labelWords()}`;
   }
   private levelsPage(): string {
     const X = this.X, r = X.report(this.now);

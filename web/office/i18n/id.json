@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Tidak di sini",
   "cc_queue_standard": "Semua yang lain",
   "cc_queues": "Antrean",
-  "cc_queues_rule": "Percakapan masuk ke antrean pertama yang cocok. Tidak ada yang bebas di grupnya: grup cadangan mengambilnya.",
   "cc_refused": "Berkas ini tidak dapat dikirim.",
   "cc_reply": "Balas",
   "cc_role_agent": "Agen",

@@ -12,7 +12,7 @@ const make = () => {
 };
 
 test("a practice call says that it is one, is never recorded, and goes on after the line drops", () => {
-  const { v, c, wait, tap, h } = make(); assert.ok(h().includes(EN["cw_cl_soon"]!) && h().includes("No call is ever recorded.")); tap(`callnow:${c}`); tap(`callnow:${c}`); assert.equal(v.calls.calls.size, 1); wait(4); assert.ok(h().includes("On the call: 4 min"));
+  const { v, c, wait, tap, h } = make(); assert.ok(h().includes(EN["cw_cl_soon"]!) && !/record/i.test(h())); tap(`callnow:${c}`); tap(`callnow:${c}`); assert.equal(v.calls.calls.size, 1); wait(4); assert.ok(h().includes("On the call: 4 min"));
   assert.ok(!/callrec|callyes|callvm|vmwrite|vmread/.test(h()), "no button records anything"); assert.equal(v.act("of:cw:callrec"), false); assert.equal(v.act(`of:cw:callvm:${c}`), false);
   tap("calldrop"); wait(10); assert.ok(h().includes("within 20 minutes")); tap("callon"); wait(2); assert.ok(h().includes("On the call: 6 min"), "4 before and 2 after; the 10 of silence do not count"); tap("callend"); assert.ok(h().includes("Voice call: 6 min"));
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Not here",
   "cc_queue_standard": "Everyone else",
   "cc_queues": "Queues",
-  "cc_queues_rule": "A conversation goes to the first queue it fits. Nobody free in its group: the fallback group takes it.",
   "cc_refused": "This file cannot be sent.",
   "cc_reply": "Reply",
   "cc_role_agent": "Agent",

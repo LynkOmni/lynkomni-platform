@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Nu aici",
   "cc_queue_standard": "Toți ceilalți",
   "cc_queues": "Cozi",
-  "cc_queues_rule": "O conversație merge în prima coadă potrivită. Nimeni liber în grupul ei: o preia grupul de rezervă.",
   "cc_refused": "Acest fișier nu poate fi trimis.",
   "cc_reply": "Răspundeți",
   "cc_role_agent": "Agent",

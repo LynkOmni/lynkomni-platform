@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "這裡不用",
   "cc_queue_standard": "其他所有人",
   "cc_queues": "佇列",
-  "cc_queues_rule": "對話進入第一個符合的佇列。組內無人有空：由後備小組接手。",
   "cc_refused": "此檔案無法傳送。",
   "cc_reply": "回覆",
   "cc_role_agent": "代理",

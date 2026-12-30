@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "여기서는 아님",
   "cc_queue_standard": "그 밖의 모두",
   "cc_queues": "대기열",
-  "cc_queues_rule": "대화는 맞는 첫 대기열로 갑니다. 그룹에 여유 있는 사람이 없으면 예비 그룹이 맡습니다.",
   "cc_refused": "이 파일은 보낼 수 없습니다.",
   "cc_reply": "답장하기",
   "cc_role_agent": "여행사",

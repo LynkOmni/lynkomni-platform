@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Kì í ṣe níbí",
   "cc_queue_standard": "Gbogbo àwọn yòókù",
   "cc_queues": "Àwọn ìlà",
-  "cc_queues_rule": "Ìjíròrò ń lọ sí ìlà àkọ́kọ́ tó bá a mu. Kò sí ẹni tó ráyè nínú ẹgbẹ́ rẹ̀: ẹgbẹ́ àfidípò yóò gbà á.",
   "cc_refused": "A kò lè fi fáìlì yìí ránṣẹ́.",
   "cc_reply": "Fèsì",
   "cc_role_agent": "Aṣojú",

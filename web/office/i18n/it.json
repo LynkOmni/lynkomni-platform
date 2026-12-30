@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Non qui",
   "cc_queue_standard": "Tutti gli altri",
   "cc_queues": "Code",
-  "cc_queues_rule": "Una conversazione va nella prima coda adatta. Nessuno libero nel suo gruppo: la prende il gruppo di riserva.",
   "cc_refused": "Questo file non si può inviare.",
   "cc_reply": "Rispondi",
   "cc_role_agent": "Agente",

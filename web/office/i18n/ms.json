@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Bukan di sini",
   "cc_queue_standard": "Semua yang lain",
   "cc_queues": "Barisan",
-  "cc_queues_rule": "Perbualan pergi ke barisan pertama yang sesuai. Tiada sesiapa lapang dalam kumpulannya: kumpulan simpanan mengambilnya.",
   "cc_refused": "Fail ini tidak boleh dihantar.",
   "cc_reply": "Balas",
   "cc_role_agent": "Ejen",

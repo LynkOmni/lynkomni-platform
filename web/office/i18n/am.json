@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "እዚህ አይደለም",
   "cc_queue_standard": "ሌሎቹ ሁሉ",
   "cc_queues": "ሰልፎች",
-  "cc_queues_rule": "ውይይት ወደሚስማማው የመጀመሪያ ሰልፍ ይሄዳል። በቡድኑ ውስጥ ነጻ ሰው የለም፦ ተጠባባቂው ቡድን ይወስደዋል።",
   "cc_refused": "ይህ ፋይል ሊላክ አይችልም።",
   "cc_reply": "መልስ ይስጡ",
   "cc_role_agent": "ወኪል",

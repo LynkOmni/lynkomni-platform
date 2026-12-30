@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Ba a nan ba",
   "cc_queue_standard": "Duk sauran",
   "cc_queues": "Layuka",
-  "cc_queues_rule": "Tattaunawa tana zuwa layi na farko da ya dace da ita. Babu mai sarari a ƙungiyarta: ƙungiyar ajiya tana ɗauka.",
   "cc_refused": "Ba za a iya aika wannan fayil ba.",
   "cc_reply": "Ba da amsa",
   "cc_role_agent": "Wakili",

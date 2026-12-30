@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Hier nicht",
   "cc_queue_standard": "Alle anderen",
   "cc_queues": "Warteschlangen",
-  "cc_queues_rule": "Eine Unterhaltung kommt in die erste Warteschlange, zu der sie passt. Niemand frei in ihrer Gruppe: Die Ersatzgruppe übernimmt sie.",
   "cc_refused": "Diese Datei kann nicht gesendet werden.",
   "cc_reply": "Antworten",
   "cc_role_agent": "Agentur",

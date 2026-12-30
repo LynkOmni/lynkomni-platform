@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Nie tutaj",
   "cc_queue_standard": "Wszyscy pozostali",
   "cc_queues": "Kolejki",
-  "cc_queues_rule": "Rozmowa trafia do pierwszej pasującej kolejki. Nikt w grupie nie jest wolny: przejmuje ją grupa zapasowa.",
   "cc_refused": "Tego pliku nie można wysłać.",
   "cc_reply": "Odpowiedz",
   "cc_role_agent": "Agent",

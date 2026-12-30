@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "533ce685aea995e4b91d7c07bbd770a067e8c96e0f118b148ce6e213225db341",
+ "source_sha256": "e36c4169f6df902e16692c69c35a76f65cf982f0d4ff5674621c45012404b568",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -2222,7 +2222,6 @@
   "cc_prop_no": "Ne ovdje",
   "cc_queue_standard": "Svi ostali",
   "cc_queues": "Redovi",
-  "cc_queues_rule": "Razgovor ide u prvi red koji mu odgovara. Niko slobodan u grupi: preuzima ga rezervna grupa.",
   "cc_refused": "Ovaj fajl se ne može poslati.",
   "cc_reply": "Odgovorite",
   "cc_role_agent": "Agent",
