@@ -33,7 +33,7 @@ export class FlightCloud {
     const k = `offers|${JSON.stringify(ask)}`, x = this.kept<TvOffer[]>(k); if (x) return x; if (!this.h.online() || this.asks.some((y) => y.k === k) || this.away.has(k)) return []; this.away.add(k); this.asks.push({ k, ask }); if (this.asks.length === 1) setTimeout(() => void this.send(), 0); return [];
   }
   private async send(): Promise<void> {
-    const l = this.asks.splice(0); this.open++; try { for (let i = 0; i < l.length; i += FC_BATCH) { const part = l.slice(i, i + FC_BATCH), r = await this.h.tell("offers", { asks: part.map((x) => x.ask) }); part.forEach((x, j) => this.keep(x.k, r.ok ? (r["offers"] as TvOffer[][])[j] ?? [] : [])); } } catch { /* no connection: asked again with the next draw */ }
+    const l = this.asks.splice(0); this.open++; try { for (let i = 0; i < l.length; i += FC_BATCH) { const part = l.slice(i, i + FC_BATCH), r = await this.h.tell("offers", { asks: part.map((x) => x.ask) }); part.forEach((x, j) => this.keep(x.k, r.ok ? (r["offers"] as TvOffer[][])[j] ?? [] : [])); } } catch { for (const x of l) if (!this.had.has(x.k)) this.had.set(x.k, { t: this.h.now() - FC_KEEP_S + 5, v: [] }); /* no connection: asked again in a few seconds */ }
     for (const x of l) this.away.delete(x.k); this.open--; this.V.again(); this.h.draw();
   }
   /** The doors of the page that a supplier, an airline or a lender answers. */

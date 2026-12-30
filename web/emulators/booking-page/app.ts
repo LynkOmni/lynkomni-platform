@@ -571,7 +571,7 @@ function draw(): void {
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: innerWidth < 700 ? "phone.touch" : "computer.pointer", width: innerWidth, height: innerHeight } : turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address() + JSON.stringify(B.place) + (FV?.S.offer ?? "") + (FV?.S.order ?? "") + (RV ? RV.S.trip + RV.S.order : "") + (CV ? CV.S.at + CV.S.rental : "") + (XV ? XV.S.svc + XV.S.at + XV.S.id : "") + (WD?.at ? `who${WD.at.act}${WD.at.id}` : ""), out = document.getElementById("address"); if (out) out.textContent = `${site()}${address()}`;
-  if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
+  { const b = el.querySelector<HTMLElement>(".pbody"), p = document.getElementById("bkBody"), end = b && p ? p.getBoundingClientRect().bottom - b.getBoundingClientRect().top + b.scrollTop : Infinity; if (b) b.scrollTop = a === shown && was < end - 160 ? was : 0; }   // the same place keeps its scroll; a new one, or one that is short now, starts at its top
   shown = a; wireNotices(el); wireEmails(el, { t, onEmail: (id, x) => { if (WD && id === "wdmail") { WD.S.mail = x.text; WD.S.mail_ok = x.valid; } else if (FV && id === "fvcmail") { FV.S.cmail = x.text; FV.S.cmail_ok = x.valid; } else if (FV) { FV.S.mail = x.text; FV.S.mail_ok = x.valid; } } }); wireFields(el, fieldCtx()); if (B.place.at === "chat") chatToEnd(el);
   drawMap(); pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.(); again?.();
