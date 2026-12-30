@@ -79,9 +79,9 @@ export class Company {
     this.s.run("INSERT INTO domains (name, branch) VALUES (?, ?)", d, branch); return d;
   }
   /** Asks for a domain. It waits, and nothing works on it, until its owner's records hold the word given back here. */
-  askDomain(name: string, word: string): { name: string; state: string; proof: string } {
+  askDomain(name: string, word: string, branch = "main"): { name: string; state: string; proof: string } {
     const d = asciiDomain(name); need(d.includes("."), "domain_wrong", name); const r = one<{ state: string; proof: string }>(this.s, "SELECT state, proof FROM domains WHERE name = ?", d); if (r) return { name: d, ...r };
-    need(this.limits.domains === null || this.count("SELECT count(*) n FROM domains") < this.limits.domains, "domains_full", String(this.limits.domains)); this.s.run("INSERT INTO domains (name, branch, state, proof) VALUES (?, 'main', 'waiting', ?)", d, word); return { name: d, state: "waiting", proof: word };
+    need(this.limits.domains === null || this.count("SELECT count(*) n FROM domains") < this.limits.domains, "domains_full", String(this.limits.domains)); this.s.run("INSERT INTO domains (name, branch, state, proof) VALUES (?, ?, 'waiting', ?)", d, branch, word); return { name: d, state: "waiting", proof: word };
   }
   domainOn(name: string): void { need(this.s.run("UPDATE domains SET state = 'on' WHERE name = ?", asciiDomain(name)), "domain_unknown", name); }
   /** Only a domain nobody has an address on can go. */
@@ -710,6 +710,10 @@ export class Company {
   lineRule(): LineRule { return this.house.lineRule(); }
   setLineRule(x: LineRule): void { this.house.setLineRule(x); }
   flows(): Flow[] { return this.house.flows(); }
+  /** The rules an email meets on its way out. An app of its own may have one more. */
+  outFlows(_x: { from: string; to: string[]; words: string }): Flow[] { return this.flows().filter((f) => f.on && f.way === "out"); }
+  /** What somebody has to hear today, once a day. An app of its own may have something to say here. */
+  sayToday(_now: number): { mailbox: string; key: string; subject: string; text: string }[] { return []; }
   saveFlow(f: Flow): void { this.house.saveFlow(f, (a) => this.route(a).boxes.length > 0); }
   dropFlow(id: string): void { this.house.dropFlow(id); }
   told(mailbox: string, days: ({ day: number } & Figures)[], now: number): void { this.house.told(mailbox, days, now); }

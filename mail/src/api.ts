@@ -62,6 +62,7 @@ export interface ApiWorld {
   /** Sends an automatic email of another service in the business's own name. */ inName(company: string, m: AutoMail, now: number, most: { day: number | null; month: number | null }): Promise<AutoSaid>;
   /** Puts a warning into one mailbox of the person, once, however often it is asked. */
   warn(company: string, mailbox: string, key: string, t: Told | { at: number; say: { subject: string; text: string } }): Promise<void>;
+  /** What only one of the two programs has. */ own?: Record<string, (...a: unknown[]) => Promise<unknown>>; /** Sends an email of the app itself, once for each key. */ out(company: string, m: import("./post.js").Outgoing): Promise<void>;
   /** The way back in, sent to the address outside. */
   wayBack(to: string, code: string, opens: number): Promise<void>;
   /** The public half of the server's key for alerts, or nothing when alerts for a closed app are not set up. */ pushKey?(): Promise<string>; /** The language model for the smart help. Without one, or with one that keeps what it is sent, there is no smart help. */ smart?: Smart; /** The regions a model works in that this company can't use, because its mail stays in another. */ smartOut?: readonly string[]; /** The regions a company can choose. Left out: there is only one place. */ regions?: Regions;
