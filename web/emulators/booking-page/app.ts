@@ -112,7 +112,7 @@ const stays = (): StayPart | null => {
 
 // ---- flights (ts/src/flightview.ts): a later part too, on the sample suppliers
 /** Words the flights part shows, named here so the page carries them (web/emulators/build_data.py reads this file). */
-export const FLIGHT_WORDS = ["bo_why_name", "bo_why_time", "bo_total", "bo_cancel_booking", "fd_type_again"] as const;
+export const FLIGHT_WORDS = ["bo_why_over", "bo_why_name", "bo_why_time", "bo_total", "bo_cancel_booking", "fd_type_again"] as const;
 /** The sample airline's answers on their way and whether the same flights cost less now. */
 const ANSWERS: ((ok: boolean) => void)[] = []; let LESS = false;
 /** The sample airline makes the tickets a few seconds after the last payment. */

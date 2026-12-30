@@ -1965,5 +1965,8 @@
  "bc_bm_denied_how": "Ask {name} for the reason. They decide, not LynkOmni.",
  "bc_bm_helps": "Your cover pays you {amount} of this.",
  "bc_bm_gift_back": "What your gift paid comes back as a new gift code.",
- "bc_bm_gift_take": "Show my new code"
+ "bc_bm_gift_take": "Show my new code",
+ "bc_f_prove": "The payment partner wants to be sure that it is you. Nothing was paid. Prove who you are, then pay again.",
+ "bc_f_declined": "The payment partner said no, and this booking is over. Nothing was paid.",
+ "bc_f_not_now": "That did not work just now. Nothing was paid. Please try again."
 }
