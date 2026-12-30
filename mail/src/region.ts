@@ -8,10 +8,21 @@ export const HERE: RegionState = { at: "", other: null, phase: "", born: "", sin
 /** The region everything ends up in. */
 export const headed = (r: RegionState): string => r.phase === "going" ? r.other! : r.at;
 
+/** A place is a house and a region in it: "eu" in the first house, "b:" or "b:eu" in a second one that the whole system moves to. */
+export const houseOf = (place: string): string => { const i = place.indexOf(":"); return i < 0 ? "" : place.slice(0, i + 1); }, regionIn = (place: string): string => place.slice(houseOf(place).length);
+/** What a company sees of it: its region. That the servers behind it change isn't its business. */
+export function seenBy(r: RegionState): RegionState { const at = regionIn(r.at), other = r.other === null ? null : regionIn(r.other); return other === null || other === at ? { ...r, at, other: null, phase: "", born: regionIn(r.born) } : { ...r, at, other, born: regionIn(r.born) }; }
+
 /** The part of the registry that knows where each company is. */
 export class RegionBook {
-  constructor(private s: Sql) { shape(s, "regions", [["CREATE TABLE regions (company TEXT PRIMARY KEY, at TEXT NOT NULL, other TEXT, phase TEXT NOT NULL DEFAULT '', born TEXT NOT NULL, since INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0, whole INTEGER NOT NULL DEFAULT 0, files INTEGER NOT NULL DEFAULT 0, wrong TEXT NOT NULL DEFAULT '') WITHOUT ROWID"]]); }
-  of(company: string): RegionState { const r = one<Row>(this.s, "SELECT * FROM regions WHERE company = ?", company); return r ? { at: r["at"] as string, other: r["other"] as string | null, phase: r["phase"] as RegionState["phase"], born: r["born"] as string, since: r["since"] as number, done: r["done"] as number, all: r["whole"] as number, files: r["files"] as number, wrong: r["wrong"] as string } : { ...HERE }; }
+  constructor(private s: Sql) { shape(s, "regions", [["CREATE TABLE regions (company TEXT PRIMARY KEY, at TEXT NOT NULL, other TEXT, phase TEXT NOT NULL DEFAULT '', born TEXT NOT NULL, since INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0, whole INTEGER NOT NULL DEFAULT 0, files INTEGER NOT NULL DEFAULT 0, wrong TEXT NOT NULL DEFAULT '') WITHOUT ROWID"], ["CREATE TABLE region_home (one INTEGER PRIMARY KEY CHECK (one = 1), at TEXT NOT NULL)"]]); }
+  /** The place of everybody who never chose: these servers, or after a move of the whole system the new ones. */ home(): string { return one<{ at: string }>(this.s, "SELECT at FROM region_home")?.at ?? ""; }
+  /** From now on whoever is new begins there. Everybody who is here already is written down where they are. */
+  homeTo(to: string, all: string[], now: number): void { const was = this.home(); if (was === to) return; this.s.tx(() => { for (const c of all) this.first(c, was, now); this.s.run("INSERT INTO region_home (one, at) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET at = excluded.at", to); }); }
+  /** Companies that aren't in this house yet, and those on their way. */
+  outside(house: string, n: number): { company: string; at: string; phase: string }[] { return this.s.all<{ company: string; at: string; phase: string }>("SELECT company, at, phase FROM regions WHERE phase <> '' OR (CASE WHEN instr(at, ':') THEN substr(at, 1, instr(at, ':')) ELSE '' END) <> ? ORDER BY phase = '', company LIMIT ?", house, n); }
+  inside(house: string): { in: number; all: number } { const r = one<{ a: number; b: number }>(this.s, "SELECT count(*) b, sum(phase = '' AND (CASE WHEN instr(at, ':') THEN substr(at, 1, instr(at, ':')) ELSE '' END) = ?) a FROM regions", house)!; return { in: r.a ?? 0, all: r.b }; }
+  of(company: string): RegionState { const r = one<Row>(this.s, "SELECT * FROM regions WHERE company = ?", company); return r ? { at: r["at"] as string, other: r["other"] as string | null, phase: r["phase"] as RegionState["phase"], born: r["born"] as string, since: r["since"] as number, done: r["done"] as number, all: r["whole"] as number, files: r["files"] as number, wrong: r["wrong"] as string } : { ...HERE, at: this.home(), born: this.home() }; }
   /** For a company that has nothing yet: it is made there from the start. */
   first(company: string, to: string, now: number): void { this.s.run("INSERT INTO regions (company, at, born, since) VALUES (?, ?, ?, ?) ON CONFLICT (company) DO NOTHING", company, to, to, now); }
   go(company: string, to: string, now: number): RegionState { const r = this.of(company); need(!r.phase, "region_moving"); need(r.at !== to, "region_same"); this.s.run("INSERT INTO regions (company, at, other, phase, born, since) VALUES (?, ?, ?, 'going', ?, ?) ON CONFLICT (company) DO UPDATE SET other = excluded.other, phase = 'going', born = excluded.born, since = excluded.since, done = 0, whole = 0, files = 0, wrong = ''", company, r.at, to, r.at, now); return this.of(company); }
@@ -38,10 +49,14 @@ export class Ground {
   /** The tables that hold something of their own. A search list keeps its inner tables itself. */
   private tables(): { name: string; sql: string }[] { const all = this.s.all<{ name: string; sql: string }>("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND sql IS NOT NULL ORDER BY rowid").filter((t) => !/^(sqlite_|_cf_|__cf|ground$)/.test(t.name)), lists = all.filter((t) => /^\s*CREATE VIRTUAL/i.test(t.sql)).map((t) => t.name); return all.filter((t) => !lists.some((l) => t.name.startsWith(`${l}_`) && /^(data|idx|content|docsize|config)$/.test(t.name.slice(l.length + 1)))); }
   /** Closes the ground for everybody but the move, for a while: if the move breaks off, it opens again by itself. */
+  /** What a move finds here: nothing yet, a copy that was never finished, or the thing itself. */
+  found(now: number): "none" | "half" | "here" | "moved" { if (this.empty()) return "none"; const is = this.state(now).is; return is === "moved" ? "moved" : is === "loading" ? "half" : "here"; }
   shut(now: number, until: number): Plan { if (this.state(now).is === "moved") return { empty: true, moved: true, first: [], last: [] }; const empty = !this.has("shape"); this.set("shut", "", until); return { empty, moved: false, first: this.tables().map((t) => t.sql), last: this.s.all<{ sql: string }>("SELECT sql FROM sqlite_master WHERE type IN ('index', 'trigger', 'view') AND sql IS NOT NULL ORDER BY type, rowid").map((r) => r.sql) }; }
   /** Stays closed for longer. What opened by itself in between may have changed, so then the copy is begun again. */
   longer(now: number, until: number): void { need(this.state(now).is === "shut", "region_not_shut"); this.set("shut", "", until); }
   open(): void { this.s.run("DROP TABLE IF EXISTS ground"); }
+  /** Something that never held anything comes back: the sign that it had gone away is taken down. */ free(now: number): void { if (this.state(now).is === "moved") this.open(); }
+  /** Opens it, unless it lies elsewhere now. */ reopen(now: number): void { if (this.state(now).is !== "moved") this.open(); }
   private keys(sql: string): { where: string; order: string; rowid: boolean } { if (!/WITHOUT\s+ROWID/i.test(sql)) return { where: `rowid > ?`, order: "rowid", rowid: true }; const k = (/PRIMARY\s+KEY\s*\(([^)]+)\)/i.exec(sql)?.[1]?.split(",") ?? [/[(,]\s*("?\w+"?)[^,()]*(?:\([^)]*\))?[^,()]*PRIMARY\s+KEY/i.exec(sql)?.[1] ?? ""]).map((x) => x.trim().split(/\s+/)[0]!); need(k[0], "region_table", sql.slice(0, 60)); return { where: `(${k.join(", ")}) > (${k.map(() => "?").join(", ")})`, order: k.join(", "), rowid: false }; }
   /** The next part of everything, in an order that is the same on every ground. */
   async page(after: After | null, only = false): Promise<Page> {
@@ -58,8 +73,8 @@ export class Ground {
   load(rows: Page["rows"]): void {
     need(this.state(0).is === "loading", "region_not_loading"); this.s.tx(() => { for (const { t, r } of rows) { const own = /\b"?(\w+)"?\s+INTEGER\s+PRIMARY\s+KEY/i.exec(one<{ sql: string }>(this.s, "SELECT sql FROM sqlite_master WHERE name = ?", t)!.sql) !== null; for (const x of r) { const c = Object.keys(x).filter((k) => k !== KEY || !own); this.s.run(`INSERT OR REPLACE INTO ${name(t)} (${c.map((k) => k === KEY ? "rowid" : name(k)).join(", ")}) VALUES (${c.map(() => "?").join(", ")})`, ...c.map((k) => x[k]!)); } } });
   }
-  /** Everything is here and was compared: the indexes are made, and the ground opens. */
-  finish(last: string[]): void { need(this.state(0).is === "loading", "region_not_loading"); this.s.tx(() => { for (const q of last) this.s.run(q); }); this.open(); }
+  /** Everything is here and was compared: the indexes are made, and the ground opens, or stays closed until the old one is taken down. */
+  finish(last: string[], open = true): void { need(this.state(0).is === "loading", "region_not_loading"); this.s.tx(() => { for (const q of last) this.s.run(q); }); if (open) this.open(); }
   /** What lay here lies elsewhere now. Only a sign stays, so that whoever comes here is sent on. */
   gone(to: string, now: number): void { need(this.state(now).is === "shut", "region_not_shut"); this.clear(); this.set("moved", to, 0); }
   /** Nothing of it stays, not even a sign. */
@@ -86,10 +101,10 @@ export interface Yard {
   /** The mailboxes of the company, asked where it is now. */ boxes(company: string): Promise<string[]>;
   ground(region: string, kind: Kind, name: string, do_: string, ...a: unknown[]): Promise<unknown>;
   /** The storage as it lies there, without our own lock on it. */ files(region: string): Blobs & { some(prefix: string, after: string, n: number): Promise<string[]> };
-  /** Everything is over: written into the company's record of actions. */ tell(company: string, to: string): Promise<void>;
+  /** Everything is over: written into the company's record of actions. */ tell(company: string, from: string, to: string): Promise<void>;
 }
 export type Kind = "COMPANY" | "MAILBOX" | "OUTBOX" | "SHARES"; export const ROAMS: readonly string[] = ["COMPANY", "MAILBOX", "OUTBOX", "SHARES"];
-interface Going { company: string; from: string; to: string; step: "told" | "files" | "boxes" | "company" | "rest" | "flip" | "sweep"; wait: number; after: string; files: number; done: string[]; todo: [Kind, string][]; now: { stage: "shut" | "copy" | "check" | "open" | "gone"; after: After | null; last: string[]; hashes: string } | null; tries: number; wrong: string }
+interface Going { company: string; from: string; to: string; step: "told" | "files" | "boxes" | "company" | "rest" | "flip" | "sweep"; wait: number; after: string; files: number; done: string[]; todo: [Kind, string][]; now: Stage | null; tries: number; wrong: string }
 const SHUT = 10 * 60_000, FEW = 20;
 export class Mover {
   constructor(private s: Sql, private y: Yard) { shape(s, "mover", [["CREATE TABLE going (one INTEGER PRIMARY KEY CHECK (one = 1), data TEXT NOT NULL)"]]); }
@@ -115,7 +130,7 @@ export class Mover {
       case "company": if (g.todo.length) { await this.move(g); return; } await y.registry.late(g.company); g.step = "rest"; g.todo = await this.left(g); return;
       case "rest": if (g.todo.length) { await this.move(g); return; } g.todo = await this.left(g); if (g.todo.length) return; g.step = "flip"; return;
       case "flip": await y.registry.flip(g.company); g.step = "sweep"; g.wait = y.now() + y.told; g.after = ""; return;
-      case "sweep": if (await this.carry(g, true)) return; if ((await y.files(g.from).some(`co/${g.company}/`, "", 1)).length) { g.after = ""; return; } await y.registry.over(g.company, y.now()); await y.tell(g.company, g.to); g.after = "over"; return;
+      case "sweep": if (await this.carry(g, true)) return; if ((await y.files(g.from).some(`co/${g.company}/`, "", 1)).length) { g.after = ""; return; } await y.registry.over(g.company, y.now()); await y.tell(g.company, g.from, g.to); g.after = "over"; return;
     }
   }
   /** Carries some files over. True while there may be more. */
@@ -123,14 +138,15 @@ export class Mover {
     const a = this.y.files(g.from), b = this.y.files(g.to), l = await a.some(`co/${g.company}/`, g.after, FEW); if (!l.length) return false;
     await Promise.all(l.map(async (k) => { const x = await a.get(k); if (!x) return; await b.putNew(k, x); if (away) { need(await b.get(k), "region_file", k); await a.del(k); } else if (!(await a.some(k, "", 1)).includes(k)) await b.del(k); })); g.after = l.at(-1)!; g.files += away ? 0 : l.length; return true;
   }
-  /** One machine: closed, copied, compared, opened there, and only then taken down here. */
-  private async move(g: Going): Promise<void> {
-    const y = this.y, [kind, n] = g.todo[0]!, at = async (r: string, d: string, ...a: unknown[]): Promise<unknown> => y.ground(r, kind, n, d, ...a), done = (): void => { g.done.push(`${kind} ${n}`); g.todo.shift(); g.now = null; }, m = g.now;
-    if (!m) { const p = await at(g.from, "shut", SHUT) as Plan; if (p.moved) { await at(g.to, "wake"); done(); return; } if (p.empty) { await at(g.from, "gone", g.to); done(); return; } await at(g.to, "begin", p.first); g.now = { stage: "copy", after: null, last: p.last, hashes: "" }; return; }
-    if (m.stage === "copy") { const p = await at(g.from, "page", m.after, false, SHUT) as Page; await at(g.to, "load", p.rows); m.hashes = await sha256Hex(utf8(m.hashes + p.hash)); m.after = p.next; if (!p.next) { m.stage = "check"; m.last.push(m.hashes); m.hashes = ""; } return; }
-    if (m.stage === "check") { const p = await at(g.to, "page", m.after, true, 0) as Page; m.hashes = await sha256Hex(utf8(m.hashes + p.hash)); m.after = p.next; if (!p.next) { need(m.hashes === m.last.pop(), "region_differs", n); m.stage = "open"; } return; }
-    if (m.stage === "open") { await at(g.from, "page", null, true, SHUT); await at(g.to, "finish", m.last); m.stage = "gone"; } await at(g.from, "gone", g.to); await at(g.to, "wake"); done();
-  }
+  private async move(g: Going): Promise<void> { const [kind, n] = g.todo[0]!; g.now = await carryOver(async (r, d, ...a) => this.y.ground(r, kind, n, d, ...a), g.from, g.to, n, g.now); if (g.now) return; g.done.push(`${kind} ${n}`); g.todo.shift(); }
+}
+/** How far one machine is on its way. */ export interface Stage { stage: "shut" | "copy" | "check" | "open" | "gone"; after: After | null; last: string[]; hashes: string }
+/** One machine, a step at a time: closed, copied, compared, opened there, and only then taken down here. Null: it is over there. */
+export async function carryOver(at: (place: string, what: string, ...a: unknown[]) => Promise<unknown>, from: string, to: string, n: string, m: Stage | null, /** How long the old one stays closed at the very end. */ end = SHUT): Promise<Stage | null> {
+  if (!m) { const p = await at(from, "shut", SHUT) as Plan; if (p.moved) { await at(to, "reopen"); await at(to, "wake"); return null; } if (p.empty) { await at(to, "free"); await at(from, "gone", to); return null; } await at(to, "begin", p.first); return { stage: "copy", after: null, last: p.last, hashes: "" }; }
+  if (m.stage === "copy") { const p = await at(from, "page", m.after, false, SHUT) as Page; await at(to, "load", p.rows); m.hashes = await sha256Hex(utf8(m.hashes + p.hash)); m.after = p.next; if (!p.next) { m.stage = "check"; m.last.push(m.hashes); m.hashes = ""; } return m; }
+  if (m.stage === "check") { const p = await at(to, "page", m.after, true, 0) as Page; m.hashes = await sha256Hex(utf8(m.hashes + p.hash)); m.after = p.next; if (!p.next) { need(m.hashes === m.last.pop(), "region_differs", n); m.stage = "open"; } return m; }
+  if (m.stage === "open") { await at(from, "page", null, true, end); await at(to, "finish", m.last, false); m.stage = "gone"; } await at(from, "gone", to); await at(to, "reopen"); await at(to, "wake"); return null;                    // never do two of them answer
 }
 /** A call that came while its machine was being moved. */
 export const shutNow = (): never => { throw new MailError("place_shut"); };

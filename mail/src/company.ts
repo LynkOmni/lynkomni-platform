@@ -789,6 +789,10 @@ export class Registry {
   byeOver(company: string, now: number): void { this.regions.forget(company); this.byes.over(company, now); }
   // ---- in which region a company is kept
   regionOf(company: string): RegionState { return this.regions.of(company); }
+  regionHome(to: string, now: number): void { this.regions.homeTo(to, this.companies(), now); }
+  regionsOutside(house: string, n: number): { company: string; at: string; phase: string }[] { return this.regions.outside(house, n); }
+  regionsInside(house: string): { in: number; all: number } { return this.regions.inside(house); }
+  byesAll(): { company: string; at: number }[] { return this.byes.all(); }
   regionFirst(company: string, to: string, now: number): void { this.regions.first(company, to, now); }
   regionGo(company: string, to: string, now: number): RegionState { return this.regions.go(company, to, now); }
   regionLate(company: string): void { this.regions.late(company); }

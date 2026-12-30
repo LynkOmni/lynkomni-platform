@@ -10,6 +10,7 @@ export interface ByeState { asked: number; at: number; /** wait: the week. held:
 export class ByeBook {
   constructor(private s: Sql) { shape(s, "byes", [["CREATE TABLE byes (company TEXT PRIMARY KEY, asked INTEGER NOT NULL, at INTEGER NOT NULL, phase TEXT NOT NULL, wrong TEXT NOT NULL DEFAULT '') WITHOUT ROWID", "CREATE TABLE bye_names (code TEXT PRIMARY KEY) WITHOUT ROWID", "CREATE TABLE bye_salt (one INTEGER PRIMARY KEY CHECK (one = 1), salt TEXT NOT NULL)", "CREATE TABLE bye_days (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)"]]); }
   of(company: string): ByeState | null { return one<ByeState>(this.s, "SELECT asked, at, phase, wrong FROM byes WHERE company = ?", company) ?? null; }
+  all(): { company: string; at: number }[] { return this.s.all("SELECT company, at FROM byes ORDER BY company"); }
   ask(company: string, now: number): ByeState { this.s.run("INSERT INTO byes (company, asked, at, phase) VALUES (?, ?, ?, 'wait') ON CONFLICT (company) DO NOTHING", company, now, now + BYE_WAIT); return this.of(company)!; }
   /** Taken back. Once the emptying has begun there is nothing to go back to. */
   stop(company: string): void { need(this.of(company)?.phase !== "going", "bye_late"); this.s.run("DELETE FROM byes WHERE company = ?", company); }
@@ -44,6 +45,7 @@ export class Closer {
   private set(j: Job): void { this.s.run("INSERT INTO closing (one, data) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET data = excluded.data", JSON.stringify(j)); }
   /** Asked again it goes on where it was. */
   start(company: string, at: number): void { const j = this.get(); if (!j || j.step === "wait") this.set({ company, at, step: "wait", wait: Math.max(this.y.now(), at - BYE_SOON), soon: j?.at === at && j.soon, logins: [], hosts: [], todo: [], had: [], tries: 0 }); }
+  /** Somebody else does it now. */ drop(): void { this.s.run("DELETE FROM closing"); }
   nextWake(): number | null { const j = this.get(); return j ? Math.max(j.wait, this.y.now()) : null; }
   /** Works until then and stops at a point it can go on from. True: there is nothing left to do, and nothing left here either. */
   async work(until: number): Promise<boolean> {
