@@ -106,4 +106,4 @@ details.sl-more { border-block-start: 1px solid var(--border-subtle); } .sl-more
 /* one property's page: its parts in one row that slides, and others like it */
 .bk .sl-jumps { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-block: 4px; } .bk .sl-jumps > button { flex: none; inline-size: auto; }
 #sl-rooms, #sl-said, #sl-near, #sl-rules, #sl-asks { scroll-margin-block-start: 76px; }
-.bk ul.sl-like { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; } .bk .sl-like > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .bk .sl-like button { flex: none; inline-size: auto; }
+.bk ul.sl-like { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; } .bk .sl-like > li.bc-card { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .bk .sl-like button { flex: none; inline-size: auto; }
