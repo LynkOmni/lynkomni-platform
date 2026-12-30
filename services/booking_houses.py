@@ -14,6 +14,7 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 KEEPS = {r: S["leave_early"]["keeps"][k] for r, k in (("flexible", "free"), ("standard", "part"), ("fixed", "none"))}      # nights of the rest that the house keeps
 WORDS = {"area": 80, "city": 80, "about": 2000}
 ROOMS_MOST, NEAR_MOST, HALF_UNDER = 60, 12, 12
+MAY = ("later", "regular_bp", "days")                                   # what a house may leave out: paying later, the price of a guest who slept there before, rooms for the day only
 
 
 def _bool(x): return x is True or x is False
@@ -23,6 +24,13 @@ def _listed(l, all_): return isinstance(l, list) and len(set(l)) == len(l) and s
 def meal_halves(guests, young):
     """Meals of one night in half portions."""
     return (guests - len(young)) * 2 + sum(2 if y >= HALF_UNDER else 1 if y >= S["party"]["bed_from"] else 0 for y in young)
+
+
+def _may_ok(e, place, x):
+    """days: a service that sells one kind of room between two hours of a day, on the very units of its nights, so it is never sold for the day and the night at once."""
+    units = {t["room"]: set(e.service(t["service"])["needs"][0]) for t in x.get("rates", []) if e.service(t.get("service")) and e.service(t["service"])["needs"]}
+    def day(y): v = e.service(y.get("service")); return set(y) == {"room", "service"} and v and v["place"] == place and v["way"] == "thing" and v["kind"] == "space" and len(v["needs"]) == 1 and set(v["needs"][0]) == units.get(y["room"])
+    return _bool(x.get("later", False)) and B.whole(x.get("regular_bp", 0)) and x.get("regular_bp", 0) <= 5000 and isinstance(x.get("days", []), list) and len({y.get("room") for y in x.get("days", [])}) == len(x.get("days", [])) and all(day(y) for y in x.get("days", []))
 
 
 class BookingHouses:
@@ -59,15 +67,17 @@ class BookingHouses:
     def _leave(s, e, m, who, a):
         """What the nights slept cost, what the house keeps and what comes back, told first; `back`: the amount that was seen. The rest of the room is free at once."""
         l, date, z = s.b.orders._mine(e, m, who, a), str(a["date"]), e.zone(e.service(e.get(s.b.orders._mine(e, m, who, a)[0]["id"])["service"]))
+        go = s.b.stays.may_go(m, a)                                     # it was wrong and the house did not put it right: nothing is kept of the nights not slept
         if any(b["state"] != "checked_in" or b["to"] <= s.b.t or e.service(b["service"])["way"] != "nights" for b in l): return B.no("state")
-        if not B.good_date(date) or any(not B.date_of(b["from"], z) < date < B.date_of(b["to"], z) or B.at(date, B.minute_of(b["to"], z), z) <= s.b.t for b in l): return B.no("nights")
-        got = [s._cut(e, b, date) for b in l]; back = sum(max(0, e.paid_in(b) - e.given_back(b) - b["owed_back"] - q["total"]) for b, q in zip(l, got)); slept = sum(s._cut(e, b, date, True)["total"] for b in l); tell = {"slept": slept, "keeps": sum(q["total"] for q in got) - slept, "back": back}
+        if not B.good_date(date) or any(not (B.date_of(b["from"], z) <= date if go else B.date_of(b["from"], z) < date) or date >= B.date_of(b["to"], z) or (B.at(date, B.minute_of(b["to"], z), z) <= s.b.t and not (go and date == B.date_of(s.b.t, z))) for b in l): return B.no("nights")
+        got = [s._cut(e, b, date, go) for b in l]; back = sum(max(0, e.paid_in(b) - e.given_back(b) - b["owed_back"] - q["total"]) for b, q in zip(l, got)); slept = sum(s._cut(e, b, date, True)["total"] for b in l); tell = {"slept": slept, "keeps": sum(q["total"] for q in got) - slept, "back": back}
         if a.get("back") is None: return {"ok": True, **tell}
         if a["back"] != back: return B.no("changed", **tell)
-        for b, q in zip(l, got): e.ends_at(b["id"], B.at(date, B.minute_of(b["to"], z), z), q, m)          # by the house's own rule, as shown at booking
+        for b, q in zip(l, got): e.ends_at(b["id"], max(B.at(date, B.minute_of(b["to"], z), z), b["from"] + 60, s.b.t if go else 0), q, m)          # by the house's own rule, as shown at booking
         return {"ok": True, **tell, "done": True}
 
     def why_not(s, e, place, x):
+        x = {k: v for k, v in x.items() if k not in MAY} if _may_ok(e, place, x) else {}
         if set(x) != {"kind", "stars", "city", "area", "about", "has", "rules", "near", "rooms", "rates"}: return "page"
         r = x["rules"]
         if x["kind"] not in S["kinds"] or not B.whole(x["stars"]) or x["stars"] > 5 or not _listed(x["has"], S["has"]) or any(not isinstance(x[k], str) or len(x[k]) > n for k, n in WORDS.items()): return "page"

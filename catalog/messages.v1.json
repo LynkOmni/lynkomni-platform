@@ -3199,6 +3199,46 @@
    "note": "A place became free: the first person it suits on the waiting list is offered it for half an hour, then the next one (services/bookings.py)"
   },
   {
+   "id": "booking_guest_needs",
+   "area": "bookings",
+   "trigger": "a guest said that something is wrong in the room, or asked for ten rooms or more",
+   "audience": "manager",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the owner and every manager of the house once: never what is wrong or who it is; they read it at the front desk (services/booking_stay.py)"
+  },
+  {
+   "id": "booking_pay_by",
+   "area": "bookings",
+   "trigger": "a stay to be paid later is due tomorrow, the rest of a group is due tomorrow, or a stay ended because it was not paid",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told the day before and when it ended; the amount is on the booking itself (services/booking_stay.py)"
+  },
+  {
    "id": "layout_deletes_soon",
    "area": "bookings",
    "trigger": "a saved layout goes in 7 days or in 1 day",
@@ -3218,12 +3258,107 @@
    "build_section": 8,
    "note": "LynkLayout (LL): a saved layout nobody used goes soon. The person opens it, keeps it free of charge, downloads it or switches No Deletion on (services/saved_layouts.py)"
   },
-  {"id": "layout_answer_waits", "area": "bookings", "trigger": "a request from a layout has no answer for a day", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): the seller is asked once more and the host is told that it still waits (services/layout_automations.py)"},
-    {"id": "layout_fill_places", "area": "bookings", "trigger": "an event tomorrow still has free places", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): the business may offer them to people looking for something that day; nothing is offered without its yes (services/layout_automations.py)"},
-    {"id": "layout_pay_inside", "area": "bookings", "trigger": "a person at LynkOmni found that a seller asked to be paid outside LynkOmni", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): a warning to the seller; the next time no new customers come through LynkOmni (services/layout_orders.py)"},
-    {"id": "layout_work_good", "area": "bookings", "trigger": "three days after a day with a planner or workers", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): the host says whether the work was done well; only that completes it (services/layout_automations.py)"},
-    {"id": "layout_things_back", "area": "bookings", "trigger": "the day after an event with hired things", "audience": "customer", "basis": "transaction", "priority": "normal", "channels": ["bell", "push", "email"], "sender": "notifications@mail.lynkomni.com", "group": "update", "can_turn_off": true, "lock_screen": "neutral", "actions": [], "build_section": 8, "note": "LynkLayout (LL): which hired things go back, and to whom (services/layout_automations.py)"},
-    {
+  {
+   "id": "layout_answer_waits",
+   "area": "bookings",
+   "trigger": "a request from a layout has no answer for a day",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): the seller is asked once more and the host is told that it still waits (services/layout_automations.py)"
+  },
+  {
+   "id": "layout_fill_places",
+   "area": "bookings",
+   "trigger": "an event tomorrow still has free places",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): the business may offer them to people looking for something that day; nothing is offered without its yes (services/layout_automations.py)"
+  },
+  {
+   "id": "layout_pay_inside",
+   "area": "bookings",
+   "trigger": "a person at LynkOmni found that a seller asked to be paid outside LynkOmni",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): a warning to the seller; the next time no new customers come through LynkOmni (services/layout_orders.py)"
+  },
+  {
+   "id": "layout_work_good",
+   "area": "bookings",
+   "trigger": "three days after a day with a planner or workers",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): the host says whether the work was done well; only that completes it (services/layout_automations.py)"
+  },
+  {
+   "id": "layout_things_back",
+   "area": "bookings",
+   "trigger": "the day after an event with hired things",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "LynkLayout (LL): which hired things go back, and to whom (services/layout_automations.py)"
+  },
+  {
    "id": "layout_part_missed",
    "area": "bookings",
    "trigger": "a part of a price agreed in parts was not paid on its day",

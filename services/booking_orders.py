@@ -20,7 +20,7 @@ from services.improvements import Table
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "offers.v1.json"), encoding="utf-8") as f:
     OF = json.load(f)
 MOST = max(OF["weeks"])                                              # bookings in one order
-KINDS = ("order", "add", "move", "tip")                              # what a link of ours pays for
+KINDS = ("order", "add", "move", "tip", "group")                              # what a link of ours pays for
 PAGE = {"cat": 40, "about": 2000, "meet": 300, "area": 80}            # a business's words about its offer, and how long each may be
 LISTS = {"facts": 30, "langs": 60, "inside": 30, "outside": 30, "bring": 30, "rules": 30}
 SAVED_MOST, ASKS_MOST, ASKED_A_DAY, KEPT = 200, 100, 10, 180 * B.DAY  # questions older than half a year and never answered are gone
@@ -98,7 +98,7 @@ class BookingOrders:
         """Every part of one of our links is in, on the provider's own answer."""
         e, r, ref = s.b.engine(m), s.o.get(f"{m}|{what}:{i}"), s.p.booking_links.t.get(f"{m}|{what}:{i}")["parts"][-1]["ref"]
         if r is None: return
-        if what == "order":
+        if what in ("order", "group"):
             for pub, n in r["parts"].items(): e.paid(s.b._own(e, m, {"booking": pub}), n, ref)
         elif what == "tip": e.paid(s.b._own(e, m, {"booking": i}), r["amount"], ref)
         else:                                                        # a change or something added: done now, and what cannot be done any more is owed back
@@ -113,6 +113,10 @@ class BookingOrders:
         """Paid there: all of it is booked now, or nothing."""
         l = [b for b in s._mine(e, m, who, a) if b["state"] not in ("confirmed", "asked")]
         if not l or any(not e._held(b) for b in l): return B.no("hold_over")
+        if a.get("later") is True:                                   # nothing today: due on its day, or it ends and costs nothing (services/booking_stay.py)
+            if s.b.stays.due(e, l) is None: return B.no("too_near")
+            for b in l: b["later"] = True
+            out = [s.b._out(e, e.book(b["id"])) for b in l]; return {"ok": True, "bookings": [{"id": x["id"], "state": x["state"], "code": x.get("code")} for x in out]}
         if any(b["quote"]["total"] and (not e.service(b["service"])["cash"] or e.paid_in(b) < (b["quote"]["total"] if b["quote"]["rule"] == "fixed" else b["quote"]["deposit"])) for b in l): return B.no("pay_first")
         out = [s.b._out(e, e.book(b["id"])) for b in l]; return {"ok": True, "bookings": [{"id": x["id"], "state": x["state"], "code": x.get("code")} for x in out]}
 
@@ -158,7 +162,7 @@ class BookingOrders:
     def _look(s, e, m, who, a, l, asks, what):
         got = [e.can_move(b["id"], x, who) for b, x in zip(l, asks)]; bad = next((g for g in got if isinstance(g, str)), None)
         if bad: return B.no(bad)
-        was, now = sum(b["quote"]["total"] for b in l), sum(g["total"] for g in got); more = [max(0, min(g["total"] - b["quote"]["total"], g["total"] - e.paid_in(b) + e.given_back(b))) if e.paid_in(b) else 0 if e.service(x.get("service") or b["service"])["cash"] or not x.get("service") else g["total"] for b, g, x in zip(l, got, asks)]; tell = {"was": was, "now": now, "ask": sum(more)}
+        was, now = sum(b["quote"]["total"] for b in l), sum(g["total"] for g in got); more = [max(0, min(g["total"] - b["quote"]["total"], g["total"] - e.paid_in(b) + e.given_back(b))) if e.paid_in(b) else (0 if s.b.stays.in_time(g) else g["total"]) if b.get("later") else 0 if e.service(x.get("service") or b["service"])["cash"] or not x.get("service") else g["total"] for b, g, x in zip(l, got, asks)]; tell = {"was": was, "now": now, "ask": sum(more)}
         if a.get("now") is None: return {"ok": True, **tell}
         if a["now"] != now: return B.no("changed", **tell)
         if sum(more): return s._link(m, what, a.get("order") or a["booking"], sum(more), min(s.b.t + B.R["hold"]["pay_s"], *(b["from"] for b in l)), who, {"asks": [[b["told"]["id"], x, n] for b, x, n in zip(l, asks, more)]}) | tell

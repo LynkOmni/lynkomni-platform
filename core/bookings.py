@@ -319,8 +319,8 @@ class Bookings:
         if not b: return no("no_booking")
         if not s._held(b): return no("hold_over")
         v = s.service(b["service"]); need = b["quote"]["total"] if b["quote"]["rule"] == "fixed" else b["quote"]["deposit"]
-        if b["quote"]["total"] and not v["cash"]: return no("pay_first")
-        if need > s.paid_in(b): return no("pay_first", waits="deposit")
+        if b["quote"]["total"] and not v["cash"] and not b.get("later"): return no("pay_first")
+        if need > s.paid_in(b) and not b.get("later"): return no("pay_first", waits="deposit")
         b["cash"] = b["quote"]["total"] > s.paid_in(b)
         if v["approve"]: s._set(b, "asked", b["customer"]); return {"ok": True, "id": i, "waits": "business"}
         s._set(b, "confirmed", b["customer"]); return {"ok": True, "id": i, "code": s._ticket(b)}
@@ -339,7 +339,7 @@ class Bookings:
                     if b["state"] == "held": s._set(b, "released", "clock")
                     s._owe(b, s.paid_in(b) - s.given_back(b)); return no("place_gone", owed_back=b["owed_back"])
                 b["units"] = f["units"]; s._index(b); b["state"], b["until"], b["owed_back"] = "held", s.now() + R["hold"]["pay_s"], 0
-            if s.paid_in(b) < (b["quote"]["deposit"] if b["quote"]["deposit"] and v["cash"] else total): return {"ok": True, "id": i}
+            if s.paid_in(b) < (b["quote"]["deposit"] if b["quote"]["deposit"] and (v["cash"] or b.get("group")) else total): return {"ok": True, "id": i}
             if v["approve"]: s._set(b, "asked", b["customer"]); return {"ok": True, "id": i}
             s._set(b, "confirmed", "provider")
             if over > 0: s._owe(b, over)
@@ -407,7 +407,7 @@ class Bookings:
 
     def change(s, i, a, who):
         b = s.get(i)
-        if not b or b["state"] != "confirmed": return no("state" if b else "no_booking")
+        if not b or b["state"] != "confirmed" or b.get("group"): return no("state" if b else "no_booking")      # a group has its own price and its own ways to change
         desk = s.may(who, "desk")
         if not desk and who != b["customer"]: return no("not_allowed")
         ask, v = s._other(b, a)
@@ -430,7 +430,7 @@ class Bookings:
     def can_move(s, i, a, who):
         """What the same booking would cost with this change, its own place counted as free; or why it does not work. Nothing changes."""
         b = s.get(i)
-        if not b or b["state"] != "confirmed": return "state" if b else "no_booking"
+        if not b or b["state"] != "confirmed" or b.get("group"): return "state" if b else "no_booking"
         ask, v = s._other(b, a)
         if v is None: return "service"
         if set(a) == {"adds"}:
