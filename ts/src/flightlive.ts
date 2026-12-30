@@ -12,7 +12,7 @@ export type TvSort = (typeof TV.sorts)[number];
 export type TvAge = "adult" | "child" | "infant";
 export type TvVisa = (typeof TV.visa.answers)[number];
 export interface TvAirport { code: string; zone: string; country: string }
-export interface TvLeg { airline: string; number: string; from: TvAirport; to: TvAirport; dep: number; arr: number }
+export interface TvLeg { airline: string; number: string; from: TvAirport; to: TvAirport; dep: number; arr: number; /** The airline whose plane and people really fly it, when that is another one. */ by?: string }
 /** One direction of travel. Its fare is for each kind of traveller: the airline's part and the taxes. */
 export interface TvSlice { legs: readonly TvLeg[]; fare: Record<TvAge, { base: number; tax: number }>; /** Its own ticket, sold beside the others. */ separate?: boolean }
 export interface TvTerms {

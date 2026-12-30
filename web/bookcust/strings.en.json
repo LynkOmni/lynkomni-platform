@@ -1968,5 +1968,13 @@
  "bc_bm_gift_take": "Show my new code",
  "bc_f_prove": "The payment partner wants to be sure that it is you. Nothing was paid. Prove who you are, then pay again.",
  "bc_f_declined": "The payment partner said no, and this booking is over. Nothing was paid.",
- "bc_f_not_now": "That did not work just now. Nothing was paid. Please try again."
+ "bc_f_not_now": "That did not work just now. Nothing was paid. Please try again.",
+ "bc_f_stopping": "Stops on the way",
+ "bc_f_stop1": "One stop at most",
+ "bc_f_each": "{amount} for each adult",
+ "bc_f_by": "Flown by {name}",
+ "bc_f_inside": "What is in the price",
+ "bc_f_turn": "Swap the two cities",
+ "bc_f_tell": "Share this flight",
+ "bc_f_tell_how": "Whoever opens this link sees this flight at today's price. Nothing about you is in it."
 }

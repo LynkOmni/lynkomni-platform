@@ -792,6 +792,7 @@ function main(): void {
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: !SITE_VIEW, ...(REAL ? { win: REAL } : {}) });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  whenLate(() => { const q = SITE_VIEW ? new URLSearchParams(location.hash.includes("?") ? location.hash.slice(location.hash.indexOf("?")) : location.search) : null; if (q?.get("flight") && flights()?.opened(q)) FLYING = true; });   // a link to one flight opens that flight
   whenLate(() => { if (LIVE || needsMap() || FLYING || RIDING || GOING || MORE || RENTING || "id" in B.place) draw(); });
   wireOutLinks(document.documentElement, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
