@@ -2,7 +2,7 @@
  *  know (qyWhole: same titles, who links here, pages in other languages that do not link back), and the register's checks are asked
  *  against those figures (qyCheck). A check with no figure is not asked and says so; it never passes by silence. */
 import { QUERY_REG } from "./query.generated.js";
-import { qyAddress, qyAllowed, qyParts, qyRobots, qySite } from "./queryweb.js";
+import { qyAddress, qyAllowed, qyParts, qyRobots, qyRobotsStrange, qySite, qyStrangeOrders } from "./queryweb.js";
 import type { QyParts, QyRobots, QyTag } from "./queryweb.js";
 
 export type QyLevel = typeof QUERY_REG.levels[number];
@@ -106,7 +106,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   const orders = [...meta("robots"), ...meta(QUERY_REG.robot.name.toLowerCase())].map((t) => (t.attrs["content"] ?? "").toLowerCase()).join(","), head = (H["x-robots-tag"] ?? "").toLowerCase(), says = (w: string): boolean => new RegExp(`\\b(${w}|none)\\b`).test(`${orders},${head}`);
   page.hidden = says("noindex"); page.shape = qyShape(p.tags); const blocked = robots ? !qyAllowed(robots, r.address) : false;
   const assets = [...all("script").map((t) => t.attrs["src"]), ...rel("stylesheet").map((t) => t.attrs["href"])].filter((x): x is string => !!x);
-  Object.assign(f, { gone_day: qyYes(/unavailable_after/.test(`${orders},${head}`)), own_search_open: qyYes(ownFind && !page.hidden && !blocked && (!main || main === qyAddress(r.address))), noindex: qyYes(page.hidden), nofollow: qyYes(says("nofollow")), nosnippet: qyYes(/nosnippet|max-snippet:\s*0\b/.test(`${orders},${head}`)), robots_conflict: qyYes((/\bnoindex\b/.test(orders) && /(^|[,\s])index\b/.test(head)) || (/\bnoindex\b/.test(head) && /(^|[,\s])index\b/.test(orders))) });
+  Object.assign(f, { robots_unknown: qyStrangeOrders(`${orders}\n${head}`).length, robots_no_ai: qyYes(/\bnoai\b/.test(`${orders},${head}`)), gone_day: qyYes(/unavailable_after/.test(`${orders},${head}`)), own_search_open: qyYes(ownFind && !page.hidden && !blocked && (!main || main === qyAddress(r.address))), noindex: qyYes(page.hidden), nofollow: qyYes(says("nofollow")), nosnippet: qyYes(/nosnippet|max-snippet:\s*0\b/.test(`${orders},${head}`)), robots_conflict: qyYes((/\bnoindex\b/.test(orders) && /(^|[,\s])index\b/.test(head)) || (/\bnoindex\b/.test(head) && /(^|[,\s])index\b/.test(orders))) });
   if (robots) Object.assign(f, { robots_blocked: qyYes(blocked), noindex_blocked: qyYes(blocked && page.hidden), asset_blocked: assets.filter((a) => { const x = full(a); return !!x && qySite(x) === qySite(r.address) && !qyAllowed(robots, x); }).length });
   // basics
   const lang = (all("html")[0]?.attrs["lang"] ?? "").trim(), cs = all("meta").filter((t) => "charset" in t.attrs || (t.attrs["http-equiv"] ?? "").toLowerCase() === "content-type"), vp = meta("viewport"), vc = (vp[0]?.attrs["content"] ?? "").toLowerCase().replace(/\s/g, "");
@@ -232,7 +232,7 @@ export function qyWhole(pages: QyPage[], s: QySiteFacts, front: string): QyFacts
   }
   for (const p of pages) if (p.hl.length) p.facts["hl_no_return"] = 0; for (const x of qyReturns(pages)) { const f = by.get(x.from)!.facts; f["hl_no_return"] = (f["hl_no_return"] ?? 0) + 1; }
   const at = (w: RegExp): boolean => pages.some((p) => p.status < 400 && w.test(`${new URL(p.address).pathname} ${p.title}`)), today = new Date(s.now * 1000).toISOString().slice(0, 10);
-  const f: QyFacts = { site_no_robots: qyYes(s.robots_status >= 400 && s.robots_status < 500), site_robots_5xx: qyYes(s.robots_status >= 500), site_all_blocked: qyYes(s.robots_status < 300 && !qyAllowed(qyRobots(s.robots_text, "Googlebot"), front)), site_no_sitemap: qyYes(s.list_status >= 400), site_sitemap_bad: qyYes(s.list_status < 400 && s.list === null), site_robots_no_sitemap: qyYes(s.robots_status < 300 && !r.lists.length), site_robots_delay: qyRobots(s.robots_text, "Googlebot").delay_s,
+  const f: QyFacts = { site_no_robots: qyYes(s.robots_status >= 400 && s.robots_status < 500), site_robots_5xx: qyYes(s.robots_status >= 500), site_all_blocked: qyYes(s.robots_status < 300 && !qyAllowed(qyRobots(s.robots_text, "Googlebot"), front)), site_no_sitemap: qyYes(s.list_status >= 400), site_sitemap_bad: qyYes(s.list_status < 400 && s.list === null), site_robots_no_sitemap: qyYes(s.robots_status < 300 && !r.lists.length), site_robots_lines: s.robots_status < 300 ? qyRobotsStrange(s.robots_text).length : 0, site_robots_list_short: s.robots_status < 300 ? r.lists.filter((x) => !!x && !/^https?:\/\//i.test(x)).length : 0, site_robots_delay: qyRobots(s.robots_text, "Googlebot").delay_s,
     site_no_contact: qyYes(!at(/contact/i)), site_no_privacy: qyYes(!at(/privacy/i)), site_no_about: qyYes(!at(/about/i)) };
   if (s.list) Object.assign(f, { site_sitemap_big: s.list_n ?? s.list.length, site_sitemap_future: s.list.filter((x) => (x.changed ?? "").slice(0, 10) > today).length, site_sitemap_undated: qyYes(s.list.length > 0 && s.list.every((x) => !x.changed)) });
   if (s.two_hosts !== undefined) f["site_two_hosts"] = qyYes(s.two_hosts); if (s.http_open !== undefined) f["site_http_open"] = qyYes(s.http_open); if (s.unknown_status !== undefined) f["site_soft_404"] = qyYes(s.unknown_status === 200);

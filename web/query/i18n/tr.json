@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "Sayfalarınız ve yapay zekâ asistanları",
   "qy_aa_came": "Yapay zekâdan gelen ziyaretler",
@@ -1786,6 +1786,7 @@
   "qy_yp": "Her adın yanında sizin kelimeleriniz",
   "qy_yq": "Soru gruplarınız",
   "qy_yq_in": "Bu sorunun grubu",
+  "qy_yq_many": "En çok beş grup, aralarında virgülle.",
   "qy_yr": "Sizi anan yanıtların arkasındaki siteler",
   "qy_yr_row": "Yalnızca siz: {a} · Siz ve başkaları: {b}",
   "qy_yw": "Seçtiğiniz bir yol",

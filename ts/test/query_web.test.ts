@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { QUERY_REG } from "../src/query.generated.js";
-import { QyCrawl, QySeen, qyAddress, qyAllowed, qyPageList, qyParts, qyRobots, qySearchEngine, qySite } from "../src/queryweb.js";
+import { QyCrawl, QySeen, qyAddress, qyAllowed, qyPageList, qyParts, qyRobots, qySearchEngine, qySite, qyRobotsStrange, qyStrangeOrders } from "../src/queryweb.js";
 import { qyApart, qyCheck, qyChecksTotal, qyFacts, qyFirst, qyHealth, qyMark, qyWhole } from "../src/querycheck.js";
 import type { QyFinding, QyPage, QyRead, QySiteFacts } from "../src/querycheck.js";
 
@@ -60,7 +60,7 @@ test("the crawler waits, slows down for a busy website, obeys the robots file, v
 
 // ---- every check fires
 const BAD = `<html lang="xx-yyyyyyy"><head><meta name="viewport" content="width=900, user-scalable=no"><meta name="viewport" content="x"><!--${"-".repeat(1100)}--><meta charset="utf-8">
-<title>BREAD BREAD BREAD SHOP WITH A VERY LONG TITLE THAT GOES ON AND ON AND ON</title><title>two</title><meta name="description" content="short"><meta name="description" content="b"><meta name="robots" content="noindex,nofollow,nosnippet">
+<title>BREAD BREAD BREAD SHOP WITH A VERY LONG TITLE THAT GOES ON AND ON AND ON</title><title>two</title><meta name="description" content="short"><meta name="description" content="b"><meta name="robots" content="noindex,nofollow,nosnippet,noai,no-index">
 <meta http-equiv="refresh" content="0;url=/x"><link rel="canonical" href="//other.example/x#part"><link rel="canonical" href="/b"><link rel="alternate" hreflang="zz-q" href="/fr"><link rel="alternate" hreflang="fr" href="/fr"><link rel="alternate" hreflang="fr" href="/fr2">
 <meta property="og:image" content="/i.png"><meta property="og:url" content="https://bad.example/else"><style>${"a".repeat(50_001)}</style><script>${"b".repeat(100_001)}</script>
 ${Array.from({ length: 16 }, (_, i) => `<script src="https://cdn${i}.example/a.js"></script>`).join("")}${Array.from({ length: 7 }, (_, i) => `<link rel="stylesheet" href="/s${i}.css">`).join("")}${Array.from({ length: 5 }, (_, i) => `<link rel="preload" as="font" href="/f${i}.woff2">`).join("")}
@@ -98,10 +98,10 @@ test("every check of the register fires on a page or a website that has the faul
   const S: QySiteFacts = { robots_status: 200, robots_text: "User-agent: *\nCrawl-delay: 30\nDisallow: /", list_status: 200, list, two_hosts: true, http_open: true, unknown_status: 200, llms_status: 404, cert_days: 5, old_tls: true, now: NOW };
   const site = (s: QySiteFacts, ps = pages): void => { for (const x of qyCheck(qyWhole(ps, s, "https://w.example/"), "https://w.example/").findings) fired.add(x.id); };
   site(S); for (const p of pages) run(p);
-  site({ ...S, robots_status: 404 }); site({ ...S, robots_status: 503 }); site({ ...S, list_status: 404, list: null }); site({ ...S, list: null }); site({ ...S, list: [{ address: "https://w.example/", changed: "2027-01-01" }] }); site({ ...S, list: Array.from({ length: 50_001 }, (_, i) => ({ address: `https://w.example/${i}`, changed: "2026-01-01" })) });
+  site({ ...S, robots_text: "Alow: /\nSitemap: /list.xml" }); site({ ...S, robots_status: 404 }); site({ ...S, robots_status: 503 }); site({ ...S, list_status: 404, list: null }); site({ ...S, list: null }); site({ ...S, list: [{ address: "https://w.example/", changed: "2027-01-01" }] }); site({ ...S, list: Array.from({ length: 50_001 }, (_, i) => ({ address: `https://w.example/${i}`, changed: "2026-01-01" })) });
   const all = [...QUERY_REG.checks.map((c) => c.id), ...Object.entries(QUERY_REG.page_data).flatMap(([t, v]) => Object.keys(v).map((p) => `data_${t}_${p}`)), ...QUERY_REG.answers_robots.map((b) => `reader_${b}`)];
   assert.deepEqual(all.filter((i) => !fired.has(i)), [], "checks that never fired");
-  assert.equal(all.length, 362); assert.equal(qyChecksTotal(), 362); assert.equal(new Set(all).size, 362);
+  assert.equal(all.length, 366); assert.equal(qyChecksTotal(), 366); assert.equal(new Set(all).size, 366);
 });
 
 test("a good page is quiet, a check with no figure is not counted as passed, and the first fix is the one worth most", () => {
@@ -113,4 +113,9 @@ test("a good page is quiet, a check with no figure is not counted as passed, and
   const f = (id: string, level: QyFinding["level"], page: string): QyFinding => ({ id, group: "x", level, page, count: 1 });
   assert.deepEqual(qyFirst([f("a", "high", "quiet"), f("b", "low", "busy"), f("c", "medium", "busy")], (x) => (x === "busy" ? 99 : 0)).map((x) => x.id), ["c", "b", "a"]);
   const w = words(300).split(" "), w2 = [...w]; w2[150] = "other"; assert.ok(qyApart(qyMark(w), qyMark(w2)) <= 12 && qyApart(qyMark(w), qyMark(words(300, "car").split(" "))) > 16);
+});
+
+test("lines of a robots file nobody understands, and orders that do not exist", () => {
+  assert.deepEqual(qyRobotsStrange("\ufeff# a note\n\nDisallow: /early\nUser-agent: *\nDisallow:\nDisallow: private\nAllow: *.pdf\nNoindex: /x\nsome words\nSitemap: https://a.example/s.xml\nContent-Signal: ai-train=no\nCrawl-delay: 5 # slow\nUser-agent:\n"), ["Disallow: /early", "Disallow: private", "Noindex: /x", "some words", "User-agent:"]);
+  assert.deepEqual(qyStrangeOrders("NOINDEX, follow, max-snippet: -1, max-image-preview:large, unavailable_after: Wed, 25 Jun 2030 15:00:00 PST, noarchive\ngooglebot: noindex, nofollow"), []); assert.deepEqual(qyStrangeOrders("no-index noindex, nofolow; x: y, bingbot: hide"), ["no-index", "nofolow;", "x:y", "bingbot:hide"]); assert.deepEqual(qyStrangeOrders("\n"), []);
 });

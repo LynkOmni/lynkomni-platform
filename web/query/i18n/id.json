@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "Halaman Anda dan asisten AI",
   "qy_aa_came": "Kunjungan dari AI",
@@ -1786,6 +1786,7 @@
   "qy_yp": "Kata Anda di samping setiap nama",
   "qy_yq": "Grup pertanyaan Anda",
   "qy_yq_in": "Grup pertanyaan ini",
+  "qy_yq_many": "Paling banyak lima grup, dipisahkan koma.",
   "qy_yr": "Situs di balik jawaban yang menyebut Anda",
   "qy_yr_row": "Hanya Anda: {a} · Anda dan pihak lain: {b}",
   "qy_yw": "Jalur pilihan Anda",

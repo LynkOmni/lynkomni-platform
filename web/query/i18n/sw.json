@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "Kurasa zako na wasaidizi wa AI",
   "qy_aa_came": "Ziara kutoka AI",
@@ -1786,6 +1786,7 @@
   "qy_yp": "Maneno yako kando ya kila jina",
   "qy_yq": "Makundi yako ya maswali",
   "qy_yq_in": "Kundi la swali hili",
+  "qy_yq_many": "Makundi matano tu kwa wingi, yenye koma kati yake.",
   "qy_yr": "Tovuti zilizo nyuma ya majibu yanayokutaja",
   "qy_yr_row": "Wewe tu: {a} · Wewe na wengine: {b}",
   "qy_yw": "Njia unayochagua",

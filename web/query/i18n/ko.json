@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "내 페이지와 AI 도우미",
   "qy_aa_came": "AI에서 온 방문",
@@ -1786,6 +1786,7 @@
   "qy_yp": "이름별로 본 내 단어",
   "qy_yq": "내 질문 그룹",
   "qy_yq_in": "이 질문의 그룹",
+  "qy_yq_many": "최대 다섯 그룹, 쉼표로 구분합니다.",
   "qy_yr": "나를 언급하는 답변 뒤의 웹사이트",
   "qy_yr_row": "나만: {a} · 나와 다른 곳: {b}",
   "qy_yw": "직접 고르는 경로",

@@ -86,7 +86,7 @@ def scenes():
         "/404": page("<title>Page not found</title><p>Sorry</p>"), "/none": page(""), "/call": page("<title>Call</title><p>Call +250 788 000 000 today</p>"), "/list?page=2": page("<title></title><meta name=description content=''><link rel=canonical href='/list'>"),
         "/story": page(f'<html lang=en><head><title>{"A title that is much too long for any result page " * 2}</title><meta name=description content="{"d" * 170}"><meta property="og:url" content="https://bad.example/z"><link rel=canonical href="https://bad.example/story"><link rel=alternate hreflang=fr href="https://bad.example/story"></head><article><h1>Story</h1>{WORDS(850)} {"same " * 200}</article>'),
         "/unsafe-main": page("<title>Same words</title><meta name=description content='Same words'><link rel=canonical href='http://bad.example/unsafe-main'>"), "/heavy": page(f"<title>t</title><p>{WORDS(20)}</p><!--{'x' * 160_000}-->"), "/data": page("<title>t</title><script type='application/ld+json'>{\"name\":\"x\"}</script><video muted></video>"),
-        "/hidden": page('<title>h</title><meta name="robots" content="noindex,nofollow,nosnippet">', headers={"x-robots-tag": "index"}), "/shut/x": page("<title>shut</title>"), "/private": page("<title>p</title><meta name=robots content=noindex>"), "/s500": page("", status=500), "/s403": page("", status=403), "/s429": page("", status=429), "/s0": page("", status=0)}
+        "/hidden": page('<title>h</title><meta name="robots" content="noindex,nofollow,nosnippet,noai,no-index">', headers={"x-robots-tag": "index"}), "/shut/x": page("<title>shut</title>"), "/private": page("<title>p</title><meta name=robots content=noindex>"), "/s500": page("", status=500), "/s403": page("", status=403), "/s429": page("", status=429), "/s0": page("", status=0)}
     yield "faults of a page", World(lead(bad), listed="<urlset><url><loc>https://bad.example/shut/x</loc></url><url><loc>https://bad.example/moved</loc></url><url><loc>https://bad.example/gone</loc></url><url><loc>https://bad.example/hidden</loc></url><url><loc>https://bad.example/unsafe-main</loc></url></urlset>"), None
     files = {"https://bad.example/gone.png": (404, 0), "https://bad.example/big.png": (200, 2_000_000), "https://cdn1.example/a.js": (200, 600_000), "https://cdn2.example/a.js": (404, 0), "https://bad.example/s1.css": (200, 200_000), "https://bad.example/s2.css": (404, 0), "https://dead.example/": (404, 0)}
     yield "files", World(lead({"/x": bad[long]})), {"files": files}
@@ -101,7 +101,7 @@ def scenes():
     yield "a whole website", World(w, robots="User-agent: *\nCrawl-delay: 30\nSitemap: https://bad.example/sitemap.xml\n", listed="".join(["<urlset>", *(f"<url><loc>https://bad.example{p}</loc></url>" for p in ("/", "/hid", "/moved", "/broken", "/nm", "/alone")), "</urlset>"]), other_host=True, http_open=True, unknown=200), None
     one = {"/": page("<title>Front</title>")}; many = "<urlset>" + "".join(f"<url><loc>https://bad.example/{i}</loc><lastmod>2027-01-01</lastmod></url>" for i in range(3)) + "</urlset>"
     yield "no robots file", World(one, robots_status=404, list_status=404), None
-    yield "not a list of pages", World(one, listed="<html>hello</html>"), None
+    yield "not a list of pages", World(one, listed="<html>hello</html>", robots="Disallow: /early\nUser-agent: *\nNoindex: /x\nSitemap: /sitemap.xml\n"), None
     yield "days to come", World(one, listed=many), None
     yield "the robots file fails", World(one, robots_status=503), {"pace": 600}
     yield "the safe door", World(one), {"door": {"cert_days": 5, "old_tls": True}}
@@ -113,8 +113,8 @@ def scenes():
 
 class EveryCheck(unittest.TestCase):
     def test_every_check_fires_through_the_service(self):
-        """362 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
-        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 362)
+        """366 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
+        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 366)
         got = {}
         for name, w, seen in scenes(): got[name] = fired(w, seen)
         self.assertEqual([i for i in every if not any(i in g for g in got.values())], []); self.assertEqual(set().union(*got.values()) - set(every), set())

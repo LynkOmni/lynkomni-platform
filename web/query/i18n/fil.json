@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "Ang iyong mga pahina at mga AI assistant",
   "qy_aa_came": "Mga bisita mula sa AI",
@@ -1786,6 +1786,7 @@
   "qy_yp": "Ang iyong mga salita sa tabi ng bawat pangalan",
   "qy_yq": "Ang iyong mga grupo ng tanong",
   "qy_yq_in": "Grupo ng tanong na ito",
+  "qy_yq_many": "Hanggang limang grupo, na may kuwit sa pagitan.",
   "qy_yr": "Mga website sa likod ng mga sagot na bumabanggit sa iyo",
   "qy_yr_row": "Ikaw lang: {a} · Ikaw at iba pa: {b}",
   "qy_yw": "Isang daang pinili mo",

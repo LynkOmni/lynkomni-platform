@@ -63,6 +63,21 @@ export function qyRobots(text: string, robot: string = QY_ROBOT.name): QyRobots 
   const me = robot.toLowerCase(), who = [...groups.keys()].filter((n) => n !== "*" && me.startsWith(n)).sort((a, b) => b.length - a.length)[0] ?? "*";
   return { rules: groups.get(who) ?? [], delay_s: delays.get(who) ?? 0, lists };
 }
+const QY_ROBOTS_KEYS = new Set("user-agent allow disallow sitemap crawl-delay host clean-param request-rate visit-time content-signal content-usage license".split(" "));
+/** Lines of a robots file that no robot understands: a name nobody knows, no colon, a rule before the first robot is named, or a path that begins with neither / nor *. Notes are left out. */
+export function qyRobotsStrange(text: string): string[] {
+  let named = false; return text.slice(0, QY_ROBOT.robots_max_bytes).replace(/^\ufeff/, "").split(/\r\n|\r|\n/).map((x) => x.split("#")[0]!.trim()).filter((line) => {
+    if (!line) return false; const c = line.indexOf(":"), key = line.slice(0, Math.max(0, c)).trim().toLowerCase(), val = line.slice(c + 1).trim(); if (c < 1 || !QY_ROBOTS_KEYS.has(key)) return true;
+    if (key === "user-agent") { named = true; return !val; } return (key === "allow" || key === "disallow") && (!named || (!!val && !/^[/*]/.test(val)));
+  });
+}
+/** The orders for search robots that exist; whatever else stands there is not obeyed by anybody. */
+const QY_HEAD_WORDS = new Set("all index follow noindex nofollow none noarchive nocache nosnippet noimageindex nositelinkssearchbox notranslate noodp noydir indexifembedded noai noimageai noimageclick nopagereadaloud max-snippet max-image-preview max-video-preview unavailable_after".split(" "));
+export function qyStrangeOrders(said: string): string[] {
+  return said.toLowerCase().replace(/unavailable_after\s*:.*?(?=,\s*[a-z][a-z-]*\s*(?:[,:\n]|$)|\n|$)/g, "").replace(/\s*:\s*/g, ":").split(/[,\s]+/).filter(Boolean).filter((x) => {
+    const [a, b] = x.split(":") as [string, string?]; return !(b === undefined ? QY_HEAD_WORDS.has(a) : /^max-/.test(a) ? QY_HEAD_WORDS.has(a) : QY_HEAD_WORDS.has(b) || /^max-/.test(b));      // "googlebot: noindex" speaks to one robot
+  });
+}
 /** The longest rule that fits decides; when two are equal, open wins. Null: no rule speaks about this address, so it is open. */
 export function qyRuleFor(r: QyRobots, address: string): { allow: boolean; path: string } | null {
   const u = new URL(address), path = u.pathname + u.search; let best: { allow: boolean; path: string } | null = null;

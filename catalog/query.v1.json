@@ -1353,6 +1353,22 @@
    "value": 0
   },
   {
+   "id": "order_unknown",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "robots_unknown",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "closed_to_ai",
+   "group": "answer",
+   "level": "low",
+   "fact": "robots_no_ai",
+   "op": "gt",
+   "value": 0
+  },
+  {
    "id": "no_preview",
    "group": "open_to_search",
    "level": "low",
@@ -2648,6 +2664,22 @@
    "group": "whole_site",
    "level": "low",
    "fact": "site_robots_no_sitemap",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "robots_line_unknown",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_robots_lines",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "robots_list_short",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_robots_list_short",
    "op": "gt",
    "value": 0
   },
@@ -3974,7 +4006,7 @@
   "rule": "Pages a business looks at together under a name of its own: every page whose address begins in one of the ways a person writes down, so a new page joins by itself. A line that begins with = is one single page, and one that begins with - leaves out every page whose address begins that way. A page counts once in a group and may stand in several. Pages, visits and things to fix as everywhere else; visits from search only when every day of the stretch was read."
  },
  "effort": {
-  "small": ["title", "picture_no_words", "picture_words_long", "picture_words_file", "picture_empty", "link_broken", "link_out_broken", "link_moved", "link_empty", "link_vague", "link_space", "link_unsafe", "link_phone_wrong", "link_mail_wrong", "phone_not_tappable", "heading_empty", "main_heading_missing", "main_heading_long", "main_heading_same"],
+  "small": ["title", "picture_no_words", "picture_words_long", "picture_words_file", "picture_empty", "link_broken", "link_out_broken", "link_moved", "link_empty", "link_vague", "link_space", "link_unsafe", "link_phone_wrong", "link_mail_wrong", "phone_not_tappable", "heading_empty", "main_heading_missing", "main_heading_long", "main_heading_same", "order_unknown", "closed_to_ai", "robots_line_unknown", "robots_list_short"],
   "much": ["address", "answer", "basics", "speed", "safety", "scripts", "whole_site"],
   "rule": "How much work a kind of fault usually takes, by its group or its own name; the name wins, everything else is some work. A usual guess, never a promise."
  },

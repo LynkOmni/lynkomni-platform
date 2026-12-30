@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "您的页面和 AI 助手",
   "qy_aa_came": "来自 AI 的访问",
@@ -1786,6 +1786,7 @@
   "qy_yp": "每个名称旁边的您的词语",
   "qy_yq": "您的问题分组",
   "qy_yq_in": "此问题的分组",
+  "qy_yq_many": "最多五个分组，用逗号隔开。",
   "qy_yr": "提到您的回答背后的网站",
   "qy_yr_row": "只有您：{a} · 您和别人：{b}",
   "qy_yw": "您选择的路径",

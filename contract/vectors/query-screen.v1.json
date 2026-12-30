@@ -1065,7 +1065,7 @@
      "old": 3,
      "drop": 1
     },
-    "health": 81,
+    "health": 82,
     "findings": [
      {
       "id": "link_broken",
@@ -1579,7 +1579,7 @@
       "count": 1
      }
     ],
-    "asked": 592,
+    "asked": 600,
     "report": {
      "running": false,
      "far": null,
@@ -1592,7 +1592,7 @@
      "history": [
       {
        "at": 1798157040,
-       "health": 81,
+       "health": 82,
        "counts": {
         "about_missing": 1,
         "assistants_file_missing": 1,
@@ -2512,7 +2512,7 @@
      },
      "health": [
       null,
-      81
+      82
      ]
     },
     "label_visits": {
@@ -2716,7 +2716,7 @@
     "all": [
      {
       "site": "ama-cafe.example",
-      "health": 81,
+      "health": 82,
       "visits": 21,
       "before": 18,
       "up": 1,
@@ -3355,7 +3355,7 @@
      "old": 3,
      "drop": 1
     },
-    "health": 81,
+    "health": 82,
     "findings": [
      {
       "id": "link_broken",
@@ -3869,7 +3869,7 @@
       "count": 1
      }
     ],
-    "asked": 592,
+    "asked": 600,
     "report": {
      "running": false,
      "far": null,
@@ -3882,7 +3882,7 @@
      "history": [
       {
        "at": 1798157040,
-       "health": 81,
+       "health": 82,
        "counts": {
         "about_missing": 1,
         "assistants_file_missing": 1,
@@ -4759,7 +4759,7 @@
      },
      "health": [
       null,
-      81
+      82
      ]
     },
     "label_visits": {
@@ -4928,7 +4928,7 @@
     "all": [
      {
       "site": "ama-cafe.example",
-      "health": 81,
+      "health": 82,
       "visits": 21,
       "before": 18,
       "up": 1,

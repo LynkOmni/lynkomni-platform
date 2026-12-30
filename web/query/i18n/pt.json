@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "As suas páginas e os assistentes de IA",
   "qy_aa_came": "Visitas vindas da IA",
@@ -1786,6 +1786,7 @@
   "qy_yp": "As suas palavras ao lado de cada nome",
   "qy_yq": "Os seus grupos de perguntas",
   "qy_yq_in": "Grupo desta pergunta",
+  "qy_yq_many": "No máximo cinco grupos, separados por vírgula.",
   "qy_yr": "Sites por trás das respostas que mencionam o seu nome",
   "qy_yr_row": "Só o seu: {a} · O seu e outros: {b}",
   "qy_yw": "Um caminho que você escolhe",

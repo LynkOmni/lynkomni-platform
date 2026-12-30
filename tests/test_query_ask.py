@@ -49,6 +49,17 @@ class Ask(unittest.TestCase):
         one(8, 1, [N], []); self.assertIsNone(self.a._sourced("m", S, T), "four answers with sources say nothing"); one(4, *rows[4])
         self.assertEqual(self.a._sourced("m", S, T), {"of": 5, "rows": [["", 3, 2, [["forum.example", 2], ["nook-bread.example", 1]]], [N, 3, 2, [["forum.example", 1], ["news.example", 1], [f"shop.{S}", 1]]]]}); self.assertEqual(self.a.result("m", S, T)["cites"]["of"], 5)
 
+    def test_one_question_in_several_groups(self):
+        """By hand, five questions: all in Bread, Q0 and Q1 in Kigali too; Q0 names the business. Bread 1 of 5, Kigali 1 of 2; each group counts a question once."""
+        from services.query_ask import groups
+        self.assertEqual(groups(" Bread ,  Big  loaves، Bread、x，,1,2,3"), ["Bread", "Big loaves", "x", "1", "2"]); self.assertEqual((groups(None), groups(" , ")), ([], [])); self.assertEqual(len(groups("y" * 99)[0]), 40)
+        self.go("name", name="Ama's Bread", mine=True)
+        for i in range(5): self.go("question", question=f"Q{i}?", fact=None); self.assertEqual(self.go("askwho", question=f"Q{i}?", assistants=None, group="Kigali,Bread" if i < 2 else "Bread"), "accepted")
+        self.on(); self.s.say = {f"Q{i}?": {"ok": True, "text": "Nobody." if i else "Ama's Bread.", "cited": []} for i in range(5)}; self.a.step("m", T); r = {g["name"]: g["each"] for g in self.a.result("m", S, T)["groups"]}
+        self.assertEqual(self.a.questions("m", S)[0]["group"], "Kigali, Bread"); self.assertEqual({k: v[0][-2:] for k, v in r.items()}, {"Bread": [5, 1], "Kigali": [2, 1]}); day = self.q.db.execute("select max(day) from qy_answer").fetchone()[0]
+        self.assertEqual([self.q.see.table("m", "owner", S, [f"ai:{day}:{day}::{g}"], T)[0]["now"] for g in ("Bread", "Kigali", "Kig")], [[5, 1], [2, 1], [0, 0]])
+        most = Q.REG["answers"]["groups_max"]; self.q.db.execute("update qy_askwho set grp='Bread'"); [self.go("question", question=f"M{i}?", fact=None) for i in range(5)]; [self.assertEqual(self.go("askwho", question=f"M{i}?", assistants=None, group=",".join(f"g{i}{j}" for j in range(5))), "accepted" if 5 * (i + 1) + 1 <= most else "plan_limit", i) for i in range(5)]
+
     def test_how_strongly_each_name_stands(self):
         """By hand, six answers: Ama alone; Ama before Nook; Nook before Ama; Nook alone with a negative word; nobody; and one kept before the order was, which counts nowhere."""
         run = self.q.db.execute; self.on(); day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - Q.DAY)); N = "Nook"

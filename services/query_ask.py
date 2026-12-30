@@ -74,6 +74,11 @@ def turn(text, names):
     return sorted(seen, key=lambda k: (seen[k], k))
 
 
+def groups(text):
+    """The groups a question belongs to: up to five names with a comma between them, in the comma of any script; each once."""
+    return list(dict.fromkeys(n for x in re.split(r"[,\u060c\u3001\uff0c]", str(text or "")) if (n := " ".join(x.split())[:40].strip())))[:5]
+
+
 class QueryAsk:
     TABLES = ("qy_ai", "qy_question", "qy_askwho", "qy_name", "qy_answer")
 
@@ -133,12 +138,13 @@ class QueryAsk:
 
     def _askwho(s, owner, d, at, now):
         """Which assistants get this question: ids of connected ones, or None for every one that is connected, also later ones."""
-        site, l, land = s.q.keep._own(owner, d["site"]), d["assistants"], d.get("country") or ""; group = " ".join(str(d.get("group") or "").split())[:40]; every = d.get("every") or R["every_days"]
+        site, l, land = s.q.keep._own(owner, d["site"]), d["assistants"], d.get("country") or ""; of = groups(d.get("group")); group = ", ".join(of); every = d.get("every") or R["every_days"]
         if type(every) is not int or every not in (*R["every"], R["paused"]): raise Refused("not_complete")
         if not s.db.execute("select 1 from qy_question where owner=? and site=? and question=?", (owner, site, d["question"])).fetchone(): raise Refused("not_found")
         s.db.execute("delete from qy_askwho where owner=? and site=? and question=?", (owner, site, d["question"]))
         if land and (land not in Q.LANDS or not any(a["lands"] and (l is None or a["assistant"] in l) for a in s.accounts(owner, now))): raise Refused("not_complete")
-        if group and group not in (old := {g for g, in s.db.execute("select distinct grp from qy_askwho where owner=? and site=? and grp<>''", (owner, site))}) and len(old) >= R["groups_max"]: raise Refused("plan_limit")
+        old = {x for g, in s.db.execute("select distinct grp from qy_askwho where owner=? and site=? and grp<>''", (owner, site)) for x in groups(g)}
+        if not set(of) <= old and len(old | set(of)) > R["groups_max"]: raise Refused("plan_limit")
         if l is not None or land or group or every != R["every_days"]:
             if l is not None and (not isinstance(l, list) or not l or len(set(map(str, l))) != len(l) or not set(l) <= {a["assistant"] for a in s.accounts(owner, now)}): raise Refused("not_complete")
             s.db.execute("insert into qy_askwho values(?,?,?,?,?,?,?)", (owner, site, d["question"], None if l is None else json.dumps(sorted(l)), land, group, every))
@@ -360,7 +366,7 @@ class QueryAsk:
         a, b, host, grp = (line[3:].split(":", 3) + ["", "", "", ""])[:4]; host = s.q.host_of(host if "://" in host else f"https://{host}") if host else ""
         try: a, b = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
         except ValueError: return {"line": line, "kind": "no"}
-        n = (b - a).days + 1; mine = {q for q, in s.db.execute("select question from qy_askwho where owner=? and site=? and grp=?", (owner, site, grp))}
+        n = (b - a).days + 1; mine = {q for q, g in s.db.execute("select question, grp from qy_askwho where owner=? and site=? and grp<>''", (owner, site)) if grp in groups(g)}
         if not 1 <= n <= R["window_most"]: return {"line": line, "kind": "no"}
         def sums(x, y):
             l = [r for r in s.db.execute("select assistant, named, rivals, cited, question from qy_answer where owner=? and site=? and day between ? and ?", (owner, site, x.isoformat(), y.isoformat())) if (not grp or r[4] in mine) and (not host or any(h == host or h.endswith("." + host) for h in json.loads(r[3])))]
@@ -422,11 +428,12 @@ class QueryAsk:
         for i in range(W - 1, -1, -1):
             a, b = _today(end - (7 * i + 6) * Q.DAY), _today(end - 7 * i * Q.DAY); l = s.db.execute("select named, rivals from qy_answer where owner=? and site=? and day between ? and ?", (owner, site, a, b)).fetchall(); m = sum(x for x, _ in l); n = m + sum(len(json.loads(x)) for _, x in l)
             if n >= least: parts.append([a, m, n])
-        lost, quotes, of, looked, tied, held = {}, {"good": [], "bad": []}, {}, {}, {}, {}; under = dict(s.db.execute("select question, grp from qy_askwho where owner=? and site=? and grp<>''", (owner, site))); near = _today(end - R["lost_days"] * Q.DAY); far, month = _today(end - 2 * R["lost_days"] * Q.DAY), {}; led = {}
+        lost, quotes, of, looked, tied, held = {}, {"good": [], "bad": []}, {}, {}, {}, {}; under = {q: groups(g) for q, g in s.db.execute("select question, grp from qy_askwho where owner=? and site=? and grp<>''", (owner, site))}; near = _today(end - R["lost_days"] * Q.DAY); far, month = _today(end - 2 * R["lost_days"] * Q.DAY), {}; led = {}
         for a, ask, day, named, rv, tl, se in s.db.execute("select assistant, question, day, named, rivals, tells, searches from qy_answer where owner=? and site=? and day>=? order by day desc, id desc", (owner, site, since)):
             if day > near: x = lost.setdefault(ask, [0, 0, 0, {}]); rv = json.loads(rv); x[0] += 1; x[1] += named; x[2] += bool(rv and not named); [x[3].__setitem__(k, x[3].get(k, 0) + 1) for k in rv]
-            if ask in under: g = held.setdefault(under[ask], {}).setdefault(a, [0, 0]); g[0] += 1; g[1] += named; o = led.setdefault(under[ask], {}); [o.__setitem__(z, o.get(z, 0) + 1) for z in [*([""] if named else []), *(rv if isinstance(rv, list) else json.loads(rv))]]; k = 0 if day > near else 1 if day > far else None
-            if ask in under and k is not None: g = month.setdefault(under[ask], [[0, 0], [0, 0]])[k]; g[0] += 1; g[1] += named
+            for u in under.get(ask, ()): g = held.setdefault(u, {}).setdefault(a, [0, 0]); g[0] += 1; g[1] += named; o = led.setdefault(u, {}); [o.__setitem__(z, o.get(z, 0) + 1) for z in [*([""] if named else []), *(rv if isinstance(rv, list) else json.loads(rv))]]
+            k = 0 if day > near else 1 if day > far else None
+            for u in under.get(ask, ()) if k is not None else (): g = month.setdefault(u, [[0, 0], [0, 0]])[k]; g[0] += 1; g[1] += named
             t_ = json.loads(tl)
             for k, l in t_.get("words", {}).items():
                 for w in l: x = tied.setdefault(w, {}); x[k] = x.get(k, 0) + 1

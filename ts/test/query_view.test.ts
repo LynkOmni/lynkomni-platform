@@ -11,7 +11,7 @@ import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qyFacts, qyGtin } from "../src/querycheck.js";
 import { qyAim, qyTextBlocks, qyTextFile, qyTextRuns } from "../src/querywords.js";
 import { qsWorld } from "../src/querysample.js";
-import { qyLow } from "../src/querylive.js";
+import { qyAskGroups, qyLow } from "../src/querylive.js";
 
 const root = new URL("../../../", import.meta.url), pack = (n: string): Record<string, string> => JSON.parse(readFileSync(new URL(`web/${n}/strings.en.json`, root), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")), W = { ...pack("fields"), ...pack("query"), ...pack("querychecks") }, used = new Set<string>();
 const make = (): QueryView => new QueryView({ t: (k, v = {}) => { assert.ok(k in W, `no words for ${k}`); used.add(k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} needs ${x}`); return String(v[x]); }); }, num: String, money: (n) => `$${n}`, day: (d) => d }, qsWorld(Date.UTC(2026, 11, 25) / 1000));
@@ -183,6 +183,11 @@ test("numbers nearly used up, a password on a report's link, and another wording
   w.shut = true; v.act("go:shown"); let h = plain(); assert.match(h, /This report asks for a password/); assert.match(h, /Sample password: rye and honey/); assert.ok(!h.includes(w.shown!.title)); v.act("unshut"); v.f["shword"] = "nope"; v.act("unshut"); assert.equal(note(), "That is not the right password."); v.f["shword"] = "rye and honey"; v.act("unshut"); assert.ok(plain().includes(w.shown!.title)); assert.equal(v.f["shword"], "");
   v.act("go:reading"); v.act("reword:3"); assert.equal(v.f["rmtext"], w.reading!.parts[2]); v.act("remark"); assert.ok(v.note && !v.note.ok, "the same text is no proposal"); v.f["rmtext"] = "Keep it in a cloth bag."; v.act("remark"); assert.deepEqual(w.reading!.remarks.at(-1)!.slice(0, 2).concat(w.reading!.remarks.at(-1)!.slice(4)), [3, "Keep it in a cloth bag.", "new"]); assert.match(plain(), /Proposed wording/);
   v.act("go:words"); h = plain(); assert.ok(h.includes('data-qy="wtake:1:3"')); assert.ok(!h.includes('data-qy="textback:1"')); v.act("wtake:1:3"); h = plain(); assert.ok(!h.includes('data-qy="wtake:1:3"')); assert.match(h, /Used in the text/); v.f["mytext"] = "something"; v.act("textback:1"); assert.ok(v.note && !v.note.ok); v.f["mytext"] = ""; v.act("textback:1"); assert.match(v.f["mytext"]!, /mill in Musanze/); assert.equal(q.followed(w.site).length > 0, true);
+});
+test("one question in several own groups, in the comma of any script", () => {
+  assert.deepEqual(qyAskGroups(" Bread ,  Big  loaves، Bread、x，,1,2,3"), ["Bread", "Big loaves", "x", "1", "2"]); assert.deepEqual(qyAskGroups(undefined), []); const w = qsWorld(1_798_200_000), q = w.live, S = w.site, [a, b] = q.questions(S).map((x) => x.question) as [string, string];
+  assert.ok(q.askGroup("Ama", S, a, "Kigali,Bread").ok); assert.equal(q.questions(S).find((x) => x.question === a)!.group, "Kigali, Bread"); const had = new Set(q.questions(S).flatMap((x) => qyAskGroups(x.group))).size; assert.ok(q.askGroup("Ama", S, b, "Bread").ok); assert.ok(had >= 2);
+  for (const x of q.questions(S)) q.askGroup("Ama", S, x.question, ""); const l = q.addQuestions("Ama", S, [0, 1, 2, 3, 4].map((i) => `More ${i}?`), null); assert.ok(l.ok); const most = QUERY_REG.answers.groups_max; [0, 1, 2, 3, 4].forEach((i) => assert.equal(q.askGroup("Ama", S, `More ${i}?`, [0, 1, 2, 3, 4].map((j) => `g${i}${j}`).join()).ok, 5 * (i + 1) <= most));
 });
 test("how strongly each business is named, and which parts of a rival's website bring its words", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, all = (): string => v.draw().replace(/[\u2066-\u2069]/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); v.act("go:answers");

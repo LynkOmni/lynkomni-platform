@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "cb01b9cf691442d353de5ba361a2395bc8e5bebe8e83361b493e83e0e58922e6",
+ "source_sha256": "3e1111b722b0d5f48eced7647437d51d4c745ba99bd36b59526c7926d4c78b9d",
  "texts": {
   "qy_aa": "Your pages and AI assistants",
   "qy_aa_came": "Visits from AI",
@@ -1786,6 +1786,7 @@
   "qy_yp": "Your words beside each name",
   "qy_yq": "Your groups of questions",
   "qy_yq_in": "Group of this question",
+  "qy_yq_many": "Up to five groups, with a comma between them.",
   "qy_yr": "Websites behind answers that name you",
   "qy_yr_row": "Only you: {a} · You and others: {b}",
   "qy_yw": "A way you choose",
