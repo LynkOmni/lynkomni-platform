@@ -3,6 +3,7 @@
 import { hdType, LiveHomeDesk } from "./homedesk.js";
 import type { HdPaper } from "./homedesk.js";
 import { saveFile } from "./outputs.js";
+import { uploadHtml } from "./placeholder.js";
 import { PROPERTY } from "./property.generated.js";
 import { pqEsc } from "./propertyview.js";
 import type { PropertyView } from "./propertyview.js";
@@ -23,7 +24,7 @@ export class HomeDeskView {
   }
   paperBox(): string {
     const v = this.v, rows = this.D.papersAt(v.P.id).map((x: HdPaper) => [v.two(x.title, [x.day, x.file?.name ?? ""].filter(Boolean).join(" · ")), pqEsc(this.t(x.ok ? "of_agreed" : "of_claim_submitted")), `<div class="acl-acts">${x.ok ? "" : v.btn(`dkok:${x.id}`, "of_do_approve", "link")}${x.file ? v.btn(`dkopen:${x.id}`, "gl_open_view", "link") : ""}${v.btn(`dkend:${x.id}`, "gl_remove", "link")}</div>`]);
-    return v.section(this.t("prp_dk_house"), `<p class="note">${pqEsc(this.t("prp_dk_house_note"))}</p>${v.table(["of_col_what", "of_col_state", "of_col_action"], rows)}${v.form(`${v.field("dktitle", "crl_f_name", this.t("prp_dk_house_eg"))}${v.field("dktext", "sd_col_text", this.t("prp_dk_house_text"))}<label class="of-field" for="prpHouse"><span>${pqEsc(this.t("prp_dk_file"))}</span><input id="prpHouse" type="file" data-file="of:prp:house" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>${this.file ? `<p role="status">${pqEsc(this.file.name)} ${v.btn("dknofile", "gl_remove", "link")}</p>` : ""}`, v.btn("dkadd", "acl_save"))}`);
+    return v.section(this.t("prp_dk_house"), `<p class="note">${pqEsc(this.t("prp_dk_house_note"))}</p>${v.table(["of_col_what", "of_col_state", "of_col_action"], rows)}${v.form(`${v.field("dktitle", "crl_f_name", this.t("prp_dk_house_eg"))}${v.field("dktext", "sd_col_text", this.t("prp_dk_house_text"))}<label class="of-field" for="prpHouse"><span>${pqEsc(this.t("prp_dk_file"))}</span><input id="prpHouse" type="file" data-file="of:prp:house" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>${this.file ? `${uploadHtml(this.file.name, 100, "queued", v.t)}${v.btn("dknofile", "gl_remove", "link")}` : ""}`, v.btn("dkadd", "acl_save"))}`);
   }
   fileIn(key: string, bytes: Uint8Array, name: string): boolean { if (key !== "of:prp:house") return false; if (!hdType(bytes) || bytes.length > PROPERTY.desk.file_bytes) { this.v.said({ ok: false, why: "file_kind" }); return true; } this.file = { name, data: bytes }; this.v.note = null; return true; }
   meetBox(): string {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LRPndZhY1Rr+tbDVDxTdZmbfPrj/YzYIyCUiYdHkacw=' 'sha256-MK1cZB/vtJRedLeqYe+z0K4Xsyd60G4RVcg4GkgNI5A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LRPndZhY1Rr+tbDVDxTdZmbfPrj/YzYIyCUiYdHkacw=' 'sha256-O0kCNNY1o9Ql3MRWHRHlSq4No9qrblU+X/dbcO58YGw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -111670,6 +111670,7 @@ class HomeStartView {
 
 
 
+
 class HomeDeskView {
     v;
     kept = null;
@@ -111695,7 +111696,7 @@ class HomeDeskView {
     }
     paperBox() {
         const v = this.v, rows = this.D.papersAt(v.P.id).map((x) => [v.two(x.title, [x.day, x.file?.name ?? ""].filter(Boolean).join(" · ")), pqEsc(this.t(x.ok ? "of_agreed" : "of_claim_submitted")), `<div class="acl-acts">${x.ok ? "" : v.btn(`dkok:${x.id}`, "of_do_approve", "link")}${x.file ? v.btn(`dkopen:${x.id}`, "gl_open_view", "link") : ""}${v.btn(`dkend:${x.id}`, "gl_remove", "link")}</div>`]);
-        return v.section(this.t("prp_dk_house"), `<p class="note">${pqEsc(this.t("prp_dk_house_note"))}</p>${v.table(["of_col_what", "of_col_state", "of_col_action"], rows)}${v.form(`${v.field("dktitle", "crl_f_name", this.t("prp_dk_house_eg"))}${v.field("dktext", "sd_col_text", this.t("prp_dk_house_text"))}<label class="of-field" for="prpHouse"><span>${pqEsc(this.t("prp_dk_file"))}</span><input id="prpHouse" type="file" data-file="of:prp:house" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>${this.file ? `<p role="status">${pqEsc(this.file.name)} ${v.btn("dknofile", "gl_remove", "link")}</p>` : ""}`, v.btn("dkadd", "acl_save"))}`);
+        return v.section(this.t("prp_dk_house"), `<p class="note">${pqEsc(this.t("prp_dk_house_note"))}</p>${v.table(["of_col_what", "of_col_state", "of_col_action"], rows)}${v.form(`${v.field("dktitle", "crl_f_name", this.t("prp_dk_house_eg"))}${v.field("dktext", "sd_col_text", this.t("prp_dk_house_text"))}<label class="of-field" for="prpHouse"><span>${pqEsc(this.t("prp_dk_file"))}</span><input id="prpHouse" type="file" data-file="of:prp:house" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>${this.file ? `${uploadHtml(this.file.name, 100, "queued", v.t)}${v.btn("dknofile", "gl_remove", "link")}` : ""}`, v.btn("dkadd", "acl_save"))}`);
     }
     fileIn(key, bytes, name) { if (key !== "of:prp:house")
         return false; if (!hdType(bytes) || bytes.length > PROPERTY.desk.file_bytes) {
