@@ -1893,6 +1893,67 @@
       "was": null
      }
     ],
+    "across": {
+     "sites": [
+      {
+       "site": "ama-cafe.example",
+       "words": 4,
+       "placed": 2,
+       "place": 76,
+       "visits": 31
+      },
+      {
+       "site": "hill.example",
+       "words": 0,
+       "placed": 0,
+       "place": null,
+       "visits": 0
+      },
+      {
+       "site": "other-client.example",
+       "words": 0,
+       "placed": 0,
+       "place": null,
+       "visits": 0
+      }
+     ],
+     "all": 4,
+     "rows": [
+      [
+       "ama-cafe.example",
+       "rye bread",
+       31,
+       90,
+       30
+      ],
+      [
+       "ama-cafe.example",
+       "fresh bread",
+       120,
+       null,
+       1
+      ],
+      [
+       "ama-cafe.example",
+       "birthday cake",
+       null,
+       null,
+       0
+      ],
+      [
+       "ama-cafe.example",
+       "mandazi",
+       null,
+       null,
+       0
+      ]
+     ],
+     "twice": {
+      "all": 0,
+      "rows": []
+     }
+    },
+    "ad_value": null,
     "kin": {
      "base": "ama-cafe.example",
      "sites": [
@@ -2468,6 +2529,7 @@
      ],
      "accounts": [
       {
+       "elsewhere": 0,
        "assistant": "sample-a",
        "name": "Sample assistant A",
        "most": 100,
@@ -4008,6 +4070,60 @@
       "was": null
      }
     ],
+    "across": {
+     "sites": [
+      {
+       "site": "ama-cafe.example",
+       "words": 4,
+       "placed": 2,
+       "place": 76,
+       "visits": 31
+      },
+      {
+       "site": "hill.example",
+       "words": 0,
+       "placed": 0,
+       "place": null,
+       "visits": 0
+      }
+     ],
+     "all": 4,
+     "rows": [
+      [
+       "ama-cafe.example",
+       "rye bread",
+       31,
+       90,
+       30
+      ],
+      [
+       "ama-cafe.example",
+       "fresh bread",
+       120,
+       null,
+       1
+      ],
+      [
+       "ama-cafe.example",
+       "birthday cake",
+       null,
+       null,
+       0
+      ],
+      [
+       "ama-cafe.example",
+       "mandazi",
+       null,
+       null,
+       0
+      ]
+     ],
+     "twice": {
+      "all": 0,
+      "rows": []
+     }
+    },
+    "ad_value": null,
     "kin": null,
     "web": {
      "alike": null,
@@ -4815,6 +4931,8 @@
     "own_changes": [],
     "engine_days": [],
     "cover": [],
+    "across": null,
+    "ad_value": null,
     "kin": null,
     "web": null,
     "chances": {

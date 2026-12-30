@@ -106,6 +106,16 @@ class See(unittest.TestCase):
         self.assertEqual([self.go("carry", site=O, **{"from": S}), self.go("carry", **{"from": S}), self.go("carry", role="viewer", site=O, **{"from": S})], ["accepted", "not_complete", "not_allowed"]); self.assertEqual(k.tags("m", O), {"oat cake": ["By hand"], "rye bread": ["R"]}); self.assertEqual(run("select name, begins from qy_bunch where site=?", (O,)).fetchall(), [("Bread", '["/rye"]')])
         self.assertEqual(self.go("tagrule", tag="R", rule=None), "accepted"); self.assertEqual(got(), []); self.assertEqual(k.tags("m", O)["rye bread"], ["R"])
 
+    def test_words_of_all_websites_and_what_visits_would_cost(self):
+        """By hand. bakery: rye bread place 4 with 30 visits, oat cake place 9 with 5, plain bun nowhere. second: rye bread place 7 with 12.
+        Places: (40+90)/2 = 65. Cost: rye 30 x 20..50 = 600..1500, oat cake 5 x 10 = 50..50; bun has a price but no visits, cheap rye visits but no price."""
+        k, run, O, day = self.q.keep, self.q.db.execute, "second.example", K_day(T); today = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T)); self.go("follow", words=["rye bread", "oat cake", "plain bun"]); self.assertIsNone(self.s.across("m", [S], today)); self.q.add_site("m", "https://" + O); self.go("follow", site=O, words=["rye bread"])
+        k._places("m", S, [("rye bread", "phone", day, 40, 100, 30), ("oat cake", "phone", day, 90, 50, 5), ("cheap rye", "phone", day, 20, 40, 7)]); k._places("m", O, [("rye bread", "phone", day, 70, 60, 12)]); self.assertIsNone(self.s.ad_value("m", S, today))
+        [run("insert into qy_price values('m',?,?,?,?,?,null)", x) for x in (("rye bread", "", day, 40, 20), ("rye bread", "rw", day, 50, None), ("oat cake", "", day, 10, None), ("plain bun", "", day, 90, 80))]
+        a = self.s.across("m", {S, O}, today)
+        self.assertEqual(a, {"sites": [{"site": S, "words": 3, "placed": 2, "place": 65, "visits": 35}, {"site": O, "words": 1, "placed": 1, "place": 70, "visits": 12}], "all": 4, "rows": [[S, "rye bread", 40, None, 30], [O, "rye bread", 70, None, 12], [S, "oat cake", 90, None, 5], [S, "plain bun", None, None, 0]], "twice": {"all": 1, "rows": [["rye bread", [[S, 40], [O, 70]]]]}})
+        self.assertEqual(self.s.ad_value("m", S, today), {"visits": 35, "of": 42, "low": 650, "high": 1550, "words": 2, "rows": [["rye bread", 30, 600, 1500], ["oat cake", 5, 50, 50]]})
+
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
         db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))

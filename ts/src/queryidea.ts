@@ -52,6 +52,11 @@ export function qyGroupsBy(words: readonly { word: string; low: number | null; h
   const at = new Map(words.map((x) => [x.word, x])), l = qyTogether(words.map((x) => x.word)).map((g) => { const f = g.words.map((w) => at.get(w)!).filter((x) => x.low !== null), t = new Set(g.term.split(" ")); return { term: g.term, words: g.words, known: f.length, low: f.reduce((a, x) => a + x.low!, 0), high: f.reduce((a, x) => a + x.high!, 0), inside: qyTogether(g.words, 2).filter((y) => y.words.length < g.words.length && !y.term.split(" ").every((x) => t.has(x))).slice(0, 5) }; });
   return order === "most" ? l.sort((a, b) => b.high - a.high || b.words.length - a.words.length || (a.term < b.term ? -1 : 1)) : order === "az" ? l.sort((a, b) => a.term.localeCompare(b.term)) : l;
 }
+/** What chosen words would bring a month at one place: their searches at the lowest and the highest share of clicks the own words near it really get. Two such words at least. */
+export function qyAtPlace(topic: readonly { low: number; high: number }[], own: readonly { place_x10: number; click_bp: number }[], place: number): { low: number; high: number } | null {
+  const A = QUERY_REG.across, r = own.filter((x) => x.place_x10 > 0 && Math.abs(x.place_x10 - place * 10) <= A.own_near_x10[place <= 3 ? 0 : 1]! && x.click_bp > 0).map((x) => x.click_bp); if (r.length < A.own_least || !topic.length) return null; const sum = (k: "low" | "high"): number => topic.reduce((a, x) => a + x[k], 0);
+  return { low: Math.floor((sum("low") * Math.min(...r)) / 10_000), high: Math.ceil((sum("high") * Math.max(...r)) / 10_000) };
+}
 /** What a topic's words could bring a month on the first three places: their searches at the lowest and the highest share of clicks the business's own words really get there. Two such words at least. */
 export function qyTopThree(topic: readonly { low: number; high: number }[], own: readonly { place_x10: number; click_bp: number }[]): { low: number; high: number } | null {
   const r = own.filter((x) => x.place_x10 >= 10 && x.place_x10 <= 30 && x.click_bp > 0).map((x) => x.click_bp); if (r.length < 2 || !topic.length) return null; const sum = (k: "low" | "high"): number => topic.reduce((a, x) => a + x[k], 0);

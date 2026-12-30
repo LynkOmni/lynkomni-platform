@@ -33,6 +33,14 @@ class Ask(unittest.TestCase):
         self.go("question", question="Best bread?", fact=None); self.assertEqual(self.a.step("m", T), 0, "nothing is asked before the owner connects")
         self.on(); self.assertNotIn("secret", json.dumps(self.a.accounts("m", T))); self.a.end("m", "owner", "sample-a"); self.assertEqual(self.a.step("m", T), 0)
 
+    def test_which_assistants_get_a_question(self):
+        """By hand: A goes to both, B only to b; after a says nothing of it any more, both get B again."""
+        for q in "AB": self.go("question", question=q, fact=None)
+        self.assertEqual(self.go("askwho", question="B", assistants=["sample-b"]), "not_complete", "not connected yet"); self.on(); self.on("sample-b")
+        self.assertEqual([self.go("askwho", question="B", assistants=x) for x in ([], ["sample-b", "sample-b"], "sample-b", ["sample-b"])], ["not_complete"] * 3 + ["accepted"]); self.assertEqual(self.go("askwho", question="C", assistants=None), "not_found")
+        self.assertEqual(self.a.step("m", T), 3); self.assertEqual(sorted(self.s.asked), [("sample-a", "A"), ("sample-b", "A"), ("sample-b", "B")]); self.assertEqual(self.a.questions("m", S), [{"question": "A", "fact": None}, {"question": "B", "fact": None, "who": ["sample-b"]}])
+        self.assertEqual(self.go("askwho", question="B", assistants=None), "accepted"); self.s.asked.clear(); self.a.step("m", T); self.assertEqual(self.s.asked, [("sample-a", "B")], "the one that has not had it yet")
+
     def test_each_question_weekly_and_never_above_the_months_number(self):
         for i in range(5): self.go("question", question=f"Q{i}", fact=None)
         self.on(most=7); self.assertEqual(self.a.step("m", T), 5); self.assertEqual(self.a.step("m", T + Q.DAY), 0); self.assertEqual(self.a.step("m", T + 7 * Q.DAY), 5, "a new month begins on 1 January")

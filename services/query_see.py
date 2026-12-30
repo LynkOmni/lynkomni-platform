@@ -355,6 +355,34 @@ class QuerySee:
             out.append({"site": site, "health": r[0] if r else None, "visits": seen(day(27), day(0)), "before": seen(day(55), day(28)), "up": up, "down": down})
         return out
 
+    def across(s, owner, names, today):
+        """The followed words of all own websites a person may see in one list, those with most visits first, with the totals of each website, and
+        the words for which two or more own websites are shown, so they stand in each other's way. None with one website."""
+        W, K = Q.REG["across"], s.q.keep; names = sorted(names); by = {}
+        if len(names) < 2: return None
+        for x, w in K.followed(owner, still=True):
+            if x in names: by.setdefault(x, []).append(w)
+        def one(site, words):
+            had = {w: b or 0 for w, _, b in K.shown(owner, site, today)}; back = (dt.date.fromisoformat(today) - dt.timedelta(days=28)).isoformat(); a, b = K.standing(owner, site, words, today), K.standing(owner, site, words, back)
+            return [[w, a.get(w), b.get(w), had.get(w, 0)] for w in words]
+        sites, rows, stand = [], [], {}
+        for x in names:
+            mine = by.get(x, []); kept = {r[0]: r for r in K.known(owner, x, "across", today, lambda: one(x, mine))}; kept |= {r[0]: r for r in one(x, [w for w in mine if w not in kept])}          # a word followed since this morning
+            l = [kept[w] for w in mine]; at = [r[1] for r in l if r[1]]
+            sites.append({"site": x, "words": len(l), "placed": len(at), "place": (2 * sum(at) + len(at)) // (2 * len(at)) if at else None, "visits": sum(r[3] for r in l)})
+            for w, a, b, n in l:
+                rows.append([x, w, a, b, n])
+                if a: stand.setdefault(w, []).append([x, a])
+        rows.sort(key=lambda r: (-r[4], r[2] or 10 ** 6, r[1], r[0])); twice = sorted(([w, sorted(l, key=lambda y: (y[1], y[0]))] for w, l in stand.items() if len(l) > 1), key=lambda y: (y[1][1][1], y[0]))
+        return {"sites": sites, "all": len(rows), "rows": rows[:W["rows"]], "twice": {"all": len(twice), "rows": twice[:W["twice"]]}}
+
+    def ad_value(s, owner, site, today):
+        """What the visits of the last 28 days from search would cost as clicks on ads: only words whose price of a click the business's own file
+        holds, from the lowest to the highest price there. None without a price or without own figures; how many visits it covers is always said."""
+        cost = {w: (min(x for x in (a, b) if x), max(a or 0, b or 0)) for w, a, b in s.db.execute("select word, min(nullif(low, 0)), max(cents) from qy_price where owner=? group by word", (owner,)) if a or b}
+        had = [(w, n) for w, _, n in s.q.keep.shown(owner, site, today) if w and n]; l = sorted(([w, n, n * cost[w][0], n * cost[w][1]] for w, n in had if w in cost), key=lambda r: (-r[3], r[0]))
+        return {"visits": sum(r[1] for r in l), "of": sum(n for _, n in had), "low": sum(r[2] for r in l), "high": sum(r[3] for r in l), "words": len(l), "rows": l[:Q.REG["across"]["value_rows"]]} if l else None
+
     def kin(s, owner, site, names, today):
         """A website with its subdomains (shop.example.com beside example.com): the business's own ones with their figures, and those its pages
         link to that nobody added yet. Each stays a website of its own, so /menu on two of them is never mixed up. None when there are none."""

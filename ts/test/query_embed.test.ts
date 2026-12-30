@@ -1,4 +1,5 @@
 /** What a customer's website sends, and the search box's answers. */
+import { qyAtPlace } from "../src/queryidea.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -41,4 +42,11 @@ test("an own limit for a figure is set again, taken away, and told only once it 
 test("a label with a rule is not given by hand, and nothing is taken over from the same website", () => {
   const w = qsWorld(1798156800), q = w.live, S = w.site, R = { has: ["Rye "], least: null, first: null, begins: "" }, word = q.followed(S)[0]!; assert.equal(q.labelRule("Ama", S, "Rye", R).ok, true); assert.deepEqual(q.labelRules(S).find((x) => x.tag === "Rye"), { tag: "Rye", has: ["rye"], least: null, first: null, begins: "", n: null });
   assert.deepEqual(q.tag("Ama", S, word, "Rye", true), { ok: false, why: "by_rule" }); for (const bad of [{ has: [] }, { first: 7 }, { least: 0 }, { begins: "rye" }]) assert.equal(q.labelRule("Ama", S, "Bad", { ...R, has: [], ...bad }).ok, false); assert.equal(q.labelRule("Ama", S, "Rye", null).ok, true); assert.equal(q.labelRule("Ama", S, "Rye", null).ok, false); assert.equal(q.carry("Ama", S, S).ok, false);
+});
+test("which assistants get a question, and what words would bring at a place", () => {
+  const w = qsWorld(1798156800), q = w.live, S = w.site, one = q.questions(S)[0]!.question, two = ["sample-a", "sample-b"], who = (): string[] | undefined => q.questions(S)[0]!.who;
+  assert.equal(q.askWho("Ama", S, one, "sample-a", two).ok, true); assert.deepEqual(who(), ["sample-b"]); assert.deepEqual(q.askWho("Ama", S, one, "sample-b", two), { ok: false, why: "fields" }); assert.deepEqual(q.askWho("Ama", S, "Not asked", "sample-a", two), { ok: false, why: "not_found" });
+  q.addQuestions("Ama", S, [one], null); assert.deepEqual(q.questions(S).find((x) => x.question === one)!.who, ["sample-b"], "typed again it keeps its assistants"); assert.equal(q.askWho("Ama", S, one, "sample-a", two).ok, true); assert.equal("who" in q.questions(S).find((x) => x.question === one)!, false);
+  // by hand: 1,000 to 2,000 searches; own words on places 2 and 3 are clicked 4 and 6 times out of 100
+  const own = [{ place_x10: 20, click_bp: 400 }, { place_x10: 30, click_bp: 600 }, { place_x10: 90, click_bp: 50 }]; assert.deepEqual(qyAtPlace([{ low: 1_000, high: 2_000 }], own, 3), { low: 40, high: 120 }); assert.equal(qyAtPlace([{ low: 1_000, high: 2_000 }], own, 8), null); assert.deepEqual(qyAtPlace([{ low: 1_000, high: 2_000 }], own, 4), { low: 40, high: 120 }, "two places wide from the fourth on"); assert.equal(qyAtPlace([], own, 3), null);
 });
