@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nm0SMUMN4rtSPU/gzAFHT5PudCGXoVh/5wXS5g6b7yo=' 'sha256-26J6hInTclIgAyw3M1lzwKvsHeczqyCA7sSV2TsOoWA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nm0SMUMN4rtSPU/gzAFHT5PudCGXoVh/5wXS5g6b7yo=' 'sha256-n0qS3wYsLsPY7tbm1gqO7xFWLrw1E+8sEEkrF8vLHUM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -32998,7 +32998,8 @@ function orbitPanelHtml(h, o = {}) {
 class OrbitMotion {
     still;
     at = new Map();
-    grown = new Map();
+    grown = new Map(); /** Placed just before the page is painted: measuring in the middle of a draw made every press wait for a second layout. */
+    soon = 0;
     run = 0;
     lit = 0;
     last = 0;
@@ -33008,7 +33009,7 @@ class OrbitMotion {
         if (typeof document !== "undefined")
             document.addEventListener("visibilitychange", () => this.kick());
     }
-    wire(root) { this.root = root; this.place(0); this.kick(); if (!this.lit)
+    wire(root) { this.root = root; this.soon ||= requestAnimationFrame(() => { this.soon = 0; this.place(0, undefined, true); setTimeout(() => this.place(0)); }); this.kick(); if (!this.lit)
         this.light(); }
     light() { this.lit = Date.now(); if (this.calm())
         return; for (const e of this.shown()) {
@@ -33048,11 +33049,16 @@ class OrbitMotion {
         };
         this.run = requestAnimationFrame(step);
     }
-    place(dt, only) {
+    sizes = new Map();
+    place(dt, only, known = false) {
         for (const e of only ?? [...(this.root?.querySelectorAll("[data-ob]") ?? [])]) {
-            const W = e.clientWidth, H = e.clientHeight, big = e.dataset.ob === "large";
+            const kind = e.dataset.ob ?? "", had = this.sizes.get(kind);
+            if (known && !had)
+                continue;
+            const [W, H] = known ? had : [e.clientWidth, e.clientHeight], big = kind === "large";
             if (!W)
                 continue;
+            this.sizes.set(kind, [W, H]);
             const all = [...e.querySelectorAll("[data-obp]")], n = all.length, slim = W < 560, rx = big ? Math.min(W / 2 - 46, 310) : W * .46, high = (k) => (big ? (slim ? H * .37 : Math.min(rx * OB_ORBITS[k % 3][1], H * .33)) : W * .2);
             e.querySelectorAll(".ob-path").forEach((x, k) => { x.style.width = `${(2 * rx * OB_ORBITS[k % 3][0]).toFixed(0)}px`; x.style.height = `${(2 * high(k)).toFixed(0)}px`; }); // the drawn path is the one the planets follow
             for (const x of all) {
@@ -33597,9 +33603,9 @@ class PlansPage {
     host(L) {
         const k = this.clock.look(this.today), steps = SAVER_REGISTER.own.plans.steps, held = Object.entries(this.heldNow()).sort(([a], [b]) => (a < b ? -1 : 1));
         const view = { count: k.count, price: k.price, normal: k.normal, saved: k.saved, percent: k.percent, next: k.next, most: steps[steps.length - 1][1], ...(k.state === "late" || k.state === "landing" || k.state === "going_down" ? { state: k.state, until: this.date(L, k.until), ...(k.then_saved !== undefined ? { then: k.then_saved } : {}) } : {}) };
-        const best = L.may && L.online ? this.best(L) : null;
+        let best; // worked out only when a panel shows it
         return { t: L.t, money: L.money, steps, keepStill: this.keepStill, still: () => this.still() || this.keepStill, pct: (n) => new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 0 }).format(n / 100), num: (n) => new Intl.NumberFormat(L.locale).format(n),
-            plans: () => held.map(([f, [tier, every]]) => this.plan(L, f, tier, every)), view: () => view, best: () => best,
+            plans: () => held.map(([f, [tier, every]]) => this.plan(L, f, tier, every)), view: () => view, best: () => (best === undefined ? (best = L.may && L.online ? this.best(L) : null) : best),
             without: (id) => { const left = Object.fromEntries(held.filter(([f]) => f !== id)); return Object.keys(left).length ? Math.floor(this.clock.price(left, 12).pay / 12) : 0; } };
     }
     small(L) { return orbitSmallHtml(this.host(L), this.panel); }
