@@ -67,6 +67,19 @@ class Own(unittest.TestCase):
         with mock.patch.dict(GUARD["sort"], {"open": {"volt": ["en"]}}):
             self.assertEqual(("help", ""), go("en")); m.kind = "threat"; self.assertEqual(("harmful", ""), go("en")); m.kind = "none"; self.assertEqual((None, "We open at 07:30."), go("en")); self.assertEqual((None, "We open at 07:30."), go("fr"))
 
+    def test_a_picture_goes_to_a_model_that_sees_and_nothing_of_it_is_kept(self):
+        d = self.device("ama"); ask = {"system": "", "messages": [{"role": "user", "content": "What is this?"}]}; png = b"\x89PNG\r\n\x1a\n" + bytes(300)
+
+        def go(picture):
+            try:
+                return "".join(d.chat("ama", "volt", "What is this?", picture=picture).ask(ask))
+            except ConnectionError as e:
+                return str(e)
+        self.assertEqual("no_reader", go(png)); self.assertFalse(d.call("ama", "ready")["sees"])
+        self.model.sees = True; self.assertTrue(d.call("ama", "ready")["sees"]); self.assertEqual("broken", go(b"<svg onload=x>" + bytes(300))); self.assertEqual("broken", go(png + bytes(900_100))); self.assertEqual([], self.model.seen)
+        self.assertEqual("Ama earns 180,000 RWF. We open at 07:30.", go(png)); self.assertTrue(self.model.seen[-1]["picture"].startswith("data:image/png;base64,iVBOR"))
+        self.assertNotIn("picture", str(list(self.h.db.iterdump()))); go(None); self.assertNotIn("picture", self.model.seen[-1])
+
     def crux(self, stop_after=None):
         """A model for one question; stop_after: it stops answering after so many replies."""
         said = {"plan": '{"asks":[{"ask":"profit","kind":"number"}]}', "read": '{"facts":[{"name":"sales","value":"4,850,000","passage":1},{"name":"cost","value":"3,152,500","passage":1}]}', "sum": '{"sum":"F1 - F2"}'}

@@ -17,11 +17,11 @@ import base64, datetime, http.server, ipaddress, json, secrets, sqlite3, threadi
 from core import rian, rian_chat, rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
-from services import rian_reader, sealing
+from services import rian_painter, rian_reader, sealing
 from services.rian_chat_runner import Harmful
 from services.rian_guard import Sorter
 
-CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH = 600, 5, 2_000_000, 4, 1600
+CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH, PART = 600, 5, 2_000_000, 4, 1600, 600_000
 WORK = ("work_ready", "work_take", "work_save", "work_leave")                 # the only things a second computer may ask, and nobody else
 MOST_JOB = 20_000_000                                                       # letters of one question with its documents, unpacked
 NEEDS = {"flex": {"memory_gb": 8, "disk_gb": 6}, "volt": {"memory_gb": 16, "disk_gb": 12}, "crux": {"memory_gb": 24, "disk_gb": 36}}       # placeholders until each model is tested on real computers
@@ -57,6 +57,16 @@ def _a_day(x):
         return None
 
 
+def _picture(text):
+    """The kind of the picture a device sent, or None for anything else: judged by its bytes, never by its name."""
+    if not isinstance(text, str) or len(text) > rian_chat.CHAT["picture"]["bytes_max"] * 4 // 3 + 4:
+        return None
+    try:
+        return rian_chat.picture_type(base64.b64decode(text, validate=True)[:12])
+    except ValueError:
+        return None
+
+
 def _minute():
     t = time.localtime()
     return t.tm_hour * 60 + t.tm_min
@@ -71,6 +81,7 @@ class Host:
         self.shelves, self.minute, self.extras = tuple(shelves), minute, extras
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
         self.eye = None                                                       # the second reader of photos (services/rian_eye.py), where the shop has one
+        self.painter = None                                                   # the model that makes pictures (services/rian_painter.py), where the shop has one
         self.meaning = None                                                   # the meaning finder of the ready answers (services/rian_meaning.py), where the shop has one
         self.crux_here = True                                                 # services/rian_shop.py: whether this computer itself can do hard questions
         if line is not None:
@@ -219,7 +230,7 @@ class Host:
         who, do, a = body["person"], body["do"], body["args"]
         me = self.people[who]
         if do == "ready":
-            return reply(last=True, ok=True, models=sorted(self.models) + (["crux"] if self.line and (self.crux_here or self.computers()) else []))
+            return reply(last=True, ok=True, sees=any(getattr(m, "sees", False) for m in self.models.values()), models=sorted(self.models) + (["crux"] if self.line and (self.crux_here or self.computers()) else []))
         if do.startswith("crux_") and self.line:
             line = self.line
             with self.lock:
@@ -228,6 +239,8 @@ class Host:
             return reply(last=True, **r)
         if do == "photo":
             return self._photo(a, reply)
+        if do == "draw":
+            return self._draw(a, reply)
         if do == "copies":                                                    # the signed lists; the other device checks LynkOmni's signature itself
             return reply(last=True, ok=True, lists=[m for m in (s.current() for s in self.shelves) if m])
         if do == "part":
@@ -237,10 +250,18 @@ class Host:
             return self._find(a, reply)
         if do != "chat" or a.get("model") not in self.models:
             return reply(last=True, ok=False, why="unknown")
+        picture = a.get("picture")
+        if picture is not None:
+            if not getattr(self.models[a["model"]], "sees", False):
+                return reply(last=True, ok=False, why="no_reader")
+            if (kind := _picture(picture)) is None:
+                return reply(last=True, ok=False, why="broken")
         if not self.room.acquire(blocking=False):
             return reply(last=True, ok=False, why="busy")                     # the device's other ways answer
         try:
-            p = dict(a["prompt"], messages=[dict(x) for x in a["prompt"]["messages"]])
+            p = {"system": a["prompt"]["system"], "messages": [dict(x) for x in a["prompt"]["messages"]]}
+            if picture is not None:                                           # held only while it is looked at
+                p["picture"] = f"data:{kind};base64,{picture}"
             earlier = [x["content"] for x in p["messages"] if x["role"] == "user"][:-1]   # "Write her a reminder" goes on with whom the question before it named
             read = self.records(me["role"], me["branch"], who, a["question"], earlier[-1] if earlier else "")
             if read:
@@ -270,6 +291,22 @@ class Host:
             reply(last=True, ok=False, why="machine")
         finally:
             self.room.release()
+
+    def _draw(self, a, reply):
+        """A picture from a person's words, in parts; before each step the device hears which one it is."""
+        text, model = a.get("idea"), self.models.get("volt")
+        if not all(isinstance(a.get(k), str) for k in ("idea", "style", "shape")):
+            return reply(last=True, ok=False, why="unknown")
+        try:
+            flags = Sorter(model, "volt").flags(text, a.get("lang")) if model else []
+            r = rian_painter.make(self.painter, model, text, a["style"], a["shape"], flags, lambda name: reply(last=False, stage=name))
+        except (OSError, ValueError):
+            r = {"ok": False, "why": "machine"}
+        if not r["ok"]:
+            return reply(last=True, ok=False, why=r["why"])
+        for i in range(0, len(r["png"]), PART):
+            reply(last=False, png_64=base64.b64encode(r["png"][i:i + PART]).decode())
+        reply(last=True, ok=True)
 
     def _photo(self, a, reply):
         w, h, lang = a.get("w"), a.get("h"), a.get("lang")
@@ -333,6 +370,18 @@ class Device:
             return {"ok": False, "why": "too_big"}
         return self.call(person, "photo", w=w, h=h, grey=data, lang=lang)
 
+    def draw(self, person, idea, style, shape, lang=None, stage=lambda name: None):
+        """{"ok", "png"} or {"ok": False, "why"}. The device checks the words itself first (core/rian_draw.py idea)."""
+        png = b""
+        for b in self._ask("draw", person=person, args={"idea": idea, "style": style, "shape": shape, "lang": lang}):
+            if "stage" in b:
+                stage(b["stage"])
+            elif "png_64" in b:
+                png += base64.b64decode(b["png_64"])
+            elif b["last"]:
+                return {"ok": True, "png": png} if b["ok"] else {"ok": False, "why": b["why"]}
+        return {"ok": False, "why": "machine"}
+
     def part(self, person, want):
         """One part of a model from the shop's own computer, for services/rian_package.py Shelf.fetch, which checks its fingerprint."""
         r = self.call(person, "part", want=want)
@@ -346,15 +395,15 @@ class Device:
             return []
         return r["near"] if r["ok"] else []
 
-    def chat(self, person, model, question, lang=None):
-        """A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""
+    def chat(self, person, model, question, lang=None, picture=None):
+        """picture: the bytes of one picture the question is about; the computer keeps nothing of it. A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""
         d = self
 
         class Far:
             read = []
 
             def ask(self, prompt, more=None):
-                for b in d._ask("chat", person=person, args={"model": model, "question": question, "prompt": prompt, "lang": lang}):
+                for b in d._ask("chat", person=person, args={"model": model, "question": question, "prompt": prompt, "lang": lang, **({"picture": base64.b64encode(picture).decode()} if picture else {})}):
                     if "records" in b:
                         self.read.extend(b["records"])
                     elif "piece" in b:

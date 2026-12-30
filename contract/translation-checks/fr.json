@@ -277,7 +277,7 @@
    ],
    "date": "2026-12-30",
    "fingerprint": "0613e34c27af91296c00434cc234b76fc6de0e1a0055f808619ee84c1187f6e1",
-   "retranslated": 81,
+   "retranslated": 1,
    "texts": 167
   },
   "help-center": {
@@ -670,7 +670,7 @@
    "date": "2026-12-30",
    "fingerprint": "c7ffcb106b17f753df49f47d23884cfd5dc32ed902c04ffb19180adb96838a10",
    "retranslated": 1,
-   "texts": 470
+   "texts": 509
   },
   "rider-phone": {
    "checks": [
@@ -907,7 +907,7 @@
    ],
    "date": "2026-12-30",
    "fingerprint": "0de01baaea69576883fb1381c28ce5e28899e704f857f5d5386a9da3feac5cd4",
-   "retranslated": 4,
+   "retranslated": 1,
    "texts": 1227
   },
   "work": {

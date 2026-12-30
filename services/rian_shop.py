@@ -15,6 +15,7 @@ from services.rian_eye import Eye
 from services.rian_line import Line
 from services.rian_meaning import Finder, Meaning
 from services.rian_package import Shelf
+from services.rian_painter import Painter
 from services.rian_program import Program
 from services.rian_runner import LocalModel, Pair
 
@@ -56,6 +57,7 @@ class ShopComputer:
         self.folder, self.clock, self.minute, self.facts, self.make, self.wifi = folder, clock, minute, facts, make, None
         self.shelves = {m: Shelf(os.path.join(folder, m), public) for m in (*CHAT, CAREFUL)}
         self.eye = Eye(os.path.join(extras.folder, EYE), extras.eye, facts, make) if extras else None
+        self.see = extras.see if extras else lambda: None
         self.finder = Finder(extras.finder, facts, make) if extras else None
         self.programs = {}
         db = rian_host.connect(os.path.join(folder, "shop.db"))
@@ -65,6 +67,7 @@ class ShopComputer:
         h.key, h.priv = _Kept(sign), seal
         h.pub = X25519PrivateKey.from_private_bytes(seal).public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
         h.eye = self.eye.read if self.eye else None
+        h.painter = Painter(extras.drawer, facts) if extras else None
         h.meaning = Meaning(self.finder.encode, packs, self.finder.here, self.finder.step) if self.finder and packs else None
         self.line.accept("owner", ITSELF)
         kept = self._kept()
@@ -116,11 +119,12 @@ class ShopComputer:
         now = self.shelves[m].current()
         file = self.shelves[m].file(now)
         p = self.programs.get(m)
-        if p is not None and p.model != file:                                 # a newer version took over on the shelf
+        eye = (self.see() or (None,))[0] if m == "volt" else None
+        if p is not None and (p.model != file or p.eye != eye):               # a newer version took over on the shelf, or it may see from now on
             p.stop()
             p = None
         if p is None:
-            p = self.programs[m] = self.make(file)
+            p = self.programs[m] = self.make(file, eye=eye) if eye else self.make(file)
         return p.start()["why"]
 
     def _offer(self):
@@ -133,7 +137,7 @@ class ShopComputer:
         if not self.host.on:
             return 0
         for m, p in list(self.programs.items()):
-            if m in CHAT:
+            if m in CHAT and (m != "volt" or p.eye == (self.see() or (None,))[0] or self._run(m)):
                 p.watch()
         self._offer()
         if self.eye:
@@ -163,4 +167,5 @@ class ShopComputer:
         if self.eye:
             self.eye.stop()
             self.finder.stop()
+            self.host.painter.stop()
         self.host.models = {}
