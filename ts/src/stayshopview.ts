@@ -298,7 +298,7 @@ export class SleepPart extends MpPart<SlState> {
     const live = m.state === "booked" && b.state === "confirmed" && b.from > this.h.now(), fee = live ? this.E.B.feeNow(b) : 0; return `${this.head(this.t("bc_ticket"))}${this.say()}${this.card(m)}${live ? this.h.ticket?.([b.id]) ?? "" : ""}${this.paidLine(m)}${live && b.quote.free_until ? this.sub(this.t("bc_st_c_free", { time: this.when(b.quote.free_until) })) : ""}${live ? this.S.open === "cancel" ? this.askCancel(m, m.paid - fee) : this.acts(this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}`;
   }
   private order(): string {
-    const S = this.S, day = this.daily.get(S.id); if (day) return this.dayTicket(S.id, day); const o = this.o; if (o && this.real) return this.orderHtml(o); if (!o) { S.at = "list"; return this.listPage(); } if (o.state === "paying" && !o.next && this.h.now() >= o.until) this.E.notPaid(o.id); this.E.tick(); if (o.state === "booked" && this.h.now() - o.made > 8) for (const w of o.wants) if (w.answer === "asked") this.E.wish(o.id, w.kind, w.kind !== "high_floor");   // the sample's house answers
+    const S = this.S, day = this.daily.get(S.id); if (day) return this.dayTicket(S.id, day); if (this.M.group(S.id)) { S.at = "groups"; return this.groupsPage(); } const o = this.o; if (o && this.real) return this.orderHtml(o); if (!o) { S.at = "list"; return this.listPage(); } if (o.state === "paying" && !o.next && this.h.now() >= o.until) this.E.notPaid(o.id); this.E.tick(); if (o.state === "booked" && this.h.now() - o.made > 8) for (const w of o.wants) if (w.answer === "asked") this.E.wish(o.id, w.kind, w.kind !== "high_floor");   // the sample's house answers
     return this.orderHtml(o);
   }
   private orderHtml(o: StOrder): string {
