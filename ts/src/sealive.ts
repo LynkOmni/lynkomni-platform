@@ -473,6 +473,7 @@ export class LiveSea {
     this.areas.push({ id, name: a.name.trim(), kind: a.kind, zone: a.zone, stay_s: a.stay_s ?? null, source: a.source.trim() });
     return { ok: true, id };
   }
+  dropArea(id: string, by: string): VoRes { if (!this.may(by, "manage")) return voNo("not_allowed"); const n = this.areas.length; this.areas = this.areas.filter((a) => a.id !== id); return n > this.areas.length ? { ok: true, id } : voNo("no_area"); }
   areaMoves(kept: readonly LocKept[]): (LocMove & { area: string; kind: VoAreaKind })[] {
     return this.areas.flatMap((a) => locZoneMoves(kept, a.zone, a.stay_s).map((m) => ({ ...m, area: a.name, kind: a.kind }))).sort((a, b) => a.t - b.t);
   }

@@ -19,8 +19,8 @@ export interface PgLeg { from: string; to: string; distance_m: number; bearing: 
 export type PgNotice = (typeof VOYAGES.plus.notices)[number] | (typeof FLIGHTS.plus.notices)[number];
 export interface PgMove { flight: string; leave: number; was: number; by_s: number; why: "chosen" | "craft" | "pilot" }
 export type PgStage = "moves" | "took_off" | "landed" | "parked";
-const pgNo = (why: string): PgRes => ({ ok: false, why });
-const pgGood = (x: LocKept): boolean => x.state === "ok" && x.acc_m <= VOYAGES.voyage.accuracy_m;
+const passNo = (why: string): PgRes => ({ ok: false, why });
+const passGood = (x: LocKept): boolean => x.state === "ok" && x.acc_m <= VOYAGES.voyage.accuracy_m;
 
 export class LivePassage {
   /** Names of the own ports or airfields, each with its note; where they are is in the PlaceBook every page shares. */
@@ -31,24 +31,24 @@ export class LivePassage {
 
   // ---- own ports and airfields
   place(by: string, name: string, at: LocPlace | null, note = ""): PgRes {
-    if (!this.boss(by)) return pgNo("not_allowed"); const n = name.trim(); if (!n) return pgNo("name_missing"); if (!at) return pgNo("place"); if (note.trim().length > this.P.note_max) return pgNo("note_long");
-    const had = this.places.find((p) => pbKey(p.name) === pbKey(n)); if (!had && this.places.length >= this.P.places_max) return pgNo("too_many");
+    if (!this.boss(by)) return passNo("not_allowed"); const n = name.trim(); if (!n) return passNo("name_missing"); if (!at) return passNo("place"); if (note.trim().length > this.P.note_max) return passNo("note_long");
+    const had = this.places.find((p) => pbKey(p.name) === pbKey(n)); if (!had && this.places.length >= this.P.places_max) return passNo("too_many");
     this.book().set(n, at, by); if (had) had.note = note.trim(); else this.places.push({ name: n, note: note.trim() }); return { ok: true };
   }
   /** Taken off the list; a place a route still needs stays. */
   unplace(by: string, name: string): PgRes {
-    if (!this.boss(by)) return pgNo("not_allowed"); if (this.routes.some((r) => r.stops.some((s) => pbKey(s) === pbKey(name)))) return pgNo("in_use");
-    const n = this.places.length; this.places = this.places.filter((p) => pbKey(p.name) !== pbKey(name)); if (n === this.places.length) return pgNo("not_there"); this.book().clear(name, by); return { ok: true };
+    if (!this.boss(by)) return passNo("not_allowed"); if (this.routes.some((r) => r.stops.some((s) => pbKey(s) === pbKey(name)))) return passNo("in_use");
+    const n = this.places.length; this.places = this.places.filter((p) => pbKey(p.name) !== pbKey(name)); if (n === this.places.length) return passNo("not_there"); this.book().clear(name, by); return { ok: true };
   }
   at(name: string): LocPlace | null { return this.book().get(name)?.at ?? null; }
 
   // ---- routes over several stops
   route(by: string, name: string, stops: readonly string[]): PgRes {
-    if (!this.boss(by)) return pgNo("not_allowed"); const n = name.trim(), s = stops.map((x) => x.trim()).filter(Boolean); if (!n) return pgNo("name_missing"); if (this.routes.some((r) => pbKey(r.name) === pbKey(n))) return pgNo("name_taken");
-    if (s.length < this.P.stops[0] || s.length > this.P.stops[1] || s.some((x, i) => i > 0 && pbKey(x) === pbKey(s[i - 1]!))) return pgNo("stops"); if (s.some((x) => !this.at(x))) return pgNo("no_place"); if (this.routes.length >= this.P.routes_max) return pgNo("too_many");
+    if (!this.boss(by)) return passNo("not_allowed"); const n = name.trim(), s = stops.map((x) => x.trim()).filter(Boolean); if (!n) return passNo("name_missing"); if (this.routes.some((r) => pbKey(r.name) === pbKey(n))) return passNo("name_taken");
+    if (s.length < this.P.stops[0] || s.length > this.P.stops[1] || s.some((x, i) => i > 0 && pbKey(x) === pbKey(s[i - 1]!))) return passNo("stops"); if (s.some((x) => !this.at(x))) return passNo("no_place"); if (this.routes.length >= this.P.routes_max) return passNo("too_many");
     const id = `r${++this.n}`; this.routes.push({ id, name: n, stops: s, by }); return { ok: true, id };
   }
-  drop(by: string, id: string): PgRes { if (!this.boss(by)) return pgNo("not_allowed"); const n = this.routes.length; this.routes = this.routes.filter((r) => r.id !== id); return n > this.routes.length ? { ok: true, id } : pgNo("not_there"); }
+  drop(by: string, id: string): PgRes { if (!this.boss(by)) return passNo("not_allowed"); const n = this.routes.length; this.routes = this.routes.filter((r) => r.id !== id); return n > this.routes.length ? { ok: true, id } : passNo("not_there"); }
   line(r: PgRoute): LocPlace[] { return r.stops.flatMap((s) => { const p = this.at(s); return p ? [p] : []; }); }
   /** Each leg with its distance, its bearing in whole degrees and when it ends at this speed; the time of a stop is not in it. */
   legs(r: PgRoute, speed_mms: number, leave: number): PgLeg[] {
@@ -69,7 +69,7 @@ export class LivePassage {
 
   // ---- the notices each person wants
   wants(who: string, what: string): boolean { return (this.P.always as readonly string[]).includes(what) || !this.off.get(who)?.has(what); }
-  want(who: string, what: PgNotice): PgRes { if ((this.P.always as readonly string[]).includes(what)) return pgNo("always"); if (!(this.P.notices as readonly string[]).includes(what)) return pgNo("not_there"); const s = this.off.get(who) ?? new Set(); if (!s.delete(what)) s.add(what); this.off.set(who, s); return { ok: true }; }
+  want(who: string, what: PgNotice): PgRes { if ((this.P.always as readonly string[]).includes(what)) return passNo("always"); if (!(this.P.notices as readonly string[]).includes(what)) return passNo("not_there"); const s = this.off.get(who) ?? new Set(); if (!s.delete(what)) s.add(what); this.off.set(who, s); return { ok: true }; }
 
   // ---- a day of flights
   /** Each aircraft's flights that touch the day, in order, and which of them leave before the aircraft or the pilot is ready again. */
@@ -83,7 +83,7 @@ export class LivePassage {
     for (const what of ["craft", "pilot"] as const) if (all.some((g) => g !== f && (g.state === "planned" || g.state === "airborne") && g[what] === f[what] && (g.leave < f.leave || (g.leave === f.leave && g.id < f.id)) && g.deadline + this.turn_s > f.leave)) return what;
     return null;
   }
-  setTurn(by: string, s: number): PgRes { const [lo, hi] = FLIGHTS.plus.turn_range_s; if (!this.boss(by)) return pgNo("not_allowed"); if (!Number.isSafeInteger(s) || s < lo || s > hi) return pgNo("turn"); this.turn_s = s; return { ok: true }; }
+  setTurn(by: string, s: number): PgRes { const [lo, hi] = FLIGHTS.plus.turn_range_s; if (!this.boss(by)) return passNo("not_allowed"); if (!Number.isSafeInteger(s) || s < lo || s > hi) return passNo("turn"); this.turn_s = s; return { ok: true }; }
   /** What moves when one flight moves: the later flights of the same aircraft or pilot that would no longer fit, each only as far as it must. */
   moved(flights: readonly AvFlight[], flight: string, by_s: number): PgMove[] {
     const first = flights.find((f) => f.id === flight); if (!first || first.state !== "planned") return []; const by = new Map<string, PgMove>([[flight, { flight, leave: first.leave + by_s, was: first.leave, by_s, why: "chosen" }]]);
@@ -99,7 +99,7 @@ export class LivePassage {
   // ---- what an aircraft does, from its own tracker
   /** Two good positions in a row must agree, so one bad position never says that somebody took off. */
   stages(kept: readonly LocKept[]): { what: PgStage; t: number }[] {
-    const g = kept.filter(pgGood), out: { what: PgStage; t: number }[] = [], F = FLIGHTS.plus; const kind = (a: LocKept, b: LocKept): "still" | "slow" | "fast" => { const v = (locDistanceM([a.lat, a.lon], [b.lat, b.lon]) * 1000) / Math.max(1, b.t - a.t); return v < F.slow_mms ? "still" : v < F.taxi_mms ? "slow" : "fast"; };
+    const g = kept.filter(passGood), out: { what: PgStage; t: number }[] = [], F = FLIGHTS.plus; const kind = (a: LocKept, b: LocKept): "still" | "slow" | "fast" => { const v = (locDistanceM([a.lat, a.lon], [b.lat, b.lon]) * 1000) / Math.max(1, b.t - a.t); return v < F.slow_mms ? "still" : v < F.taxi_mms ? "slow" : "fast"; };
     let now: "still" | "slow" | "fast" = "still", had = null as { s: "still" | "slow" | "fast"; from: LocKept } | null;
     for (let i = 1; i < g.length; i++) {
       const a = g[i - 1]!, b = g[i]!, s = kind(a, b);

@@ -1541,6 +1541,9 @@
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",
    "items": [
+    "vf_routes",
+    "vf_areas",
+    "vf_past",
     "vf_ships"
    ],
    "path": "/motion/sea"
@@ -1550,6 +1553,9 @@
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",
    "items": [
+    "vf_day",
+    "vf_fields",
+    "vf_pastair",
     "vf_planes"
    ],
    "path": "/motion/air"

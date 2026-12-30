@@ -3834,6 +3834,34 @@
      "lynkomni": "LynkMotion Sea's API for vessels, voyages and places, with notices",
      "built": true,
      "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
+    },
+    {
+     "id": "own_routes",
+     "leader": "Routes drawn from port to port",
+     "lynkomni": "Over the business's own ports with distance, course and times, the own areas it touches named first, and fuel only from the boat's own voyages",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "own_sea_areas",
+     "leader": "Own areas with a warning",
+     "lynkomni": "Entering, leaving and staying too long, for each person who wants to be told",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "past_days",
+     "leader": "The track of the last days with replay",
+     "lynkomni": "A gap stays a gap, and every look is written down",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "sea_notices",
+     "leader": "Kinds of notice switched on or off",
+     "lynkomni": "Each person for themself; what may mean danger cannot be switched off",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
     }
    ],
    "tasks_target": 20,
@@ -3951,6 +3979,55 @@
      "lynkomni": "LynkMotion Air's API for aircraft, flight plans and places, with a notice for a filed plan and a late flight",
      "built": true,
      "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
+    },
+    {
+     "id": "flight_day",
+     "leader": "A day of flights as bars with clashes",
+     "lynkomni": "The time an aircraft needs on the ground counts, and the pilot's too",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "move_flight",
+     "leader": "Moving a flight and seeing what else moves",
+     "lynkomni": "Shown first, each only as far as it must, then all together or none",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "own_stages",
+     "leader": "Moves off, took off, landed, parked",
+     "lynkomni": "Read from the business's own tracker; one wrong position says nothing",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "air_notices",
+     "leader": "Each notice switched on or off",
+     "lynkomni": "Each person for themself; what may mean danger cannot be switched off",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "past_flights",
+     "leader": "Past flights on a map with replay",
+     "lynkomni": "A gap stays a gap, and every look is written down",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "own_airfields",
+     "leader": "Your own airfields",
+     "lynkomni": "With a note, known on every page",
+     "built": true,
+     "where": "ts/src/passageplus.ts (ts/test/passageplus.test.ts) and ts/src/passageview.ts"
+    },
+    {
+     "id": "office_screen",
+     "leader": "A big screen for the office",
+     "lynkomni": "On any LynkDScreen, never who flies",
+     "built": true,
+     "where": "ts/src/airfieldboard.ts (ts/test/airfieldboard.test.ts) and web/emulators/lynk-dscreen/app.ts"
     }
    ],
    "tasks_target": 20,

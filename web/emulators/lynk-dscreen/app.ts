@@ -27,6 +27,8 @@ import { xbBoardView, xbPages, xbRows } from "../../../ts/src/xcboard.js";
 import type { XbLook } from "../../../ts/src/xcboard.js";
 import { ScreenShow, ssBandHtml, ssBoardHtml, ssToday } from "../../../ts/src/screenshow.js";
 import { LiveArrivals, abAct, abBoardHtml, abStaffHtml, abVoice } from "../../../ts/src/arriveboard.js";
+import { fbFacts, fbTrips } from "../../../ts/src/airfieldboard.js";
+import { LiveAir } from "../../../ts/src/airlive.js";
 import { bfSea, bfTrips } from "../../../ts/src/boardfeed.js";
 import { tfAt, tfBoard } from "../../../ts/src/linefeed.js";
 import { lineSample } from "../../../ts/src/linesample.js";
@@ -136,6 +138,14 @@ function portSample(): void {
   const back = sea.plan({ vessel: sea.voyage(dove.voyage)!.vessel, ref: "Dove 2", skipper: "sky", line: [...way].reverse(), width_m: 2_000, leave: now + 20 * M, deadline: now + 400 * M, by: "sky" }).id!;
   sails.push({ id: newId(), voyage: back, line: "Dove", from: { port: PORT, bay: "2" }, to: { port: "Porto", bay: "" }, leaves: now + 20 * M, arrives: now + 95 * M, ramp: true, after: { id: dove.id, turn_s: 15 * M } });
   for (const x of bfTrips(sails, PORT)) AR.plan(x); for (const f of bfSea(sea, sails, PORT, (v) => kept.get(v) ?? [])) AR.take(f, now * 1000);
+}
+/** A sample airfield: today's flights from LynkMotion Air's own engine, heard through ts/src/airfieldboard.ts. One is in the air, one is down, one left, one was cancelled. */
+function airSample(): void {
+  AR = new LiveArrivals(); SILENT = false; const now = Math.floor(Date.now() / 60_000) * 60, M = 60, HOME = "Lakeside"; let at = now;
+  const air = new LiveAir([{ id: "own", role: "owner" }, { id: "fly", role: "pilot" }], () => at), fly = (ref: string, from: string, to: string, leave: number, until: number): string => air.plan({ craft: air.addCraft({ name: ref, kind: "aircraft", by: "own" }).id!, ref, pilot: "fly", from, to, leave: now + leave * M, deadline: now + until * M, endurance_s: 6 * 3_600, souls: 2, by: "own" }).id!, go = (id: string, m: number): void => { at = now + m * M; air.start(id, at, "own"); at = now; };
+  const a = fly("F-31", "Porto", HOME, -90, 12), b = fly("F-28", "Accra", HOME, -160, -4), c = fly("F-32", HOME, "Osaka", -6, 120), d = fly("F-33", "Lima", HOME, 30, 95); fly("F-34", HOME, "Porto", 25, 140); fly("F-35", HOME, "Accra", 70, 190);
+  go(a, -88); go(b, -158); at = now - 4 * M; air.land(b, at, "own"); at = now; go(c, -5); air.cancel(d, "own");
+  for (const x of fbTrips(air, HOME, now - 3 * 3_600, now + 24 * 3_600)) AR.plan(x); for (const f of fbFacts(air, HOME)) AR.take(f, now * 1000);
 }
 /** A sample stop: the next departures from the timetable LynkMotion publishes, with one bus that reports four minutes late. */
 function stopSample(): void {
@@ -253,7 +263,7 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "stop-times", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "safety-message", "safety-practice", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "air-arrivals", "air-departures", "stop-times", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "safety-message", "safety-practice", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
     PLAN = spNew(); delete S.rates; if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
     if (k.startsWith("safety")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "safety-practice" ? k : "safety"; draw(); return; }
     if (k === "check") { ADV.on = false; S.poll = false; S.board = "check"; draw(); return; }
@@ -262,6 +272,7 @@ function panel(): void {
     if (k === "advert") k = "waiting"; if (k === "arrivals-advert") { S.poll = false; S.board = "in"; arrivalsSample("arrivals-few"); draw(); return; }
     if (k === "stop-times") { S.poll = false; S.board = "out"; stopSample(); draw(); return; }
     if (k.startsWith("port-")) { S.poll = false; S.board = k === "port-departures" ? "out" : "in"; portSample(); draw(); return; }
+    if (k.startsWith("air-")) { S.poll = false; S.board = k === "air-departures" ? "out" : "in"; airSample(); draw(); return; }
     if (k.startsWith("notices")) { S.poll = false; S.board = "notices"; S.many = k === "notices-many"; noticesSample(S.many); if (k === "notices-none") { NOTES.items = []; NOTES.add({ kind: "news", title: "-", text: "", from: today(), until: "" }, OWNER, Date.now(), today()); NOTES.items[0]!.off = true; } draw(); return; }
     S.poll = false; S.board = k === "departures" ? "out" : k.startsWith("arrivals") ? "in" : ""; if (S.board) { arrivalsSample(k); draw(); return; }
     S.poll = k === "live-poll"; S.bet = k === "bet-board"; S.check = k === "check-board" ? "" : k === "check-answer" ? "real" : undefined; S.page = 0; if (k === "rate-board") S.rates = "rates"; else if (k === "rates-old") S.rates = "old"; else delete S.rates;

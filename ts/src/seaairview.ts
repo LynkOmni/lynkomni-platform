@@ -15,6 +15,7 @@ import { PlaceMap } from "./placemap.js";
 import type { PlMark, PlShow } from "./placemap.js";
 import type { FmZone } from "./fleetmap.js";
 import { tkAt, tkLast, tkReplay, tkWays } from "./trackmap.js";
+import { PassagePages } from "./passageview.js";
 import { tiScaled } from "./trackerin.js";
 import { flMilli } from "./fleetlive.js";
 import { DataGrid } from "./datagrid.js";
@@ -25,8 +26,8 @@ import type { MaFact } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface VfCtx { t: Tf; icon: (id: string) => string; today: string; offset?: () => number; /** Where the business's own places are (MAP). */ places?: PlaceBook }
-export const SEA_PAGES = ["vf_voyages", "vf_ships"] as const;
-export const AIR_PAGES = ["vf_flights", "vf_planes"] as const;
+export const SEA_PAGES = ["vf_voyages", "vf_routes", "vf_areas", "vf_past", "vf_ships"] as const;
+export const AIR_PAGES = ["vf_flights", "vf_day", "vf_fields", "vf_pastair", "vf_planes"] as const;
 type VfRes = { ok: boolean; why?: string; id?: string };
 const vfEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const vfApart = (s: string): string => `\u2068${s}\u2069`;
@@ -50,6 +51,13 @@ abstract class WaterAir {
     this.chart = new PlaceMap((k, v) => this.t(k, v), `of:vf:${hand}`, `${hand}Map`, () => this.book, () => this.onMap());
   }
   protected crew: string;
+  /** Routes, areas, notices, past days and the day of flights (ts/src/passageview.ts); made when first needed. */
+  private more: PassagePages | null = null;
+  get pg(): PassagePages {
+    return this.more ??= new PassagePages({ t: (k, v) => this.t(k, v), esc: vfEsc, f: this.f, who: () => this.who, boss: () => this.boss(), now: () => this.now, kept: (u) => this.kept.get(u) ?? [], book: () => this.book, place: (s) => vfPlace(s), field: (...a) => this.field(...a), select: (...a) => this.select(...a), pick: (...a) => this.pick(...a), btn: (a, w, c) => this.btn(a, w, c), table: (...a) => this.table(...a), section: (...a) => this.section(...a), rows: (l) => this.rows(l), row: (...a) => this.row(...a), top: (...a) => this.top(...a),
+      when: (s) => this.when(s), near: (s) => this.near(s), dayStart: (s) => Math.floor((s + this.off()) / 86_400) * 86_400 - this.off(), said: (r, w) => this.said(r, w), looked: (what) => { this.looks.push({ who: this.who, what, t: this.now }); }, person: (n) => this.person(n) }, this.service, () => this.boats(), () => this.planes(), `of:vf:${this.hand}`, this.hand);
+  }
+  protected boats(): LiveSea | null { return null; } protected planes(): LiveAir | null { return null; }
   // ---- on the map --------------------------------------------------------------------------------------------------------------
   /** Positions by boat or aircraft, as its tracker sent them. */
   kept = new Map<string, LocKept[]>(); /** Who pressed which boat or aircraft on the map, and when. */ readonly looks: { who: string; what: string; t: number }[] = [];
@@ -165,14 +173,16 @@ abstract class WaterAir {
       const r = this.hear((this.service === "sea" ? "ais" : this.pick("src", [["aircraft_json", ""], ["sbs", ""]])) as BrSource, this.f["heard"] ?? "");
       if (r.n) { this.clear("heard"); this.tell(true, `${this.t("vf_read_n", { n: r.n })}${r.bad ? ` ${this.t("vf_unread", { n: r.bad })}` : ""}`); } else this.tell(false, this.t("vf_unread", { n: r.bad }));
     }
+    else if (this.pg.act(p)) return true;
     else return this.doing(k, v);
     return true;
   }
   input(k: string, value: string): boolean {
     if (this.chart.input(`of:vf:${this.hand}:${k}`, value)) return false;
+    if (this.pg.input(k, value)) return false;
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return k === "f:open"; }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return k === "f:open" || PassagePages.redraws(k); }
     return false;
   }
 }
@@ -218,7 +228,8 @@ export class SeaView extends WaterAir {
     return `<p><strong>${vfEsc(vfApart(this.boat(v)))}</strong> · ${vfEsc(this.state(v))}<br><span class="note">${[...(last ? [this.since(last)] : []), ...(a && a.at >= this.now ? [this.t("vf_eta", { time: this.near(a.at) }), this.t("vf_left", { n: Math.round(a.left_m / VF_NM) })] : [])].map(vfEsc).join(" · ")}</span></p>`;
   }
   private state(v: VoVoyage): string { return this.t({ planned: "vf_planned", under_way: "vf_under_way", in_port: "vf_in_port", ended: "vf_ended", cancelled: "so_o_cancelled" }[v.state]); }
-  draw(page: string): string { return page === "vf_ships" ? this.aroundPage(page) : page === "vf_voyages" ? this.every(page) + this.help(maSea(this.S, this.today())) + this.papers(this.S.certificates) : ""; }
+  protected override boats(): LiveSea { return this.S; }
+  draw(page: string): string { return page === "vf_routes" || page === "vf_areas" || page === "vf_past" ? (this.S.vessels.length ? this.pg.draw(page) : `${this.top(page, "vf_rule_sea")}${this.empty()}`) : page === "vf_ships" ? this.aroundPage(page) : page === "vf_voyages" ? this.every(page) + this.help(maSea(this.S, this.today())) + this.papers(this.S.certificates) : ""; }
   private every(page: string): string {
     const S = this.S, top = this.top(page, "vf_rule_sea"), live = S.voyages.filter((v) => v.state !== "ended" && v.state !== "cancelled"), need = this.needs(), add = this.boss() ? this.addMany("vf_add_boats") : "";
     if (!S.vessels.length) return `${top}${this.empty()}${add}`;
@@ -275,6 +286,8 @@ export class SeaView extends WaterAir {
     go(v2, b, [P, R], 2, 8, 6); go(v1, a, [P, Q], 4, 6, 9); at(10); void v3;
     S.addArea({ name: "Bay", kind: "protected", zone: { shape: "circle", lat: -420_000, lon: 33_600_000, radius_m: 12_000 }, source: this.t("vf_sample_source"), by: "grace" });
     S.count(v1, 27, 0, "grace"); S.setForecast({ voyage: v1, source: this.t("vf_sample_source"), made: day0 + 6 * VF_H, hours: Array.from({ length: 18 }, (_, i) => ({ t: day0 + (9 + i) * VF_H, wind_mms: 5000, wave_mm: 600 })) });
+    const g = this.pg.P; for (const [n, at, note] of [["Kisumu", P, this.t("vf_x_note_sea")], ["Homa Bay", [-520_000, 34_450_000], ""], ["Mwanza", [-2_517_000, 32_900_000], ""], ["Entebbe", [-55_000, 32_480_000], ""]] as [string, LocPlace, string][]) if (!g.places.some((x) => x.name === n)) g.place("grace", n, at, note);
+    if (!g.routes.length) g.route("grace", this.t("vf_x_route_eg"), ["Kisumu", "Homa Bay", "Mwanza"]);
     this.f["here"] = "-0.13, 34.40"; this.f["reach"] = "60";
     this.hear("ais", VF_SHIPS);
   }
@@ -311,7 +324,8 @@ export class AirView extends WaterAir {
   }
   private craft(f: AvFlight): string { return this.A.craft(f.craft)!.name; }
   private state(f: AvFlight): string { return this.t({ planned: "vf_planned", airborne: "vf_flying", landed: "vf_landed", cancelled: "so_o_cancelled", handed_to_rescue: "vf_handed" }[f.state]); }
-  draw(page: string): string { return page === "vf_planes" ? this.aroundPage(page) : page === "vf_flights" ? this.every(page) + this.help(maAir(this.A, this.today())) + this.papers(this.A.certificates) : ""; }
+  protected override planes(): LiveAir { return this.A; }
+  draw(page: string): string { return page === "vf_day" || page === "vf_fields" || page === "vf_pastair" ? (this.A.crafts.length ? this.pg.draw(page) : `${this.top(page, "vf_rule_air")}${this.empty()}`) : page === "vf_planes" ? this.aroundPage(page) : page === "vf_flights" ? this.every(page) + this.help(maAir(this.A, this.today())) + this.papers(this.A.certificates) : ""; }
   private every(page: string): string {
     const A = this.A, top = this.top(page, "vf_rule_air"), add = this.boss() ? this.addMany("vf_add_craft") : "", live = A.flights.filter((f) => f.state === "planned" || f.state === "airborne");
     if (!A.crafts.length) return `${top}${this.empty()}${add}`;
@@ -362,6 +376,8 @@ export class AirView extends WaterAir {
     // both sample airfields, and a position every five minutes of the two flights in the air; the older one stopped speaking after an hour
     const K: LocPlace = [-1_968_600, 30_139_500], N: LocPlace = [-1_319_200, 36_927_500]; this.book.set("HRYR", K, "grace"); this.book.set("HKNW", N, "grace"); this.kept.clear();
     for (const [c, off, last] of [[a, 550, 600], [b, 425, 485]] as const) this.kept.set(c, Array.from({ length: Math.floor((last - off) / 5) + 1 }, (_, i) => ({ device: c, seq: i, t: day0 + (off + i * 5) * 60, lat: Math.round(K[0] + (N[0] - K[0]) * i * 5 / 98), lon: Math.round(K[1] + (N[1] - K[1]) * i * 5 / 98), acc_m: 15, state: "ok" as const })));
+    const g = this.pg.P; for (const [n, at] of [["HRYR", K], ["HKNW", N]] as const) if (!g.places.some((x) => x.name === n)) g.place("grace", n, at, n === "HRYR" ? this.t("vf_x_note_air") : "");
+    plan(b, "F-207", "Chantal", 940, 100);                                                                                          // ten minutes after F-206 must be down: the day shows that they do not fit
     this.f["here"] = "-1.97, 30.13"; this.f["reach"] = "120";
     this.hear("aircraft_json", '{"aircraft":[{"hex":"06a1e3","flight":"SAMPLE1","alt_baro":12000,"gs":301,"track":80,"lat":-1.81,"lon":30.61,"seen_pos":4},{"hex":"04c0f1","flight":"SAMPLE2","alt_baro":35000,"gs":455,"track":172,"lat":-2.42,"lon":29.72,"seen_pos":1}]}');
   }
