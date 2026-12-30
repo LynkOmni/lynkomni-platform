@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Csak azok, akikkel megosztja, és csak annyi ideig, ameddig Ön választja.",
   "hp_a_location_private_t": "Ki láthatja, hol vagyok?",
   "hp_a_location_private_w": "ki látja a helyzetemet / helymegosztás leállítása / követnek engem",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "A térkép az Ön helyzete nélkül is működik: koppintson arra a helyre, ahonnan indul, majd erre: „Indulás innen”.",
   "hp_a_map_here_s": "Koppintson erre: „Saját helyzetem”. Ha nem található, a LynkMap megmondja, miért, és mit tegyen.",
   "hp_a_map_here_t": "A LynkMap nem mutatja, hol vagyok. Mit tehetek?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Magára a térképre is koppinthat. A LynkMap megmutatja az utakat, hogy melyik mennyi ideig tart, és mikor érkezik meg.",
   "hp_a_map_way_s": "Nyissa meg a LynkMap alkalmazást, írjon be egy utcát, várost, helykódot vagy koordinátákat, és koppintson erre: „Keresés”. Ezután koppintson erre: „Menjünk ide”.",
   "hp_a_map_way_t": "Hogyan találok meg egy helyet, és hogyan kapok útvonalat?",
+=======
+  "hp_a_map_offline_b1": "A legutóbb megnézett terület is a telefonon marad. A régebbi térkép továbbra is működik, és jelzi, milyen régi.",
+  "hp_a_map_offline_s": "Igen. Töltse le a területet a telefonjára, amíg van internete.",
+  "hp_a_map_offline_t": "Működik a térkép internet nélkül?",
+  "hp_a_map_offline_w": "térkép használata offline / térkép letöltése",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Mondja el valakinek, hová megy. Személyesen vagy a LynkOmni rendszerén keresztül fizessen, és soha ne küldjön előre pénzt idegennek. Ha valami nem tűnik rendben lévőnek, menjen el, és jelentse.",
   "hp_a_meet_buyer_s": "Nappal, forgalmas nyilvános helyen találkozzanak, és fizetés előtt nézze meg az árut.",
   "hp_a_meet_buyer_t": "Hogyan találkozzam biztonságosan vevővel vagy eladóval?",

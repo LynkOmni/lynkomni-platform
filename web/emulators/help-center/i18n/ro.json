@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Numai persoanele cu care partajați, pe durata pe care o alegeți.",
   "hp_a_location_private_t": "Cine poate vedea unde sunt?",
   "hp_a_location_private_w": "cine îmi vede locația / nu mai partaja locația mea / sunt urmărit",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Harta funcționează și fără poziția dumneavoastră: atingeți locul de unde plecați, apoi „Porniți de aici”.",
   "hp_a_map_here_s": "Atingeți „Poziția mea”. Dacă nu puteți fi găsit, LynkMap spune de ce și ce este de făcut.",
   "hp_a_map_here_t": "LynkMap nu arată unde sunt. Ce pot face?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Puteți atinge și harta însăși. LynkMap arată drumurile, cât durează fiecare și când ajungeți.",
   "hp_a_map_way_s": "Deschideți LynkMap, scrieți o stradă, un oraș, un cod de loc sau coordonate și atingeți „Găsiți”. Apoi atingeți „Mergeți aici”.",
   "hp_a_map_way_t": "Cum găsesc un loc și primesc indicații?",
+=======
+  "hp_a_map_offline_b1": "Și ultima zonă privită rămâne pe telefon. O hartă mai veche funcționează în continuare și spune cât de veche este.",
+  "hp_a_map_offline_s": "Da. Descărcați zona pe telefon cât timp mai aveți internet.",
+  "hp_a_map_offline_t": "Harta funcționează fără internet?",
+  "hp_a_map_offline_w": "folosesc harta offline / descarc o hartă",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Spuneți cuiva unde mergeți. Plătiți personal sau prin LynkOmni și nu trimiteți niciodată bani în avans unui necunoscut. Dacă ceva vi se pare în neregulă, plecați și raportați.",
   "hp_a_meet_buyer_s": "Întâlniți-vă ziua într-un loc public aglomerat și verificați obiectul înainte de a plăti.",
   "hp_a_meet_buyer_t": "Cum mă întâlnesc în siguranță cu un cumpărător sau vânzător?",

@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Samo osobe s kojima dijelite, onoliko dugo koliko izaberete.",
   "hp_a_location_private_t": "Ko može vidjeti gdje sam?",
   "hp_a_location_private_w": "ko vidi moju lokaciju / prestani dijeliti moju lokaciju / da li me neko prati",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Karta radi i bez vašeg položaja: dodirnite mjesto odakle krećete, zatim „Kreni odavde“.",
   "hp_a_map_here_s": "Dodirnite „Moj položaj“. Ako vas nije moguće pronaći, LynkMap kaže zašto i šta da uradite.",
   "hp_a_map_here_t": "LynkMap ne prikazuje gdje sam. Šta mogu učiniti?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Možete dodirnuti i samu kartu. LynkMap prikazuje puteve, koliko svaki traje i kada stižete.",
   "hp_a_map_way_s": "Otvorite LynkMap, upišite ulicu, grad, kod mjesta ili koordinate i dodirnite „Pronađi“. Zatim dodirnite „Idi ovdje“.",
   "hp_a_map_way_t": "Kako da pronađem mjesto i dobijem upute?",
+=======
+  "hp_a_map_offline_b1": "Zadnje područje koje ste gledali također ostaje na telefonu. Starija karta i dalje radi i kaže koliko je stara.",
+  "hp_a_map_offline_s": "Da. Preuzmite područje na telefon dok još imate internet.",
+  "hp_a_map_offline_t": "Radi li karta bez interneta?",
+  "hp_a_map_offline_w": "koristiti kartu van mreže / preuzeti kartu",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Recite nekome kuda idete. Platite lično ili preko LynkOmni i nikada ne šaljite novac unaprijed nepoznatoj osobi. Ako nešto nije u redu, otiđite i prijavite to.",
   "hp_a_meet_buyer_s": "Nađite se danju na prometnom javnom mjestu i provjerite predmet prije plaćanja.",
   "hp_a_meet_buyer_t": "Kako se sigurno naći s kupcem ili prodavcem?",

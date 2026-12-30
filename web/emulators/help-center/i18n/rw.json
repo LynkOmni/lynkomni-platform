@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Abantu ubisangiza gusa, mu gihe wahisemo.",
   "hp_a_location_private_t": "Ni nde ushobora kubona aho ndi?",
   "hp_a_location_private_w": "ni nde ubona aho ndi / guhagarika gusangiza aho ndi / hari unkurikirana",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Ikarita ikora no mu gihe aho uri hatazwi: kanda aho uhagurukira, hanyuma kuri “Hera hano”.",
   "hp_a_map_here_s": "Kanda kuri “Aho ndi”. Niba utabonetse, LynkMap ikubwira impamvu n'icyo wakora.",
   "hp_a_map_here_t": "LynkMap ntiyerekana aho ndi. Nakora iki?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Ushobora no gukanda ku ikarita ubwayo. LynkMap yerekana inzira, igihe buri imwe itwara n'igihe uzagerera.",
   "hp_a_map_way_s": "Fungura LynkMap, wandike umuhanda, umujyi, kode y'ahantu cyangwa imirongo ngengamerekezo, ukande kuri “Shaka”. Hanyuma ukande kuri “Jya hano”.",
   "hp_a_map_way_t": "Nabona nte ahantu n'inzira ijyayo?",
+=======
+  "hp_a_map_offline_b1": "Agace waherutse kureba na ko kaguma muri telefone. Ikarita ishaje iracyakora kandi ikavuga igihe imaze.",
+  "hp_a_map_offline_s": "Yego. Manura agace muri telefone yawe ugifite interineti.",
+  "hp_a_map_offline_t": "Ese ikarita ikora nta interineti?",
+  "hp_a_map_offline_w": "gukoresha ikarita nta murongo / kumanura ikarita",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Bwira umuntu aho ugiye. Ishyura muhuye cyangwa ukoresheje LynkOmni, kandi ntukigere wohereza amafaranga mbere ku muntu utazi. Niba hari ikitagenda neza, genda maze ubimenyeshe.",
   "hp_a_meet_buyer_s": "Muhurire ahantu hahurira abantu benshi ku manywa, kandi urebe ikintu mbere yo kwishyura.",
   "hp_a_meet_buyer_t": "Nahura nte n’umuguzi cyangwa umugurisha mu mutekano?",

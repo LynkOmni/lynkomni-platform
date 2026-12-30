@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Abantu owabelana nabo kuphela, isikhathi osikhethayo.",
   "hp_a_location_private_t": "Ubani ongabona ukuthi ngikuphi?",
   "hp_a_location_private_w": "ubani obona lapho ngikhona / yeka ukwabelana ngendawo yami / ingabe ngiyalandelwa",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Imephu iyasebenza nangaphandle kwendawo okuyo: thepha lapho uqala khona, bese uthepha “Qala lapha”.",
   "hp_a_map_here_s": "Thepha “Lapho ngikhona”. Uma ungatholakali, i-LynkMap isho isizathu nokufanele ukwenze.",
   "hp_a_map_here_t": "I-LynkMap ayiboni lapho ngikhona. Yini engingayenza?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Ungathepha nakuyo imephu. I-LynkMap ibonisa izindlela, ukuthi ngayinye ithatha isikhathi esingakanani nokuthi uzofika nini.",
   "hp_a_map_way_s": "Vula i-LynkMap, bhala umgwaqo, idolobha, ikhodi yendawo noma izixhumanisi bese uthepha “Thola”. Bese uthepha “Iya lapha”.",
   "hp_a_map_way_t": "Ngiyithola kanjani indawo nemikhombandlela?",
+=======
+  "hp_a_map_offline_b1": "Indawo yokugcina oyibukile nayo ihlala efonini. Ibalazwe elidala lisasebenza futhi lisho ukuthi lidala kangakanani.",
+  "hp_a_map_offline_s": "Yebo. Landa indawo efonini yakho usenayo i-inthanethi.",
+  "hp_a_map_offline_t": "Ingabe ibalazwe liyasebenza ngaphandle kwe-inthanethi?",
+  "hp_a_map_offline_w": "ukusebenzisa ibalazwe ungaxhunyiwe / ukulanda ibalazwe",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Tshela othile lapho uya khona. Khokha ubuso nobuso noma nge-LynkOmni, futhi ungalokothi uthumele imali kusengaphambili kumuntu ongamazi. Uma kukhona okungahambi kahle, hamba ubike.",
   "hp_a_meet_buyer_s": "Hlanganani emini endaweni yomphakathi enabantu abaningi, uhlole into ngaphambi kokukhokha.",
   "hp_a_meet_buyer_t": "Ngihlangana kanjani nomthengi noma umthengisi ngokuphepha?",

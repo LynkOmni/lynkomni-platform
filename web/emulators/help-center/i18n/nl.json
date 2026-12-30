@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Alleen de mensen met wie u deelt, zo lang als u kiest.",
   "hp_a_location_private_t": "Wie kan zien waar ik ben?",
   "hp_a_location_private_w": "wie ziet mijn locatie / stoppen met mijn locatie delen / word ik gevolgd",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "De kaart werkt ook zonder uw positie: tik op de plaats vanwaar u vertrekt en daarna op ‘Hier vertrekken’.",
   "hp_a_map_here_s": "Tik op ‘Mijn positie’. Als u niet gevonden kunt worden, zegt LynkMap waarom en wat u kunt doen.",
   "hp_a_map_here_t": "LynkMap toont niet waar ik ben. Wat kan ik doen?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "U kunt ook op de kaart zelf tikken. LynkMap toont de wegen, hoelang elke weg duurt en wanneer u aankomt.",
   "hp_a_map_way_s": "Open LynkMap, typ een straat, stad, plaatscode of coördinaten en tik op ‘Zoeken’. Tik daarna op ‘Hierheen’.",
   "hp_a_map_way_t": "Hoe vind ik een plaats en krijg ik een routebeschrijving?",
+=======
+  "hp_a_map_offline_b1": "Ook het laatst bekeken gebied blijft op de telefoon. Een oudere kaart werkt nog en zegt hoe oud ze is.",
+  "hp_a_map_offline_s": "Ja. Download het gebied naar uw telefoon zolang u nog internet hebt.",
+  "hp_a_map_offline_t": "Werkt de kaart zonder internet?",
+  "hp_a_map_offline_w": "de kaart offline gebruiken / een kaart downloaden",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Vertel iemand waar u heen gaat. Betaal persoonlijk of via LynkOmni en stuur nooit vooraf geld naar een onbekende. Voelt iets niet goed, ga dan weg en meld het.",
   "hp_a_meet_buyer_s": "Spreek overdag af op een drukke openbare plek en controleer het artikel voordat u betaalt.",
   "hp_a_meet_buyer_t": "Hoe ontmoet ik een koper of verkoper veilig?",

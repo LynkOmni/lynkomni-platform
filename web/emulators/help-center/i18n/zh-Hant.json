@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "只有您與之分享的人，並且只在您選擇的時間內。",
   "hp_a_location_private_t": "誰能看到我在哪裡？",
   "hp_a_location_private_w": "誰能看到我的位置 / 停止分享我的位置 / 我被追蹤了嗎",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "沒有您的位置，地圖也能使用：點按您出發的地點，再點按「從這裡出發」。",
   "hp_a_map_here_s": "點按「我的位置」。如果無法找到您，LynkMap 會說明原因和處理方式。",
   "hp_a_map_here_t": "LynkMap 沒有顯示我在哪裡。我該怎麼辦？",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "您也可以直接點按地圖。LynkMap 會顯示各條路線、每條路線所需的時間以及您的抵達時間。",
   "hp_a_map_way_s": "開啟 LynkMap，輸入街道、城市、地點代碼或座標，然後點按「尋找」。接著點按「前往這裡」。",
   "hp_a_map_way_t": "如何尋找地點並取得路線？",
+=======
+  "hp_a_map_offline_b1": "您最後看過的區域也會留在手機上。舊地圖仍然能用，並會說明有多舊。",
+  "hp_a_map_offline_s": "能。請在還有網路時把該區域下載到手機。",
+  "hp_a_map_offline_t": "沒有網路時地圖能用嗎？",
+  "hp_a_map_offline_w": "離線使用地圖 / 下載地圖",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "告訴別人您要去哪裡。當面付款或透過 LynkOmni 付款，切勿提前匯款給陌生人。如果感覺不對勁，請離開並檢舉。",
   "hp_a_meet_buyer_s": "白天在人多的公共場所見面，付款前先檢查物品。",
   "hp_a_meet_buyer_t": "如何安全地與買家或賣家見面？",

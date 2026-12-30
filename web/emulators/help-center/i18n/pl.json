@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Tylko osoby, którym to udostępniasz, i tylko przez wybrany czas.",
   "hp_a_location_private_t": "Kto może zobaczyć, gdzie jestem?",
   "hp_a_location_private_w": "kto widzi moją lokalizację / przestać udostępniać lokalizację / czy ktoś mnie śledzi",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Mapa działa też bez twojej pozycji: dotknij miejsca, z którego ruszasz, a potem „Zacznij stąd”.",
   "hp_a_map_here_s": "Dotknij „Moja pozycja”. Jeśli nie da się ustalić, gdzie jesteś, LynkMap powie dlaczego i co zrobić.",
   "hp_a_map_here_t": "LynkMap nie pokazuje, gdzie jestem. Co mogę zrobić?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Możesz też dotknąć samej mapy. LynkMap pokazuje drogi, ile zajmuje każda z nich i kiedy dotrzesz.",
   "hp_a_map_way_s": "Otwórz LynkMap, wpisz ulicę, miasto, kod miejsca lub współrzędne i dotknij „Znajdź”. Potem dotknij „Jedź tutaj”.",
   "hp_a_map_way_t": "Jak znaleźć miejsce i wskazówki dojazdu?",
+=======
+  "hp_a_map_offline_b1": "Ostatnio oglądany obszar też zostaje w telefonie. Starsza mapa nadal działa i podaje, ile ma lat.",
+  "hp_a_map_offline_s": "Tak. Pobierz obszar na telefon, póki masz internet.",
+  "hp_a_map_offline_t": "Czy mapa działa bez internetu?",
+  "hp_a_map_offline_w": "korzystanie z mapy offline / pobranie mapy",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Powiedz komuś, dokąd idziesz. Zapłać osobiście lub przez LynkOmni i nigdy nie wysyłaj pieniędzy z góry nieznajomemu. Jeśli coś jest nie tak, odejdź i zgłoś to.",
   "hp_a_meet_buyer_s": "Spotkaj się za dnia w ruchliwym miejscu publicznym i sprawdź rzecz, zanim zapłacisz.",
   "hp_a_meet_buyer_t": "Jak bezpiecznie spotkać się z kupującym lub sprzedającym?",

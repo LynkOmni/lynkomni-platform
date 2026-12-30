@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Chỉ những người bạn chia sẻ, trong thời gian bạn chọn.",
   "hp_a_location_private_t": "Ai có thể thấy tôi đang ở đâu?",
   "hp_a_location_private_w": "ai thấy vị trí của tôi / ngừng chia sẻ vị trí / tôi có bị theo dõi không",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Bản đồ vẫn hoạt động khi không có vị trí của bạn: chạm vào nơi bạn xuất phát, rồi chạm “Bắt đầu từ đây”.",
   "hp_a_map_here_s": "Chạm “Vị trí của tôi”. Nếu không tìm được bạn, LynkMap cho biết lý do và việc cần làm.",
   "hp_a_map_here_t": "LynkMap không cho thấy tôi đang ở đâu. Tôi có thể làm gì?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Bạn cũng có thể chạm ngay vào bản đồ. LynkMap cho thấy các đường đi, mỗi đường mất bao lâu và khi nào bạn đến.",
   "hp_a_map_way_s": "Mở LynkMap, nhập tên đường, thành phố, mã địa điểm hoặc tọa độ rồi chạm “Tìm”. Sau đó chạm “Đi đến đây”.",
   "hp_a_map_way_t": "Làm sao để tìm một địa điểm và xem đường đi?",
+=======
+  "hp_a_map_offline_b1": "Khu vực bạn xem gần nhất cũng ở lại trên điện thoại. Bản đồ cũ vẫn dùng được và cho biết đã cũ bao lâu.",
+  "hp_a_map_offline_s": "Có. Hãy tải khu vực về điện thoại khi bạn còn internet.",
+  "hp_a_map_offline_t": "Bản đồ có dùng được khi không có internet không?",
+  "hp_a_map_offline_w": "dùng bản đồ ngoại tuyến / tải bản đồ",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Hãy cho ai đó biết bạn đi đâu. Trả tiền trực tiếp hoặc qua LynkOmni và đừng bao giờ gửi tiền trước cho người lạ. Nếu thấy có gì không ổn, hãy rời đi và báo cáo.",
   "hp_a_meet_buyer_s": "Gặp nhau ban ngày ở nơi công cộng đông người và kiểm tra món hàng trước khi trả tiền.",
   "hp_a_meet_buyer_t": "Làm sao gặp người mua hoặc người bán một cách an toàn?",

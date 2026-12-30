@@ -131,6 +131,7 @@
   "hp_a_location_private_s": "Hanya orang yang anda kongsi, untuk tempoh yang anda pilih.",
   "hp_a_location_private_t": "Siapa boleh melihat lokasi saya?",
   "hp_a_location_private_w": "siapa nampak lokasi saya / berhenti kongsi lokasi saya / adakah saya dijejaki",
+<<<<<<< HEAD
   "hp_a_map_here_b1": "Peta juga berfungsi tanpa kedudukan anda: ketik tempat anda bertolak, kemudian “Mula dari sini”.",
   "hp_a_map_here_s": "Ketik “Kedudukan saya”. Jika anda tidak dapat dikesan, LynkMap memberitahu sebabnya dan apa yang perlu dilakukan.",
   "hp_a_map_here_t": "LynkMap tidak menunjukkan di mana saya berada. Apa yang boleh saya lakukan?",
@@ -147,6 +148,12 @@
   "hp_a_map_way_b1": "Anda juga boleh mengetik peta itu sendiri. LynkMap menunjukkan jalan, tempoh setiap satu dan bila anda tiba.",
   "hp_a_map_way_s": "Buka LynkMap, taip jalan, bandar, kod tempat atau koordinat dan ketik “Cari”. Kemudian ketik “Pergi ke sini”.",
   "hp_a_map_way_t": "Bagaimana saya mencari tempat dan mendapat arah?",
+=======
+  "hp_a_map_offline_b1": "Kawasan terakhir yang anda lihat juga kekal dalam telefon. Peta yang lebih lama masih berfungsi dan memberitahu usianya.",
+  "hp_a_map_offline_s": "Ya. Muat turun kawasan itu ke telefon anda selagi ada internet.",
+  "hp_a_map_offline_t": "Adakah peta berfungsi tanpa internet?",
+  "hp_a_map_offline_w": "guna peta di luar talian / muat turun peta",
+>>>>>>> origin/t18c
   "hp_a_meet_buyer_b1": "Beritahu seseorang ke mana anda pergi. Bayar secara bersemuka atau melalui LynkOmni, dan jangan sekali-kali menghantar wang pendahuluan kepada orang yang tidak dikenali. Jika ada yang tidak kena, beredar dan laporkan.",
   "hp_a_meet_buyer_s": "Jumpa pada waktu siang di tempat awam yang ramai, dan periksa barang sebelum membayar.",
   "hp_a_meet_buyer_t": "Bagaimana bertemu pembeli atau penjual dengan selamat?",
