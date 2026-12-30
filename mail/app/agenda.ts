@@ -19,8 +19,14 @@ export class Agenda {
     this.day = day; this.view = small ? "day" : Agenda.last ?? (h.size() === "phone" ? "list" : "week"); root.onclick = (e) => this.click(e); root.oninput = (e) => { const x = e.target as HTMLInputElement; if (x.id === "ca_find") { this.words = x.value; clearTimeout(this.late); this.late = setTimeout(() => void this.load(), 300) as unknown as number; } e.stopPropagation(); }; root.onchange = (e) => { const x = e.target as HTMLSelectElement; if (x.dataset["pick"] === "ca_box") { this.box = this.boxes.find((b) => b.id === x.value)!; this.cals = []; this.off.clear(); this.here = false; void this.load(true); } e.stopPropagation(); }; root.onkeydown = (e) => this.key(e);
     addEventListener("resize", this.fits); this.draw(); void this.load(true); this.clock = setInterval(() => { if (!root.isConnected) this.stop(); else this.now(); }, MIN) as unknown as number;
   }
-  /** So many lines stand under each day of the month: as many as there is room for, so none is cut off. */
-  private room = 4; private fits = (): void => { const box = this.view === "month" && this.root.querySelector<HTMLElement>(".mdays"), high = box ? box.clientHeight / (this.days().length / 7) : 0, room = Math.min(9, Math.max(3, Math.floor((Math.max(120, high) - 34) / 28))); if (high && this.h.size() !== "phone" && room !== this.room) { this.room = room; this.draw(); } };
+  /** So many lines stand under each day of the month: as many as there is room for, so none is cut off. Measured on the smallest day as it
+   *  stands, because a line is higher with large letters or on a touch screen; the highest line seen at this width counts, so the number settles. */
+  private room = 4; private line = 24; private wideAt = 0;
+  private fits = (): void => {
+    const box = this.view === "month" && this.h.size() !== "phone" && this.root.querySelector<HTMLElement>(".mdays"); if (!box || !box.clientHeight) return;
+    const days = [...box.children] as HTMLElement[], high = Math.min(...days.map((d) => d.clientHeight)), day = days[0]!, k = getComputedStyle(day), px = (v: string): number => parseFloat(v) || 0, gap = px(k.rowGap), num = (day.firstElementChild as HTMLElement).offsetHeight, line = Math.max(this.wideAt === box.clientWidth ? this.line : 24, ...[...box.querySelectorAll<HTMLElement>(".ev, .moreev")].map((e) => e.offsetHeight)); this.wideAt = box.clientWidth; this.line = line;
+    const room = Math.min(9, Math.max(1, Math.floor((high - px(k.paddingTop) - px(k.paddingBottom) - num) / (line + gap)))); if (room !== this.room) { this.room = room; this.draw(); }
+  };
   private late = 0; stop(): void { removeEventListener("resize", this.fits); clearInterval(this.clock); clearTimeout(this.late); this.root.onclick = this.root.oninput = this.root.onchange = this.root.onkeydown = null; this.root.innerHTML = ""; }
   get at(): number { return this.day; }
   private t(w: Word, x: Record<string, string | number> = {}): string { return this.h.t(w, x); }
