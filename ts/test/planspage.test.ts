@@ -51,3 +51,8 @@ test("a change planned for a day costs at most what was shown, counts the change
   p.act("pl:stop:lynkqueue", L); p.act("pl:later", L); p.input("pl:day", "2026-12-01"); p.act("pl:onday", L); assert.deepEqual(p.planned.map((x) => x.q.act), ["drop", "buy"]); assert.equal(p.clock.plans["lynkqueue"]!.on, true);
   p.act("pl:undo:2", L); p.act("pl:undo:1", L); assert.equal(p.planned.length, 0);
 });
+
+test("somebody of the team asks for a plan without seeing a price; the owner sees what it really adds, and nothing is bought by asking", () => {
+  const p = make(), S = { ...L, may: false, me: "ama.k" }; let h = p.page(S); assert.ok(h.includes('data-act="pl:want"')); assert.ok(!/\$|\d{3}/.test(h.replace(/<[^>]*>/g, "")), "no price for the team"); p.input("pl:wish", "lynkqueue"); p.act("pl:want", S); p.act("pl:want", S); assert.equal(p.wants.length, 1); assert.ok(p.page(S).includes("sb_wanted")); assert.equal(p.clock.plans["lynkqueue"], undefined);
+  h = p.page(L); assert.ok(h.includes("sb_want_team") && h.includes("@ama.k")); p.act("pl:unwant:lynkqueue", S); assert.equal(p.wants.length, 1, "only the owner answers"); p.act("pl:unwant:lynkqueue", L); assert.equal(p.wants.length, 0); assert.ok(!p.page(L).includes("sb_want_team"));
+});

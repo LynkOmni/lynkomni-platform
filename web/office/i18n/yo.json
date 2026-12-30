@@ -8653,7 +8653,6 @@
   "of_page_ag_agents": "Àwọn aṣojú AI",
   "of_page_ag_audit": "Àkọsílẹ̀ àwọn aṣojú",
   "of_page_ag_chat": "Bá LynkAssist jíròrò",
-  "rd_near": "Bóyá níbí:",
   "of_page_ag_evals": "Ìdánwò àwọn aṣojú",
   "of_page_ag_outlook": "Ìwòye ọjọ́ iwájú àti àwọn iye tó ṣàjèjì",
   "of_page_ag_runs": "Ìṣiṣẹ́ àwọn aṣojú",
@@ -14358,6 +14357,7 @@
   "whm_holds": "Ó ní",
   "whm_rule": "Àmì kọ̀ọ̀kan jẹ́ ilé ìpamọ́ tàbí ilé ìtajà. Ìlà tó gé ni ọjà tí a ti fi ránṣẹ́ tí a kò tíì gba gbogbo rẹ̀.",
   "whm_title": "Àwọn ilé ìpamọ́ lórí àwòrán ilẹ̀",
-  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}."
+  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}.",
+  "rd_near": "Bóyá níbí:"
  }
 }

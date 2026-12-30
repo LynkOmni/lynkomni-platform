@@ -8653,7 +8653,6 @@
   "of_page_ag_agents": "Agentes de IA",
   "of_page_ag_audit": "Registro de agentes",
   "of_page_ag_chat": "Chatear con LynkAssist",
-  "rd_near": "Quizás aquí:",
   "of_page_ag_evals": "Evaluación de agentes",
   "of_page_ag_outlook": "Perspectivas y cifras inusuales",
   "of_page_ag_runs": "Ejecuciones de agentes",
@@ -14358,6 +14357,7 @@
   "whm_holds": "Contiene",
   "whm_rule": "Cada marca es un almacén o una tienda. Una línea discontinua es mercancía enviada que aún no se ha recibido por completo.",
   "whm_title": "Almacenes en el mapa",
-  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}."
+  "whm_way": "En camino hacia aquí: {in}. En camino desde aquí: {out}.",
+  "rd_near": "Quizás aquí:"
  }
 }

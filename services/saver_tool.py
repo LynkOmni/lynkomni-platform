@@ -17,7 +17,7 @@ from core.secrethash import lookup_digest
 
 
 class SaverTool:
-    def __init__(s, platform): s.p, s.rules, s.sales, s.first = platform, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes
+    def __init__(s, platform): s.p, s.rules, s.sales, s.first, s.trials = platform, {}, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes
 
     # ---- the seller's side
     def _may(s, m, by): return s.p.shared.role(m, by) in R.TOOL["may"]
@@ -73,6 +73,18 @@ class SaverTool:
         if not r or not r["on"] or not s._may(m, by): return False
         r["on"] = False; s._emit(m, "SaverSwitched", {"rule": id_, "on": False, "rate_bps": r["agreed"]}, now); return True
 
+    def compare(s, m, by, a, b, days, day):
+        """Two discounts of one area take turns, one day each, so everybody sees the same price on the same day; "" when it began, else why not."""
+        x, y = (s.rules.get(m, {}).get(i) for i in (a, b))
+        if not s._may(m, by): return "not_allowed"
+        if a == b or not x or not y or not x["on"] or not y["on"] or x["area"] != y["area"]: return "two_on"
+        if not R.TOOL["tiers"][s.tier(m, x["area"])]["trials"]: return "plan_trials"
+        if days not in R.TOOL["trial_lengths"]: return "not_whole"
+        if R.turn(s.trials.get(m), day): return "running"
+        s.trials[m] = {"a": a, "b": b, "from": day, "days": days}; return ""
+
+    def end_compare(s, m, by): return bool(s._may(m, by) and s.trials.pop(m, None))
+
     # ---- the sale
     def given(s, m, id_, day):
         of = [x for x in s.sales.get(m, {}).values() if x["rule"] and x["rule"]["id"] == id_]
@@ -81,6 +93,8 @@ class SaverTool:
     def quote(s, m, area, lines, day, branch=""):
         """The best price under the seller's own rules for this area, or None when none is on: the ordinary price then simply stays."""
         mine = [r for r in s.rules.get(m, {}).values() if r["area"] == area and r["on"]]
+        T = s.trials.get(m); now = R.turn(T, day)                                    # two compared discounts take turns, one day each
+        if now: mine = [r for r in mine if r["id"] not in (T["a"], T["b"]) or r["id"] == T[now]]
         if not mine: return None
         return R.quote(mine, lines, day=day, tier=s.tier(m, area), country=s._country(m), branch=branch, first=s.first.get(m, ""), ceiling=s.ceiling(m), given=lambda i, d: s.given(m, i, d))
 

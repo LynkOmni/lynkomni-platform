@@ -29,6 +29,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - [Where LynkOmni Works](https://lynkomni.com/availability)
 - [LynkBet: Betting](https://lynkomni.com/betting)
 - [LynkBlog: News, guides and stories](https://lynkomni.com/blog)
+- [LynkLetter: News by email](https://lynkomni.com/blog/newsletter)
 - [LynkBooking: Travel & ticketing](https://lynkomni.com/booking)
 - [The LynkOmni brand](https://lynkomni.com/brand)
 - [LynkVCard: Virtual cards](https://lynkomni.com/cards)

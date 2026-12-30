@@ -988,6 +988,31 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/blog/newsletter",
+   "trail": [
+    "/",
+    "/blog",
+    "/blog/newsletter"
+   ],
+   "up": "/blog",
+   "siblings": [
+    "/blog/topics"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/blog/newsletter/{letter}",
+   "trail": [
+    "/",
+    "/blog",
+    "/blog/newsletter",
+    "/blog/newsletter/{letter}"
+   ],
+   "up": "/blog/newsletter",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/blog/{post}",
    "trail": [
     "/",
@@ -1006,7 +1031,9 @@
     "/blog/topics"
    ],
    "up": "/blog",
-   "siblings": []
+   "siblings": [
+    "/blog/newsletter"
+   ]
   },
   {
    "host": "lynkomni.com",

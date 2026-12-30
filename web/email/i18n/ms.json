@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "Kunci laluan dibuang daripada akaun anda",
   "em_payout_change_requested": "Perubahan akaun yang menerima wang anda sedang menunggu",
   "em_please_sign": "Dokumen menunggu tandatangan anda",
+  "em_print_report_ready": "Laporan cetakan sudah siap",
   "em_receipt": "Resit anda",
   "em_recovery_attempts_blocked": "Kami menyekat cubaan masuk ke akaun anda",
   "em_recovery_cancelled": "Pemulihan akaun telah dihentikan",

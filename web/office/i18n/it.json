@@ -8653,7 +8653,6 @@
   "of_page_ag_agents": "Agenti IA",
   "of_page_ag_audit": "Registro degli agenti",
   "of_page_ag_chat": "Chat con LynkAssist",
-  "rd_near": "Forse qui:",
   "of_page_ag_evals": "Valutazione degli agenti",
   "of_page_ag_outlook": "Prospettive e cifre insolite",
   "of_page_ag_runs": "Esecuzioni degli agenti",
@@ -14358,6 +14357,7 @@
   "whm_holds": "Contiene",
   "whm_rule": "Ogni segno è un magazzino o un negozio. Una linea tratteggiata è merce spedita e non ancora ricevuta del tutto.",
   "whm_title": "I magazzini sulla mappa",
-  "whm_way": "In arrivo: {in}. In partenza: {out}."
+  "whm_way": "In arrivo: {in}. In partenza: {out}.",
+  "rd_near": "Forse qui:"
  }
 }

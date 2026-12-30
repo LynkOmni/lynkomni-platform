@@ -17,7 +17,9 @@ import { watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { SiteData } from "../../../ts/src/site.js";
-import { blogFactsFrom, deskForm, deskHtml, letterAct, letterTyped, sampleBlog } from "../../../ts/src/blogview.js";
+import { blogFactsFrom, deskForm, deskHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import { blMarkText, blNewPart, blPageName, blogEditAct, blogEditTyped } from "../../../ts/src/blogedit.js";
+import { letterAct, letterTyped } from "../../../ts/src/letterdesk.js";
 import { LiveLetter } from "../../../ts/src/letterlive.js";
 import type { Desk, DeskTab } from "../../../ts/src/blogview.js";
 import type { BlBlock, BlKind, BlSubscriber, BlTopic } from "../../../ts/src/bloglive.js";
@@ -45,6 +47,7 @@ const DM = new DeviceMode(DEVICES, "computer", "non_touch");
 /** The sample blog: two posts published through the engine from the English words, and a draft Johnny is writing. */
 const BLOGS = sampleBlog(blogFactsFrom(DATA.site), (k) => W.english(k));
 const NOW = Date.UTC(2026, 11, 17, 10, 0);
+for (const p of BLOGS.published()) BLOGS.translate(p.key, Object.keys(DATA.i18n), (l) => l !== "xx");
 const draftKey = BLOGS.create("johnny", NOW - 3_600_000, { kind: "guide", topic: "guides", title: W.english("lb_hint_title"), description: W.english("lb_hint_desc"),
   blocks: [{ k: "heading", level: 2, text: W.english("lb_s1_h1") }, { k: "paragraph", text: W.english("lb_s1_p2") }] }).id!;
 /** LynkLetter's sample subscribers: references only (the addresses stay in the vault). */
@@ -57,12 +60,14 @@ for (let k = 1; k <= 33; k++) { const ref = `r${k}`; LETTERS.subscribe(ref, ["bl
 LETTERS.unsubscribe("r31", NOW - 8 * 86_400_000);
 {
   const p = BLOGS.published()[0]!;
-  const id = LETTERS.create("johnny", NOW - 2 * 86_400_000, { list: "blog", subject: p.title, preheader: p.description.slice(0, 110), blocks: p.blocks }).id!;
+  const id = LETTERS.create("johnny", NOW - 2 * 86_400_000, { list: "blog", subject: p.title, preheader: W.english("lb_lead"), blocks: p.blocks }).id!;
   LETTERS.submit("johnny", NOW - 2 * 86_400_000, id); LETTERS.review("ana", NOW - 2 * 86_400_000, id, true); LETTERS.test("johnny", NOW - 2 * 86_400_000, id, ["ana", "grace"]);
   LETTERS.send("grace", NOW - 2 * 86_400_000, id);
   for (let k = 0; k < 7; k++) LETTERS.visit(id, "a");
 }
-const D: Desk = { t, en: (k) => W.english(k), icon, locale: C.locale(), blog: BLOGS, site: DATA.site, me: "", now: NOW, tab: "posts", open: null, form: null, reason: "", note: "", when: "2026-12-18T09:00", drafts: {}, subs: SUBS, msg: null, addKind: "paragraph", letter: { lt: LETTERS, open: null } };
+/** The sample texts of this page and the word each one is, so a preview shows them in the reader's language. */
+const KEYS = new Map(["lb_hint_title", "lb_hint_desc", "lb_s_alt", ...["title", "desc", "h1", "h2", "h3", "p1", "p2", "p3", "l1", "l2", "l3"].flatMap((x) => [`lb_s1_${x}`, `lb_s2_${x}`])].map((k) => [W.english(k), k]));
+const D: Desk = { t, en: (k) => W.english(k), icon, locale: C.locale(), blog: BLOGS, site: DATA.site, me: "", now: NOW, tab: "posts", open: null, form: null, reason: "", note: "", when: "2026-12-18T09:00", drafts: {}, subs: SUBS, msg: null, addKind: "paragraph", more: { langs: W.all().filter((x) => !x.code.startsWith("xx")).map((x) => ({ ...x, locale: x.code })), wordsIn: (lang) => (k, v) => W.at(lang, k, v), art: DATA.blogArt?.light ?? "" }, letter: { lt: LETTERS, open: null, when: "2026-12-18T09:00", langs: W.all().filter((x) => !x.code.startsWith("xx")), inLang: (lang, s) => { const k = KEYS.get(s); return k ? W.at(lang, k) : s; } } };
 
 const OK: Record<string, string> = { save: "lb_ok_saved", submit: "lb_ok_submitted", approve: "lb_ok_approved", claims: "lb_ok_approved", back: "lb_ok_sent_back", schedule: "lb_ok_scheduled",
   publish: "lb_ok_published", correct: "lb_ok_correction", approvefix: "lb_ok_corrected", archive: "lb_ok_archived", feature: "lb_ok_featured", unschedule: "lb_ok_saved" };
@@ -73,17 +78,10 @@ function deskAnswer(r: { ok: boolean; why?: string }, k: string): void {
 }
 function open(key: string | null): void { D.open = key; D.form = key ? deskForm(BLOGS.get(key)!) : null; D.drafts = {}; D.msg = null; D.reason = ""; D.note = ""; }
 const moveBlock = (i: number, d: number): void => { const b = D.form!.blocks; const j = i + d; if (j < 0 || j >= b.length) return; [b[i], b[j]] = [b[j]!, b[i]!]; };
-function newBlock(k: BlBlock["k"]): BlBlock {
-  switch (k) {
-    case "heading": return { k, level: 2, text: "" };
-    case "list": return { k, items: [] };
-    case "callout": return { k, tone: "info", text: "" };
-    case "image": return { k, visual: "spot-blog", alt: "" };
-    case "product": return { k, family: DATA.site.products[0]?.family ?? "lynkpos" };
-    case "fact": return { k, fact: "languages" };
-    case "divider": return { k };
-    default: return { k, text: "" } as BlBlock;
-  }
+/** Puts a mark or a link into a text box of the editor, around the words chosen there; the box keeps its place. */
+function markBox(ns: string, i: number, how: string): void {
+  const box = document.getElementById(`blB${i}`) as HTMLTextAreaElement | null; if (!box || !how) return;
+  box.value = blMarkText(box.value, box.selectionStart, box.selectionEnd, how, blPageName(D, how)); typed(box); box.focus(); void ns;
 }
 function act(a: string): void {
   if (GATE.act(a)) return;
@@ -91,12 +89,14 @@ function act(a: string): void {
   const [, k = "", v = "", x = "", y = ""] = a.split(":");
   const me = GATE.me()?.person ?? "", at = D.now, key = D.open ?? "";
   D.me = me;
+  if (k === "mark") { markBox("bd", Number(v), x); return; }
+  if (k === "lt" && v === "mark") { markBox("bd:lt", Number(x), y); return; }
   if (k === "lt") { const r = letterAct(D, v, x); D.msg = r ? { level: r.ok ? "success" : "error", text: r.text } : null; if (r?.ok) LOG.emit(`LynkLetter:${v}`, { letter: D.letter?.open ?? "" }, "server"); draw(); return; }
   if (k === "tab") { D.tab = (["posts", "review", "letter", "figures", "log"] as const).includes(v as DeskTab) ? v as DeskTab : "posts"; open(null); }
   else if (k === "open") { D.tab = D.tab === "review" ? "review" : "posts"; open(v); D.tab = "posts"; }
   else if (k === "close") open(null);
   else if (k === "new") { const r = BLOGS.create(me, at, { kind: "article", topic: "guides", title: "" }); if (r.ok) open(r.id!); else deskAnswer(r, "new"); }
-  else if (k === "add" && D.form) D.form.blocks.push(newBlock(D.addKind));
+  else if (k === "add" && D.form) D.form.blocks.push(blNewPart(D, D.addKind));
   else if (k === "remove" && D.form) D.form.blocks.splice(Number(v), 1);
   else if (k === "up" && D.form) moveBlock(Number(v), -1);
   else if (k === "down" && D.form) moveBlock(Number(v), 1);
@@ -114,9 +114,9 @@ function act(a: string): void {
   else if (k === "correct" && D.form) deskAnswer(BLOGS.correct(me, at, key, D.note, { title: D.form.title, description: D.form.description, blocks: D.form.blocks }), "correct");
   else if (k === "approvefix") deskAnswer(BLOGS.approveCorrection(me, at, key), "approvefix");
   else if (k === "feature") deskAnswer(BLOGS.feature(me, at, key), "feature");
-  else if (k === "archive") deskAnswer(BLOGS.archive(me, at, key, null), "archive");
-  else return;
-  if (D.open && D.form && BLOGS.get(D.open)) { const p = BLOGS.get(D.open)!; if (k !== "add" && k !== "remove" && k !== "up" && k !== "down" && k !== "suggest") D.form = deskForm(p); }
+  else if (k === "archive") deskAnswer(BLOGS.archive(me, at, key, D.more?.to || null), "archive");
+  else { const r = blogEditAct(D, k, v); if (!r) return; if (r.res) deskAnswer(r.res, "save"); else D.msg = null; if (r.keep) { draw(); return; } }
+  if (D.open && BLOGS.get(D.open)) { const p = BLOGS.get(D.open)!; if (k !== "add" && k !== "remove" && k !== "up" && k !== "down" && k !== "suggest") D.form = deskForm(p); }
   draw();
 }
 function screen(): string {
@@ -165,7 +165,10 @@ function startTrail(): void {
 function typed(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "", f = D.form; if (!k.startsWith("bd:")) return;
   const [, what = "", i = ""] = k.split(":"), n = Number(i), b = f?.blocks[n];
-  if (what === "lt") { letterTyped(D, i, el.value); return; }
+  const mine = what === "linkto" ? null : what === "lt" || what === "block" ? null : blogEditTyped(D, what, n, el.value);
+  if (what === "linkto" || (what === "lt" && i === "linkto")) { markBox("bd", what === "lt" ? Number(k.split(":")[3]) : n, el.value); el.value = ""; return; }
+  if (mine !== null) { if (mine === "draw") draw(); else if (mine === "list" && el.tagName !== "SELECT") { const l = document.getElementById("blList"), box = document.createElement("div"); box.innerHTML = deskHtml(D); if (l) l.innerHTML = box.querySelector("#blList")?.innerHTML ?? ""; } return; }
+  if (what === "lt") { if (letterTyped(D, k.slice(6), el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (what === "reason") D.reason = el.value;
   else if (what === "note") D.note = el.value;
   else if (what === "when") D.when = el.value;
@@ -179,7 +182,6 @@ function typed(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): 
   else if (what === "block" && b) { if (b.k === "list") b.items = el.value.split("\n").map((x) => x.trim()).filter(Boolean); else if ("text" in b) (b as { text: string }).text = el.value; }
   else if (what === "alt" && b?.k === "image") b.alt = el.value;
   else if (what === "family" && b?.k === "product") b.family = el.value;
-  else if (what === "fact" && b?.k === "fact") { b.fact = el.value as never; if (b.fact === "price") { b.family = "lynkpos"; b.tier = "plus"; } }
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); draw(); startTrail();

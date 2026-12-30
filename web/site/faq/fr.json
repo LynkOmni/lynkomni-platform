@@ -165,10 +165,10 @@
   },
   {
    "@type": "Question",
-   "name": "La carte fonctionne-t-elle sans internet ?",
+   "name": "La carte fonctionne-t-elle sans Internet ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez internet."
+    "text": "Oui. Téléchargez la zone sur votre téléphone tant que vous avez Internet."
    }
   },
   {

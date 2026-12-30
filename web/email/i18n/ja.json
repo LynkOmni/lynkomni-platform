@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "アカウントからパスキーが削除されました",
   "em_payout_change_requested": "お金の受取口座の変更が待機中です",
   "em_please_sign": "署名を待っている書類があります",
+  "em_print_report_ready": "印刷レポートができました",
   "em_receipt": "領収書",
   "em_recovery_attempts_blocked": "アカウントに入ろうとする試みをブロックしました",
   "em_recovery_cancelled": "アカウントの復旧は中止されました",
