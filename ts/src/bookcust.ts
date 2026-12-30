@@ -103,7 +103,7 @@ function resultsHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const head = `${headHtml(L, svc ? t(`bc_s_${svc}`) : t("bc_everything"))}<div class="bc-ask0"><button type="button" class="bc-again" aria-expanded="${S.again}" data-act="bc:again"><span>${esc(t("bc_understood", { what: readBack(S, L) }))}</span></button>${S.again ? formHtml(S, w, L) : ""}</div>`;
   if (gate && "partner_only" in gate && !w.open(gate.id)) return head + (S.notified.has(gate.id) ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: `bc:notify:${gate.id}` } }));
   const all = w.F.find(S.ask), rows = all.rows.filter((r) => r.listing.source === "direct" || w.open(r.listing.svc)), paid = all.paid.slice(0, 1);
-  const how = `<details class="bc-more"><summary>${esc(t("bc_how_order"))}</summary><p>${esc(t("bc_order_rule"))}</p><p>${esc(t("bc_how_2", { n: L.num(BOOKFIND.find.stars_from) }))}</p></details>`;
+  const how = `<details class="bc-more"><summary>${esc(t("bc_how_order"))}</summary><p>${esc(t("bc_how_2", { n: L.num(BOOKFIND.find.stars_from) }))}</p></details>`;
   const sought = w.cloud?.C.sought.get(svc);
   if (!rows.length && !paid.length && sought === "asking") return `${head}<div data-wait-area data-shape="list">${skeletonHtml("list", t("loading"))}</div>`;
   if (!rows.length && !paid.length && w.cloud && sought !== "here") return head + (w.online ? noticeHtml(t, { level: "error", text: t("fd_our_side"), fix: { label: t("fd_try_again"), act: "bc:seek" } }) : "");

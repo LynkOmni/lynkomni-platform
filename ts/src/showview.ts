@@ -93,7 +93,7 @@ export class ShowPages {
   }
 
   /** Snacks people order with their tickets, and the counter that hands them over. */
-  private snacks(): string { const v = this.v, l = this.E.house.snacks ?? []; if (!l.length && !v.manages()) return ""; return v.section(this.t("sh_snacks"), `<p class="note">${svEsc(this.t("sh_snack_rule"))}</p>${l.length ? `<div class="acl-form">${v.field("xc", "bo_ticket_code", "E1001")}</div>${v.acts(v.btn("svhand", "sh_hand", "primary"))}${this.lines(l.map((x) => ({ name: x.name, note: this.money(x.price), ...(v.manages() ? { end: v.btn(`svnosnack:${x.id}`, "bo_shelf_off") } : {}) })))}` : ""}${v.manages() ? `<div class="acl-form">${v.field("xn", "crl_f_name", this.t("sh_eg_snack"))}${v.field("xp", "of_price", "4")}</div>${v.acts(v.btn("svsnack", "bo_pass_offer"))}` : ""}`, ""); }
+  private snacks(): string { const v = this.v, l = this.E.house.snacks ?? []; if (!l.length && !v.manages()) return ""; return v.section(this.t("sh_snacks"), `${l.length ? `<div class="acl-form">${v.field("xc", "bo_ticket_code", "E1001")}</div>${v.acts(v.btn("svhand", "sh_hand", "primary"))}${this.lines(l.map((x) => ({ name: x.name, note: this.money(x.price), ...(v.manages() ? { end: v.btn(`svnosnack:${x.id}`, "bo_shelf_off") } : {}) })))}` : ""}${v.manages() ? `<div class="acl-form">${v.field("xn", "crl_f_name", this.t("sh_eg_snack"))}${v.field("xp", "of_price", "4")}</div>${v.acts(v.btn("svsnack", "bo_pass_offer"))}` : ""}`, ""); }
 
   // ---- the film week
   private filmsPage(): string {

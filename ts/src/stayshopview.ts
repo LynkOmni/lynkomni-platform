@@ -158,7 +158,7 @@ export class SleepPart extends MpPart<SlState> {
   /** The house's own page, for somebody else to look at: nothing about who sends it. */
   private linkBox(h: StHouse): string {
     if (!h.handle) return ""; const link = `https://shop.lynkomni.com/${encodeURIComponent(h.handle)}/booking`;
-    return this.S.link ? `<section class="bc-ask">${this.h2(this.t("bc_st_tell"))}<p>${this.e(this.t("bc_st_tell_how"))}</p><div class="bc-qr">${qrSvg(link, this.t("bc_st_tell"), this.e)}</div><p class="fv-link" dir="ltr" data-names="off">${this.e(link)}</p>${this.acts(this.btn("tell", this.t("close"), "secondary", false))}</section>` : this.acts(this.btn("tell", this.t("bc_st_tell"), "secondary", false));
+    return this.S.link ? `<section class="bc-ask">${this.h2(this.t("bc_st_tell"))}<div class="bc-qr">${qrSvg(link, this.t("bc_st_tell"), this.e)}</div><p class="fv-link" dir="ltr" data-names="off">${this.e(link)}</p>${this.acts(this.btn("tell", this.t("close"), "secondary", false))}</section>` : this.acts(this.btn("tell", this.t("bc_st_tell"), "secondary", false));
   }
   private heart(id: string): string { const on = this.saved.has(id); return `<button type="button" class="secondary" aria-pressed="${on}" data-act="mp:save:${this.e(id)}">${this.k.icon(on ? "ui-check" : "ui-plus")}<span>${this.e(this.t(on ? "bc_st_saved_one" : "bc_st_save"))}</span></button>`; }
   private houseRow(r: StRow, no = 0): string {
