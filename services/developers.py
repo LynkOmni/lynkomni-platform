@@ -12,6 +12,7 @@ from core import saver_own
 from core.secrethash import lookup_digest
 from services.billing import API_BUSINESS_DISCOUNT_BPS, API_OWN_ACCOUNT, API_PRICES
 from services.control import COMPANY
+from services.hub_copy import is_copy
 from services.switches import STAYS
 
 DAY = 86400
@@ -170,7 +171,7 @@ class Developers:
         if not set(scopes) <= set(a["scopes"]): raise D.ApiError("scope_missing")
         if days is not None and not 1 <= days <= K["longest_days"]: raise ValueError(f"1 to {K['longest_days']} days")
         for n in networks: D.network_ok([n], "192.0.2.1")                       # a wrong network is refused here, not at the first call
-        if place and (env != "test" or not s.db.execute("select 1 from dv_places where place=? and app=?", (place, app)).fetchone()): raise D.ApiError("place_gone")
+        if place and (env != "test" or is_copy(place) or not s.db.execute("select 1 from dv_places where place=? and app=?", (place, app)).fetchone()): raise D.ApiError("place_gone")
         if net is None and env == "live" and not networks: net = s.desk.first(app)
         if net: s.desk.net(app, net)
         used = s.db.execute("select count(*) from dv_keys where app=? and stopped is null and (ends is null or ends>?)", (app, t)).fetchone()[0]
@@ -369,6 +370,10 @@ class Developers:
         if vs["state"] == "ended": raise D.ApiError("version_ended")
         headers = {"LynkOmni-Version": ver, **({"Sunset": vs["ends_on"]} if vs["ends_on"] else {})}
         if scope not in json.loads(r[3]) or given and scope not in given[1]: raise D.ApiError("scope_missing")
+        place = r[7]
+        if env == "live" and is_copy(business):                                  # a business tries the app on a practice copy (services/hub_copy.py): the same key, and nothing real behind it
+            if scope not in s.hub.copy.may(business, a["app"], t): raise D.ApiError("no_consent")
+            env, place = "test", business; slot = f"test|{place}"; seen.update(env=env, place=place)
         if env == "live":
             if a["own"]:
                 if business != a["own"]: raise D.ApiError("no_consent")
@@ -394,7 +399,7 @@ class Developers:
         if rep: s.db.execute("insert or replace into dv_repeat values(?,?,?,?,?,?,?)", (a["app"], slot, rep, mark, "running", None, t))
         s.db.execute("update dv_keys set last_used=? where key_id=?", (t, kid)); s.db.commit()
         try:
-            if r[7]: st, out = 200, s.places.answer(r[7], a, scope, method, path, body, kid, t, seen)
+            if place: st, out = 200, s.places.answer(place, a, scope, method, path, body, kid, t, seen)
             elif env == "test": st, out = 200, {"test": True, "api": scope.split(":")[0], "path": path}
             else:
                 s._payer, s.via = (a["own"] or a["owner"], t), door                # via: the AI agent that asks, so a service can say who wrote

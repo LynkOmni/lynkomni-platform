@@ -12,6 +12,8 @@
  "personal_apis": ["crm", "hr", "chat", "school", "attendance", "identity", "documents", "jobs", "property", "academy", "bookings", "survey", "queue"],
  "looks_again": ["kind", "permissions", "rules", "leave_hook", "price"],
  "trial": {"days": 14, "tell_before_days": 3, "note": "A trial only reads. Its permissions end by themselves unless the business joins."},
+ "copy": {"days": 14, "at_once": 5, "note": "An app tried on a practice copy of the business: made-up records, every permission the owner or a manager ticked, also the ones that change things. Nobody is written to, no money moves and nothing of the real business is in it. The business sees what the app asked for and did; the developer sees only a number to call with. It ends by itself."},
+ "terms": {"note": "An app with terms of its own is joined only with a yes to the address shown, never ticked beforehand; what was agreed, by whom and when is kept."},
  "leave": {"answer_days": 30, "remind_days": [7, 21, 28], "note": "On leaving, every permission, automation and waiting notice stops at once. The app is told to delete the business's data and has to say when it is done; the business sees the answer. An app that does not answer is closed to new businesses."},
  "reviews": {"stars": [1, 5], "words": [0, 1000], "after_days": 7, "after_calls": 1, "shown_from": 5, "answer": [1, 1000]},
  "quality": {"days": 30, "least_calls": 1000, "most_bad_percent": 1, "least_notices_percent": 99, "least_stars_tenths": 40, "least_reviews": 5, "note": "Worked out every day from the app's own figures. It cannot be bought or asked for, and goes when the figures no longer hold."},

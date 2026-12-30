@@ -6,6 +6,7 @@ plan's speed; a line that is refused says why and the others go on. The fields o
 import json, secrets, time
 from core import dev_files as F, developers as D
 from core.secrethash import lookup_digest
+from services.hub_copy import is_copy
 
 
 class SettingsFile:
@@ -13,7 +14,7 @@ class SettingsFile:
     def now(s, app):
         a, db = s.dev._app(app), s.dev.db
         return {"permissions": sorted(a["scopes"]), "team": dict(sorted((p, r) for p, r in db.execute("select person,role from dv_team where app=?", (app,)) if p != a["owner"])),
-                "places": [r[0] for r in db.execute("select name from dv_places where app=? order by at, rowid", (app,))],
+                "places": [r[0] for r in db.execute("select name,place from dv_places where app=? order by at, rowid", (app,)) if not is_copy(r[1])],
                 "notices": [{"for": e, "to": u, "events": json.loads(v), "on": st == "on"} for e, u, v, st in db.execute("select env,url,events,state from dv_hooks where app=? and state!='removed' order by at, rowid", (app,))],
                 "monthly_limit_cents": (db.execute("select cap_cents from dv_limits where owner=?", (a["owner"],)).fetchone() or (None,))[0]}
     def write(s, app, by):
@@ -37,7 +38,7 @@ class SettingsFile:
             elif w == "person": d.set_role(app, by, n, to, now)
             elif w == "limit": d.set_cap(a["owner"], to)
             elif w == "place" and x["do"] == "add": d.places.make(app, by, n, to, now=now)
-            elif w == "place": d.places.delete(d.db.execute("select place from dv_places where app=? and name=?", (app, n)).fetchone()[0], by, now)
+            elif w == "place": d.places.delete(next(p for (p,) in d.db.execute("select place from dv_places where app=? and name=?", (app, n)).fetchall() if not is_copy(p)), by, now)
             elif x["do"] == "remove": d.remove_endpoint(hooks(x, to), by, now)
             else:
                 if x["do"] == "add": given[n] = (r := d.add_endpoint(app, by, to["for"], n, to["events"], now))["secret"]; hook = r["hook"]

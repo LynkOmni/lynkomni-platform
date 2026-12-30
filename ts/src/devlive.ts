@@ -58,6 +58,8 @@ export class LiveDev {
   private repeats = new Map<string, { mark: string; answer: DevAnswer; at: number }>(); private second = new Map<string, { at: number; n: number }>(); private made = 0;
   /** The money of the samples: the business's own, handed in by the page. */
   currency: string | null = null;
+  /** LynkHub's practice copies: the made-up records behind a copy's number, for the app it was opened for (ts/src/hubcopy.ts). */
+  copyOf: ((place: string, app: string) => { id: string; doc: DevPlace; scopes: Set<string> } | null) | null = null;
   constructor(public now: () => number, readonly random: (n: number) => string = devRandom) {}
 
   /** The app and the key a text belongs to. */
@@ -185,9 +187,9 @@ export class LiveDev {
   // ---- the front door
   /** One request, answered as the cloud answers it: the reason of every refusal comes with it. */
   call(key: string, scope: string, business: string, method = "GET", body: unknown = null, repeat = "", address = "93.184.216.34", path = "", door = ""): DevAnswer {
-    const t = this.now(), id = `req_${this.random(9)}`, began = this.watch(); let record: string | null = null; let app: DevApp | undefined, k: DevKey | undefined;
+    const t = this.now(), id = `req_${this.random(9)}`, began = this.watch(); let record: string | null = null; let app: DevApp | undefined, k: DevKey | undefined, copy: { id: string; doc: DevPlace; scopes: Set<string> } | null = null;
     const done = (status: number, out: unknown, code: DevCode | null = null, again = false): DevAnswer => {
-      this.log.push({ id, at: t, app: app?.id ?? "", env: k?.env ?? null, business: app ? business : "", scope: app ? scope : "", method, status, code, sent: k?.env === "live" ? (body && typeof body === "object" ? Object.keys(body).sort() : null) : devNoCard(devClean(body)), again, place: k?.place ?? null, record, key: app ? k?.id ?? null : null, address, version: app?.version ?? "", got: status >= 400 ? out : k?.env === "live" ? null : devClean(out), ms: this.took ?? Math.round(this.watch() - began) });      // of a real business only the names of the fields and the reason of a refusal are kept, as in the cloud
+      this.log.push({ id, at: t, app: app?.id ?? "", env: copy ? "test" : k?.env ?? null, business: app ? business : "", scope: app ? scope : "", method, status, code, sent: k?.env === "live" && !copy ? (body && typeof body === "object" ? Object.keys(body).sort() : null) : devNoCard(devClean(body)), again, place: copy?.id ?? k?.place ?? null, record, key: app ? k?.id ?? null : null, address, version: app?.version ?? "", got: status >= 400 ? out : k?.env === "live" && !copy ? null : devClean(out), ms: this.took ?? Math.round(this.watch() - began) });      // of a real business only the names of the fields and the reason of a refusal are kept, as in the cloud
       return { status, body: out, again, id };
     };
     const no = (code: DevCode, fields: readonly string[] = []): DevAnswer => done(DEVELOPERS.errors[code], { error: { code, ...(fields.length ? { fields } : {}), request_id: id } }, code);
@@ -201,17 +203,18 @@ export class LiveDev {
     const most = DEVELOPERS.rates.per_second[k.env === "test" ? "test" : this.plan], sec = this.second.get(k.id), n = (sec?.at === t ? sec.n : 0) + 1;
     if (n > most) return no("too_fast"); this.second.set(k.id, { at: t, n });
     const s = devScopes([scope]); if (!s.ok) return no(s.code); if (!k.scopes.includes(scope) || (given && !given.pass.scopes.includes(scope))) return no("scope_missing");
-    if (k.env === "live" && !this.gives(business, app.id).has(scope)) return no("no_consent");
+    if (k.env === "live" && business.startsWith("bt_")) { copy = this.copyOf?.(business, app.id) ?? null; if (!copy?.scopes.has(scope)) { copy = null; return no("no_consent"); } }
+    if (k.env === "live" && !copy && !this.gives(business, app.id).has(scope)) return no("no_consent");
     if (method === "POST" && !repeat) return no("repeat_key_needed");
-    const rk = `${app.id}|${k.env}|${k.place ?? ""}|${repeat}`, rm = JSON.stringify([method, business, scope, path, body]), old = repeat ? this.repeats.get(rk) : undefined;
+    const rk = `${app.id}|${copy ? "test" : k.env}|${copy?.id ?? k.place ?? ""}|${repeat}`, rm = JSON.stringify([method, business, scope, path, body]), old = repeat ? this.repeats.get(rk) : undefined;
     if (old && t - old.at <= DEVELOPERS.idempotency.keep_days * DEV_DAY) return old.mark !== rm ? no("repeat_key_changed") : done(old.answer.status, old.answer.body, null, true);
-    if (k.env === "live") {
+    if (k.env === "live" && !copy) {
       const day = devDay(t), used = this.days.get(day) ?? 0, limit = DEVELOPERS.plans[this.plan];
       if (limit !== null && used >= limit) { if (!this.cap) return no("day_used_up"); if (this.extra(day.slice(0, 7), 1) > this.cap) return no("cap_reached"); }
       this.days.set(day, used + 1);
     }
-    if (k.place) {
-      const spot = app.places.find((x) => x.id === k!.place), kind = devKind(scope); if (!spot) return no("place_gone");
+    if (k.place || copy) {
+      const spot: DevSpot | undefined = copy ?? app.places.find((x) => x.id === k!.place), kind = devKind(scope); if (!spot) return no("place_gone");
       if (kind) {
         k.used = t; let shown: unknown; const doc = spot.doc, now = t + doc.ahead, look = (r: DevRecord): DevFields => devLike(doc, r, now) ?? devShown(r); // as a real business answers, or as it was kept when no list of fields is published yet
         const q = devAsked(scope, method, path); if (!q.want) return no("wrong_method"); record = q.id;
@@ -252,7 +255,7 @@ export class LiveDev {
   happenIn(id: string, who: string, pid: string, kind: string, fields: DevFields): DevDone<{ record: DevRecord }> { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); const w = devMake(x.p.doc, kind, fields, "person", this.now()); if (!w.ok) return devNo(w.why as DevWhy); this.told(x.a, x.p, kind, w.record, "made"); return { ok: true, record: w.record }; }
   private told(a: DevApp, p: DevSpot, kind: string, r: DevRecord, did: "made" | "changed"): void {
     const type = devKindRule(kind)[did === "made" ? "new" : "change"], e = type ? DEV_EVENTS[type] : undefined; if (!type || !e || !a.on || !a.scopes.includes(`${e.api}:${e.scope}`)) return;
-    const t = this.now(), event = `ev${++this.made}`; for (const h of a.hooks) if (h.env === "test" && h.on !== "off" && h.events.includes(type)) this.line(h, type, r.id, event, p.id, t + p.doc.ahead, false);
+    const t = this.now(), event = `ev${++this.made}`; for (const h of a.hooks) if (h.env === (p.id.startsWith("bt_") ? "live" : "test") && h.on !== "off" && h.events.includes(type)) this.line(h, type, r.id, event, p.id, t + p.doc.ahead, false);
     this.heard?.(a, p.id, type, r.id, event, false);
   }
   /** All about one practice record: its fields, who changed what, what it belongs with, the requests and the notices about it. */
