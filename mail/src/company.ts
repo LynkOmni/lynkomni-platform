@@ -25,7 +25,7 @@ export interface Rung extends Step { within: number; boxes: string[]; outside: s
 const CALL_MOST = 14 * 1440;
 export type Right = "read" | "answer" | "manage";
 const RIGHTS: Right[] = ["read", "answer", "manage"];
-import { MailError } from "./wrong.js"; import { GrowBook, type GrowSays } from "./grow.js"; import { FigureBook, type Figure, type Figures as DaySums } from "./figures.js"; import { RingBook, type Ring, type Sign } from "./rings.js"; import { limitsOfPlan, PlanBook, type PlanPrices, type PlanSaid, type PlanWish } from "./plans.js"; import { Brands, whyNot, type Why } from "./official.js"; import { CheckBook } from "./checked.js"; import { RegionBook, type RegionState } from "./region.js"; import { SsoBook, type ListRow, type ScimSeen, type ScimWant, type SsoRules, type SsoSeen, placeText } from "./sso.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
+import { MailError } from "./wrong.js"; import { GrowBook, type GrowSays } from "./grow.js"; import { Allowance, type DayUsed } from "./allowance.js"; import { FigureBook, type Figure, type Figures as DaySums } from "./figures.js"; import { RingBook, type Ring, type Sign } from "./rings.js"; import { limitsOfPlan, PlanBook, type PlanPrices, type PlanSaid, type PlanWish } from "./plans.js"; import { Brands, whyNot, type Why } from "./official.js"; import { CheckBook } from "./checked.js"; import { RegionBook, type RegionState } from "./region.js"; import { SsoBook, type ListRow, type ScimSeen, type ScimWant, type SsoRules, type SsoSeen, placeText } from "./sso.js"; import { SIGN_STEP, SignRules, landOk, type SignRule } from "./signs.js"; export { MailError };
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 
 const SHAPE = [[
@@ -582,6 +582,7 @@ export class Company {
   private paid(now: number): boolean { const p = this.plan.now(now); return !!p && p.tier > 0 && !p.trial; }
   growSays(now: number): GrowSays | null { return this.grow.says(now, this.paid(now), (d) => this.doctor.dayWent(d)); }
   growTake(key: string, n: number, now: number): number { return this.grow.take(key, n, now, this.paid(now), (d) => this.doctor.dayWent(d)); }
+  pays(now: number): boolean { return this.paid(now); }
   growHold(on: boolean): void { this.grow.hold(on); }
   /** Yesterday in a few numbers, for the sums of everybody. Null for a company of our own. */
   figure(now: number): Figure | null { const p = this.plan.now(now); if (!p) return null; const d = this.doctor.dayWent(Math.floor(now / 86_400_000) - 1); return { tier: p.tier, trial: p.trial, boxes: this.openBoxes().length, domains: this.domains().filter((x) => x.state === "on").length, ...d, held: this.growSays(now)?.held === true }; }
@@ -722,9 +723,9 @@ export class Company {
 
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
-  private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private figures: FigureBook; private seals: SealsApart; private byes: ByeBook; constructor(private s: Sql) { this.byes = new ByeBook(s);
+  private regions: RegionBook; private parts: CheckBook; private names: Brands; private rings: RingBook; private day: Allowance; private figures: FigureBook; private seals: SealsApart; private byes: ByeBook; constructor(private s: Sql) { this.byes = new ByeBook(s);
     this.seals = new SealsApart(s);
-    this.parts = new CheckBook(s); this.names = new Brands(s); this.rings = new RingBook(s); this.figures = new FigureBook(s); shape(s, "houses", [["CREATE TABLE houses (sub TEXT PRIMARY KEY, company TEXT NOT NULL, address TEXT NOT NULL)", "CREATE TABLE shared_bare (bare TEXT PRIMARY KEY)"]]);
+    this.parts = new CheckBook(s); this.names = new Brands(s); this.rings = new RingBook(s); this.day = new Allowance(s); this.figures = new FigureBook(s); shape(s, "houses", [["CREATE TABLE houses (sub TEXT PRIMARY KEY, company TEXT NOT NULL, address TEXT NOT NULL)", "CREATE TABLE shared_bare (bare TEXT PRIMARY KEY)"]]);
     this.regions = new RegionBook(s); shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"], ["CREATE TABLE hosts (host TEXT PRIMARY KEY, company TEXT NOT NULL UNIQUE)"], ["CREATE TABLE marks (id TEXT PRIMARY KEY, company TEXT NOT NULL, domain TEXT NOT NULL)"]]);
   }
   checkedAt(part: string): { text: string; got: number } | null { return this.parts.checkedAt(part); }
@@ -756,6 +757,9 @@ export class Registry {
   sealKeep(company: string, e: SealAt, now: number): void { this.seals.keep(company, e, now); }
   sealsKept(company: string): SealAt[] { return this.seals.of(company); }
   figureSums(now: number): DaySums { return this.figures.sums(now); }
+  // ---- what the whole app may send in a day
+  dayTake(n: number, now: number, most: number, pays: boolean, go: boolean): number { return this.day.take(n, now, most, pays, go); }
+  dayUsed(now: number): DayUsed { return this.day.used(now); }
   // ---- one person with many free accounts
   ringSalt(): string { return this.rings.salt(); }
   ringNote(company: string, signs: Sign[], now: number): void { this.rings.note(company, signs, now); }

@@ -48,7 +48,7 @@ export interface World {
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
   /** Reads the words in a picture of a paper, for the look for leaks. */ eyes?(company: string, p: { bytes: Uint8Array; type: string }): Promise<string | null>; /** Where the big mail services send their daily reports about who writes in our names. */ reports?: string;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
-  /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>; /** Says to the store of the large files whether a case holds this mailbox. */ hold?(company: string, mailbox: string, on: boolean): Promise<void>;
+  /** How many people outside this whole app may write to in a day. Left out: as many as it likes. */ dayMost?: number | undefined; /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>; /** How many days the time machine of its plan goes back, 0 for none; null: a year. */ pastDays?(company: string): Promise<number | null>; /** Says to the store of the large files whether a case holds this mailbox. */ hold?(company: string, mailbox: string, on: boolean): Promise<void>;
   /** The regions in which this server can keep a company's mail. Left out: there is only one place, and nothing to choose. */ regions?: Regions;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
@@ -152,7 +152,7 @@ export class PostRoom {
     const co = this.w.company(c), set = (await co.autos()).find((x) => x.kind === m.kind), no = (why: AutoNo): AutoSaid => ({ sent: false, no: why }); if (!set) return no("off"); const me = await co.mailbox(set.mailbox); if (me.state !== "on") return no("off"); if (!await co.autoReady(me.address)) return no("domain");
     const host = domainOf(me.address), mid = `auto.${hex(new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(m.key) as Uint8Array<ArrayBuffer>))).slice(0, 32)}@${host}`, g = await co.growSays(now); if (g && g.left === 0) return no("full"); const took = await co.autoTake({ key: m.key, kind: m.kind, mid, about: m.about, link: m.link }, now, most); if (took !== "new") return took === "had" ? { sent: true, no: "" } : no("full");
     const from = { name: set.name || me.name, address: me.address }, raw = buildMail({ from, to: [m.to], subject: m.subject, text: m.text, ...(m.html ? { html: m.html } : {}), ...(m.files.length ? { files: m.files } : {}), date: now, mid, more: [["Auto-Submitted", "auto-generated"], ["X-Auto-Response-Suppress", "OOF, AutoReply"]] });
-    try { await this.outOrHere(c, me, m.to.address, raw, `auto:${mid}`, now); } catch (e) { await co.autoBack(m.key); if (e instanceof MailError) return no("address"); throw e; } return { sent: true, no: "" };
+    try { await this.outOrHere(c, me, m.to.address, raw, `auto:${mid}`, now); } catch (e) { await co.autoBack(m.key); if (e instanceof MailError) return no(e.code === "app_full" ? "full" : "address"); throw e; } return { sent: true, no: "" };
   }
   /** A few words from the mail itself into somebody's own mailbox. The same key twice arrives once. */
   private async tell(c: string, id: string, key: string, subject: string, text: string, now: number, reply?: Person): Promise<void> {
@@ -389,10 +389,12 @@ export class PostRoom {
       const own = (await co.domains()).map((x) => houseOf(x.name)), links = linkSigns([...linksIn(w.html), ...(w.text.match(/https?:\/\/[^\s<>"')]+/g) ?? [])], own), words = w.full || w.lock ? [] : wordSigns(gist(w.subject, w.text || htmlWords(w.html)));
       this.salt ||= await reg.ringSalt(); const r = await reg.ringSee(c, await signsOf(this.salt, [...words.map((say) => ({ kind: "words" as const, say })), ...links.map((say) => ({ kind: "link" as const, say }))]), n, now); for (const f of new Set([...r.fresh, ...(r.held ? [c] : [])])) await this.w.company(f).growHold(true); held = r.held;
     }
-    const at = await co.growTake(`post:${id}`, n, now); if (!at) return false; await box.letterWaits(id, held ? "look" : "grow", at); return true;
+    let at = await co.growTake(`post:${id}`, n, now), why: "grow" | "look" | "busy" = held ? "look" : "grow"; if (!at) { at = await this.dayTake(co, n, now, false); why = "busy"; } if (!at) return false; await box.letterWaits(id, why, at); return true;
   }
+  /** The number of the whole day, for everybody in this app together. */
+  private async dayTake(co: Far<Company>, n: number, now: number, go: boolean): Promise<number> { return this.w.dayMost === undefined || !n || !await co.growSays(now) ? 0 : this.w.registry().dayTake(n, now, this.w.dayMost, await co.pays(now), go); }
   /** Everything else that leaves is counted too. What a person set going by hand can wait; what answers somebody can't. */
-  private async out(c: string, m: Outgoing, now: number, may: "wait" | "go" = "go"): Promise<void> { const at = await this.w.company(c).growTake(m.key, m.to.length, now); if (at && may === "wait") throw new MailError("grow_waits", String(at)); await this.w.send(c, m); }
+  private async out(c: string, m: Outgoing, now: number, may: "wait" | "go" = "go"): Promise<void> { const co = this.w.company(c); let at = await co.growTake(m.key, m.to.length, now); if (at && may === "wait") throw new MailError("grow_waits", String(at)); at = await this.dayTake(co, m.to.length, now, may === "go"); if (at) throw new MailError("app_full", String(at)); await this.w.send(c, m); }
   private async bringCheck(c: string, to: MailboxInfo, id: string, raw: Uint8Array, from: string, now: number): Promise<string> {
     const k = this.w.keeper(c, to.branch), { parcel } = await toParcel(raw, from, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, now), key = k.key(parcel.family); await k.hold(key, to.id, now); await k.save(key, raw);
     await this.w.mailbox(c, to.id).deliver({ ...parcel, raw: key }, { check: id, wroteTo: to.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [to.address, ...await this.w.company(c).addressesOf(to.id)], now }); await this.w.wake(c, to.id); return parcel.family;

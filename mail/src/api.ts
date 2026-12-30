@@ -1041,7 +1041,7 @@ export class Api {
   private async desk(r: Request, wrong: (status: number, error: string) => Response, say: (g: Given) => Response): Promise<Response> {
     const key = this.kind === "sold" ? this.w.deskKey ?? "" : "", now = this.w.now(), body = (await r.text()).slice(0, 4000), head = { time: r.headers.get("x-mail-time") ?? "", seal: r.headers.get("x-mail-seal") ?? "" }; if (key.length < 32 || !await sealed(key, body, head, now)) return wrong(403, "not_from_here");
     let q: Record<string, unknown>; try { q = JSON.parse(body) as Record<string, unknown>; } catch { return wrong(400, "asked_wrong"); } const reg = this.w.registry();
-    if (q?.["do"] === "figures") return say({ status: 200, body: { v: await reg.figureSums(now) } }); if (q?.["do"] === "rings") return say({ status: 200, body: { v: await reg.ringList() } });
+    if (q?.["do"] === "figures") return say({ status: 200, body: { v: await reg.figureSums(now) } }); if (q?.["do"] === "day") return say({ status: 200, body: { v: await reg.dayUsed(now) } }); if (q?.["do"] === "rings") return say({ status: 200, body: { v: await reg.ringList() } });
     if (q?.["do"] === "ring" && typeof q["id"] === "string" && (q["says"] === "free" || q["says"] === "shut") && typeof q["by"] === "string" && /^[\w-]{1,80}$/.test(q["by"])) { const l = await reg.ringDecide(q["id"], q["says"], q["by"], now); for (const c of l) await this.w.company(c).growHold(q["says"] !== "free"); return say({ status: 200, body: { v: { accounts: l.length } } }); }
     return wrong(400, "asked_wrong");
   }

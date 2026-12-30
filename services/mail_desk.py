@@ -44,6 +44,11 @@ class MailDesk:
         s._may(who, "linked", LOOKS)
         return [{**r, "asked_by": s.asked.get(r["id"], {}).get("by")} for r in s._ask({"do": "rings"})]
 
+    def today(s, who):
+        """How many people outside the whole app has written to today, how many of those by businesses that don't pay, and how many emails were told to wait."""
+        s._may(who, "today", LOOKS)
+        return s._ask({"do": "day"})
+
     def free(s, who, ring):
         s._may(who, "free", DECIDES, ring=ring)
         s.asked.pop(ring, None)
