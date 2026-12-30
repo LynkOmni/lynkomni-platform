@@ -7,6 +7,8 @@ import type { BdOrder, BookCloud } from "./bookcloud.js";
 import type { FcOffer } from "./followcloud.js";
 import { OrderCloud } from "./offercloud.js";
 import type { OcPay, OcQuestion } from "./offercloud.js";
+import type { LiveStayMore, SmDay, SmGroup, SmGroupKind, SmWrong } from "./staymore.js";
+import { STAYS } from "./stays.generated.js";
 import type { LiveStays, StAsk, StExtraKind, StGroup, StHouse, StNext, StOrder, StPick, StRate, StWant } from "./stayshop.js";
 
 const YC_CANCEL = { flexible: "free", standard: "part", fixed: "none" } as const, YC_PER = { order: "stay", night: "item_night", guest: "stay" } as const;
@@ -21,23 +23,27 @@ export class StayCloud extends OrderCloud {
       const at = B.service(r.service), H = at && this.C.houses.get(at.place); if (!at || !H || on.has(at.place)) continue; const place = B.place(at.place)!, m = r.service.slice(0, r.service.indexOf(".") + 1), list = H.rates.flatMap((x, i) => { const s = B.service(m + x.service); return s ? [{ x, s, i }] : []; }); if (list.length !== H.rates.length) continue; on.add(at.place);
       const s0 = list[0]!.s, spot = Array.isArray(r.at) ? (r.at as [number, number]) : undefined, stars = list.map(({ s }) => this.C.said(s.id)).flat();
       const h: StHouse = { id: place.id, place: place.id, name: r.name.split(" · ")[0]!, handle: r.handle, kind: H.kind as StHouse["kind"], stars: H.stars, city: H.city, area: H.area, at: spot ?? [0, 0], middle_m: this.h.metres(spot), about: H.about, has: H.has as StHouse["has"], checked: true, rules: { ...H.rules, enter: s0.enter, leave: s0.leave, deposit: this.C.keepFor(s0.id) }, score: r.stars.n && r.stars.tenths !== null ? { n: r.stars.n, tenths: r.stars.tenths * 2, parts: {} } : null,
-        said: stars.map((x) => ({ as: "", t: x.t, score: x.stars * 2, good: x.words, bad: "", lang: "", reply: x.reply ?? "" })), near: H.near, rooms: H.rooms.map((q) => ({ ...q, units: list.find(({ x }) => x.room === q.id)!.s.needs[0]! })) as unknown as StHouse["rooms"], rates: list.map(({ x, s, i }): StRate => ({ id: `${place.id}-${i + 1}`, room: x.room, service: s.id, board: x.board as StRate["board"], meal: x.meal, cancel: YC_CANCEL[s.rule as keyof typeof YC_CANCEL] ?? "free", there: s.cash, later: false })),
+        said: stars.map((x) => ({ as: "", t: x.t, score: x.stars * 2, good: x.words, bad: "", lang: "", reply: x.reply ?? "" })), near: H.near, rooms: H.rooms.map((q) => ({ ...q, units: list.find(({ x }) => x.room === q.id)!.s.needs[0]! })) as unknown as StHouse["rooms"], rates: list.map(({ x, s, i }): StRate => ({ id: `${place.id}-${i + 1}`, room: x.room, service: s.id, board: x.board as StRate["board"], meal: x.meal, cancel: YC_CANCEL[s.rule as keyof typeof YC_CANCEL] ?? "free", there: s.cash, later: !!H.later && s.rule === "flexible" })), again_bp: this.C.again.get(at.place) ?? 0,
         extras: (s0.adds ?? []).map((x) => ({ kind: x.kind as StExtraKind, name: x.name, price: x.price, per: YC_PER[x.per], most: x.most })), asks: (this.asks.get(s0.id) ?? []).filter((q) => q.a).map((q) => ({ q: q.q, a: q.a! })), pics: [] };
       this.E.put({ ...h, pics: this.h.pics?.(h) ?? [] });
+      this.days = [...this.days.filter((d) => d.house !== place.id), ...(H.days ?? []).flatMap((d): SmDay[] => { const s = B.service(m + d.service); return s ? [{ house: place.id, room: d.room, service: s.id, from: STAYS.day_use.from, to: STAYS.day_use.from + s.minutes, price: s.price }] : []; })];
     }
     this.mirror();
   }
+  /** Rooms for the day only. */ private days: SmDay[] = []; /** What a guest asks for beside a booking: the page shows it from here (ts/src/staymore.ts). */ M: LiveStayMore | null = null;
   house(place: string): StHouse | undefined { return this.E.house(place); }
   mirror(): void {
     const E = this.E, had = new Map(E.orders.map((o) => [o.id, o])), seen = new Set<string>(); E.orders = [...this.C.orders].flatMap(([, l]) => l).flatMap((x): StOrder[] => { const o = this.order(x, had.get(x.id)); if (o) seen.add(o.id); return o ? [o] : []; });
     for (const o of had.values()) if (!seen.has(o.id)) { this.waits.delete(o.id); E.orders.push({ ...o, state: o.state === "cancelled" ? "cancelled" : "ended", next: null }); }
+    const M = this.M; if (!M) return; M.days = this.days; M.issues = [...this.C.wrongs.values()].flat().map((w) => ({ order: w.order, kind: w.kind as SmWrong, t: w.t, word: w.word, state: w.state, go: w.go }));
+    M.groups = [...this.C.groups].flatMap(([m, l]) => l.map((g): SmGroup => ({ id: g.id, house: `${m}.${g.place}`, date: g.date, nights: g.nights, rooms: g.list.length || g.rooms, people: g.people, kind: g.kind as SmGroupKind, meals: g.meals, hall: g.hall, state: g.state, each: g.each, total: g.total, until: g.until, first: g.ask, due: g.due, paid: g.paid - g.back, owed: g.owed, back: g.back, names: g.list.flatMap((x) => x.who.split(", ").filter(Boolean)), code: this.h.code(g.list[0]?.id ?? "") ?? "", cost: g.cost })));
   }
   private order(x: BdOrder, old: StOrder | undefined): StOrder | null {
     const B = this.E.B, all = x.refs.map((r) => B.get(r)).filter((b): b is Bk => !!b), money = [...all, ...(x.gone ?? []).map((r) => B.get(r)).filter((b): b is Bk => !!b)]; if (!all.length || all.some((b) => !this.E.rateOf(b.service))) return null;
     const is = (l: readonly Bk[], ...s: string[]): boolean => l.every((b) => s.includes(b.state)), here = all.filter((b) => b.state !== "held"), bs = here.length ? here : all, state: StOrder["state"] = is(bs, "held") ? "held" : is(bs, "confirmed", "checked_in", "asked", "no_show") ? "booked" : is(bs, "released") ? "ended" : "cancelled", H = this.E.house(B.service(bs[0]!.service)!.place)!, z = B.place(H.place)!.zone, date = bkDate(bs[0]!.from, z), nights = Math.round((Date.parse(bkDate(bs[0]!.to, z)) - Date.parse(date)) / 86_400_000);
     const extras: StOrder["extras"] = []; for (const b of bs) for (const l of b.quote.lines) if (l.what === "add") { const e = extras.find((y) => y.kind === l.tag); if (e) { e.n += l.n; e.amount += l.amount; } else extras.push({ kind: l.tag as StExtraKind, n: l.n, amount: l.amount }); }
-    const rooms = bs.map((b) => { const young = [...(b.ask.young ?? [])], c = this.h.code(b.id); return { booking: b.id, rate: this.E.rateOf(b.service)!.id, group: { guests: b.guests - young.length, young }, who: "", code: c && ["confirmed", "checked_in"].includes(b.state) ? c : "" }; }), sum = (f: (b: Bk) => number): number => money.reduce((n, b) => n + f(b), 0);
-    return { id: x.id, house: H.id, ask: { date, nights, rooms: bs.length, adults: rooms.reduce((n, r) => n + r.group.guests, 0), young: rooms.flatMap((r) => r.group.young), pets: false }, rooms, extras, cover: null, off: null, how: bs.some((b) => b.cash) ? "there" : "now", due: null, payer: this.h.me, state, arrive: "", wants: old?.wants ?? [], note: "", work: null, until: Math.min(...bs.map((b) => b.until ?? Number.MAX_SAFE_INTEGER)), made: bs[0]!.made, paid: money.flatMap((b) => b.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: "card" as const, t: p.t }))), owed: sum((b) => b.owed_back), back: money.flatMap((b) => b.back.map((p) => ({ ...p }))), parts: x.parts.map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: "", next: state === "booked" ? old?.next ?? null : null, asked: "", log: [{ t: bs[0]!.made, what: "made" }] };
+    const rooms = bs.map((b) => { const young = [...(b.ask.young ?? [])], c = this.h.code(b.id); return { booking: b.id, rate: this.E.rateOf(b.service)!.id, group: { guests: b.guests - young.length, young }, who: b.who ?? "", code: c && ["confirmed", "checked_in"].includes(b.state) ? c : "" }; }), sum = (f: (b: Bk) => number): number => money.reduce((n, b) => n + f(b), 0);
+    return { id: x.id, house: H.id, ask: { date, nights, rooms: bs.length, adults: rooms.reduce((n, r) => n + r.group.guests, 0), young: rooms.flatMap((r) => r.group.young), pets: false }, rooms, extras, cover: null, off: null, how: bs.some((b) => b.later) ? "later" : bs.some((b) => b.cash) ? "there" : "now", due: bs.reduce<number | null>((n, b) => (typeof b.later === "number" ? Math.min(n ?? b.later, b.later) : n), null), payer: this.h.me, state, arrive: "", wants: old?.wants ?? [], note: "", work: null, until: Math.min(...bs.map((b) => b.until ?? Number.MAX_SAFE_INTEGER)), made: bs[0]!.made, paid: money.flatMap((b) => b.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: "card" as const, t: p.t }))), owed: sum((b) => b.owed_back), back: money.flatMap((b) => b.back.map((p) => ({ ...p }))), parts: x.parts.map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: "", next: state === "booked" ? old?.next ?? null : null, asked: "", log: [{ t: bs[0]!.made, what: "made" }] };
   }
 
   // ---- an order
@@ -62,8 +68,8 @@ export class StayCloud extends OrderCloud {
   }
   /** Yes to exactly the price that was seen: done at once, or when it is paid. */
   async yes(id: string, keep: (booking: string, code: string) => void): Promise<OcPay | "done" | null> {
-    const o = this.at(id), l = this.looks.get(id), w = this.E.get(id), there = w?.how === "there" && !w.paid.length; if (!o || !l || !w?.next) return null; const r = await this.C.go(o.m, l.op, { ...l.a, now: l.seen }), end = (): void => { this.looks.delete(id); const n = this.E.get(id); if (n) n.next = null; this.mirror(); }; if (!r) { end(); return null; }
-    const p = r["pay"] ? this.link(id, r) : r["held"] ? (there ? null : await this.pay(id)) : null; if (p) { const n = this.E.get(id)?.next; if (n) n.paying = true; return p; } if (r["held"] && !(there && (await this.book(id, keep)))) { end(); return null; } end(); return "done";
+    const o = this.at(id), l = this.looks.get(id), w = this.E.get(id), there = w?.how !== "now" && !w?.paid.length; if (!o || !l || !w?.next) return null; const r = await this.C.go(o.m, l.op, { ...l.a, now: l.seen }), end = (): void => { this.looks.delete(id); const n = this.E.get(id); if (n) n.next = null; this.mirror(); }; if (!r) { end(); return null; }
+    const p = r["pay"] ? this.link(id, r) : r["held"] ? (there ? null : await this.pay(id)) : null; if (p) { const n = this.E.get(id)?.next; if (n) n.paying = true; return p; } if (r["held"] && !(there && (await this.book(id, keep, w.how === "later")))) { end(); return null; } end(); return "done";
   }
   drop(id: string): void { const o = this.E.get(id); if (o) o.next = null; this.looks.delete(id); this.waits.delete(id); }
   /** What cancelling costs, of all of it or of one room. */
@@ -79,6 +85,27 @@ export class StayCloud extends OrderCloud {
   async paid(id: string): Promise<StOrder | undefined> {
     const o = this.at(id); if (!o) return undefined; await this.C.open(o.m); if (this.E.get(id)?.next?.paying) this.drop(id); this.mirror(); const w = this.E.get(id); if (w?.state === "booked") { this.waits.delete(id); for (const r of w.rooms) if (!this.h.code(r.booking) && this.E.B.get(r.booking)?.state === "confirmed") await this.C.go(o.m, "ticket", { booking: r.booking }); this.mirror(); } return this.E.get(id);
   }
+
+  coded(on: boolean): void { this.C.coded = on; }
+  codeOf(booking: string): string { return this.h.code(booking) ?? ""; }
+
+  // ---- wrong in the room, ten rooms or more, a room for the day, and who sleeps where
+  /** The house of a page's place, as its business and the name it has there. */
+  private there(house: string): [string, string] { return [this.C.business(house), this.C.own_id(house)]; }
+  async wrong(id: string, kind: SmWrong): Promise<boolean> { const o = this.at(id), r = o ? await this.C.go(o.m, "wrong", { order: id, kind }) : null; this.mirror(); return !!r; }
+  async fixed(id: string, yes: boolean): Promise<boolean> { const o = this.at(id), r = o ? await this.C.go(o.m, "wrong_fixed", { order: id, yes }) : null; this.mirror(); return !!r; }
+  async names(id: string, names: readonly string[]): Promise<boolean> { const o = this.at(id), m = o?.m ?? this.groupAt(id), r = m ? await this.C.go(m, "room_names", { [o ? "order" : "group"]: id, names }) : null; this.mirror(); return !!r; }
+  private groupAt(id: string): string { return [...this.C.groups].find(([, l]) => l.some((g) => g.id === id))?.[0] ?? ""; }
+  async askGroup(house: string, g: Pick<SmGroup, "date" | "nights" | "rooms" | "people" | "kind" | "meals" | "hall">): Promise<boolean> { const [m, place] = this.there(house), t = JSON.stringify([house, g]), key = this.keys.get(t) ?? this.h.key(); this.keys.set(t, key); const r = await this.C.go(m, "group_ask", { place, ...g, key }); if (r) this.keys.delete(t); this.mirror(); return !!r; }
+  async groupPay(id: string): Promise<OcPay | null> { return this.link(id, await this.C.go(this.groupAt(id), "group_pay", { group: id })); }
+  async groupCancel(id: string, back: number): Promise<boolean> { const r = await this.C.go(this.groupAt(id), "group_cancel", { group: id, back }); this.mirror(); return !!r; }
+  /** After the partner's page: how the group stands now. Its first room's code opens the way for all of them. */
+  async groupPaid(id: string): Promise<SmGroup | undefined> { const m = this.groupAt(id), is = (): SmGroup | undefined => this.M?.group(id); if (!m) return undefined; await this.C.open(m); this.mirror(); this.waits.delete(id); const one = this.C.groups.get(m)?.find((g) => g.id === id)?.list[0]?.id; if (one && is()?.paid && !this.h.code(one)) { await this.C.go(m, "ticket", { booking: one }); this.mirror(); } return is(); }
+  /** A room for the day: held until it is paid. */
+  async day(x: SmDay, start: number, guests: number): Promise<{ order: string; booking: string; pay: OcPay } | null> {
+    const [m] = this.there(x.house), t = JSON.stringify([x.service, start, guests]), key = this.keys.get(t) ?? this.h.key(); this.keys.set(t, key); const r = await this.C.go(m, "order", { list: [{ service: this.C.own_id(x.service), ask: { start, guests } }], key, source: "lynkbooking" }), order = r?.["order"] as string | undefined, booking = this.C.orders.get(m)?.find((o) => o.id === order)?.refs[0]; if (!order || !booking) return null; this.keys.delete(t); const pay = await this.pay(order); return pay ? { order, booking, pay } : null;
+  }
+  async dayPaid(id: string, booking: string): Promise<Bk | undefined> { const o = this.at(id); if (!o) return undefined; await this.C.open(o.m); const b = this.E.B.get(booking); if (b?.state === "confirmed") { this.waits.delete(id); if (!this.h.code(booking)) await this.C.go(o.m, "ticket", { booking }); } this.mirror(); return this.E.B.get(booking); }
 
   // ---- questions before booking, and what was saved
   private first(h: StHouse): string { return h.rates[0]!.service; }

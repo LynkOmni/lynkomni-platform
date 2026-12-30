@@ -7,15 +7,18 @@ import type { LiveStays, StAsk, StKind, StRes } from "./stayshop.js";
 
 export type SmWrong = (typeof STAYS.wrong.kinds)[number];
 export type SmGroupKind = (typeof STAYS.groups.kinds)[number];
-export interface SmIssue { order: string; kind: SmWrong; t: number; /** What the house said. */ word: string; state: "sent" | "coming" | "fixed" | "still" }
+export interface SmIssue { order: string; kind: SmWrong; t: number; /** What the house said. */ word: string; state: "sent" | "coming" | "fixed" | "still"; /** On a real page: whether leaving keeps nothing now, as the cloud said it. */ go?: boolean }
 export interface SmGroup {
   id: string; house: string; date: string; nights: number; rooms: number; people: number; kind: SmGroupKind; meals: boolean; hall: boolean; state: "asked" | "offered" | "first" | "paid" | "no" | "ended" | "cancelled"; each: number; total: number; /** The price stands until then. */ until: number;
-  first: number; due: string; paid: number; owed: number; back: number; names: string[]; code: string;
+  first: number; due: string; paid: number; owed: number; back: number; names: string[]; code: string; /** On a real page: what cancelling costs now, as the cloud said it. */ cost?: { fee: number; back: number } | null;
 }
 export interface SmQuestion { id: string; house: string; q: string; a: string; t: number }
 export interface SmFollow { id: string; where: string; ask: StAsk; kinds: readonly StKind[]; under: number; told: number | null }
 export interface SmDay { house: string; room: string; service: string; from: number; to: number; price: number }
 const smNo = (why: string): StRes => ({ ok: false, why }), smWhole = (n: number): boolean => Number.isSafeInteger(n) && n > 0;
+
+/** One name a line, or what is wrong with it. */
+export function smNames(text: string, most: number): { names: string[] } | { ok: false; why: string; line?: number } { const l = text.split("\n").map((x) => x.trim().replace(/\s+/g, " ")).filter(Boolean), bad = l.findIndex((x) => x.length < 2 || x.length > 80 || /[\d@/]/.test(x)); return bad >= 0 ? { ok: false, why: "name", line: bad + 1 } : l.length > most ? { ok: false, why: "people" } : { names: l }; }
 
 export class LiveStayMore {
   issues: SmIssue[] = []; groups: SmGroup[] = []; questions: SmQuestion[] = []; follows: SmFollow[] = []; days: SmDay[] = []; private n = 0; private seen = new Set<string>();
@@ -30,7 +33,7 @@ export class LiveStayMore {
   /** Only the guest says that it is right again. */
   fixed(order: string, yes: boolean): StRes { const x = this.issue(order); if (!x || ["fixed", "still"].includes(x.state)) return smNo("not_now"); if (!yes && x.state === "sent" && this.now() < x.t + STAYS.wrong.answer_s) return smNo("wait"); x.state = yes ? "fixed" : "still"; return { ok: true, id: order }; }
   /** The house had its time and it is still wrong: leaving now keeps nothing of the nights not slept. */
-  mayGo(order: string): boolean { const x = this.issue(order); return !!x && x.state !== "fixed" && (x.state === "still" || x.kind === "unsafe" || this.now() >= x.t + STAYS.wrong.answer_s); }
+  mayGo(order: string): boolean { const x = this.issue(order); if (x?.go !== undefined) return x.go; return !!x && x.state !== "fixed" && (x.state === "still" || x.kind === "unsafe" || this.now() >= x.t + STAYS.wrong.answer_s); }
 
   // ---- ten rooms or more
   askGroup(x: Pick<SmGroup, "house" | "date" | "nights" | "rooms" | "people" | "kind" | "meals" | "hall">): StRes {
@@ -51,9 +54,11 @@ export class LiveStayMore {
     const g = this.group(id); if (!g || !ref || !smWhole(amount)) return smNo("not_whole"); if (this.seen.has(ref)) return { ok: true, id }; this.seen.add(ref); if (amount !== this.groupAsk(g)) { g.owed += amount; if (g.state === "offered" && this.now() >= g.until) g.state = "ended"; return smNo("over"); }
     g.paid += amount; g.state = g.paid >= g.total ? "paid" : "first"; g.code ||= code; return { ok: true, id };
   }
-  groupNames(id: string, text: string): StRes & { line?: number } { const g = this.group(id); if (!g || !["first", "paid"].includes(g.state)) return smNo("not_now"); const l = text.split("\n").map((x) => x.trim().replace(/\s+/g, " ")).filter(Boolean), bad = l.findIndex((x) => x.length < 2 || x.length > 80 || /\d/.test(x)); if (bad >= 0) return { ...smNo("name"), line: bad + 1 }; if (l.length > g.people) return smNo("people"); g.names = l; return { ok: true, id }; }
+  groupNames(id: string, text: string): StRes & { line?: number } { const g = this.group(id); if (!g || !["first", "paid"].includes(g.state)) return smNo("not_now"); const l = smNames(text, g.people); if ("why" in l) return l; g.names = l.names; return { ok: true, id }; }
+  /** Who sleeps in which room of a booking: the first names in the first room, as many as it is for. */
+  roomNames(order: string, text: string): StRes & { line?: number } { const o = this.E.get(order); if (!o || o.state !== "booked") return smNo("not_now"); const l = smNames(text, o.rooms.reduce((n, r) => n + r.group.guests + r.group.young.length, 0)); if ("why" in l) return l; let from = 0; for (const r of o.rooms) { const n = r.group.guests + r.group.young.length; r.who = l.names.slice(from, from + n).join(", "); from += n; } return { ok: true, id: order }; }
   /** Free until the rest is due; afterwards the house keeps the first part. */
-  groupBack(g: SmGroup): number { if (!["first", "paid"].includes(g.state) || this.today(g.house) >= g.date) return 0; return g.due && this.today(g.house) < g.due ? g.paid : Math.max(0, g.paid - Math.ceil((g.total * STAYS.groups.first_bp) / 10_000)); }
+  groupBack(g: SmGroup): number { if (g.cost !== undefined) return g.cost?.back ?? 0; if (!["first", "paid"].includes(g.state) || this.today(g.house) >= g.date) return 0; return g.due && this.today(g.house) < g.due ? g.paid : Math.max(0, g.paid - Math.ceil((g.total * STAYS.groups.first_bp) / 10_000)); }
   groupCancel(id: string, back: number): StRes { const g = this.group(id); if (!g || !["asked", "offered", "first", "paid"].includes(g.state) || (g.state !== "asked" && this.today(g.house) >= g.date)) return smNo("not_now"); if (this.groupBack(g) !== back) return smNo("changed"); g.state = "cancelled"; g.owed += back; return { ok: true, id }; }
   groupRefunded(id: string, ref: string): StRes { const g = this.group(id); if (!g || !g.owed || !ref || this.seen.has(ref)) return smNo("not_now"); this.seen.add(ref); g.back += g.owed; g.owed = 0; return { ok: true, id }; }
 

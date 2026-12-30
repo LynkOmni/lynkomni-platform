@@ -21,8 +21,8 @@ export abstract class OrderCloud {
   protected link(id: string, r: BdAnswer | null): OcPay | null { if (!r?.["pay"]) return null; const w = { order: id, amount: r["amount"] as number, code: r["pay"] as string, until: r["until"] as number }; this.waits.set(id, w); this.mirror(); return w; }
   /** What is open, alone or in parts, on LynkCart's own page. */
   async pay(id: string, people = 1): Promise<OcPay | null> { const o = this.at(id); return o ? this.link(id, await this.C.go(o.m, "order_pay", { order: id, n: people })) : null; }
-  /** Paid there: booked at once. */
-  async book(id: string, keep: (booking: string, code: string) => void): Promise<boolean> { const o = this.at(id), r = o ? await this.C.go(o.m, "order_book", { order: id }) : null; for (const b of (r?.["bookings"] as { id: string; code: string | null }[] | undefined) ?? []) if (b.code) keep(b.id, b.code); this.mirror(); return !!r; }
+  /** Paid there, or later: booked at once. */
+  async book(id: string, keep: (booking: string, code: string) => void, later = false): Promise<boolean> { const o = this.at(id), r = o ? await this.C.go(o.m, "order_book", { order: id, ...(later ? { later } : {}) }) : null; for (const b of (r?.["bookings"] as { id: string; code: string | null }[] | undefined) ?? []) if (b.code) keep(b.id, b.code); this.mirror(); return !!r; }
   /** What comes back was seen first; another amount changes nothing and is said. */
   async cancel(id: string, back: number): Promise<boolean> { const o = this.at(id); return !!o && !!(await this.C.go(o.m, "order_cancel", { order: id, back }).then((r) => { this.mirror(); return r; })); }
   async cost(id: string): Promise<{ fee: number; back: number } | null> { const o = this.at(id), r = o ? await this.C.tell(o.m, "cost", { order: id }) : null; return r ? { fee: r["fee"] as number, back: r["back"] as number } : null; }

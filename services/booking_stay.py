@@ -23,7 +23,7 @@ def name_ok(x): return isinstance(x, str) and 2 <= len(x.strip()) <= 80 and not 
 class BookingStay:
     def __init__(s, live):
         s.b, s.p, db = live, live.p, live.p.c.store.db; s.w, s.g = Table(db, "bs_wrong"), Table(db, "bs_groups")
-        s.ops = {"wrong": s._wrong, "wrong_answer": s._answer, "wrong_fixed": s._fixed, "wrongs": s._wrongs, "group_ask": s._ask, "group_offer": s._offer, "group_no": s._no, "group_pay": s._pay, "group_names": s._names, "group_cancel": s._cancel, "groups": s._groups, "room_name": s._room_name}
+        s.ops = {"wrong": s._wrong, "wrong_answer": s._answer, "wrong_fixed": s._fixed, "wrongs": s._wrongs, "group_ask": s._ask, "group_offer": s._offer, "group_no": s._no, "group_pay": s._pay, "room_names": s._names, "group_cancel": s._cancel, "groups": s._groups}
 
     def hook(s, m, e):
         """The house's own price for a guest who slept there before. The cloud alone says who that is, and it stands beside no code."""
@@ -167,7 +167,7 @@ class BookingStay:
         return {"ok": True, **c}
     def _names(s, e, m, who, a):
         """Who sleeps there, one name a line: put into the rooms in the order of the rooms, as many as each room is for."""
-        r = s._of(m, a["group"], who); names = [str(x).strip() for x in a["names"]]; l = [b for b in s._bs(e, m, r) if b["state"] in ("confirmed", "checked_in")]; bad = next((i for i, x in enumerate(names) if not name_ok(x)), None)
+        names = [str(x).strip() for x in a["names"]]; l = s._bs(e, m, s._of(m, a["group"], who)) if a.get("group") else s.b.orders._mine(e, m, who, a); l = [b for b in l if b["state"] in ("confirmed", "asked", "checked_in") and b["to"] > s.b.t and e.service(b["service"])["way"] == "nights"]; bad = next((i for i, x in enumerate(names) if not name_ok(x)), None)
         if not l: return B.no("state")
         if bad is not None: return B.no("name", line=bad + 1)
         if len(names) > sum(b["guests"] for b in l): return B.no("people")
@@ -195,11 +195,6 @@ class BookingStay:
         if b.get("who"): s.p.vault.delete(b["who"])
         b["who"] = s.p.vault.put(f"booking|{m}", "guest_name", name[:400]) if name else None; e.touched.add(b["id"])
     def shown_who(s, b): return (s.p.vault.get(b["who"]) or "") if b.get("who") else ""
-    def _room_name(s, e, m, who, a):
-        b = s.b.orders._mine(e, m, who, {"booking": a["booking"]})[0]; name = str(a["name"]).strip()
-        if b["state"] not in ("held", "confirmed", "asked", "checked_in") or b["to"] <= s.b.t: return B.no("state")
-        if name and not name_ok(name): return B.no("name")
-        s._who(m, e, b, name); return {"ok": True}
 
     # ---- paying later
     def due(s, e, l):
