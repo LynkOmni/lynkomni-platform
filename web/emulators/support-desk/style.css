@@ -97,7 +97,7 @@
 /* by hand: ready answers, an answer that can be taken back, lists in an answer, solved tickets like this one */
 .sm-tool, .sm-hold { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin-block: 8px; min-inline-size: 0; } .sm-tool > * { max-inline-size: 100%; } .sm-tool details { inline-size: 100%; }
 .sm-tool summary { min-height: 44px; padding-block: 11px; line-height: 22px; cursor: pointer; } .sm-hold { padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
-.sm-text { white-space: pre-wrap; overflow-wrap: anywhere; } .sm-says { margin: 4px 0; padding-inline-start: 20px; list-style: disc; }
+.sm-text { white-space: pre-wrap; overflow-wrap: anywhere; } .sm-says { margin: 4px 0; padding: 0; list-style: disc inside; }
 .sm-own li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .sm-like li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } [data-form] > .btn { margin-block-start: 8px; }
 .out-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 8px; } .out-row .out-label { font-size: 13px; }
 .sm-hold > *, .sm-tool > * { max-inline-size: 100%; overflow-wrap: anywhere; } .sm-tool p, .sm-tool h3 { margin: 0; }

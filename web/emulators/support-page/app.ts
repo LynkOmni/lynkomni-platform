@@ -186,7 +186,7 @@ function stage(k: Stage): void {
     if (k === "allow_facts") H.askConsent("ana", id, "diagnostics", 30, t("sup_x_why"));
     if (k === "allow_screen" || k === "viewing") { const y = H.askConsent("ana", id, "screen", 15, t("sup_x_why")).id!; if (k === "viewing") { H.answerConsent("ama", y, true, V.now); H.startView("ana", id, V.now); } }
     if (k === "known_problem") { H.incident("inc1", ["lynkpos"], [], true); H.link("ana", id, "inc1", at + 12); H.incidentStep("inc1", "fixing", at + 20); }
-    if (k === "solved") { const y = H.askConsent("ana", id, "diagnostics", 30, t("sup_x_why")).id!; H.answerConsent("ama", y, true, at + 12); H.say("ana", id, t("sup_x_done"), at + 20); H.resolve("ana", id, at + 21); H.rate("ama", id, 5, at + 22); }
+    if (k === "solved") { const y = H.askConsent("ana", id, "diagnostics", 30, t("sup_x_why")).id!; H.answerConsent("ama", y, true, at + 12); H.say("ana", id, `**${t("sup_x_done")}**\n- ${t("sup_x_photo")}`, at + 20); H.resolve("ana", id, at + 21); H.rate("ama", id, 5, at + 22); }
   }
   draw();
 }
