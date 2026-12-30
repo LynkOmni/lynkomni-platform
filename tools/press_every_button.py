@@ -19,7 +19,7 @@ with sync_playwright() as p:
         pg.goto(f'file://{ROOT}/web/emulators/dist/lynkomni-{page}.html'); pg.wait_for_timeout(1800); return pg
     pg=fresh(); n=pg.evaluate("()=>document.querySelectorAll('#stateButtons button').length"); done=set()
     names=pg.evaluate("()=>[...document.querySelectorAll('#stateButtons button')].map(b=>b.textContent.trim())")
-    PINS={'emails_set_aside':'1357','team_board':'1357','practice_to_read':'1357','change_tried':'1357','new_problem_lead':'1357','in_danger':'8024'}
+    PINS={'lead_sets_up':'1357','emails_set_aside':'1357','team_board':'1357','practice_to_read':'1357','change_tried':'1357','new_problem_lead':'1357','in_danger':'8024'}
     names2=names
     def stage(i):
         global names, pg
