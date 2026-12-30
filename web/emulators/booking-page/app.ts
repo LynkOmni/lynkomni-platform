@@ -551,8 +551,13 @@ function goSvc(svc: string): void {
 }
 type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null; who: WhoPart["at"] };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "", drawn = "";
+/** An answer may come while somebody types: what is typed is kept first, and afterwards the box is open again with the cursor where it was. */
+function typedKept(): (() => void) | null {
+  const el = document.activeElement; if (!(el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && ["text", "search", "tel", "email"].includes(el.type))) || !el.id || !el.closest("#screen")) return null;
+  const from = el.selectionStart, to = el.selectionEnd, id = el.id; still = true; try { el.blur(); } finally { still = false; } return () => { const b = document.getElementById(id) as HTMLInputElement | null; if (!b || !b.getClientRects().length) return; b.focus({ preventScroll: true }); try { b.setSelectionRange(from, to); } catch { return; } };
+}
 function draw(): void {
-  if (still) return; whoKeep();
+  if (still) return; const again = typedKept(); whoKeep();
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   F.tick(); F.book.tick(); far(); const key = siteKey(), part = document.getElementById("bkBody"); if (part && key === drawn) { part.innerHTML = body(); const u = el.querySelector(".urlbar .u"); if (u) u.textContent = `${site()}${address()}`; } else { const old = footed === footKey() ? el.querySelector(".bk-foot") : null; el.innerHTML = page(!old); if (old) el.querySelector(".bk-foot")!.replaceWith(old); footed = footKey(); } drawn = key;
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
@@ -561,7 +566,7 @@ function draw(): void {
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
   shown = a; wireNotices(el); wireEmails(el, { t, onEmail: (id, x) => { if (WD && id === "wdmail") { WD.S.mail = x.text; WD.S.mail_ok = x.valid; } else if (FV && id === "fvcmail") { FV.S.cmail = x.text; FV.S.cmail_ok = x.valid; } else if (FV) { FV.S.mail = x.text; FV.S.mail_ok = x.valid; } } }); wireFields(el, fieldCtx()); if (B.place.at === "chat") chatToEnd(el);
   drawMap(); pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
-  TRAIL?.seen(); BAR?.();
+  TRAIL?.seen(); BAR?.(); again?.();
 }
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
