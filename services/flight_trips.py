@@ -351,6 +351,7 @@ class FlightTrips:
     def ticketed(s, trip, reference, numbers, now=None):
         """numbers: one for each traveller in their order, or None when the airline gave none."""
         s.t = int(now or s.t); r = s.T._get(trip); x = s.T.airline_answer(trip, reference, dict(zip(r["people"], numbers)) if numbers else None, s.t)
+        if x == "ticketed" and r["state"] == "ticketing" and r.get("mail"): s.p.notifier.notify("document", r["mail"][6:], f"flight:{trip}", s.t, record=trip, contacts=("email",))      # booked for somebody else: the ticket goes to them
         if x == "refund_due": r = s.T._get(trip); s.ask("refund", trip, amount=r["owed"]["amount"], credit=r["owed"]["credit"])
         return x
     def later_answer(s, trip, ok, now=None):

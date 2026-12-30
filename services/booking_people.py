@@ -104,6 +104,10 @@ class BookingPeople:
         return {"ok": True, "papers": s._read(r["papers"]) or []}
 
     # ---- keeping no longer than needed
+    def forget(s, who):
+        """The account is closed. What a booking still ahead needs stays with the business until its day, as for any other customer."""
+        for k, r in list(s.rows.items()):
+            if r["who"] == who: s.rows.put(k, {**r, "who": ""})
     def _gone(s, r):
         for k in ("main", "papers"):
             if r[k]: s.p.vault.delete(r[k])

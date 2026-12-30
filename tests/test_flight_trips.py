@@ -40,6 +40,9 @@ class Page(unittest.TestCase):
         self.assertEqual(self.paid(i), 50_900); self.assertEqual(self.asked[-1][0], "ticket"); self.assertEqual(self.trip(i)["order"]["state"], "ticketing"); self.ticket(i); self.assertEqual(self.trip(i)["order"]["state"], "ticketed")
         kept = json.dumps(self.v._get(i)); [self.assertNotIn(x, kept) for x in ("Ama", "AB1234567", "1990-05-05")]; events = json.dumps([e["payload"] for e in self.p.c.store.since(0)], default=str) if hasattr(self.p.c.store, "since") else ""; self.assertNotIn("Ama Sample", events)
 
+    def test_flc_13_the_traveller_gets_the_ticket_when_somebody_else_booked(self):
+        sent = []; real = self.p.notifier.notify; self.p.notifier.notify = lambda kid, who, *a, **k: (sent.append((kid, who, k.get("contacts"))), real(kid, who, *a, **k))[1]; i = self.start(mail="kofi@example.com"); self.paid(i); self.ticket(i); l = [x for x in sent if x[0] == "document"]; self.assertEqual((len(l), l[0][2], self.p.vault.get(l[0][1])), (1, ("email",), "kofi@example.com")); self.assertEqual(self.trip(i)["mail"], "kofi@example.com")
+
     def test_flc_02_a_dearer_price_waits_for_the_yes_and_doubts_charge_nothing(self):
         i = self.start(); self.offers["f1"] = offer(**FULL, slices=[part([OUT], 23_000, 4_000), part([BACK], 18_000, 3_500)]); r = self.raw("ama", "pay", order=i); self.assertEqual((r["why"], r["order"]["state"], r["order"]["price"]["total"], r["order"]["next"]["total"]), ("price_changed", "asks_yes", 46_000, 49_000))
         self.no("none", "ama", "yes", order=i, total=46_000); self.ok("ama", "yes", order=i, total=49_000); self.assertEqual(self.paid(i), 49_000)
