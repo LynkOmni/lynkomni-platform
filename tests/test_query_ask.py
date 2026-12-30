@@ -143,6 +143,21 @@ class Ask(unittest.TestCase):
         for x in l: x = list(x); x[no] = None; x[at] = x[at].replace("0", "3").replace("1", "4").replace("2", "5"); self.q.db.execute(f"insert into qy_answer values({','.join('?' * len(x))})", x)
         self.assertEqual(self.a.result("m", S, later)["groups"][0]["month"], [[6, 4], [6, 6]])
 
+    def test_groups_of_names_parts_of_websites_asking_daily_and_chosen_days(self):
+        """By hand. Four questions, one round: Q0 and Q1 name the business, Q0 also Good Oven, Q2 Good Oven and Sun Bakery, Q3 nobody, but its sources are own pages, which counts as naming it. Chains = both rivals: 3 own of 6 names."""
+        for n, m, g in (("Ama's Bread", True, "Chains"), ("Good Oven", False, " Big  chains "), ("Sun Bakery", False, "Big chains")): self.go("name", name=n, mine=m, group=g)
+        self.assertEqual(self.a.names("m", S), [{"name": "Ama's Bread", "mine": True}, {"name": "Good Oven", "mine": False, "group": "Big chains"}, {"name": "Sun Bakery", "mine": False, "group": "Big chains"}])
+        for i in range(4): self.go("question", question=f"Q{i}?", fact=None); self.go("askwho", question=f"Q{i}?", assistants=None, group="All")
+        self.on(); w = lambda t, *l: {"ok": True, "text": t, "cited": [f"https://{x}" for x in l]}
+        self.s.say = {"Q0?": w("Ama's Bread. Good Oven.", "forum.example/r/kigali/1", "forum.example/r/kigali/2", "news.example/food/a"), "Q1?": w("Ama's Bread.", "forum.example/r/kigali/1", "forum.example/r/rome/1"), "Q2?": w("Good Oven and Sun Bakery.", "news.example/food/b", "news.example"), "Q3?": w("Nobody.", f"{S}/a/b", f"{S}/a/c")}
+        self.a.step("m", T); r = self.a.result("m", S, T); self.assertEqual(r["clubs"], [["Big chains", 3, 6]]); self.assertEqual(r["parts"], [["forum.example/r/kigali", 2, 2], ["news.example/food", 2, 2]]); self.assertEqual(r["groups"][0]["names"], [], "four answers are too few to say who leads")
+        day = self.q.db.execute("select max(day) from qy_answer").fetchone()[0]; ask = lambda a, b, h="": self.q.see.table("m", "owner", S, [f"ai:{a}:{b}:{h}"], T)[0]
+        x = ask(day, day); self.assertEqual((x["now"], x["before"], x["year"], x["by"], x["names"]), ([4, 3], [0, 0], [0, 0], [["Sample assistant A", 4, 3]], [["Good Oven", 2], ["Sun Bakery", 1]])); self.assertEqual(ask(day, day, "forum.example")["now"], [2, 2]); self.assertEqual(ask(day, day, "orum.example")["now"], [0, 0])
+        for bad in (("2026-13-01", day), (day, "2020-01-01"), ("2020-01-01", day), ("", "")): self.assertEqual(ask(*bad)["kind"], "no", bad)
+        self.assertEqual(self.go("askwho", question="Q0?", assistants=None, group="All", every=1), "accepted"); n = len(self.s.asked); self.a.step("m", T + Q.DAY); self.assertEqual(self.s.asked[n:], [("sample-a", "Q0?")], "only this one is asked every day"); self.a.step("m", T + Q.DAY); self.assertEqual(len(self.s.asked), n + 1)
+        self.a.step("m", T + 7 * Q.DAY); self.assertEqual(len(self.s.asked), n + 5); x = ask(self.q.db.execute("select max(day) from qy_answer").fetchone()[0], self.q.db.execute("select max(day) from qy_answer").fetchone()[0]); self.assertEqual((x["now"], x["before"]), ([4, 3], [0, 0]))
+        a = self.a.result("m", S, T + 7 * Q.DAY)["groups"][0]; self.assertEqual(a["names"], [["", 7], ["Good Oven", 5], ["Sun Bakery", 2]])
+
     def test_a_refused_key_stops_and_a_busy_one_waits(self):
         self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
         self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
@@ -176,7 +191,7 @@ class Ask(unittest.TestCase):
         self.on(); self.assertEqual([self.go("askwho", question=f"Q{i}?", assistants=None, group=" Bread ") for i in (0, 1)], ["accepted"] * 2); self.assertEqual(self.a.questions("m", S), [{"question": "Q0?", "fact": None, "group": "Bread"}, {"question": "Q1?", "fact": None, "group": "Bread"}, {"question": "Q2?", "fact": None}])
         w = lambda t, *h: {"ok": True, "text": t, "cited": [f"https://{x}.example/a" for x in h]}; self.s.say = {"Q0?": w("Ama's Bread is fresh. Good Oven is slow.", "news", "guide"), "Q1?": w("Good Oven is fresh and slow.", "guide"), "Q2?": w("Ama's Bread.", "news")}; self.a.step("m", T)
         self.s.say["Q0?"] = w("Good Oven.", "news"); self.a.step("m", T + 7 * Q.DAY); r = self.a.result("m", S, T + 7 * Q.DAY)
-        self.assertEqual(r["groups"], [{"name": "Bread", "each": [["Sample assistant A", 4, 1]]}]); self.assertEqual(r["behind"], [{"question": "Q0?", "mine": 1, "asked": 2, "ahead": [["Good Oven", 2]]}]); self.assertEqual([x["question"] for x in r["lost"]], ["Q1?"])
+        self.assertEqual(r["groups"], [{"name": "Bread", "each": [["Sample assistant A", 4, 1]], "names": []}]); self.assertEqual(r["behind"], [{"question": "Q0?", "mine": 1, "asked": 2, "ahead": [["Good Oven", 2]]}]); self.assertEqual([x["question"] for x in r["lost"]], ["Q1?"])
         self.assertEqual(r["tied"], [{"word": "fresh", "good": True, "mine": 1, "names": [["Good Oven", 2]]}, {"word": "slow", "good": False, "mine": 0, "names": [["Good Oven", 3]]}]); self.assertEqual(r["beside"], [["news.example", 2, 1], ["guide.example", 0, 1]])
         for i in range(19): self.go("question", question=f"R{i}?", fact=None); self.assertEqual(self.go("askwho", question=f"R{i}?", assistants=None, group=f"G{i}"), "accepted")
         self.assertEqual((self.go("askwho", question="Q2?", assistants=None, group="One more"), self.go("askwho", question="Q2?", assistants=None, group="G3")), ("plan_limit", "accepted")); self.go("askwho", question="Q0?", assistants=None); self.assertNotIn("group", self.a.questions("m", S)[0])

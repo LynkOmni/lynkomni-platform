@@ -446,6 +446,7 @@ class QuerySee:
             if x.startswith("text:"): out.append(s.q.share.whole(owner, site, x[5:], x)); continue
             if x in ("plain:short", "plain:full"): out.append(s.plain(owner, site, x)); continue
             if x.startswith("answers:"): out.append(s.q.asks.whole(owner, site, x[8:], x)); continue
+            if x.startswith("ai:"): out.append(s.q.asks.between(owner, site, x)); continue
             if x.startswith("beside:"): out.append(s._beside(owner, site, x[7:], x)); continue
             if x.startswith("group:") and (g := one("select begins from qy_bunch where owner=? and site=? and name=?", owner, site, x[6:])): out.append({"line": x, "kind": "group", "name": x[6:], "begins": json.loads(g[0]), "more": s._group(owner, site, front, json.loads(g[0]), day, counted, shown) if len(l) == 1 else None}); continue
             if " " not in x and ("/" in x or "." in x):

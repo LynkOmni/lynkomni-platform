@@ -92,7 +92,7 @@ export type QyRivalWord = [word: string, value: number, place?: number | null, p
 export interface QyGoneWord { word: string; day: string; tags: string[]; aim: string }
 /** A question for AI assistants: who gets it (nobody named: all) and, where they allow it, as from which country it is asked. */
 /** A name looked for in answers: other spellings that count as the same one, and a word that must stand beside a name which also means something else. */
-export interface QyNamed { name: string; mine: boolean; also?: string[]; near?: string }
+export interface QyNamed { name: string; mine: boolean; also?: string[]; near?: string; /** The group a business put this name into; never on an own name. */ group?: string }
 export interface QyAsked { question: string; fact: string | null; who?: string[]; country?: string; /** A group of the own. */ group?: string; /** Asked after so many days; without it, every week. */ every?: number }
 /** Whether so much of a month's number is used that it is told. */
 export const qyLow = (used: number, most: number): boolean => most > 0 && used * 100 >= most * QUERY_REG.month_low.used_pct;
@@ -277,9 +277,9 @@ export class LiveQuery {
   dropQuestion(by: string, site: string, question: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = this.questions(site); if (!l.some((q) => q.question === question)) return qyNo("not_found"); this.questionList.set(site, l.filter((q) => q.question !== question)); this.change("question_out", { site, question }); return { ok: true }; }
   /** Every spelling of the own names, or of all others, the listed name before its other ones. */
   spelled(site: string, mine: boolean): string[] { return this.names(site).filter((x) => x.mine === mine).flatMap((x) => [x.name, ...(x.also ?? [])]); }
-  addName(by: string, site: string, typed: string, mine: boolean, others: readonly string[] = [], beside = ""): QyDo {
+  addName(by: string, site: string, typed: string, mine: boolean, others: readonly string[] = [], beside = "", club = ""): QyDo {
     const w = this.may(by, "research"); if (w) return qyNo(w); const A = QUERY_REG.answers, name = qlLine(typed), also = [...new Set(others.map(qlLine).filter(Boolean))].filter((x) => x !== name), near = qlLine(beside); if (!this.sites.has(site)) return qyNo("not_found"); if (!name || also.length > A.also_max) return qyNo("fields");
-    const l = this.names(site).filter((n) => n.name !== name); if (l.length >= A.names_max) return qyNo("plan_limit"); const more = { ...(also.length ? { also } : {}), ...(near ? { near } : {}) }; this.nameList.set(site, [...l, { name, mine, ...more }]); this.change("name", { site, name, mine, ...more }); return { ok: true }; }
+    const l = this.names(site).filter((n) => n.name !== name); if (l.length >= A.names_max) return qyNo("plan_limit"); const more = { ...(also.length ? { also } : {}), ...(near ? { near } : {}), ...(!mine && qlLine(club) ? { group: [...qlLine(club)].slice(0, 40).join("").trim() } : {}) }; this.nameList.set(site, [...l, { name, mine, ...more }]); this.change("name", { site, name, mine, ...more }); return { ok: true }; }
   dropName(by: string, site: string, name: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = this.names(site); if (!l.some((n) => n.name === name)) return qyNo("not_found"); this.nameList.set(site, l.filter((n) => n.name !== name)); this.change("name_out", { site, name }); return { ok: true }; }
   // ---- rivals: websites a person names, pages to watch, places seen by hand, and Fair Compare
   private rivalList = new Map<string, string[]>(); private clubs = new Set<string>(); private handList = new Map<string, { word: string; who: string; place: number; day: string }[]>(); private rivalWordList = new Map<string, Map<string, QyRivalWord[]>>();

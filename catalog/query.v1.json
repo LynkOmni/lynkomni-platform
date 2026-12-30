@@ -244,7 +244,7 @@
   "rows": 50
  },
  "answers": {
-  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "every": [7, 14, 28], "both_shown": 20,
+  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "every": [1, 7, 14, 28], "window_most": 366, "window_shown": 10, "both_shown": 20,
   "repeat_min": 3,
   "weeks": 13,
   "again_days": 14,
@@ -277,7 +277,15 @@
    "ClaudeBot",
    "Claude-SearchBot",
    "PerplexityBot",
-   "CCBot"
+   "CCBot",
+   "Perplexity-User",
+   "Claude-User",
+   "DuckAssistBot",
+   "MistralAI-User",
+   "meta-externalagent",
+   "meta-externalfetcher",
+   "meta-webindexer",
+   "Amazonbot"
   ],
   "waste_status": [
    301,
@@ -301,6 +309,9 @@
    "ClaudeBot": "https://claude.com/crawling/bots.json",
    "Claude-SearchBot": "https://claude.com/crawling/bots.json",
    "PerplexityBot": "https://www.perplexity.ai/perplexitybot.json",
+   "Claude-User": "https://claude.com/crawling/bots.json",
+   "Perplexity-User": "https://www.perplexity.com/perplexity-user.json",
+   "DuckAssistBot": "https://duckduckgo.com/duckassistbot.json",
    "CCBot": "https://index.commoncrawl.org/ccbot.json"
   },
   "json": {
@@ -311,7 +322,7 @@
    "ip": ["clientip", "c-ip", "cliip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
    "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts", "reqtimesec"]
   },
-  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "assistant": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
+  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "assistant": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "meta-externalfetcher", "meta-webindexer", "Amazonbot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
   "batch_open_bytes": 50000000,
   "line_letters": 20000,
   "days_back": 7,
@@ -2855,7 +2866,7 @@
    "family": "lynkquery",
    "min_tier": "pro",
    "trigger": "schedule:minutely",
-   "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number",
+   "action": "Ask the connected AI assistants the business's own questions through its own account, each question as often as the business chose and never above the owner's monthly number",
    "level": "auto",
    "assist": null,
    "touches": [],
