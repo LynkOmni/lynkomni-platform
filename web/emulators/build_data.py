@@ -337,7 +337,9 @@ def language_packs(emulator):
                 shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
         if folder.endswith("academy") and emulator == "account-site":   # My learning carries only the learner's words (size budget)
             import re
-            with open(os.path.join(ROOT, "ts", "src", "academylearn.ts"), encoding="utf-8") as f: src = f.read()
+            src = ""
+            for m in ("academylearn.ts", "academymore.ts"):
+                with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: src += f.read()
             named, begins = set(re.findall(r'"(ac_[a-z0-9_]+)"', src)) | imported_literals(emulator), tuple(re.findall(r"`(ac_[a-z]+_)\$\{", src)) + ("ac_s_",)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
         if folder.endswith("rewards") and emulator == "account-site":   # a member's page carries only the member's words (size budget)
