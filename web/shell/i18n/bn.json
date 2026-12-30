@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "পূর্ণ করলে কারও সময় কমে গেলে সঠিক মিনিটই গণনা হয়। পরিবর্তনের জন্য কারণ লাগে এবং পুরোনো সারি নতুনটির পাশে থাকে।",
   "ppl_tc_st_waiting": "এখনও নিশ্চিত হয়নি",
   "ppl_tc_everybody": "সবাই",
-  "ppl_tc_e_why": "একটি কারণ বেছে নিন।"
+  "ppl_tc_e_why": "একটি কারণ বেছে নিন।",
+  "ppl_tc_last_week": "গত সপ্তাহ"
  }
 }

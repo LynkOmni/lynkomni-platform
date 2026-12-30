@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "Uma ukuqoqa kungathatha isikhathi somuntu, kubalwa imizuzu eqondile. Ushintsho ludinga isizathu futhi lugcina umugqa omdala eduze komusha.",
   "ppl_tc_st_waiting": "Akukaqinisekiswa",
   "ppl_tc_everybody": "Wonke umuntu",
-  "ppl_tc_e_why": "Khetha isizathu."
+  "ppl_tc_e_why": "Khetha isizathu.",
+  "ppl_tc_last_week": "Isonto eledlule"
  }
 }

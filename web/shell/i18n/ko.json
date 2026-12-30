@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "반올림으로 시간이 줄어들면 정확한 분을 계산합니다. 변경에는 이유가 필요하며 이전 줄은 새 줄 옆에 남습니다.",
   "ppl_tc_st_waiting": "아직 확인되지 않음",
   "ppl_tc_everybody": "모든 사람",
-  "ppl_tc_e_why": "사유를 선택하세요."
+  "ppl_tc_e_why": "사유를 선택하세요.",
+  "ppl_tc_last_week": "지난주"
  }
 }

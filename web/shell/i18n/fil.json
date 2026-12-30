@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "Kung mababawasan ng pagbibilog ang oras ng tao, ang eksaktong minuto ang bibilangin. Kailangan ng dahilan ang pagbabago at pinapanatili ang lumang linya sa tabi ng bago.",
   "ppl_tc_st_waiting": "Hindi pa kumpirmado",
   "ppl_tc_everybody": "Lahat ng tao",
-  "ppl_tc_e_why": "Pumili ng dahilan."
+  "ppl_tc_e_why": "Pumili ng dahilan.",
+  "ppl_tc_last_week": "Nakaraang linggo"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "اگر گرد کردن از زمان کسی کم کند، دقیقه‌های دقیق حساب می‌شوند. هر تغییر دلیل می‌خواهد و سطر پیشین را کنار سطر تازه نگه می‌دارد.",
   "ppl_tc_st_waiting": "هنوز تأیید نشده",
   "ppl_tc_everybody": "همه",
-  "ppl_tc_e_why": "یک دلیل انتخاب کنید."
+  "ppl_tc_e_why": "یک دلیل انتخاب کنید.",
+  "ppl_tc_last_week": "هفتهٔ گذشته"
  }
 }

@@ -1810,5 +1810,6 @@
  "ppl_tc_rule": "If rounding would take time from a person, the exact minutes count. A change needs a reason and keeps the old line beside the new one.",
  "ppl_tc_st_waiting": "Not confirmed yet",
  "ppl_tc_everybody": "Everybody",
- "ppl_tc_e_why": "Choose a reason."
+ "ppl_tc_e_why": "Choose a reason.",
+ "ppl_tc_last_week": "Last week"
 }

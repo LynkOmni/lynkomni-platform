@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "Bí yíyípọ̀ bá máa dín àkókò ẹnì kan kù, ìṣẹ́jú gan-an ni a ó kà. Àyípadà nílò ìdí, ó sì máa ń tọ́jú ìlà àtijọ́ sẹ́gbẹ̀ẹ́ tuntun.",
   "ppl_tc_st_waiting": "A kò tíì jẹ́rìí sí i",
   "ppl_tc_everybody": "Gbogbo ènìyàn",
-  "ppl_tc_e_why": "Ẹ yan ìdí kan."
+  "ppl_tc_e_why": "Ẹ yan ìdí kan.",
+  "ppl_tc_last_week": "Ọ̀sẹ̀ tó kọjá"
  }
 }

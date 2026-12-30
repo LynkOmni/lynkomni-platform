@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "اگر گول کرنے سے کسی کا وقت کم ہو تو درست منٹ شمار ہوتے ہیں۔ تبدیلی کے لیے وجہ ضروری ہے اور پرانی سطر نئی کے ساتھ رہتی ہے۔",
   "ppl_tc_st_waiting": "ابھی تصدیق نہیں ہوئی",
   "ppl_tc_everybody": "سب لوگ",
-  "ppl_tc_e_why": "وجہ منتخب کریں۔"
+  "ppl_tc_e_why": "وجہ منتخب کریں۔",
+  "ppl_tc_last_week": "پچھلا ہفتہ"
  }
 }

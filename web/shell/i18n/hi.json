@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "यदि पूर्णांकन से किसी का समय घटे, तो सटीक मिनट गिने जाते हैं। बदलाव के लिए कारण चाहिए और पुरानी पंक्ति नई के साथ रहती है।",
   "ppl_tc_st_waiting": "अभी पुष्टि नहीं हुई",
   "ppl_tc_everybody": "सभी लोग",
-  "ppl_tc_e_why": "कारण चुनें।"
+  "ppl_tc_e_why": "कारण चुनें।",
+  "ppl_tc_last_week": "पिछला सप्ताह"
  }
 }

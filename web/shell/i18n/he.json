@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "אם עיגול היה גורע זמן מאדם, נספרות הדקות המדויקות. שינוי דורש סיבה ושומר את השורה הישנה לצד החדשה.",
   "ppl_tc_st_waiting": "טרם אושר",
   "ppl_tc_everybody": "כולם",
-  "ppl_tc_e_why": "יש לבחור סיבה."
+  "ppl_tc_e_why": "יש לבחור סיבה.",
+  "ppl_tc_last_week": "השבוע שעבר"
  }
 }

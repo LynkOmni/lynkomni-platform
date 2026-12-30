@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "如果取整会减少某人的时间，则按准确分钟计算。更改需要理由，旧的一行会保留在新的旁边。",
   "ppl_tc_st_waiting": "尚未确认",
   "ppl_tc_everybody": "所有人",
-  "ppl_tc_e_why": "请选择原因。"
+  "ppl_tc_e_why": "请选择原因。",
+  "ppl_tc_last_week": "上周"
  }
 }

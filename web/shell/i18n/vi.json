@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "Nếu làm tròn khiến một người mất thời gian thì tính số phút chính xác. Mỗi thay đổi cần có lý do và giữ dòng cũ bên cạnh dòng mới.",
   "ppl_tc_st_waiting": "Chưa xác nhận",
   "ppl_tc_everybody": "Tất cả mọi người",
-  "ppl_tc_e_why": "Hãy chọn lý do."
+  "ppl_tc_e_why": "Hãy chọn lý do.",
+  "ppl_tc_last_week": "Tuần trước"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7700160fdb7de50616d27905024cb8ea66ee3fc2c50f15db3b890041a4b3c277",
+ "source_sha256": "94943b9bcf548b151c178842b0ae61c7f7125fae05b35daaf4a4fba97bec39d8",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1817,6 +1817,7 @@
   "ppl_tc_rule": "Si el redondeo quitara tiempo a una persona, cuentan los minutos exactos. Un cambio necesita un motivo y conserva la línea anterior junto a la nueva.",
   "ppl_tc_st_waiting": "Aún sin confirmar",
   "ppl_tc_everybody": "Todo el mundo",
-  "ppl_tc_e_why": "Elija un motivo."
+  "ppl_tc_e_why": "Elija un motivo.",
+  "ppl_tc_last_week": "La semana pasada"
  }
 }
