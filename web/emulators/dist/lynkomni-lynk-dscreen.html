@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9ME+N0ezOU2XqSm755yZiAb5vQutHczd9sahZONECWo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pjrMnChRt8XJkkrB0e7eHbKKPJXPesRfDAAnWZdVyiA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -16685,7 +16685,7 @@ function abAct(a, b, now, id, form, at) {
 }
 
 // ---- ts/src/voyages.generated.js
-const VOYAGES = { "version": 1, "agreed": "2026-11-26", "blueprint": "91 LOCATION UPDATE", "rule": "LynkMotion Sea runs boats of every size, from one canoe with a phone to a shipping line: voyages, port calls, crew, the logbook, anchor and mooring watch, man overboard, fuel, catches, passengers and weather. It works on its own and on board with no network; every other service joins only as a door handed in. Whole numbers only: metres, seconds, millilitres, grams and millimetres. It is advisory: it never replaces the ship's distress system, an emergency beacon, AIS duties or official charts, never steers a vessel, and never says that it is safe to sail. LynkOmni never calls a rescue service by itself: it tells people at once and shows them that they must call.", "roles": { "manage": ["owner", "manager"], "command": ["owner", "manager", "skipper"], "record": ["owner", "manager", "skipper", "crew", "shore"], "shore": ["owner", "manager", "shore"] }, "voyage": { "states": ["planned", "under_way", "in_port", "ended", "cancelled"], "moves": { "planned": ["under_way", "cancelled"], "under_way": ["in_port", "ended"], "in_port": ["under_way", "ended"], "ended": [], "cancelled": [] }, "confirm_fixes": 2, "accuracy_m": 100, "late_steps_s": [0, 3600, 7200], "late_tells": ["shore", "contacts", "call_rescue"], "rule": "A voyage follows its planned line inside its width. Leaving it counts only when two good positions in a row are outside. A vessel that has not arrived by its deadline is told ashore even when it is silent, each step once; a new deadline needs a reason." }, "before": { "needs_reason": ["certificate_expired", "certificate_missing", "over_capacity", "weather_over_limits", "rest_short"], "shown_only": ["weather_unknown"], "rule": "What stands against leaving is listed. Leaving anyway needs a reason from who commands, and the reason is kept. What nobody knows is shown as not known, never as fine." }, "arrival": { "window_s": 21600, "least_s": 1800, "rule": "The arrival time is the way left on the planned line at the speed made good in the last six hours, or at the vessel's own usual speed when there is less than half an hour of it. It is always an estimate and says which one it used." }, "watch": { "kinds": ["anchor", "mooring"], "radius_m": [20, 2000], "blind_s": 300, "again_s": 300, "ladder_s": [0, 60, 300], "ladder": ["watch_keeper", "crew", "shore"], "answers": ["checked_holding", "moving_on_purpose", "dragging_acted"], "rule": "The alarm sounds on board, with no network, when two good positions in a row are outside the circle, and also when the watch has had no good position for five minutes, because a watch that cannot see must say so. Unanswered, it goes to the crew and then ashore. Answered but still outside, or still without a position, it sounds again after five minutes until the circle is set anew." }, "overboard": { "old_position_s": 60, "remind_s": 300, "tells": ["crew", "shore", "contacts", "call_rescue"], "outcomes": ["recovered", "handed_to_rescue", "false_alarm"], "rule": "One press by anyone on board marks the spot and tells everybody at once; it is never refused and never asks for a sign-in. The spot is the vessel's last good position with its age. The way back is advisory. It stays open and is repeated until who commands says how it ended." }, "logbook": { "kinds": ["departure", "arrival", "position", "weather", "engine", "watch", "drill", "fuel", "catch", "incident", "other"], "late_s": 86400, "rule": "An entry is never changed or removed: a correction is a new entry with its reason. Entries are sealed one onto the next, so a changed or missing one shows. One written more than a day later is marked late." }, "crew": { "rule": "Rest is checked only against the organisation's own rule with its source; LynkOmni never invents a legal figure. A shortfall is shown, never blamed on the person.", "windows_s": [86400, 604800], "remind_days": [90, 30, 14, 7, 1] }, "fuel": { "rule": "Fuel used is what was on board, and what was taken on, less what is left. More left than possible says Please check." }, "weather": { "ahead_s": 43200, "stale_s": 43200, "answers": ["return_to_port", "within_limits", "unknown"], "rule": "The forecast comes only from the weather partner with its source and time, and is read against the limits the owner set for the vessel. An old, missing or incomplete forecast is unknown. Within the limits is never called safe." }, "areas": { "kinds": ["high_risk", "protected", "own"], "rule": "Areas are the owner's own or come from an official source. Entering, leaving and staying too long are told. A catch written inside a protected area says Please check, never an accusation." }, "catches": { "differs_bp": 1000, "rule": "A catch is written by species in grams, kept and returned. What was landed is put beside what was kept, and a difference above ten percent says Please check." } };
+const VOYAGES = { "version": 1, "agreed": "2026-11-26", "blueprint": "91 LOCATION UPDATE", "rule": "LynkMotion Sea runs boats of every size, from one canoe with a phone to a shipping line: voyages, port calls, crew, the logbook, anchor and mooring watch, man overboard, fuel, catches, passengers and weather. It works on its own and on board with no network; every other service joins only as a door handed in. Whole numbers only: metres, seconds, millilitres, grams and millimetres. It is advisory: it never replaces the ship's distress system, an emergency beacon, AIS duties or official charts, never steers a vessel, and never says that it is safe to sail. LynkOmni never calls a rescue service by itself: it tells people at once and shows them that they must call.", "roles": { "manage": ["owner", "manager"], "command": ["owner", "manager", "skipper"], "record": ["owner", "manager", "skipper", "crew", "shore"], "shore": ["owner", "manager", "shore"] }, "voyage": { "states": ["planned", "under_way", "in_port", "ended", "cancelled"], "moves": { "planned": ["under_way", "cancelled"], "under_way": ["in_port", "ended"], "in_port": ["under_way", "ended"], "ended": [], "cancelled": [] }, "confirm_fixes": 2, "accuracy_m": 100, "late_steps_s": [0, 3600, 7200], "late_tells": ["shore", "contacts", "call_rescue"], "rule": "A voyage follows its planned line inside its width. Leaving it counts only when two good positions in a row are outside. A vessel that has not arrived by its deadline is told ashore even when it is silent, each step once; a new deadline needs a reason." }, "before": { "needs_reason": ["certificate_expired", "certificate_missing", "over_capacity", "weather_over_limits", "rest_short"], "shown_only": ["weather_unknown"], "rule": "What stands against leaving is listed. Leaving anyway needs a reason from who commands, and the reason is kept. What nobody knows is shown as not known, never as fine." }, "arrival": { "window_s": 21600, "least_s": 1800, "rule": "The arrival time is the way left on the planned line at the speed made good in the last six hours, or at the vessel's own usual speed when there is less than half an hour of it. It is always an estimate and says which one it used." }, "watch": { "kinds": ["anchor", "mooring"], "radius_m": [20, 2000], "blind_s": 300, "again_s": 300, "ladder_s": [0, 60, 300], "ladder": ["watch_keeper", "crew", "shore"], "answers": ["checked_holding", "moving_on_purpose", "dragging_acted"], "rule": "The alarm sounds on board, with no network, when two good positions in a row are outside the circle, and also when the watch has had no good position for five minutes, because a watch that cannot see must say so. Unanswered, it goes to the crew and then ashore. Answered but still outside, or still without a position, it sounds again after five minutes until the circle is set anew." }, "overboard": { "old_position_s": 60, "remind_s": 300, "tells": ["crew", "shore", "contacts", "call_rescue"], "outcomes": ["recovered", "handed_to_rescue", "false_alarm"], "rule": "One press by anyone on board marks the spot and tells everybody at once; it is never refused and never asks for a sign-in. The spot is the vessel's last good position with its age. The way back is advisory. It stays open and is repeated until who commands says how it ended." }, "logbook": { "kinds": ["departure", "arrival", "position", "weather", "engine", "watch", "drill", "fuel", "catch", "incident", "other"], "late_s": 86400, "rule": "An entry is never changed or removed: a correction is a new entry with its reason. Entries are sealed one onto the next, so a changed or missing one shows. One written more than a day later is marked late." }, "crew": { "rule": "Rest is checked only against the organisation's own rule with its source; LynkOmni never invents a legal figure. A shortfall is shown, never blamed on the person.", "windows_s": [86400, 604800], "remind_days": [90, 30, 14, 7, 1] }, "fuel": { "rule": "Fuel used is what was on board, and what was taken on, less what is left. More left than possible says Please check." }, "weather": { "ahead_s": 43200, "stale_s": 43200, "answers": ["return_to_port", "within_limits", "unknown"], "rule": "The forecast comes only from the weather partner with its source and time, and is read against the limits the owner set for the vessel. An old, missing or incomplete forecast is unknown. Within the limits is never called safe." }, "areas": { "kinds": ["high_risk", "protected", "own"], "rule": "Areas are the owner's own or come from an official source. Entering, leaving and staying too long are told. A catch written inside a protected area says Please check, never an accusation." }, "catches": { "differs_bp": 1000, "rule": "A catch is written by species in grams, kept and returned. What was landed is put beside what was kept, and a difference above ten percent says Please check." }, "plus": { "places_max": 500, "routes_max": 200, "stops": [2, 30], "note_max": 200, "past_days": [1, 3, 7], "fuel_least": 3, "stay_h_max": 720, "notices": ["left_port", "arrived", "entered", "left_area", "stayed", "forecast", "paper"], "always": ["late", "off_route", "silent", "overboard", "anchor"], "rule": "A route is the business's own drawing between its own ports: distances and times are estimates at the boat's usual speed, and it is never a chart. An own area on the way is named before the voyage is planned. The fuel a route needs comes only from the boat's own ended voyages, and from fewer than three nothing is said. Each person chooses the notices they want; what may mean danger can never be switched off. Past days show only what the boat's own tracker sent, gaps shown as gaps, to the owner, a manager or the skipper of that voyage." } };
 
 // ---- ts/src/sealive.js
 
@@ -17228,6 +17228,8 @@ class LiveSea {
         this.areas.push({ id, name: a.name.trim(), kind: a.kind, zone: a.zone, stay_s: a.stay_s ?? null, source: a.source.trim() });
         return { ok: true, id };
     }
+    dropArea(id, by) { if (!this.may(by, "manage"))
+        return voNo("not_allowed"); const n = this.areas.length; this.areas = this.areas.filter((a) => a.id !== id); return n > this.areas.length ? { ok: true, id } : voNo("no_area"); }
     areaMoves(kept) {
         return this.areas.flatMap((a) => locZoneMoves(kept, a.zone, a.stay_s).map((m) => ({ ...m, area: a.name, kind: a.kind }))).sort((a, b) => a.t - b.t);
     }
@@ -17304,6 +17306,580 @@ class LiveSea {
             alarms: this.watches.filter((w) => w.vessel === v.vessel).flatMap((w) => w.alarms).filter((a) => inside(a.t)).length, overboards: this.overboards.filter((m) => m.vessel === v.vessel && inside(m.t)).length,
         };
     }
+}
+
+// ---- ts/src/flights.generated.js
+const FLIGHTS = { "version": 1, "agreed": "2026-11-26", "blueprint": "91 LOCATION UPDATE", "rule": "LynkMotion Air follows aircraft and drones for people on the ground and for the records: flight plans with a deadline, overdue flights, logs and hours, inspections, defects, pilots' logbooks and duty times, and drone zones. It works on its own; every other service joins only as a door handed in. Whole numbers only: metres, seconds and landings. It is advisory: it never navigates an aircraft, never replaces its instruments, its emergency beacon or air traffic services, never files a plan with an authority, and never says that a flight is allowed or safe. LynkOmni never calls a rescue service by itself: it tells people at once and shows them that they must call.", "roles": { "manage": ["owner", "manager"], "operate": ["owner", "manager", "ops"], "fly": ["pilot"], "engineer": ["engineer"], "record": ["owner", "manager", "ops", "pilot", "engineer"] }, "kinds": ["aircraft", "drone"], "flight": { "states": ["planned", "airborne", "landed", "cancelled", "handed_to_rescue"], "moves": { "planned": ["airborne", "cancelled"], "airborne": ["landed", "handed_to_rescue"], "landed": [], "cancelled": [], "handed_to_rescue": ["landed"] }, "late_steps_s": [0, 1800, 3600], "late_tells": ["ops", "contacts", "call_rescue"], "rule": "The cloud watches the arrival deadline, so an overdue flight is raised even when the aircraft is silent; each step is told once with the last known position to the operations desk. A new deadline needs a reason and is never later than the fuel lasts. A landing sent late counts at its own time." }, "before": { "stops": ["grounding_defect"], "needs_reason": ["inspection_due", "certificate_expired", "certificate_missing", "duty_over"], "rule": "A grounding defect keeps the flight from being started here until it is repaired and released by someone other than who repaired it. The rest needs a reason from the operator, which is kept. The pilot in command and the law always decide." }, "log": { "rule": "A flight's log has its four times in order: off the stand, take-off, landing, on the stand. Block time is stand to stand and air time is take-off to landing. A log is confirmed by its pilot and never changed: a correction is a new version with its reason, and hours are always worked from the current versions." }, "inspections": { "measures": ["airframe_seconds", "engine_seconds", "landings", "days"], "soon_bp": 1000, "soon_days": 30, "rule": "An inspection is due at whichever comes first. It is soon in the last tenth, or the last 30 days." }, "certificates": { "remind_days": [90, 30, 14, 7, 1] }, "duty": { "window_s": 86400, "rule": "Flight, duty and rest times are checked only against the operator's own rule with its source; LynkOmni never invents a legal figure. The check is advisory and never judges a person." }, "zones": { "stale_s": 86400, "answers": ["in_zone", "none_known", "unknown"], "rule": "Drone zones come only from the official data partner with their source and time. A plan that touches one names it. None known is never called allowed, and old or missing data is unknown." }, "share": { "max_s": 172800, "progress_step": 5, "rule": "An owner's aircraft is never public. One flight can be shared with chosen people for a set time: they see its state, a share of the way and the estimated arrival, never a position. It ends at the landing, at its time or when it is stopped, whichever comes first." }, "arrival": { "least_flights": 3, "history": 10, "rule": "The arrival time comes from the middle of the organisation's last flights between the same two places, at least three, otherwise from the plan. It is always an estimate and says which one it used. Its parts, the way to take-off, the time in the air and the way to the stand, come from the logs their pilots confirmed at those two places. No runway is ever guessed." }, "weather": { "stale_s": 43200, "around_s": 3600, "measures": ["wind", "visibility", "cloud_base"], "answers": ["over_limits", "within_limits", "unknown"], "rule": "The forecast comes only from the weather partner with its source and time, for the place of take-off around the time of leaving and for the place of landing around the arrival. It is read against the limits the owner set for the aircraft. An old, missing or incomplete forecast, or a limit nobody set, is unknown. Within the limits is never called safe or allowed: the pilot decides." }, "plus": { "places_max": 500, "routes_max": 200, "stops": [2, 30], "note_max": 200, "past_days": [1, 3, 7], "fuel_least": 3, "turn_s": 1800, "turn_range_s": [0, 43200], "shift_max_s": 86400, "field_m": 3000, "slow_mms": 1000, "taxi_mms": 20000, "notices": ["moves", "took_off", "landed", "parked", "clash", "forecast", "paper"], "always": ["late", "fuel", "grounded"], "rule": "A day shows each aircraft's flights side by side with the time it needs on the ground between them. Moving a flight first shows every other flight of the same aircraft or pilot that would no longer fit, and nothing moves until a person says so. That a flight moves off, takes off, lands and parks is read from the aircraft's own tracker and is always an estimate; the pilot's log stays the record. Each person chooses the notices they want; what may mean danger can never be switched off." } };
+
+// ---- ts/src/airlive.js
+
+
+const AV = FLIGHTS;
+const avWhole = (n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+const avNo = (why) => ({ ok: false, why });
+const avDay = (t) => new Date(t * 1000).toISOString().slice(0, 10);
+const avDayNo = (d) => Math.round(Date.parse(`${d}T00:00:00Z`) / 86_400_000);
+const avDayOk = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && avDay(avDayNo(d) * 86_400) === d;
+function avCross(a, b, c, d) {
+    const at = (p) => [BigInt(locLonDiff(a[1], p[1])), BigInt(p[0] - a[0])];
+    const [A, B, C, D] = [at(a), at(b), at(c), at(d)];
+    const side = (p, q, r) => { const x = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return x > 0n ? 1 : x < 0n ? -1 : 0; };
+    const [s1, s2, s3, s4] = [side(A, B, C), side(A, B, D), side(C, D, A), side(C, D, B)];
+    return s1 !== s2 && s3 !== s4;
+}
+function avTouches(way, margin_m, z) {
+    const line = way.length === 1 ? [way[0], way[0]] : way, near = margin_m * 1000;
+    if (z.shape === "circle")
+        return locOffLineMm([z.lat, z.lon], line) <= near + z.radius_m * 1000;
+    const ring = z.shape === "polygon" ? [...z.points, z.points[0]] : [...z.points], reach = near + (z.shape === "corridor" ? z.width_m * 500 : 0);
+    if (line.some((p) => locInZone(p, z) || locOffLineMm(p, ring) <= reach) || ring.some((p) => locOffLineMm(p, line) <= reach))
+        return true;
+    return line.some((p, i) => i > 0 && ring.some((q, k) => k > 0 && avCross(line[i - 1], p, ring[k - 1], q)));
+}
+class LiveAir {
+    people;
+    now;
+    crafts = [];
+    flights = [];
+    logs = [];
+    inspections = [];
+    signed = [];
+    defects = [];
+    certificates = [];
+    duties = [];
+    dutyRule = null;
+    zones = null;
+    shares = [];
+    forecasts = new Map();
+    calls = [];
+    n = 0;
+    constructor(people, now) {
+        this.people = people;
+        this.now = now;
+    }
+    id(p) { return `${p}${++this.n}`; }
+    may(who, what) { const r = this.people.find((p) => p.id === who)?.role; return !!r && AV.roles[what].includes(r); }
+    craft(id) { return this.crafts.find((c) => c.id === id); }
+    flight(id) { return this.flights.find((f) => f.id === id); }
+    runs(who, f) { return this.may(who, "operate") || who === f.pilot; }
+    move(f, to) { if (!AV.flight.moves[f.state].includes(to))
+        return false; f.state = to; return true; }
+    addCraft(c) {
+        if (!this.may(c.by, "manage"))
+            return avNo("not_allowed");
+        if (!c.name.trim() || !AV.kinds.includes(c.kind))
+            return avNo("name_missing");
+        if (this.crafts.some((x) => x.name.toLowerCase() === c.name.trim().toLowerCase()))
+            return avNo("name_taken");
+        if (![c.airframe_s ?? 0, c.landings ?? 0, ...(c.engines ?? [])].every(avWhole))
+            return avNo("not_whole");
+        const id = this.id("c");
+        this.crafts.push({ id, name: c.name.trim(), kind: c.kind, airframe_s: c.airframe_s ?? 0, landings: c.landings ?? 0, engines: [...(c.engines ?? [])], needs: c.needs ?? [] });
+        return { ok: true, id };
+    }
+    addCertificate(person, kind, ends, by) {
+        if (!this.may(by, "operate"))
+            return avNo("not_allowed");
+        if (!this.people.some((p) => p.id === person))
+            return avNo("no_person");
+        if (!kind.trim() || !avDayOk(ends))
+            return avNo("date");
+        this.certificates.push({ person, kind: kind.trim(), ends, told: [] });
+        return { ok: true };
+    }
+    certificateReminders() {
+        const today = avDayNo(avDay(this.now())), out = [];
+        for (const c of this.certificates) {
+            const days = avDayNo(c.ends) - today;
+            if (days < 0 || this.certificates.some((x) => x.person === c.person && x.kind === c.kind && x.ends > c.ends))
+                continue;
+            const step = [...AV.certificates.remind_days].reverse().find((d) => days <= d);
+            if (step === undefined || c.told.includes(step))
+                continue;
+            c.told.push(step);
+            out.push({ person: c.person, kind: c.kind, days });
+        }
+        return out;
+    }
+    setDutyRule(r) {
+        if (!this.may(r.by, "manage"))
+            return avNo("not_allowed");
+        if (!avWhole(r.flight_s) || !avWhole(r.duty_s) || !avWhole(r.rest_s))
+            return avNo("not_whole");
+        if (!r.source.trim())
+            return avNo("source_missing");
+        this.dutyRule = { flight_s: r.flight_s, duty_s: r.duty_s, rest_s: r.rest_s, source: r.source.trim() };
+        return { ok: true };
+    }
+    addDuty(person, from, to, by) {
+        if (!this.may(by, "operate") && by !== person)
+            return avNo("not_allowed");
+        if (!avWhole(from) || !avWhole(to) || to <= from)
+            return avNo("times");
+        if (this.duties.some((d) => d.person === person && d.from < to && from < d.to))
+            return avNo("overlaps");
+        this.duties.push({ person, from, to });
+        return { ok: true };
+    }
+    dutyCheck(person, from, to, skip = "") {
+        const R = this.dutyRule;
+        if (!R)
+            return null;
+        const out = [], day = AV.duty.window_s;
+        const legs = [{ from, to }, ...this.flights.filter((f) => f.id !== skip && f.pilot === person && f.state !== "cancelled").map((f) => {
+                const l = this.current(f.id);
+                return l ? { from: l.off_stand, to: l.on_stand } : { from: f.off ?? f.leave, to: f.down ?? f.deadline };
+            })];
+        const starts = legs.flatMap((l) => [l.from, l.to - day]).filter((s) => s < to && s + day > from);
+        const flown = Math.max(...starts.map((s) => legs.reduce((sum, l) => sum + Math.max(0, Math.min(l.to, s + day) - Math.max(l.from, s)), 0)));
+        if (flown > R.flight_s)
+            out.push({ what: "flight", has_s: flown, rule_s: R.flight_s });
+        const mine = this.duties.filter((d) => d.person === person), on = mine.find((d) => d.from <= from && d.to >= from), start = on?.from ?? from, end = Math.max(on?.to ?? to, to);
+        if (end - start > R.duty_s)
+            out.push({ what: "duty", has_s: end - start, rule_s: R.duty_s });
+        const before = mine.filter((d) => d.to <= start).sort((a, b) => b.to - a.to)[0];
+        if (before && start - before.to < R.rest_s)
+            out.push({ what: "rest", has_s: start - before.to, rule_s: R.rest_s });
+        return out;
+    }
+    plan(p) {
+        const c = this.craft(p.craft);
+        if (!c)
+            return avNo("no_craft");
+        if (!this.may(p.by, "operate") && p.by !== p.pilot)
+            return avNo("not_allowed");
+        if (!this.may(p.pilot, "fly"))
+            return avNo("no_pilot");
+        if (!p.ref.trim() || this.flights.some((f) => f.ref === p.ref.trim()))
+            return avNo("ref");
+        if (!p.from.trim() || !p.to.trim())
+            return avNo("place_missing");
+        if (![p.leave, p.deadline, p.endurance_s, p.souls].every(avWhole) || p.deadline <= p.leave)
+            return avNo("times");
+        if (c.kind === "drone" ? p.souls !== 0 : p.souls < 1)
+            return avNo("souls");
+        if (p.deadline - p.leave > p.endurance_s)
+            return avNo("beyond_fuel");
+        if (this.flights.some((f) => f.craft === p.craft && (f.state === "planned" || f.state === "airborne") && f.leave < p.deadline && p.leave < f.deadline))
+            return avNo("craft_taken");
+        const id = this.id("f");
+        this.flights.push({ id, craft: p.craft, ref: p.ref.trim(), pilot: p.pilot, others: p.others ?? [], from: p.from.trim(), to: p.to.trim(), leave: p.leave, deadline: p.deadline, endurance_s: p.endurance_s, souls: p.souls, state: "planned", off: null, down: null, told: [], reason: "", deadlines: [] });
+        return { ok: true, id };
+    }
+    before(flight) {
+        const f = this.flight(flight), c = this.craft(f.craft), today = avDay(this.now()), out = new Set();
+        if (this.defects.some((d) => d.craft === c.id && d.grounding && !d.released_by))
+            out.add("grounding_defect");
+        if (this.due(c.id).some((d) => d.state === "due"))
+            out.add("inspection_due");
+        for (const kind of c.needs) {
+            const mine = this.certificates.filter((x) => x.person === f.pilot && x.kind === kind);
+            if (!mine.length)
+                out.add("certificate_missing");
+            else if (mine.every((x) => x.ends < today))
+                out.add("certificate_expired");
+        }
+        if (this.dutyCheck(f.pilot, f.leave, f.deadline, f.id)?.length)
+            out.add("duty_over");
+        return [...out];
+    }
+    start(flight, t, by, reason = "") {
+        const f = this.flight(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.runs(by, f))
+            return avNo("not_allowed");
+        if (f.state !== "planned")
+            return avNo("state");
+        if (!avWhole(t) || t > this.now())
+            return avNo("times");
+        const blocks = this.before(flight);
+        if (blocks.some((b) => AV.before.stops.includes(b)))
+            return { ok: false, why: "grounded", blocks };
+        if (blocks.length && (!reason.trim() || !this.may(by, "operate")))
+            return { ok: false, why: "needs_operator_reason", blocks };
+        if (this.flights.some((x) => x.craft === f.craft && x.state === "airborne"))
+            return avNo("craft_taken");
+        this.move(f, "airborne");
+        f.off = t;
+        f.reason = reason.trim();
+        f.deadline = Math.min(f.deadline, t + f.endurance_s);
+        return { ok: true, blocks };
+    }
+    land(flight, t, by) {
+        const f = this.flight(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.runs(by, f))
+            return avNo("not_allowed");
+        if (!avWhole(t) || t > this.now() || t < (f.off ?? 0))
+            return avNo("times");
+        if (!this.move(f, "landed"))
+            return avNo("state");
+        f.down = t;
+        return { ok: true, was_late_s: Math.max(0, t - f.deadline) };
+    }
+    cancel(flight, by) {
+        const f = this.flight(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.runs(by, f))
+            return avNo("not_allowed");
+        return this.move(f, "cancelled") ? { ok: true } : avNo("state");
+    }
+    extend(flight, deadline, reason, by) {
+        const f = this.flight(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.runs(by, f))
+            return avNo("not_allowed");
+        if (f.state !== "planned" && f.state !== "airborne")
+            return avNo("state");
+        if (!reason.trim())
+            return avNo("reason_missing");
+        if (!avWhole(deadline) || deadline <= Math.max(this.now(), f.off ?? f.leave))
+            return avNo("times");
+        if (deadline - (f.off ?? f.leave) > f.endurance_s)
+            return avNo("beyond_fuel");
+        f.deadlines.push({ was: f.deadline, reason: reason.trim(), by });
+        f.deadline = deadline;
+        f.told = [];
+        return { ok: true };
+    }
+    overdue(positions = new Map()) {
+        const out = [];
+        for (const f of this.flights) {
+            if (f.state !== "airborne")
+                continue;
+            const late_s = this.now() - f.deadline, seen = (positions.get(f.craft) ?? []).filter((x) => x.state === "ok" && x.t >= f.off).at(-1);
+            AV.flight.late_steps_s.forEach((s, i) => {
+                if (late_s < s || f.told.includes(i))
+                    return;
+                const tell = AV.flight.late_tells[i];
+                f.told.push(i);
+                out.push({ flight: f.id, tell, late_s, fuel_out: this.now() > f.off + f.endurance_s, last: seen && tell !== "contacts" ? { t: seen.t, place: [seen.lat, seen.lon] } : null });
+            });
+        }
+        return out;
+    }
+    handToRescue(flight, by) {
+        const f = this.flight(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.may(by, "operate"))
+            return avNo("not_allowed");
+        return this.move(f, "handed_to_rescue") ? { ok: true } : avNo("state");
+    }
+    called(flight, note, by) {
+        if (!this.flight(flight))
+            return avNo("no_flight");
+        if (!this.may(by, "operate"))
+            return avNo("not_allowed");
+        if (!note.trim())
+            return avNo("note_missing");
+        this.calls.push({ flight, t: this.now(), by, note: note.trim() });
+        return { ok: true };
+    }
+    current(flight) { return this.logs.filter((l) => l.flight === flight).at(-1); }
+    writeLog(flight, x, by, reason = "") {
+        const f = this.flight(flight), was = this.current(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.runs(by, f))
+            return avNo("not_allowed");
+        if (f.state !== "landed")
+            return avNo("not_landed");
+        const v = [x.off_stand, x.take_off, x.landing, x.on_stand];
+        if (![...v, x.landings, x.night_s].every(avWhole) || v.some((t, i) => i > 0 && t < v[i - 1]) || x.landing === x.take_off || x.on_stand > this.now())
+            return avNo("times");
+        const block_s = x.on_stand - x.off_stand, air_s = x.landing - x.take_off;
+        if (x.landings < 1)
+            return avNo("landings");
+        if (x.night_s > block_s)
+            return avNo("night");
+        if (was && !reason.trim())
+            return avNo("reason_missing");
+        const id = this.id("l");
+        this.logs.push({ id, flight, version: (was?.version ?? 0) + 1, off_stand: x.off_stand, take_off: x.take_off, landing: x.landing, on_stand: x.on_stand, landings: x.landings, night_s: x.night_s, block_s, air_s, by, reason: reason.trim(), confirmed: null });
+        return { ok: true, id };
+    }
+    confirmLog(flight, by) {
+        const f = this.flight(flight), l = this.current(flight);
+        if (!f || !l)
+            return avNo("no_log");
+        if (by !== f.pilot)
+            return avNo("pilot_confirms");
+        if (l.confirmed)
+            return avNo("already_confirmed");
+        l.confirmed = by;
+        return { ok: true };
+    }
+    hours(craft) {
+        const c = this.craft(craft), mine = this.flights.filter((f) => f.craft === craft && f.state === "landed"), logs = mine.map((f) => this.current(f.id)).filter((l) => !!l);
+        const air = logs.reduce((s, l) => s + l.air_s, 0), block = logs.reduce((s, l) => s + l.block_s, 0);
+        return { airframe_s: c.airframe_s + air, engines: c.engines.map((e) => e + block), landings: c.landings + logs.reduce((s, l) => s + l.landings, 0), unlogged: mine.length - logs.length };
+    }
+    logbook(pilot, from = 0, to = Number.MAX_SAFE_INTEGER) {
+        const out = { flights: 0, block_s: 0, air_s: 0, night_s: 0, landings: 0, waiting: 0 };
+        for (const f of this.flights) {
+            const l = this.current(f.id);
+            if (f.pilot !== pilot || !l || l.off_stand < from || l.off_stand >= to)
+                continue;
+            if (!l.confirmed) {
+                out.waiting++;
+                continue;
+            }
+            out.flights++;
+            out.block_s += l.block_s;
+            out.air_s += l.air_s;
+            out.night_s += l.night_s;
+            out.landings += l.landings;
+        }
+        return out;
+    }
+    measured(craft, m, engine) {
+        const h = this.hours(craft);
+        return m === "airframe_seconds" ? h.airframe_s : m === "landings" ? h.landings : m === "engine_seconds" ? h.engines[engine ?? 0] ?? 0 : avDayNo(avDay(this.now()));
+    }
+    addInspection(i) {
+        if (!this.may(i.by, "manage") && !this.may(i.by, "engineer"))
+            return avNo("not_allowed");
+        const c = this.craft(i.craft);
+        if (!c)
+            return avNo("no_craft");
+        if (!i.name.trim())
+            return avNo("name_missing");
+        if (!avWhole(i.every) || i.every === 0)
+            return avNo("not_whole");
+        if (i.measure === "engine_seconds" && c.engines[i.engine ?? 0] === undefined)
+            return avNo("no_engine");
+        const id = this.id("i"), engine = i.measure === "engine_seconds" ? i.engine ?? 0 : null;
+        this.inspections.push({ id, craft: i.craft, name: i.name.trim(), measure: i.measure, engine, every: i.every, last: this.measured(i.craft, i.measure, engine), last_day: avDay(this.now()) });
+        return { ok: true, id };
+    }
+    due(craft) {
+        const R = AV.inspections, rank = { due: 0, soon: 1, ok: 2 };
+        return this.inspections.filter((i) => i.craft === craft).map((i) => {
+            const left = i.last + i.every - this.measured(craft, i.measure, i.engine);
+            const soon = i.measure === "days" ? left <= Math.min(R.soon_days, i.every - 1) : left * 10_000 <= i.every * R.soon_bp;
+            return { id: i.id, name: i.name, state: left <= 0 ? "due" : soon ? "soon" : "ok", left };
+        }).sort((a, b) => rank[a.state] - rank[b.state] || (a.name < b.name ? -1 : 1));
+    }
+    inspected(id, by, note = "") {
+        const i = this.inspections.find((x) => x.id === id);
+        if (!i)
+            return avNo("no_inspection");
+        if (!this.may(by, "engineer"))
+            return avNo("not_allowed");
+        if (this.hours(i.craft).unlogged && i.measure !== "days")
+            return avNo("logs_missing");
+        i.last = this.measured(i.craft, i.measure, i.engine);
+        i.last_day = avDay(this.now());
+        this.signed.push({ inspection: id, craft: i.craft, name: i.name, at: i.last, by, t: this.now(), note: note.trim() });
+        return { ok: true };
+    }
+    defect(craft, text, grounding, by) {
+        if (!this.craft(craft))
+            return avNo("no_craft");
+        if (!this.may(by, "record"))
+            return avNo("not_allowed");
+        if (!text.trim())
+            return avNo("text_missing");
+        const id = this.id("d");
+        this.defects.push({ id, craft, text: text.trim(), grounding, by, t: this.now(), fixed_by: null, work: "", released_by: null, backs: [] });
+        return { ok: true, id };
+    }
+    fix(defect, work, by) {
+        const d = this.defects.find((x) => x.id === defect);
+        if (!d || d.released_by)
+            return avNo("no_defect");
+        if (!this.may(by, "engineer"))
+            return avNo("not_allowed");
+        if (d.fixed_by)
+            return avNo("already_repaired");
+        if (!work.trim())
+            return avNo("work_missing");
+        d.fixed_by = by;
+        d.work = work.trim();
+        return { ok: true };
+    }
+    sendBack(defect, why, by) {
+        const d = this.defects.find((x) => x.id === defect);
+        if (!d || d.released_by)
+            return avNo("no_defect");
+        if (!d.fixed_by)
+            return avNo("not_repaired");
+        if (!this.may(by, "engineer") && !this.may(by, "manage"))
+            return avNo("not_allowed");
+        if (by === d.fixed_by)
+            return avNo("another_person");
+        if (!why.trim())
+            return avNo("reason_missing");
+        d.backs.push({ by, t: this.now(), why: why.trim(), work: d.work });
+        d.fixed_by = null;
+        d.work = "";
+        return { ok: true };
+    }
+    release(defect, by) {
+        const d = this.defects.find((x) => x.id === defect);
+        if (!d || d.released_by)
+            return avNo("no_defect");
+        if (!d.fixed_by)
+            return avNo("not_repaired");
+        if (!this.may(by, "engineer") && !this.may(by, "manage"))
+            return avNo("not_allowed");
+        if (by === d.fixed_by)
+            return avNo("another_person");
+        d.released_by = by;
+        return { ok: true };
+    }
+    setZones(source, made, list) {
+        if (!source.trim() || !avWhole(made) || made > this.now())
+            return avNo("source_missing");
+        if (list.some((z) => locZoneProblems(z.zone).length || !avWhole(z.from_m) || !avWhole(z.to_m) || z.to_m < z.from_m))
+            return avNo("zone_broken");
+        this.zones = { source: source.trim(), made, list };
+        return { ok: true };
+    }
+    droneCheck(w) {
+        const z = this.zones, head = { source: z?.source ?? null, made: z?.made ?? null };
+        if (!z || !w.way.length || !avWhole(w.margin_m) || !avWhole(w.height_m) || w.to <= w.from)
+            return { answer: "unknown", zones: [], ...head };
+        const hit = z.list.filter((x) => x.from_m <= w.height_m && (x.starts === null || x.starts < w.to) && (x.ends === null || x.ends > w.from) && avTouches(w.way, w.margin_m, x.zone)).map((x) => x.name).sort();
+        if (hit.length)
+            return { answer: "in_zone", zones: hit, ...head };
+        return { answer: w.to - z.made > AV.zones.stale_s ? "unknown" : "none_known", zones: [], ...head };
+    }
+    arrival(flight) {
+        const f = this.flight(flight);
+        if (!f || (f.state !== "planned" && f.state !== "airborne"))
+            return null;
+        const past = this.flights.filter((x) => x !== f && x.state === "landed" && x.from === f.from && x.to === f.to && x.off !== null && this.craft(x.craft).kind === this.craft(f.craft).kind).sort((a, b) => b.down - a.down).slice(0, AV.arrival.history).map((x) => x.down - x.off).sort((a, b) => a - b);
+        if (past.length < AV.arrival.least_flights)
+            return { at: f.deadline, source: "plan", flights: past.length, estimate: true };
+        return { at: (f.off ?? f.leave) + past[Math.floor((past.length - 1) / 2)], source: "own_flights", flights: past.length, estimate: true };
+    }
+    predict(flight) {
+        const f = this.flight(flight), a = this.arrival(flight);
+        if (!f || !a)
+            return null;
+        const kind = this.craft(f.craft).kind, L = AV.arrival, logs = this.flights.filter((x) => x !== f && x.state === "landed" && this.craft(x.craft).kind === kind).map((x) => ({ x, l: this.current(x.id) })).filter((y) => !!y.l?.confirmed).sort((p, q) => q.l.off_stand - p.l.off_stand);
+        const mid = (v) => { const s = v.slice(0, L.history).sort((p, q) => p - q); return s.length < L.least_flights ? null : s[Math.floor((s.length - 1) / 2)]; };
+        const outs = logs.filter((y) => y.x.from === f.from).map((y) => y.l.take_off - y.l.off_stand), airs = logs.filter((y) => y.x.from === f.from && y.x.to === f.to).map((y) => y.l.air_s), ins = logs.filter((y) => y.x.to === f.to).map((y) => y.l.on_stand - y.l.landing);
+        const out_s = mid(outs), air = mid(airs), in_s = mid(ins), take_off = f.off ?? f.leave + (out_s ?? 0), air_s = air ?? Math.max(0, a.at - (f.off ?? f.leave)), landing = take_off + air_s;
+        return { out_s, out_n: Math.min(outs.length, L.history), air_s, air_n: air === null ? a.flights : Math.min(airs.length, L.history), in_s, in_n: Math.min(ins.length, L.history), from: air === null ? a.source : "confirmed_logs", take_off, landing, on_stand: in_s === null ? null : landing + in_s, late_s: Math.max(0, landing - f.deadline), estimate: true };
+    }
+    retime(moves, by) {
+        const list = moves.map((m) => ({ f: this.flight(m.flight), d: m.by_s }));
+        if (!this.may(by, "operate"))
+            return avNo("not_allowed");
+        if (!list.length || list.some((x) => !x.f || x.f.state !== "planned"))
+            return avNo("state");
+        if (list.some((x) => !Number.isSafeInteger(x.d) || Math.abs(x.d) > AV.plus.shift_max_s || x.f.leave + x.d < this.now()))
+            return avNo("times");
+        const at = (f) => list.find((x) => x.f === f)?.d ?? 0, live = this.flights.filter((f) => f.state === "planned" || f.state === "airborne");
+        if (list.some((x) => live.some((g) => g !== x.f && g.craft === x.f.craft && g.leave + at(g) < x.f.deadline + x.d && x.f.leave + x.d < g.deadline + at(g))))
+            return avNo("craft_taken");
+        for (const x of list) {
+            x.f.leave += x.d;
+            x.f.deadline += x.d;
+        }
+        return { ok: true };
+    }
+    setLimits(craft, x, by) {
+        const c = this.craft(craft), v = Object.values(x).filter((n) => n !== undefined);
+        if (!c)
+            return avNo("no_craft");
+        if (!this.may(by, "manage"))
+            return avNo("not_allowed");
+        if (!v.length || !v.every((n) => avWhole(n) && n > 0))
+            return avNo("not_whole");
+        c.limits = { ...x };
+        return { ok: true };
+    }
+    setForecast(place, f) {
+        if (!place.trim() || !f.source.trim() || !avWhole(f.made) || f.made > this.now())
+            return avNo("source_missing");
+        if (!f.hours.length || !f.hours.every((h) => avWhole(h.t) && avWhole(h.wind_mms) && (h.visibility_m === undefined || avWhole(h.visibility_m)) && (h.cloud_base_m === undefined || avWhole(h.cloud_base_m))))
+            return avNo("not_whole");
+        this.forecasts.set(place.trim(), { source: f.source.trim(), made: f.made, hours: [...f.hours].sort((a, b) => a.t - b.t) });
+        return { ok: true };
+    }
+    weather(flight) {
+        const f = this.flight(flight), W = AV.weather;
+        if (!f || (f.state !== "planned" && f.state !== "airborne"))
+            return null;
+        const lim = this.craft(f.craft).limits ?? {}, p = this.predict(flight);
+        const over = (h) => [...(lim.wind_mms !== undefined && h.wind_mms > lim.wind_mms ? ["wind"] : []), ...(lim.visibility_m !== undefined && h.visibility_m !== undefined && h.visibility_m < lim.visibility_m ? ["visibility"] : []), ...(lim.cloud_base_m !== undefined && h.cloud_base_m !== undefined && h.cloud_base_m < lim.cloud_base_m ? ["cloud_base"] : [])];
+        const known = (h) => lim.wind_mms !== undefined && lim.visibility_m !== undefined && lim.cloud_base_m !== undefined && h.visibility_m !== undefined && h.cloud_base_m !== undefined;
+        const ends = [["from", f.from, p.take_off], ["to", f.to, p.landing]].filter(([e]) => e === "to" || f.state === "planned").map(([end, place, t]) => {
+            const x = this.forecasts.get(place), hours = x && this.now() - x.made <= W.stale_s ? x.hours.filter((h) => Math.abs(h.t - t) <= W.around_s) : [], bad = hours.find((h) => over(h).length);
+            const answer = bad ? "over_limits" : hours.some((h) => h.t <= t) && hours.some((h) => h.t >= t) && hours.every(known) ? "within_limits" : "unknown";
+            return { end, answer, over: bad ? over(bad) : [], at: bad?.t ?? null, source: x?.source ?? null, made: x?.made ?? null };
+        });
+        return { answer: ends.some((e) => e.answer === "over_limits") ? "over_limits" : ends.every((e) => e.answer === "within_limits") ? "within_limits" : "unknown", ends };
+    }
+    share(flight, to, until, by) {
+        const f = this.flight(flight);
+        if (!f)
+            return avNo("no_flight");
+        if (!this.may(by, "manage"))
+            return avNo("not_allowed");
+        if (!to.length || to.some((x) => !x.trim()))
+            return avNo("nobody");
+        if (!avWhole(until) || until <= this.now() || until - this.now() > AV.share.max_s)
+            return avNo("times");
+        if (f.state !== "planned" && f.state !== "airborne")
+            return avNo("state");
+        const id = this.id("s");
+        this.shares.push({ id, flight, to: [...to], until, stopped: null });
+        return { ok: true, id };
+    }
+    stopShare(share, by) {
+        const s = this.shares.find((x) => x.id === share);
+        if (!s || s.stopped !== null)
+            return avNo("no_share");
+        if (!this.may(by, "manage"))
+            return avNo("not_allowed");
+        s.stopped = this.now();
+        return { ok: true };
+    }
+    sharedView(share, who) {
+        const s = this.shares.find((x) => x.id === share), f = s && this.flight(s.flight);
+        if (!s || !f || !s.to.includes(who) || s.stopped !== null || this.now() >= s.until || (f.state !== "planned" && f.state !== "airborne"))
+            return null;
+        const a = this.arrival(f.id), step = AV.share.progress_step, part = f.off === null ? 0 : Math.floor(((this.now() - f.off) * 100) / Math.max(1, a.at - f.off) / step) * step;
+        return { state: f.state, progress: Math.max(0, Math.min(100 - step, part)), arrives: Math.max(a.at, this.now()), estimate: true };
+    }
+}
+
+// ---- ts/src/airfieldboard.js
+const fbSame = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const fbId = (f, way) => `${f.id}:${way}`;
+function fbTrips(air, field, from, to) {
+    const near = (t) => t >= from && t < to;
+    return air.flights.flatMap((f) => [...(fbSame(f.to, field) && near(f.deadline) ? [{ id: fbId(f, "in"), way: "in", line: f.ref, place: f.from, bay: "", planned: f.deadline * 1000 }] : []), ...(fbSame(f.from, field) && near(f.leave) ? [{ id: fbId(f, "out"), way: "out", line: f.ref, place: f.to, bay: "", planned: f.leave * 1000 }] : [])]);
+}
+function fbFacts(air, field) {
+    const out = [], say = (trip, what, at, time) => { out.push({ id: `${trip}:${what}:${time ?? at}`, trip, what, at: at * 1000, by: "motion", ...(time === undefined ? {} : { time: time * 1000 }) }); };
+    for (const f of air.flights) {
+        if (fbSame(f.to, field)) {
+            const p = air.predict(f.id);
+            if (f.state === "cancelled")
+                say(fbId(f, "in"), "cancelled", Math.min(f.leave, air.now()));
+            else if (f.down !== null)
+                say(fbId(f, "in"), "here", f.down);
+            else if (f.state === "airborne" && p)
+                say(fbId(f, "in"), "expected", air.now(), p.on_stand ?? p.landing);
+        }
+        if (fbSame(f.from, field)) {
+            if (f.state === "cancelled")
+                say(fbId(f, "out"), "cancelled", Math.min(f.leave, air.now()));
+            else if (f.off !== null)
+                say(fbId(f, "out"), "left", f.off);
+        }
+    }
+    return out;
 }
 
 // ---- ts/src/boardfeed.js
@@ -18096,6 +18672,8 @@ function xbBoardView(R, seller, home, L, page, perPage) {
 
 
 
+
+
 const TIERS = ["free", "plus", "pro", "max"];
 const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang);
@@ -18242,6 +18820,27 @@ function portSample() {
     for (const x of bfTrips(sails, PORT))
         AR.plan(x);
     for (const f of bfSea(sea, sails, PORT, (v) => kept.get(v) ?? []))
+        AR.take(f, now * 1000);
+}
+function airSample() {
+    AR = new LiveArrivals();
+    SILENT = false;
+    const now = Math.floor(Date.now() / 60_000) * 60, M = 60, HOME = "Lakeside";
+    let at = now;
+    const air = new LiveAir([{ id: "own", role: "owner" }, { id: "fly", role: "pilot" }], () => at), fly = (ref, from, to, leave, until) => air.plan({ craft: air.addCraft({ name: ref, kind: "aircraft", by: "own" }).id, ref, pilot: "fly", from, to, leave: now + leave * M, deadline: now + until * M, endurance_s: 6 * 3_600, souls: 2, by: "own" }).id, go = (id, m) => { at = now + m * M; air.start(id, at, "own"); at = now; };
+    const a = fly("F-31", "Porto", HOME, -90, 12), b = fly("F-28", "Accra", HOME, -160, -4), c = fly("F-32", HOME, "Osaka", -6, 120), d = fly("F-33", "Lima", HOME, 30, 95);
+    fly("F-34", HOME, "Porto", 25, 140);
+    fly("F-35", HOME, "Accra", 70, 190);
+    go(a, -88);
+    go(b, -158);
+    at = now - 4 * M;
+    air.land(b, at, "own");
+    at = now;
+    go(c, -5);
+    air.cancel(d, "own");
+    for (const x of fbTrips(air, HOME, now - 3 * 3_600, now + 24 * 3_600))
+        AR.plan(x);
+    for (const f of fbFacts(air, HOME))
         AR.take(f, now * 1000);
 }
 function stopSample() {
@@ -18465,7 +19064,7 @@ function panel() {
         + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "stop-times", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "safety-message", "safety-practice", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
+    stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "port-arrivals", "port-departures", "air-arrivals", "air-departures", "stop-times", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "safety-message", "safety-practice", "check", "check-board", "check-answer", "bet-board", "rate-board", "rates-old"], (k) => {
         PLAN = spNew();
         delete S.rates;
         if (["resting", "locked-upright", "by-the-clock"].includes(k)) {
@@ -18542,6 +19141,13 @@ function panel() {
             S.poll = false;
             S.board = k === "port-departures" ? "out" : "in";
             portSample();
+            draw();
+            return;
+        }
+        if (k.startsWith("air-")) {
+            S.poll = false;
+            S.board = k === "air-departures" ? "out" : "in";
+            airSample();
             draw();
             return;
         }
