@@ -103,6 +103,7 @@ test("what to ask next, how to answer, and projects agree with the reference", (
 test("a question about a picture agrees with the reference", () => {
   const plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x)), c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Are these 3 desks?", "2026-12-29", true); assert.deepEqual([R.rhPictured(c, "  my  desk.jpg "), R.rhPictured(R.rhNew("q", "ama", "2026-12-29"), "x")], V.seen[0]); assert.deepEqual(plain(R.rhPrompt(c, "English")), V.seen[1]);
   R.rhWrite(c, "Yes, I see 3 brown desks and 12 chairs. The card says 4111 1111 1111 1111. More. ", "ideas", []); R.rhFinish(c, "ideas", "volt", "business_computer", []); R.rhSay(c, "And the wall?", "2026-12-29", true); R.rhWrite(c, "It is white. ", "ideas", []); R.rhFinish(c, "ideas", "volt", "business_computer", []); assert.deepEqual(plain(c.turns), V.seen[2]);
+  const f = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(f, "What happens?", "2026-12-29", true); R.rhPictured(f, "shop.mp4", 9); assert.deepEqual([plain(R.rhPrompt(f, "English")), plain(f.turns[0])], V.seen.slice(3));
 });
 test("a chat shared with the team agrees with the reference", () => {
   const stores = { chats: structuredClone(V.share_start) } as unknown as R.RhStores, plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x ?? null));

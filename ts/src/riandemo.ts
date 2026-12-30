@@ -12,6 +12,7 @@ import { riDays, riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
+import { ryFilm, ryIs } from "./rianfilm.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
@@ -119,9 +120,11 @@ function roMinor(typed: string, cur: string): number | null {
 let roView: RianView | null = null;
 /** A photo goes to the business's own computer; a page of samples has none, and says so. */
 const roRead = async (b: Uint8Array): Promise<RfResult> => { if (!rxIs(b)) return rfRead(b); const look = await rxLook(b), f = await rxRead(b, null); return look ? { ...f, look } : { ok: false, why: "broken" }; };
+/** Only the parts of a film that are looked at are read, so a long one never fills the device. */
+const roOpen = async (f: File): Promise<RfResult> => (ryIs(new Uint8Array(await f.slice(0, 12).arrayBuffer())) ? ryFilm(f) : roRead(new Uint8Array(await f.arrayBuffer())));
 /** A file dropped on the chat or pasted into it is read like a chosen one. */
 function roTake(files: FileList | undefined, at: EventTarget | null): boolean {
-  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.handed(f.name, await roRead(new Uint8Array(b)))); return true;
+  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void roOpen(f).then((r) => v.handed(f.name, r)); return true;
 }
 if (typeof document !== "undefined") {
   document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
@@ -144,8 +147,8 @@ if (typeof document !== "undefined") {
   document.addEventListener("scroll", (e) => { const l = e.target as HTMLElement; if (l.id === "rn-log") l.parentElement?.toggleAttribute("data-up", l.scrollHeight - l.scrollTop - l.clientHeight > 160); }, { capture: true, passive: true });   // the way back to the newest answer shows only when it is out of sight
 }
 function roFile(got: (name: string, file: RfResult) => void): void {
-  const i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp,.pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
-  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await roRead(new Uint8Array(b)))); }; i.click();
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp,video/mp4,video/quicktime,.mov,.pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
+  i.onchange = () => { const f = i.files?.[0]; if (f) void roOpen(f).then((r) => got(f.name, r)); }; i.click();
 }
 /** The sandbox explains nothing: it repeats both sides of each change as they stand. */
 export function roSides(asked: string): string {

@@ -203,6 +203,8 @@
  "rn_see_kept": "The picture is not kept. It is gone when you leave this chat.",
  "rn_own_see": "Questions about any picture",
  "rn_own_see_no": "LynkAssist then no longer looks at pictures here.",
+ "rn_see_film": "What happens in this film?",
+ "rn_see_silent": "A few moments of the film are looked at, never its sound.",
  "rn_new": "New chat",
  "rn_no_chats": "No chats yet. Ask something and it is kept here.",
  "rn_none_found": "No chat holds these words.",
