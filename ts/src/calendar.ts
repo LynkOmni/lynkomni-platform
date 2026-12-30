@@ -167,7 +167,7 @@ function kalDraw(el: ClInput, say: () => CalT | undefined, focus = false): void 
   pop.innerHTML = head + body + foot;
   kalPlace(pop, wrap);
   if (o.view === "years") { const on = pop.querySelector<HTMLElement>(".cd-years [aria-pressed]"), box = pop.querySelector<HTMLElement>(".cd-years")!; if (on) box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2; }
-  if (focus || held) (pop.querySelector<HTMLElement>(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector<HTMLElement>(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector<HTMLElement>("button:not([disabled])"))?.focus({ preventScroll: true });
+  if (focus || held) (pop.querySelector<HTMLElement>(held && was && !was.startsWith("day:") ? `[data-cd="${CSS.escape(was)}"]:not([disabled])` : "[data-none]") ?? pop.querySelector<HTMLElement>(o.view === "days" ? `[data-cd="day:${o.at}"]` : "[data-none]") ?? pop.querySelector<HTMLElement>(o.view === "days" ? '.cd-grid button[tabindex="0"]' : '.cd-list [aria-pressed], .cd-list button:not([disabled])') ?? pop.querySelector<HTMLElement>("button:not([disabled])"))?.focus({ preventScroll: true });
 }
 /** Inside the screen, whichever side has room. */
 function kalPlace(pop: HTMLElement, wrap: HTMLElement): void {

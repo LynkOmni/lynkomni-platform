@@ -50,6 +50,14 @@ class CalendarBrowser(unittest.TestCase):
         g.fill("#t-c", "2027-12-25"); g.click(".cd-box:has(#t-c) .cd-open"); g.click('[data-cd="day:2027-12-26"]'); g.click('[data-cd="day:2027-12-31"]'); g.click('[data-cd="day:2027-12-25"]'); g.click('[data-cd="done"]')
         self.assertEqual(g.evaluate("['t-w','t-m','t-c'].map(i=>document.getElementById(i).value)"), ["2027-05-07T16:45", "2029-02", "2027-12-26, 2027-12-31"]); self.assertEqual(self.errors, [])
 
+    def test_buttons_alone_work_it_and_back_closes_it(self):
+        """A kiosk with a buttons-only screen: OK opens the calendar on the chosen day, the arrows go through it, OK takes a day, Back closes it first."""
+        g = self.b.new_page(viewport={"width": 1500, "height": 1100}); self.addCleanup(g.close); g.goto(PAGE.replace("account-site", "lynk-kiosk")); g.wait_for_selector('select[data-ctl="version"]', state="attached"); g.wait_for_timeout(500)
+        g.eval_on_selector('select[data-ctl="version"]', "e=>{e.value='non_touch';e.dispatchEvent(new Event('change',{bubbles:true}))}"); g.wait_for_timeout(300); g.evaluate(PUT); g.wait_for_timeout(100)
+        g.evaluate("document.querySelector('#t-from').focus()"); g.keyboard.press("Enter"); self.assertEqual(g.evaluate("document.activeElement.dataset.cd"), "day:2027-01-31")
+        g.keyboard.press("ArrowUp"); self.assertEqual(g.evaluate("document.activeElement.dataset.cd"), "day:2027-01-24"); g.keyboard.press("Enter"); g.wait_for_timeout(100)
+        self.assertEqual(g.evaluate("document.querySelector('#t-from').value"), "2027-01-24"); g.keyboard.press("Escape"); self.assertEqual(g.locator(".cd-pop").count(), 0)
+
     def test_it_stays_inside_the_screen_in_every_kind_of_writing(self):
         for lang in ("en", "ar", "ta", "de", "th", "rw", "yo", "zh-Hans"):
             for size in ("phone", ""):
