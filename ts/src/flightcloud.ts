@@ -18,7 +18,7 @@ export interface FcHost {
 const FC_KEEP_S = 300, FC_BATCH = 40;
 
 export class FlightCloud {
-  V!: FlightView; private had = new Map<string, { t: number; v: unknown }>(); private asks: { k: string; ask: FcAsk }[] = []; private open = 0; private asked = new Map<string, string>(); private codes: string[] = []; private codes_of = ""; private key = { of: "", is: "" }; private working = false; state: "" | "asking" | "here" = "";
+  V!: FlightView; private had = new Map<string, { t: number; v: unknown }>(); private asks: { k: string; ask: FcAsk }[] = []; private away = new Set<string>(); private open = 0; private asked = new Map<string, string>(); private codes: string[] = []; private codes_of = ""; private key = { of: "", is: "" }; private working = false; state: "" | "asking" | "here" = "";
   constructor(private h: FcHost) {}
   /** Something the page shows is still on its way. */
   get busy(): boolean { return this.open > 0 || this.asks.length > 0; }
@@ -30,11 +30,11 @@ export class FlightCloud {
     const k = `${op}|${JSON.stringify(a)}`, x = this.kept<T>(k); if (x !== undefined) return x; if (!this.h.online()) return none; this.keep(k, none); this.open++; void this.h.tell(op, a).then((r) => this.keep(k, r.ok ? r[of] ?? none : none), () => { this.had.delete(k); }).then(() => { this.open--; if (!this.busy) this.h.draw(); }); return none;
   }
   private offers(ask: FcAsk): TvOffer[] {
-    const k = `offers|${JSON.stringify(ask)}`, x = this.kept<TvOffer[]>(k); if (x) return x; if (!this.h.online() || this.asks.some((y) => y.k === k)) return []; this.asks.push({ k, ask }); if (this.asks.length === 1) setTimeout(() => void this.send(), 0); return [];
+    const k = `offers|${JSON.stringify(ask)}`, x = this.kept<TvOffer[]>(k); if (x) return x; if (!this.h.online() || this.asks.some((y) => y.k === k) || this.away.has(k)) return []; this.away.add(k); this.asks.push({ k, ask }); if (this.asks.length === 1) setTimeout(() => void this.send(), 0); return [];
   }
   private async send(): Promise<void> {
-    const l = this.asks; this.open++; try { for (let i = 0; i < l.length; i += FC_BATCH) { const part = l.slice(i, i + FC_BATCH), r = await this.h.tell("offers", { asks: part.map((x) => x.ask) }); part.forEach((x, j) => this.keep(x.k, r.ok ? (r["offers"] as TvOffer[][])[j] ?? [] : [])); } } catch { /* no connection: asked again with the next draw */ }
-    this.asks = []; this.open--; this.V.again(); this.h.draw();
+    const l = this.asks.splice(0); this.open++; try { for (let i = 0; i < l.length; i += FC_BATCH) { const part = l.slice(i, i + FC_BATCH), r = await this.h.tell("offers", { asks: part.map((x) => x.ask) }); part.forEach((x, j) => this.keep(x.k, r.ok ? (r["offers"] as TvOffer[][])[j] ?? [] : [])); } } catch { /* no connection: asked again with the next draw */ }
+    for (const x of l) this.away.delete(x.k); this.open--; this.V.again(); this.h.draw();
   }
   /** The doors of the page that a supplier, an airline or a lender answers. */
   doors(): Pick<FvHost, "offers" | "many" | "status" | "loans" | "past" | "others" | "again" | "by_number"> & { seats: (o: TvOffer, slice: number, leg: number) => TvSeats | null } {

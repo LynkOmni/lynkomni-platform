@@ -22,7 +22,7 @@ type A = Record<string, unknown>;
 const fqNo = (why: string): FqAnswer => ({ ok: false, why }), fqText = (x: unknown, n: number): string => String(x ?? "").split(/\s+/).filter(Boolean).join(" ").slice(0, n), FQ_DONE = ["done", "back"];
 
 export class PracticeSky {
-  readonly F: LiveFlights; readonly side = new Map<string, FqSide>(); groups: TdGroup[] = []; alerts: Record<string, unknown>[] = []; saved: Record<string, unknown>[] = []; private sold = new Map<string, TvOffer>(); private keys = new Map<string, string>(); private n = 0;
+  readonly F: LiveFlights; readonly side = new Map<string, FqSide>(); groups: TdGroup[] = []; alerts: Record<string, unknown>[] = []; saved: Record<string, unknown>[] = []; private sold = new Map<string, TvOffer>(); private keys = new Map<string, string>(); /** When each followed price was last looked at. */ private looked = new Map<string, number>(); private n = 0;
   constructor(private h: FqHost) { this.F = new LiveFlights({ now: h.now, partner_pay: true, fee: h.fee, seats: h.seats, reprice: (id, off) => { const o = this.offer(id), was = off ? this.F.orders.find((x) => x.offer.id === id && x.offer.off?.ref === off)?.offer.off : undefined; return o && was ? { ...o, off: was } : o; } }); }
   private offer(id: string): TvOffer | null { const was = this.sold.get(id), o = was ? this.h.again(was) : null; return o && o.ends > this.h.now() ? o : null; }
   private own(a: A): TvOrder { const o = this.F.get(String(a["order"])); if (!o) throw new Error("none"); return o; }
@@ -104,7 +104,7 @@ export class PracticeSky {
     const g = this.groups.find((x) => x.id === a["id"]), l = a["names"] as string[], { names, bad } = tdNames(l.join("\n")); if (g?.state !== "kept" || !g.offer) return fqNo("not_now"); if (bad || names.length !== g.n || l.length !== g.n) return fqNo("names"); if (this.h.now() >= g.names_by) { g.state = "ended"; return fqNo("over"); }
     const r = this.F.groupOrder(g.offer, names.map((_, i) => `${g.id}p${i + 1}`), "me", g.names_by); if (!r.ok) return fqNo(r.why!); g.state = "named"; g.order = r.id!; this.side.set(r.id!, { names, papers: names.map(() => null), helps: [], boarded: [], asked: null }); return this.is(this.F.get(r.id!)!);
   }
-  protected _follow(a: A): FqAnswer { const under = a["under"] as number; if (this.alerts.length >= 20) return fqNo("too_many"); if (!Number.isSafeInteger(under) || under <= 0) return fqNo("none"); this.alerts.push({ id: `fa${this.h.key()}`, what: "", from: a["from"], to: a["to"], out: a["out"], back: a["back"] ?? "", currency: a["currency"], under, told: null }); return this._mine(); }
+  protected _follow(a: A): FqAnswer { const under = a["under"] as number, id = `fa${this.h.key()}`; if (this.alerts.length >= 20) return fqNo("too_many"); if (!Number.isSafeInteger(under) || under <= 0) return fqNo("none"); this.looked.set(id, this.h.now()); this.alerts.push({ id, what: "", from: a["from"], to: a["to"], out: a["out"], back: a["back"] ?? "", currency: a["currency"], under, told: null }); return this._mine(); }
   protected _unfollow(a: A): FqAnswer { this.alerts = this.alerts.filter((x) => x["id"] !== a["id"]); return this._mine(); }
   protected _save(a: A): FqAnswer { const x = Object.fromEntries(["given", "family", "born", "sex", "nat", "ff"].map((k) => [k, fqText(a[k], 60)])), l = this.saved.filter((y) => y["given"] !== x["given"] || y["family"] !== x["family"]); if (l.length === this.saved.length && l.length >= 20) return fqNo("too_many"); this.saved = [...l, { id: this.h.key(), ...x }]; return this._mine(); }
   protected _unsave(a: A): FqAnswer { this.saved = this.saved.filter((x) => x["id"] !== a["id"]); return this._mine(); }
@@ -123,6 +123,10 @@ export class PracticeSky {
   answered(id: string, ok: boolean): void { const s = this.side.get(id), then = s?.then; if (!s || !then) return; s.asked = null; delete s.then; then(ok); }
   group_answer(id: string, a: { each: number; until: number; names_by: number; offer: TvOffer } | null): boolean { const g = this.groups.find((x) => x.id === id); if (g?.state !== "asked") return false; if (!a) { g.state = "ended"; return true; } if (!Number.isSafeInteger(a.each) || a.each <= 0) return false; Object.assign(g, { each: a.each, until: a.until, names_by: a.names_by, currency: a.offer.currency, offer: tdGroupOffer(a.offer, a.each), total: a.each * g.n, state: "offered" }); return true; }
   /** A followed price is looked at, and told once. */
-  look(): void { this.alerts = this.alerts.filter((x) => x["told"] !== null || String(x["out"]) >= this.h.today()); for (const x of this.alerts) { if (x["told"] !== null) continue; const l = this.h.seek({ from: String(x["from"]), to: String(x["to"]), out: String(x["out"]), back: String(x["back"]), cabin: "economy", special: "" }).filter((o) => o.currency === x["currency"]).map((o) => tvPrice(o, [o.slices.map(() => "adult" as const)], 0, this.h.fee(o)).total), low = Math.min(...l); if (l.length && low <= (x["under"] as number)) x["told"] = low; } }
+  look(): void {
+    const t = this.h.now(); for (const x of [...this.alerts]) {
+      const id = String(x["id"]); if (x["told"] !== null || t - (this.looked.get(id) ?? 0) < 3600) continue; if (String(x["out"]) < this.h.today()) { this.alerts.splice(this.alerts.indexOf(x), 1); continue; } this.looked.set(id, t); const l = this.h.seek({ from: String(x["from"]), to: String(x["to"]), out: String(x["out"]), back: String(x["back"]), cabin: "economy", special: "" }).filter((o) => o.currency === x["currency"]).map((o) => tvPrice(o, [o.slices.map(() => "adult" as const)], 0, this.h.fee(o)).total), low = Math.min(...l); if (l.length && low <= (x["under"] as number)) x["told"] = low;
+    }
+  }
   late(id: string): boolean { const l = this.F.get(id)?.later; return !!l && !FQ_DONE.includes(l.state); }
 }

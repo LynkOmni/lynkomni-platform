@@ -281,7 +281,7 @@ export class LiveFlights {
   /** The airline's own answer. A no leaves the ticket as it was, and that payment is owed back in full. */
   laterAnswer(id: string, ok: boolean): TvRes {
     const o = this.get(id), l = o?.later; if (!o || !l || l.state !== "sent") return tvNo("not_now"); if (!ok) { l.state = l.ask ? "owed" : "back"; o.log.push({ t: this.d.now(), what: "change_refused" }); return { ok: true, id }; }
-    if (l.ask) o.paid.push({ amount: l.ask, ref: l.ref, how: "card", t: this.d.now() }); if (l.kind === "adds") o.adds = [...o.adds.filter((y) => !l.adds.some((p) => tvThing(p) === tvThing(y))), ...l.adds]; else { o.offer = l.offer!; o.adds = o.adds.map((x) => (x.kind === "seat" ? { ...x, label: "" } : x)); o.changes = []; o.right = false; }
+    if (l.ask) o.paid.push({ amount: l.ask, ref: l.ref, how: "card", t: this.d.now() }); if (l.kind === "adds") o.adds = [...o.adds.filter((y) => !l.adds.some((p) => tvThing(p) === tvThing(y))), ...l.adds]; else { o.offer = l.offer!; o.adds = o.adds.map((x) => (x.kind === "seat" ? { ...x, label: "" } : x)); o.changes = []; o.accepted = 0; o.right = false; }
     const p = tvPrice(o.offer, o.ages, o.bags, o.price.fee, o.adds, o.covers), all = this.paidIn(o); if (all !== p.total) p.lines.push({ what: "change", who: -1, slice: -1, age: null, amount: all - p.total }); o.price = { ...p, total: all }; l.state = "done"; o.log.push({ t: this.d.now(), what: l.kind === "date" ? "new_date" : "added" }); return { ok: true, id };
   }
   /** The provider gave the payment of a refused change back. */

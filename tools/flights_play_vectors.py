@@ -73,6 +73,7 @@ class World:
         x = json.loads(text); [s._trip(r) for r in ([x] if isinstance(x, dict) and "order" in x else []) + (x.get("trips") or [] if isinstance(x, dict) else [])]
         if isinstance(x, dict): [o.pop("seats") for o in x.get("others") or []]; x.pop("key", None); x.pop("saved", None)
         if isinstance(x, dict) and "trips" in x: x["trips"].sort(key=lambda r: r["order"]["id"])
+        if isinstance(x, dict) and "groups" in x: x["groups"].sort(key=lambda g: g["id"]); x["alerts"].sort(key=lambda g: g["id"])
         if isinstance(x, dict) and "credits" in x: x["credits"] = sorted(x["credits"], key=lambda c: c["id"])
         return x
     def _trip(s, r):
