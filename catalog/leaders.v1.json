@@ -1738,19 +1738,26 @@
      "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
     },
     {
+     "id": "chat_team",
+     "leader": "ChatGPT: share a project with others; share a chat with colleagues",
+     "lynkomni": "A project is shared with the team by one tick, each in chats of their own. A chat is shared as a copy of that moment, for 30 days, and only colleagues in the same role or one that sees more can read it; what was held back is not in it, and it ends when the chat is deleted",
+     "built": true,
+     "where": "core/rian_chat.py share, shares_for; ts/src/rianchat.ts, ts/src/rianview.ts"
+    },
+    {
      "id": "chat_share",
-     "leader": "ChatGPT: share a chat or a project with a link",
-     "lynkomni": "Needs the online account",
+     "leader": "ChatGPT: share a chat with anybody by a link; a group chat with the AI",
+     "lynkomni": "Needs the online account; a group chat waits for the owner's word",
      "built": false,
      "where": "",
      "build_in": "14"
     },
     {
      "id": "chat_pictures",
-     "leader": "ChatGPT: ask about any picture, make a picture",
-     "lynkomni": "A photo of a paper is read on the business's own computer; other pictures wait for a model that sees and is free to use",
+     "leader": "ChatGPT: ask about any picture or a film, make a picture",
+     "lynkomni": "Any picture is asked about and nothing of it is kept; of a film a few moments are looked at on the person's own device and never its sound. A picture is made on the business's own computer, the words are sorted first and the finished picture is looked at before anybody sees it, and every one says that AI made it. The rules, the screens and the shop computer's side are written; the screens show samples, and it counts as built once the free models have passed their trial",
      "built": false,
-     "where": "",
+     "where": "core/rian_chat.py pictured, core/rian_draw.py, services/rian_painter.py, services/rian_host.py; ts/src/rianfilm.ts, ts/src/riandraw.ts",
      "build_in": "14"
     },
     {

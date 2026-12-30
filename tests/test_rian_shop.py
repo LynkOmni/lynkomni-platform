@@ -57,6 +57,13 @@ class RianShop(unittest.TestCase):
         self.c.switch("owner", False); self.assertFalse(self.c.programs["volt"].running()); self.assertEqual(0, self.c.tick())
         self.facts = {"memory_gb": 4, "free_disk_gb": 100}; self.c = self.computer(); self.c.switch("owner", True); self.assertEqual({"volt": "weak"}, self.c.start()); self.assertEqual({}, self.c.host.models)
 
+    def test_volt_sees_pictures_once_its_eye_is_here(self):
+        self.c.switch("owner", True); self.bring("volt"); self.c.start(); self.assertFalse(self.c.host.models["volt"].sees); eye = [os.path.join(self.box, "eye")]
+        open(eye[0], "wb").close(); self.c.see = lambda: (eye[0], 1) if eye else None; self.c.tick(); self.assertTrue(self.c.host.models["volt"].sees); p = self.c.programs["volt"]; self.assertEqual(eye[0], p.eye)
+        with open(p.model + ".said") as f:
+            self.assertIn("--mmproj", f.read().splitlines()[-1])
+        self.c.tick(); self.assertIs(p, self.c.programs["volt"]); eye.clear(); self.c.tick(); self.assertFalse(self.c.host.models["volt"].sees); self.assertFalse(p.running())      # taken away: it goes on without
+
     def test_the_keys_are_for_this_program_only(self):
         self.assertEqual(0o600, stat.S_IMODE(os.stat(os.path.join(self.box, "shop", "keys")).st_mode))
 
