@@ -4598,6 +4598,13 @@
    ],
    "gaps": [
     {
+     "id": "owner_setup",
+     "leader": "An owner sets prices, opening hours, lanes, people, companies in the building, permits and what the desk sells",
+     "lynkomni": "All of it on one screen; a new price shows what people would pay before it starts, a car inside keeps the price it saw, the last way out can never be removed, and only a code and the last two signs of a plate are kept",
+     "built": true,
+     "where": "ts/src/gatesetlive.ts, ts/src/gateset.ts"
+    },
+    {
      "id": "plaza_tolling",
      "leader": "Plaza lanes with cash, cards, tags and plates",
      "lynkomni": "One lane takes the ways the site puts in order; class, weight, rush hour and discounts are worked exactly and rounded once; cash counts at once and every other way waits for its provider",

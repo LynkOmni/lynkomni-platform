@@ -54,3 +54,7 @@
 .tscreen .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .tscreen .tile { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-base); min-inline-size: 0; }
 .tscreen .tile strong { font: 700 20px/1.2 var(--font-heading); } .tscreen .tile span { font-size: 13px; }
+.gs-one { display: grid; gap: 8px; padding-block: 12px; border-block-start: 1px solid var(--border-subtle); } .gs-one p { margin: 0; } .gs-one .card { margin: 0; }
+.gs-try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; } .gs-try li { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); } .gs-try strong { font-feature-settings: var(--font-feature-tabular); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; align-items: end; }
+.cv-pick { position: relative; display: flex; } .cv-pick input[type="file"] { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; opacity: 0; clip-path: inset(50%); } .cv-pick label { display: inline-flex; align-items: center; } .cv-pick input:focus-visible + label { outline: 3px solid var(--focus-ring); outline-offset: 2px; }

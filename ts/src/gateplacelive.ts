@@ -6,7 +6,7 @@ import { LiveGate } from "./gatelive.js";
 import type { GtRes } from "./gatelive.js";
 
 export interface GhArea { id: string; site: string; name: string; permits: number; days: number; price: number }
-export interface GhPermit { id: string; area: string; who: string; plate: string; asked: number; state: (typeof GATE_RULES.permits.states)[number]; offered: number | null; until: number | null; account: string | null }
+export interface GhPermit { id: string; area: string; who: string; plate: string; asked: number; state: (typeof GATE_RULES.permits.states)[number]; offered: number | null; until: number | null; account: string | null; /** The price when it was offered: a new price counts for the next offer. */ price?: number }
 export interface GhTenant { id: string; site: string; name: string; people: string[]; vehicles: number; visitors_day: number }
 export interface GhValet { id: string; site: string; code: string; spot: string; state: (typeof GATE_RULES.valet.states)[number]; came: number; asked: number | null; before: string[]; after: string[]; by: string; given_by: string | null }
 export interface GhSlot { id: string; site: string; from: number; until: number; plate: string; firm: string; came: number | null; full_g: number | null; empty_g: number | null }
@@ -33,7 +33,11 @@ export class LiveGatePlace {
 
   // ---- season permits
   addArea(x: Omit<GhArea, "id">, by: string): GtRes { if (!this.may(by, "manage")) return ghNo("not_allowed"); if (!this.g.site(x.site)) return ghNo("no_site"); if (![x.permits, x.days, x.price].every(ghOk) || !x.days) return ghNo("not_whole"); const id = this.id("ha"); this.areas.push({ ...x, id }); return { ok: true, id }; }
-  private taken(area: string): number { return this.permits.filter((p) => p.area === area && (p.state === "held" || p.state === "offered")).length; }
+  /** How many, how long and the price of a kind of permit. Who holds one keeps it; nobody new is offered one while there are too many. */
+  setArea(id: string, x: { permits: number; days: number; price: number }, by: string): GtRes { const a = this.areas.find((q) => q.id === id); if (!a) return ghNo("no_area"); if (!this.may(by, "manage")) return ghNo("not_allowed"); if (![x.permits, x.days, x.price].every(ghOk) || !x.days) return ghNo("not_whole"); Object.assign(a, x); this.tick(); return { ok: true, id }; }
+  /** What an offered permit costs. */
+  due(p: GhPermit): number { return p.price ?? this.areas.find((a) => a.id === p.area)!.price; }
+  taken(area: string): number { return this.permits.filter((p) => p.area === area && (p.state === "held" || p.state === "offered")).length; }
   /** Asks for a permit: offered at once when one is free and nobody waits, else a place in the line. */
   ask(area: string, who: string, plate: string): GtRes & { place?: number } {
     if (!this.areas.some((a) => a.id === area)) return ghNo("no_area"); if (!this.g.codeOf(plate)) return ghNo("plate");
@@ -47,7 +51,7 @@ export class LiveGatePlace {
   /** The offered permit is taken: paid as the area asks, and only then the gate lets the vehicle in. */
   take(id: string, paid: number, by: string): GtRes {
     const p = this.permits.find((x) => x.id === id); if (!p) return ghNo("no_permit"); this.tick(); if (p.state !== "offered") return ghNo(p.state === "waiting" ? "not_yet" : "offer_over"); const a = this.areas.find((x) => x.id === p.area)!;
-    if (paid !== a.price) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
+    if (paid !== this.due(p)) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
     p.state = "held"; p.until = until; p.account = r.id!; this.plates.delete(id); return { ok: true, id };
   }
   stop(id: string, by: string): GtRes { const p = this.permits.find((x) => x.id === id); if (!p || !["waiting", "offered", "held"].includes(p.state)) return ghNo("no_permit"); if (p.who !== by && !this.may(by, "manage")) return ghNo("not_allowed"); this.finish(p, "ended"); this.tick(); return { ok: true, id }; }
@@ -55,11 +59,17 @@ export class LiveGatePlace {
   /** Permits that ended and offers nobody answered go to the next in line. */
   tick(): void {
     const t = this.g.now(); for (const p of this.permits) { if (p.state === "held" && t >= p.until!) this.finish(p, "ended"); if (p.state === "offered" && t >= p.offered! + GATE_RULES.permits.offer_s) this.finish(p, "passed_on"); }
-    for (const a of this.areas) for (;;) { const next = this.permits.find((p) => p.area === a.id && p.state === "waiting"); if (!next || this.taken(a.id) >= a.permits) break; next.state = "offered"; next.offered = t; }
+    for (const a of this.areas) for (;;) { const next = this.permits.find((p) => p.area === a.id && p.state === "waiting"); if (!next || this.taken(a.id) >= a.permits) break; next.state = "offered"; next.offered = t; next.price = a.price; }
   }
 
   // ---- tenants
-  addTenant(x: Omit<GhTenant, "id">, by: string): GtRes { if (!this.may(by, "manage")) return ghNo("not_allowed"); if (!this.g.has("fleet")) return ghNo("higher_plan"); if (![x.vehicles, x.visitors_day].every(ghOk)) return ghNo("not_whole"); const id = this.id("ht"); this.tenants.push({ ...x, id }); return { ok: true, id }; }
+  addTenant(x: Omit<GhTenant, "id">, by: string): GtRes { if (!this.may(by, "manage")) return ghNo("not_allowed"); if (!this.g.has("fleet")) return ghNo("higher_plan"); if (![x.vehicles, x.visitors_day].every(ghOk)) return ghNo("not_whole"); const id = this.id("ht"); this.tenants.push({ ...x, id }); for (const p of x.people) if (!this.g.people.some((q) => q.id === p)) { this.g.people = [...this.g.people, { id: p, role: "resident" }]; this.came.add(p); } return { ok: true, id }; }
+  /** Who may invite only because a company here named them. */
+  private came = new Set<string>();
+  /** What a company in the building may have; what it already has stays. */
+  setTenant(id: string, x: { vehicles: number; visitors_day: number }, by: string): GtRes { const t = this.tenants.find((q) => q.id === id); if (!t) return ghNo("no_tenant"); if (!this.may(by, "manage")) return ghNo("not_allowed"); if (![x.vehicles, x.visitors_day].every(ghOk)) return ghNo("not_whole"); Object.assign(t, { vehicles: x.vehicles, visitors_day: x.visitors_day }); return { ok: true, id }; }
+  /** A company moves out: its vehicles open nothing any more and its visitors still to come are cancelled. */
+  endTenant(id: string, by: string): GtRes { const t = this.tenants.find((q) => q.id === id); if (!t) return ghNo("no_tenant"); if (!this.may(by, "manage")) return ghNo("not_allowed"); for (const [k, v] of this.own) if (v === id) { const a = this.g.account(k); if (a) a.closed = true; else { const p = this.g.passes.find((q) => q.id === k); if (p) p.cancelled = true; } this.own.delete(k); } this.tenants = this.tenants.filter((q) => q !== t); for (const p of t.people) if (this.came.has(p) && !this.tenants.some((q) => q.people.includes(p))) { this.came.delete(p); this.g.people = this.g.people.filter((q) => q.id !== p); } return { ok: true, id }; }
   private mine(who: string): GhTenant | undefined { return this.tenants.find((t) => t.people.includes(who)); }
   tenantVehicle(name: string, plate: string, who: string): GtRes {
     const t = this.mine(who); if (!t) return ghNo("not_allowed"); if (this.ofTenant(who).vehicles.length >= t.vehicles) return ghNo("tenant_full");

@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { LiveGate, type GtAnswer } from "../src/gatelive.js";
+import { LiveGatePlace } from "../src/gateplacelive.js";
 import { LiveGateSetup } from "../src/gatesetlive.js";
+import { LiveGateSpots } from "../src/gatespotslive.js";
 
 const P1 = { free_s: 0, steps: [{ up_to_s: 3_600, price: 200 }], block_s: 3_600, block: 100, day_max: 1_500 }, P2 = { free_s: 900, steps: [{ up_to_s: 3_600, price: 300 }], block_s: 3_600, block: 200, day_max: 2_000 };
 /** Monday 5 January 2026, 08:00 at a place on world time. */
@@ -40,4 +42,13 @@ test("many at once: every row is checked, and only the good ones are added", () 
 test("the site: spaces, hours and shorter passes; who is told", () => {
   const { g, s, site, a } = place(); assert.ok(s.site(site, { spaces: 0, say: "Welcome" }, "o").ok); assert.equal(g.sign(a), "full"); assert.ok(s.site(site, { spaces: null, hours: [{ days: [1], from_min: 0, to_min: 1_440 }] }, "o").ok); assert.equal(sees(g, a, "LK 9 Z").why, "closed_now"); assert.equal(s.site(site, { hours: [{ days: [], from_min: 0, to_min: 60 }] }, "o").why, "times");
   assert.equal(s.passDays(site, "visitor", 8, "o").why, "not_whole"); assert.ok(s.passDays(site, "visitor", 2, "o").ok); assert.equal(g.invite({ kind: "visitor", site, name: "Ama", from: MON, until: MON + 3 * 86_400 }, "o").why, "too_long"); assert.equal(s.setTold([], "o").why, "last_one"); assert.ok(s.setTold(["x", "m"], "o").ok);
+});
+test("permits, companies and rows of spaces are changed without hurting who is there", () => {
+  const { g, s, site, a } = place(), h = new LiveGatePlace(g), b = new LiveGateSpots(g); void s;
+  const ar = h.addArea({ site, name: "Residents", permits: 1, days: 30, price: 500 }, "o").id!, p = h.ask(ar, "ama", "LK 1 A").id!, q = h.ask(ar, "kofi", "LK 2 B").id!; assert.equal(h.setArea(ar, { permits: 1, days: 30, price: 700 }, "x").why, "not_allowed"); assert.ok(h.setArea(ar, { permits: 1, days: 30, price: 700 }, "o").ok);
+  assert.equal(h.take(p, 700, "o").why, "amount"); assert.ok(h.take(p, 500, "o").ok); assert.ok(h.setArea(ar, { permits: 2, days: 30, price: 700 }, "o").ok); assert.equal(h.permits.find((x) => x.id === q)!.state, "offered"); assert.equal(h.due(h.permits.find((x) => x.id === q)!), 700);   // offered at the old 500, the second at the new 700
+  const f = h.addTenant({ site, name: "Tailors", people: ["yaw.t"], vehicles: 1, visitors_day: 1 }, "o").id!; assert.ok(h.tenantVehicle("Van", "LK 7 T", "yaw.t").ok); assert.equal(h.tenantVehicle("Bus", "LK 8 T", "yaw.t").why, "tenant_full"); assert.ok(h.setTenant(f, { vehicles: 2, visitors_day: 1 }, "m").ok); assert.ok(h.tenantVehicle("Bus", "LK 8 T", "yaw.t").ok);
+  const v = h.tenantVisitor("Efua", MON + 3_600, MON + 7_200, "yaw.t").id!; assert.equal(sees(g, a, "LK 7 T").how, "account"); g.turnBack(a, "x"); assert.ok(h.endTenant(f, "o").ok); assert.notEqual(sees(g, a, "LK 7 T").how, "account"); assert.ok(g.passes.find((x) => x.id === v)!.cancelled); assert.equal(h.tenants.length, 0);
+  assert.ok(b.addRow({ site, level: "1", row: "A", first: 1, count: 2, kind: "wide", walk_m: 0 }, "o").ok); assert.deepEqual(b.rows(site), [{ level: "1", row: "A", kind: "wide", first: 1, last: 2, count: 2 }]); assert.ok(b.allowWide("LK 317 B", "o").ok); assert.equal(b.wides()[0]!.mark, "7B"); assert.ok(!JSON.stringify(b.wides()).includes("317"));
+  assert.ok(b.book({ site, kind: "wide", from: MON + 3_600, until: MON + 7_200, plate: "LK 317 B", who: "ama" }).ok); const r = { site, level: "1", row: "A", kind: "wide" as const }; assert.equal(b.dropRow(r, "o").why, "booked"); b.bookings[0]!.state = "cancelled"; b.seen(b.spots[0]!.id, true, MON, "LK 317 B"); assert.equal(b.dropRow(r, "o").why, "somebody"); b.seen(b.spots[0]!.id, false, MON); assert.ok(b.dropRow(r, "o").ok); assert.equal(b.spots.length, 0); assert.ok(b.notWide(b.wides()[0]!.code, "o").ok); assert.equal(b.wides().length, 0);
 });

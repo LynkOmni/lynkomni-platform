@@ -2,7 +2,7 @@
  *  that fits, spaces booked ahead, charging bays, and where a car is parked. It stands on LiveGate; LynkBooking and LynkStation may
  *  hand in bookings and what a charger says, and it works the same without them. */
 import { GATE_RULES } from "./gate.generated.js";
-import type { GtRes, LiveGate } from "./gatelive.js";
+import { gtMark, type GtRes, type LiveGate } from "./gatelive.js";
 
 export type GsKind = (typeof GATE_RULES.spots.kinds)[number];
 export interface GsSpot { id: string; site: string; level: string; row: string; no: number; kind: GsKind; walk_m: number; state: "free" | "taken" | "out" | "not_known"; t: number; code: string | null }
@@ -21,7 +21,8 @@ export class LiveGateSpots {
   bays: Record<string, GsBayRule> = {};
   /** Looks for a parked car: when, where and whether it was found. Never the plate. */
   looks: { t: number; site: string; by: string; found: boolean }[] = [];
-  private wide = new Set<string>();
+  /** Who may use a wide space: the one-way code of the plate, and its last two signs to know it again. */
+  private wide = new Map<string, string>();
   private n = 0;
   constructor(public g: LiveGate) {}
   private id(p: string): string { return `${p}${++this.n}`; }
@@ -40,7 +41,19 @@ export class LiveGateSpots {
   state(s: GsSpot): GsSpot["state"] { return s.state === "free" && this.g.now() - s.t > GATE_RULES.spots.stale_s ? "not_known" : s.state; }
 
   // ---- who may use a wide space
-  allowWide(plate: string, by: string): GtRes { const c = this.g.codeOf(plate); if (!c) return gsNo("plate"); if (!this.may(by, "manage")) return gsNo("not_allowed"); this.wide.add(c); return { ok: true }; }
+  allowWide(plate: string, by: string): GtRes { const c = this.g.codeOf(plate); if (!c) return gsNo("plate"); if (!this.may(by, "manage")) return gsNo("not_allowed"); this.wide.set(c, gtMark(plate)); return { ok: true }; }
+  /** The vehicles that may use one, as their last two signs. */
+  wides(): { code: string; mark: string }[] { return [...this.wide].map(([code, mark]) => ({ code, mark })); }
+  notWide(code: string, by: string): GtRes { if (!this.may(by, "manage")) return gsNo("not_allowed"); this.wide.delete(code); return { ok: true }; }
+  /** The rows of a site as an owner sees them. */
+  rows(site: string): { level: string; row: string; kind: GsKind; first: number; last: number; count: number }[] {
+    const m = new Map<string, { level: string; row: string; kind: GsKind; first: number; last: number; count: number }>(); for (const s of this.spots) if (s.site === site) { const k = JSON.stringify([s.level, s.row, s.kind]), r = m.get(k); if (r) { r.first = Math.min(r.first, s.no); r.last = Math.max(r.last, s.no); r.count++; } else m.set(k, { level: s.level, row: s.row, kind: s.kind, first: s.no, last: s.no, count: 1 }); } return [...m.values()];
+  }
+  /** A row goes only while no car stands in it and nobody has booked more spaces of its kind than stay. */
+  dropRow(x: { site: string; level: string; row: string; kind: GsKind }, by: string): GtRes {
+    if (!this.may(by, "manage")) return gsNo("not_allowed"); const l = this.spots.filter((s) => s.site === x.site && s.level === x.level && s.row === x.row && s.kind === x.kind); if (!l.length) return gsNo("no_spot"); if (l.some((s) => s.state === "taken") || this.charges.some((c) => c.gone === null && l.some((s) => s.id === c.spot))) return gsNo("somebody");
+    const stay = this.spots.filter((s) => s.site === x.site && s.kind === x.kind && s.state !== "out" && !l.includes(s)).length; if (this.bookings.filter((b) => b.site === x.site && b.kind === x.kind && (b.state === "booked" || b.state === "here")).length > stay) return gsNo("booked"); this.spots = this.spots.filter((s) => !l.includes(s)); return { ok: true };
+  }
   /** Wide spaces with a car whose permit is not on the list: Please check, never an accusation. */
   lookAt(site: string): string[] { return this.spots.filter((s) => s.site === site && s.kind === "wide" && s.state === "taken" && s.code && !this.wide.has(s.code)).map((s) => s.id); }
 

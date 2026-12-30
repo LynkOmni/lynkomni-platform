@@ -30,7 +30,7 @@ const now = (): number => Math.floor(Date.now() / 1000) + SHIFT;
 let P = new LiveGate([{ id: "m1", role: "manager" }], "sample", now), SITE = "", LANES = { in: "", two: "", out: "" };
 function seed(): void {
   P = new LiveGate([{ id: "m1", role: "manager" }], "sample", now); CARS = 0;
-  SITE = P.addSite({ name: "Sample", kind: "parking", currency: C.pack().currency, spaces: 12, parking: PRICE }, "m1").id!;
+  SITE = P.addSite({ name: "Sample", kind: "parking", currency: C.pack().currency, spaces: 12, parking: PRICE }, "m1").id!; P.site(SITE)!.say = t("ga_st_say_eg");
   const add = (name: string, dir: "in" | "out"): string => P.addLane({ site: SITE, name, dir, types: ["plate", "manual"] }, "m1").id!;
   LANES = { in: add("1", "in"), two: add("2", "in"), out: add("3", "out") };
   SHIFT = -5 * H; for (let i = 0; i < 4; i++) goIn(); SHIFT = 0;
@@ -48,7 +48,7 @@ function signHtml(): string {
   const l = P.lane(at())!, s = P.sign(l.id), other = P.other(l.id), left = P.spacesLeft(SITE), d = P.waitingAt(l.id);
   const { word, icon: shape, tone } = gvSign(s, { due: d, urgent: !!l.urgent, dir: l.dir }, t, (n) => C.money(n));
   return `<div class="sgrid"><section class="smain ${tone}" aria-live="polite">${icon(shape, "ic sbig")}<p class="sword">${esc(word)}</p>${s === "closed" && other ? `<p class="ssub">${esc(t("ga_s_use", { n: P.lane(other)!.name }))}</p>` : ""}</section>
-    <div class="sside"><h2>${esc(t(l.dir === "in" ? "ga_lane_in" : "ga_lane_out", { n: l.name }))}</h2>${l.dir === "in" ? `<p class="sleft">${esc(left ? t("ga_spaces", { n: left }) : t("ga_w_full"))}</p>` : ""}${prices()}</div></div>`;
+    <div class="sside"><h2>${esc(t(l.dir === "in" ? "ga_lane_in" : "ga_lane_out", { n: l.name }))}</h2>${l.dir === "in" ? `<p class="sleft">${esc(left ? t("ga_spaces", { n: left }) : t("ga_w_full"))}</p>` : ""}${l.dir === "in" && P.site(SITE)?.say ? `<p class="ssay"><bdi>${esc(P.site(SITE)!.say!)}</bdi></p>` : ""}${prices()}</div></div>`;
 }
 const DM = new DeviceMode(DEVICES, "queue-display");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
