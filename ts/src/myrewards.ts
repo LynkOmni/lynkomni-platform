@@ -23,7 +23,7 @@ const RW_LINE: Record<string, string> = { sale: "rw_lg_sale", refund: "rw_lg_ref
 export interface RwLook { t: Tf; icon: (id: string) => string; today: () => string; lang: () => string; prefix: string; online: () => boolean; money: (minor: number) => string; mode?: () => "light" | "dark"; /** Hands words to the person's own apps. */ share?: ((text: string) => void) | null; /** Letters for a code, from the cloud. */ letters?: (n: number) => string; /** The yes for a stand's code, and a paper card put into the account: sent to the cloud (services/reward_stand.py). */ sayYes?: (code: string) => void; keepCard?: (shop: string, code: string) => RwRes; /** In use the cloud makes the friend's code. */ code?: () => string }
 export const rwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A sample's text is a word name and reads in the reader's language; what people typed shows exactly as they typed it. */
-export const rwSay = (t: Tf, s: string): string => (/^rw_s_\w+$/.test(s) ? t(s) : s);
+export const rwSay = (t: Tf, s: string): string => (/^rw_(s_\w+|f_perk_eg)$/.test(s) ? t(s) : s);
 const RW_WHY: Record<string, string> = { hello: "prize", member_already: "state", expire: "points", family: "family", to: "to", reward: "state", reason: "state", club: "state", most: "state", stamps: "state", rewards: "state" };
 export const rwWhy = (why: string | undefined): string => `rw_why_${RW_WHY[why ?? ""] ?? why ?? "state"}`;
 export const rwLang = (l: string): string => (/^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");

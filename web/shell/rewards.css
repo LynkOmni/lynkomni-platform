@@ -79,3 +79,9 @@
 .ad-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(96px, 100%), 1fr)); gap: 4px 16px; margin: 0 0 12px; padding: 0; border: 0; } .ad-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 0 16px; }
 .rw-pic { flex: 0 0 96px; inline-size: 96px; } .rw-pic > * { inline-size: 100%; }
 .rw-long { display: flex; flex-direction: column; gap: 4px; margin-block: 10px; } .rw-long textarea { inline-size: 100%; }
+/* A shop's own colours and logo on the member's card (catalog/branding.v1.json member_card): only its name line, always readable. */
+.rw-look { display: flex; align-items: center; gap: 12px; }
+.rw-look h2 { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.rw-look[style] { padding: 12px; background: var(--brand-subtle); color: var(--brand-on-subtle); border-radius: var(--radius-control); }
+.rw-look[style] h2 { color: inherit; }
+.rw-logo { flex: none; inline-size: 44px; }

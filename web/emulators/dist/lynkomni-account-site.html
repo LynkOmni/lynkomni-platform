@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lJsvKWlTV3uSKpmosWNxXDf+6b1ERLb4gjaMJ27Md8w=' 'sha256-wAv8wh7zHS9yhGPRWcWFhUIeArojQNhmI+4KJX7yBzg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lJsvKWlTV3uSKpmosWNxXDf+6b1ERLb4gjaMJ27Md8w=' 'sha256-Iu4QACp421RThXtc3QlTukYESzN3gjtfAHkdUveG0H4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1892,6 +1892,12 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ad-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(96px, 100%), 1fr)); gap: 4px 16px; margin: 0 0 12px; padding: 0; border: 0; } .ad-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 0 16px; }
 .rw-pic { flex: 0 0 96px; inline-size: 96px; } .rw-pic > * { inline-size: 100%; }
 .rw-long { display: flex; flex-direction: column; gap: 4px; margin-block: 10px; } .rw-long textarea { inline-size: 100%; }
+/* A shop's own colours and logo on the member's card (catalog/branding.v1.json member_card): only its name line, always readable. */
+.rw-look { display: flex; align-items: center; gap: 12px; }
+.rw-look h2 { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.rw-look[style] { padding: 12px; background: var(--brand-subtle); color: var(--brand-on-subtle); border-radius: var(--radius-control); }
+.rw-look[style] h2 { color: inherit; }
+.rw-logo { flex: none; inline-size: 44px; }
 
 /* Pay a provider (blueprint 85), drawn by ts/src/essentialview.ts */
 .es-back { margin-block-end: 8px; } .es-find { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin-block-end: 12px; max-inline-size: 36rem; }
@@ -25966,7 +25972,7 @@ const RW_TILL_CODE = "LYNK-MEMBER:";
 const rwJoinAt = (letters, code) => `https://account.lynkomni.com/loyalty#${letters}${code}`;
 const RW_LINE = { sale: "rw_lg_sale", refund: "rw_lg_refund", reward: "rw_f_reward", gift: "rw_lg_gift", hello: "rw_e_hello", offer: "rw_offers", challenge: "rw_challenges", referral: "rw_friends", care: "rw_care", card: "rw_lg_card", cause: "rw_causes", review: "rw_d_review", survey: "rw_d_survey", visit: "rw_d_visit", profile: "rw_d_profile", event: "rw_d_event", out: "rw_lg_out" };
 const rwEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const rwSay = (t, s) => (/^rw_s_\w+$/.test(s) ? t(s) : s);
+const rwSay = (t, s) => (/^rw_(s_\w+|f_perk_eg)$/.test(s) ? t(s) : s);
 const RW_WHY = { hello: "prize", member_already: "state", expire: "points", family: "family", to: "to", reward: "state", reason: "state", club: "state", most: "state", stamps: "state", rewards: "state" };
 const rwWhy = (why) => `rw_why_${RW_WHY[why ?? ""] ?? why ?? "state"}`;
 const rwLang = (l) => (/^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en");
