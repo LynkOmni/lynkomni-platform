@@ -22,7 +22,7 @@ import { qyCut, qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts, qyStep
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
 import { qyFrontCheck, qySlower, qySpeedLevel, qyWithin } from "../src/querysite.js";
 import type { QyPaceRow } from "../src/querysite.js";
-import { qyPageWeights } from "../src/querysift.js";
+import { qyPageWeights, qySift } from "../src/querysift.js";
 import { qyDraftCheck, qyHard, qyWants } from "../src/queryhard.js";
 import { qyOldDay, qyReadHistory, qyTrails } from "../src/queryhist.js";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
@@ -724,4 +724,19 @@ test("single pages in an own group, a new name with everything that hangs on it,
   v.act("go:setup"); v.f["rows"] = `Keyword,Tags,Volume\n${word},"Shop; Autumn",900\nnever followed,Lost,40`; v.act("rows"); const h = v.draw(); assert.ok(h.includes('data-qy="bringtags"') && h.includes('data-qcol="tags"')); v.act("bringtags"); assert.equal(plain(v.note!.text), "1 of 2 words got their labels. Only words you follow can have labels."); assert.deepEqual(["Autumn", "Shop"].map((x) => q.tags(site, word).includes(x)), [true, true]); assert.ok(!q.allTags(site).includes("Lost")); assert.deepEqual(last().data, { site, rows: [[word, ["Shop", "Autumn"]]] }); v.column("tags", -1); assert.ok(!v.draw().includes('data-qy="bringtags"'));
   // every 4 weeks instead of every week: the need of a month goes down
   v.page = "answers"; const need = (): number => Number(/Questions in a month: about ([\d,]+)/.exec(plain(v.draw()))![1]!.replace(",", "")), was = need(); v.f["xsevery"] = "28"; v.act("xsoften"); assert.equal((last().data as { every?: number }).every, 28); assert.ok(need() < was); assert.ok(v.draw().includes('<option value="28" selected')); v.f["xsevery"] = "7"; v.act("xsoften"); assert.equal(need(), was); assert.equal("every" in (last().data as object), false); assert.equal(q.askEvery("Ama", site, q.questions(site)[0]!.question, 10).ok, false);
+});
+test("one company under several names, a name with a second meaning, pages as plain text, words without a label and the day a number is used up", () => {
+  const { v, w } = make(), q = w.live, site = w.site, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "answers";
+  v.f["ainame"] = "City Bakers"; v.f["aimine"] = "rival"; v.f["aialso"] = "CityBakers\n City  Bakers Ltd \nCity Bakers"; v.f["ainear"] = "bread"; v.act("nadd"); assert.equal(v.note!.ok, true); assert.deepEqual(q.changes.at(-1)!.data, { site, name: "City Bakers", mine: false, also: ["CityBakers", "City Bakers Ltd"], near: "bread" });
+  const h = plain(v.draw()); assert.ok(h.includes("Also: CityBakers, City Bakers Ltd · Only beside: bread")); assert.equal(v.f["aialso"], ""); const i = q.names(site).findIndex((x) => x.name === "City Bakers"); v.act(`nopen:${i}`); assert.deepEqual([v.f["ainame"], v.f["aimine"], v.f["aialso"], v.f["ainear"]], ["City Bakers", "rival", "CityBakers\nCity Bakers Ltd", "bread"]); assert.ok(q.spelled(site, false).includes("CityBakers"));
+  assert.equal(q.addName("Ama", site, "X", false, Array.from({ length: 11 }, (_, n) => `y${n}`)).ok, false); assert.equal(q.addName("Lina", site, "X", false).ok, false);
+  // a search for the other spelling is a search for that rival
+  v.page = "words"; v.f["finame"] = "rival"; w.words.push({ word: "citybakers kigali", figs: [], click_bp: 0, price: 0, now: 0, before: 0, results: [] }); q.follow("Ama", site, ["citybakers kigali"]); assert.ok(v.draw().includes("citybakers kigali")); v.f["finame"] = "";
+  // words without any label
+  v.f["fitag"] = "*"; const n = v.draw(); assert.ok(n.includes("citybakers kigali") && n.includes('<option value="*" selected'));
+  assert.deepEqual(qySift([{ word: "a", tags: [] }, { word: "b", tags: ["x"] }] as unknown as Parameters<typeof qySift>[0], { tag: "*" }).map((x) => x.word), ["a"]);
+  // the own pages as plain text
+  v.page = "tools"; v.act("plaintext:short"); const p = v.draw(); assert.ok(p.includes("Save llms.txt") || plain(p).includes("Save llms.txt")); assert.ok(p.includes("## Pages")); v.act("plaintext:full"); assert.ok(plain(v.draw()).includes("Save llms-full.txt")); assert.equal(p.includes("Sample text of this page"), false);
+  // by hand: 15 of 20 by the 10th goes on to 20 on day 14; 5 of 20 lasts the month; nothing is said in the first four days
+  const day = (today: string, used: number): string => { w.today = today; w.ai.accounts = [{ assistant: "a", name: "A", most: 20, used, state: "on" }]; v.page = "setup"; return plain(v.draw()); }; assert.match(day("2026-12-10", 15), /At this pace it is used up on [^<]*14/); assert.ok(!day("2026-12-10", 5).includes("At this pace")); assert.ok(!day("2026-12-04", 15).includes("At this pace")); assert.ok(!day("2026-12-10", 20).includes("At this pace"));
 });

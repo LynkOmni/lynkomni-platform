@@ -50,7 +50,7 @@ class QueryHarm:
 
     def take(s, x, text):
         """One linking page: only what speaks for or against it is kept, never its text."""
-        site, a = x["why"][7:], x["answer"]; words = [w for w, in s.db.execute("select word from qy_word where owner=? and site=? order by at limit 200", (x["owner"], site))] + [n for n, in s.db.execute("select name from qy_name where owner=? and site=? and mine=1", (x["owner"], site))]
+        site, a = x["why"][7:], x["answer"]; words = [w for w, in s.db.execute("select word from qy_word where owner=? and site=? order by at limit 200", (x["owner"], site))] + s.q.asks.mine(x["owner"], site)
         got = s.q.check.reader({"do": "linked", "html": text, "address": x["address"], "to": site, "words": words}) if a["status"] == 200 else None
         s.db.execute("update qy_linker set state=?, seen=? where owner=? and site=? and host=?", ("read" if got else "not_read", json.dumps(got) if got else None, x["owner"], site, x["site"]))
 
@@ -59,7 +59,7 @@ class QueryHarm:
     def signs(s, owner, site):
         """{website: its signs} of every linking website read, a website that links no more left out."""
         seen = {h: json.loads(x) for h, x in s.db.execute("select host, seen from qy_linker where owner=? and site=? and state='read'", (owner, site))}
-        own = {norm(n) for n, in s.db.execute("select name from qy_name where owner=? and site=? and mine=1", (owner, site))} | {site, site.split(".")[0]}
+        own = {norm(n) for n in s.q.asks.mine(owner, site)} | {site, site.split(".")[0]}
         many = lambda key: {v for v in {x[key] for x in seen.values() if x[key]} if sum(x[key] == v for x in seen.values()) >= L[f"{key}_websites"]}
         anchors, marks = {v for v in many("anchor") if v not in own and site not in v}, many("mark")
         return {h: [*(["same_words"] if x["anchor"] in anchors else []), *(["no_topic"] if x["topic"] is False else []), *(["links_everywhere"] if x["outside"] >= L["everywhere"] else []), *(["hidden_link"] if x["hidden"] else []), *(["copied_site"] if x["mark"] in marks else [])] for h, x in seen.items() if x["links"]}

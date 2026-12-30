@@ -103,6 +103,21 @@ class Ask(unittest.TestCase):
         self.assertEqual([x.get("every") for x in self.a.questions("m", S)], [None, 14, 28]); [self.a.step("m", T + d * Q.DAY) for d in range(28)]
         self.assertEqual([sum(q == x for _, q in self.s.asked) for x in "ABC"], [4, 2, 1]); self.assertEqual(self.a.accounts("m", T, "other.example")[0]["elsewhere"], 7, "what the other websites need")
 
+    def test_one_company_with_several_names_and_a_name_that_means_something_else(self):
+        """By hand, 4 answers: Q0 writes GoodOven and Good Oven (one name, once), Q1 the shop Apple beside bread, Q2 apple the fruit, Q3 the business by its other name."""
+        for i in range(4): self.go("question", question=f"Q{i}?", fact=None)
+        self.on(); self.s.say = {"Q0?": "GoodOven is fresh. Good Oven is big.", "Q1?": "Apple has fresh bread.", "Q2?": "An apple a day.", "Q3?": "Try Mama Ama, then GoodOven."}; self.go("tone", word="fresh", good=True)
+        self.assertEqual([self.go("name", name=n, mine=m, **k) for n, m, k in (("Ama's Bread", True, {"also": ["Mama  Ama", "Ama's Bread"]}), ("Good Oven", False, {"also": ["GoodOven"]}), ("Apple", False, {"near": "bread"}), ("X", False, {"also": ["y"] * 11}), ("X", False, {"also": "y"}), ("X", False, {"near": 5}))], ["accepted"] * 3 + ["fields"] * 3)
+        self.assertEqual(self.a.names("m", S), [{"name": "Ama's Bread", "mine": True, "also": ["Mama Ama"]}, {"name": "Apple", "mine": False, "near": "bread"}, {"name": "Good Oven", "mine": False, "also": ["GoodOven"]}])
+        self.a.step("m", T); rows = lambda: {q: (n, json.loads(r), json.loads(t)) for q, n, r, t in self.q.db.execute("select question, named, rivals, turn from qy_answer")}; want = {"Q0?": (0, ["Good Oven"], ["Good Oven"]), "Q1?": (0, ["Apple"], ["Apple"]), "Q2?": (0, [], []), "Q3?": (1, ["Good Oven"], ["", "Good Oven"])}
+        self.assertEqual(rows(), want); self.assertEqual({r["name"]: r["n"] for r in self.a.result("m", S, T)["rivals"]}, {"Good Oven": 2, "Apple": 1})
+        self.assertEqual(json.loads(self.q.db.execute("select tells from qy_answer where question='Q0?'").fetchone()[0])["words"], {"Good Oven": ["fresh"]})
+        # answers already there are counted anew when the names change
+        self.go("name", name="Good Oven", mine=False); self.assertEqual(rows()["Q3?"], (1, [], [""])); self.go("name", name="Apple", mine=False); self.assertEqual(rows()["Q2?"][1], ["Apple"]); self.go("name_out", name="Ama's Bread"); self.assertEqual(rows()["Q3?"][0], 0)
+        self.a._again.__globals__["R"]["recount"], old = 1, self.a._again.__globals__["R"]["recount"]
+        try: self.go("name", name="Good Oven", mine=False, also=["GoodOven"]); self.assertEqual(self.q.db.execute("select count(*) from qy_answer where stale=1").fetchone()[0], 3); self.a.step("m", T); self.assertEqual(rows()["Q3?"][1], ["Good Oven"])
+        finally: self.a._again.__globals__["R"]["recount"] = old
+
     def test_a_refused_key_stops_and_a_busy_one_waits(self):
         self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
         self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])

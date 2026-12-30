@@ -25,6 +25,12 @@ def names_in(text, names):
     return [n for n in names if (x := plain(n)) and re.search(rf"(?:(?<!\w)|(?<=[{JOINED}])|(?=[{JOINED}])){re.escape(x)}(?:(?!\w)|(?=[{JOINED}])|(?<=[{JOINED}]))", t)]
 
 
+def said_as(text, spelled):
+    """The names a text holds, whichever of their spellings it uses, each once. spelled: {name: [name, other spellings]}."""
+    hit = set(names_in(text, [x for l in spelled.values() for x in l]))
+    return [n for n, l in spelled.items() if hit.intersection(l)]
+
+
 def tone(text, mine, good, bad):
     """How an answer speaks of the business, by the business's own words, in the sentences that name it: good, bad, both or none."""
     l = [x for x in re.split(r"[.!?\n\u0964\u061f\u06d4\u3002\uff01\uff1f\u1362]+", text) if names_in(x, mine)]
@@ -50,18 +56,18 @@ def tells(text, mine, others, good, bad):
     out, words = [], {}
     for x in sentences(text):
         l = names_in(x, [*good, *bad])
-        for n in ([""] if names_in(x, mine) else []) + names_in(x, others) if l else []: words.setdefault(n, []).extend(w for w in l if w not in words.get(n, []))
+        for n in ([""] if names_in(x, mine) else []) + said_as(x, others) if l else []: words.setdefault(n, []).extend(w for w in l if w not in words.get(n, []))
         if names_in(x, mine):
             g, b = bool(names_in(x, good)), bool(names_in(x, bad))
             if g or b: out.append(["both" if g and b else "good" if g else "bad", x[:R["quote_letters"]]])
-    return {"said": out[:3], "words": words, "of": {n: tone(text, [n], good, bad) for n in names_in(text, others)}}
+    return {"said": out[:3], "words": words, "of": {n: tone(text, others[n], good, bad) for n in said_as(text, others)}}
 
 
 def turn(text, names):
     """The names of the list in the order the text first says them; an own name counts as "" and once."""
     t, seen = plain(text), {}
-    for n, mine in names:
-        x = plain(n); m = x and names_in(text, [n]) and re.search(re.escape(x), t)
+    for n, mine, y in ((n, mine, y) for n, mine, l in names for y in l):
+        x = plain(y); m = x and names_in(text, [y]) and re.search(re.escape(x), t)
         if m: k = "" if mine else n; seen[k] = min(seen.get(k, len(t)), m.start())
     return sorted(seen, key=lambda k: (seen[k], k))
 
@@ -75,8 +81,8 @@ class QueryAsk:
         create table if not exists qy_ai(owner text, assistant text, name text, secret_ref text, by_who text, since integer, most integer, state text, primary key(owner, assistant));
         create table if not exists qy_question(owner text, site text, question text, fact text, at integer, primary key(owner, site, question));
         create table if not exists qy_askwho(owner text, site text, question text, assistants text, country text not null default '', grp text not null default '', every integer not null default 7, primary key(owner, site, question)) without rowid;
-        create table if not exists qy_name(owner text, site text, name text, mine integer, primary key(owner, site, name));
-        create table if not exists qy_answer(id integer primary key, owner text, site text, assistant text, question text, day text, named integer, rivals text, cited text, fact text, said text, how text, text text, tone text, own text not null default '[]', lead integer, pages text not null default '[]', turn text not null default '[]', tells text not null default '{}', searches text not null default '[]', land text not null default '', opened text not null default '[]', unique(owner, site, assistant, question, day));""")
+        create table if not exists qy_name(owner text, site text, name text, mine integer, also text not null default '[]', near text not null default '', primary key(owner, site, name));
+        create table if not exists qy_answer(id integer primary key, owner text, site text, assistant text, question text, day text, named integer, rivals text, cited text, fact text, said text, how text, text text, tone text, own text not null default '[]', lead integer, pages text not null default '[]', turn text not null default '[]', tells text not null default '{}', searches text not null default '[]', land text not null default '', opened text not null default '[]', stale integer not null default 0, unique(owner, site, assistant, question, day));""")
         cloud.asks = s
 
     # ---- the account: online, by the owner alone
@@ -140,19 +146,41 @@ class QueryAsk:
         site, n = s.q.keep._own(owner, d["site"]), _line(d["name"])
         if type(d["mine"]) is not bool: raise Refused("fields")
         if s.db.execute("select count(*) from qy_name where owner=? and site=? and name<>?", (owner, site, n)).fetchone()[0] >= R["names_max"]: raise Refused("plan_limit")
-        s.db.execute("insert or replace into qy_name values(?,?,?,?)", (owner, site, n, int(d["mine"])))
-        return site
+        also, near = d.get("also") or [], d.get("near") or ""
+        if not isinstance(also, list) or len(also) > R["also_max"] or any(not isinstance(x, str) or not _line(x) for x in also) or not isinstance(near, str) or near and not _line(near): raise Refused("fields")
+        s.db.execute("insert or replace into qy_name values(?,?,?,?,?,?)", (owner, site, n, int(d["mine"]), json.dumps([x for x in dict.fromkeys(_line(x) for x in also) if x != n], ensure_ascii=False), _line(near) if near else ""))
+        s._again(owner, site); return site
 
     def _name_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_name where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
-        return site
+        s._again(owner, site); return site
+
+    def _again(s, owner, site):
+        """The names changed: the answers whose text is still kept are counted anew, the newest at once and the rest with the next round of asking."""
+        s.db.execute("update qy_answer set stale=1 where owner=? and site=? and text<>'' and length(text)<?", (owner, site, R["text_max"])); s._recount(owner, R["recount"], site)
+
+    def _recount(s, owner, most, site=None):
+        for i, w, text, cited in s.db.execute("select id, site, text, cited from qy_answer where owner=? and stale=1 and (? is null or site=?) order by day desc, id desc limit ?", (owner, site, site, most)).fetchall():
+            s.db.execute("update qy_answer set named=?, rivals=?, tone=?, turn=?, tells=?, stale=0 where id=?", (*s._count(owner, w, text, json.loads(cited)), i))
+
+    def spelled(s, owner, site, text=None):
+        """The names of the list with their other spellings: [(name, mine, [spellings])]. With a text, a name that also means something else is left out unless its own word stands there too."""
+        return [(n, m, [n, *json.loads(a)]) for n, m, a, near in s.db.execute("select name, mine, also, near from qy_name where owner=? and site=? order by mine desc, name", (owner, site)) if text is None or not near or names_in(text, [near])]
+
+    def mine(s, owner, site): return [y for _, m, l in s.spelled(owner, site) if m for y in l]
+
+    def _count(s, owner, site, text, cited):
+        """What one answer says of the names: named, the others, the tone, their order and the sentences."""
+        names, tw = s.spelled(owner, site, text), s.q.see.tones(owner, site); mine, others = [y for _, m, l in names if m for y in l], {n: l for n, m, l in names if not m}
+        named = bool(names_in(text, mine)) or site in cited or bool(re.search(rf"(?<![\w.-]){re.escape(site)}(?![\w-])", text.lower())); good, bad = ([w["word"] for w in tw if w["good"] is g] for g in (True, False))
+        return int(named), json.dumps(sorted(said_as(text, others))), tone(text, [*mine, site], good, bad) if named and tw else None, json.dumps(turn(text, names)), json.dumps(tells(text, [*mine, site], others, good, bad) if tw else {})
 
     # ---- asking
     def step(s, owner, now=None, most=20):
         """The questions whose turn has come, oldest answer first. A refused key stops that account and says so; a busy one is asked again later."""
         if not s.source: return 0
-        t = Q._now(now); today, n = _today(t), 0
+        t = Q._now(now); today, n = _today(t), 0; s._recount(owner, 10 * R["recount"])
         for a in s.accounts(owner, t):
             if a["state"] != "on": continue
             ref, left = s.db.execute("select secret_ref from qy_ai where owner=? and assistant=?", (owner, a["assistant"])).fetchone()[0], a["most"] - a["used"]
@@ -169,18 +197,17 @@ class QueryAsk:
         return n
 
     def _keep(s, owner, site, a, question, fact, r, today, land=""):
-        names = s.db.execute("select name, mine from qy_name where owner=? and site=?", (owner, site)).fetchall()
-        hit, cited = set(names_in(r["text"], [n for n, _ in names])), sorted({h for h in map(s.q.host_of, r.get("cited", [])) if h})[:20]
-        named = any(n in hit for n, mine in names if mine) or site in cited or bool(re.search(rf"(?<![\w.-]){re.escape(site)}(?![\w-])", r["text"].lower()))
+        cited = sorted({h for h in map(s.q.host_of, r.get("cited", [])) if h})[:20]
+        named, rivals, spoken, order_, words = s._count(owner, site, r["text"], cited)
         own = sorted({urllib.parse.urlsplit(x).path or "/" for x in r.get("cited", []) if s.q.host_of(x) == site})[:20]          # the address without what follows "?", which may say who asked
         whole = list(dict.fromkeys(f"{h}{urllib.parse.urlsplit(x).path or '/'}"[:300] for x in r.get("cited", []) if (h := s.q.host_of(x))))[:20]          # single pages, again without what follows "?"
         passed = list(dict.fromkeys(z for y in map(str, r.get("read") or []) if (h := s.q.host_of(y)) and (z := f"{h}{urllib.parse.urlsplit(y).path or '/'}"[:300]) not in whole))[:20]          # opened, and not named as a source
         order = list(dict.fromkeys(h for h in map(s.q.host_of, r.get("cited", [])) if h)); lead = order.index(site) + 1 if site in order else None          # the own website's place among the sources, as the assistant lists them
-        how, said, tw = None, None, s.q.see.tones(owner, site)
+        how, said = None, None
         if fact is not None:
             v = s.db.execute("select value from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone()
             if v: how, said = states(r["text"], v[0])
-        s.db.execute("insert or ignore into qy_answer(owner, site, assistant, question, day, named, rivals, cited, fact, said, how, text, tone, own, lead, pages, turn, tells, searches, land, opened) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (owner, site, a["assistant"], question, today, int(named), json.dumps(sorted(n for n, mine in names if not mine and n in hit)), json.dumps(cited), fact, said, how, r["text"][:R["text_max"]], tone(r["text"], [*(n for n, m in names if m), site], [w["word"] for w in tw if w["good"]], [w["word"] for w in tw if not w["good"]]) if named and tw else None, json.dumps(own), lead, json.dumps(whole), json.dumps(turn(r["text"], names)), json.dumps(tells(r["text"], [*(n for n, m in names if m), site], [n for n, m in names if not m], *([w["word"] for w in tw if w["good"] == k] for k in (True, False))) if tw else {}), json.dumps(list(dict.fromkeys(x for x in (" ".join(str(y).split())[:200] for y in r.get("searches") or []) if x))[:R["searches_most"]]), land, json.dumps(passed)))
+        s.db.execute("insert or ignore into qy_answer(owner, site, assistant, question, day, named, rivals, cited, fact, said, how, text, tone, own, lead, pages, turn, tells, searches, land, opened) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (owner, site, a["assistant"], question, today, named, rivals, json.dumps(cited), fact, said, how, r["text"][:R["text_max"]], spoken, json.dumps(own), lead, json.dumps(whole), order_, words, json.dumps(list(dict.fromkeys(x for x in (" ".join(str(y).split())[:200] for y in r.get("searches") or []) if x))[:R["searches_most"]]), land, json.dumps(passed)))
         if how in ("right", "other"): s._note(owner, site, a["name"], question, fact, said, named, today)
 
     def _note(s, owner, site, name, question, fact, said, named, today):
@@ -257,7 +284,7 @@ class QueryAsk:
         used = {}
         for ask, l in s.db.execute("select question, pages from qy_answer where owner=? and site=? and day>=? and pages<>'[]' order by day desc, id", (owner, site, since)):
             for p in json.loads(l): o = used.setdefault(p, [0, []]); o[0] += 1; o[1] += [ask] if ask not in o[1] else []
-        mine = [n["name"] for n in s.names(owner, site) if n["mine"]] + [site]; apart = [[0, 0], [0, 0]]
+        mine = s.mine(owner, site) + [site]; apart = [[0, 0], [0, 0]]
         for ask, (n, m) in asked.items(): g = apart[0 if names_in(ask, mine) else 1]; g[0] += n; g[1] += m
         end, W = Q._now(now), R["weeks"]; weeks = []
         for i in range(W - 1, -1, -1):
@@ -308,7 +335,7 @@ class QueryAsk:
         return {"tone": {k: said.get(k, 0) for k in ("good", "bad", "both", "none")} if sum(said.values()) >= Q.REG["privacy"]["min_group"] else None, "asked": total, "assistants": out, "each": [{"assistant": s._title(owner, a), "asked": n, "mine": m, "names": [{"name": k, "n": v} for k, v in sorted(o.items(), key=lambda x: (-x[1], x[0]))[:20]]} for a, (n, m, o) in sorted(each.items())], "by": [{"question": k, "asked": n, "mine": m, **({"tone": heard[k]} if k in heard else {})} for k, (n, m) in sorted(asked.items(), key=lambda x: (-x[1][0], x[0]))[:200]], "rivals": top(rivals), "weeks": weeks if len(weeks) > 1 else [], "lost": [{"question": q, "asked": n, "n": k, "rivals": [r for r, _ in sorted(v.items(), key=lambda x: (-x[1], x[0]))[:5]]} for q, (n, m, k, v) in sorted(lost.items(), key=lambda x: (-x[1][2], x[0])) if k and not m][:50], "bare": {"n": bare[0], "of": bare[1], "by": [[q, n] for q, n in sorted(shut_out.items(), key=lambda x: (-x[1], x[0]))[:20]]} if bare[0] else None, "fades": {"asked": [na, nb], "rows": sorted(fades, key=lambda x: (x[1] - x[2], x[0]))[:20]} if fades else None, "opened": [[p, n] for p, n in sorted(s._sum(owner, site, since, "opened").items(), key=lambda x: (not x[0].startswith(site + "/"), -x[1], x[0]))[:20]], "behind": [{"question": q, "mine": m, "asked": n, "ahead": x} for q, (n, m, _, v) in sorted(lost.items(), key=lambda x: (x[1][1] - max(x[1][3].values(), default=0), x[0])) if m and (x := [[r, c] for r, c in sorted(v.items(), key=lambda y: (-y[1], y[0])) if c > m][:5])][:50], "tied": [{"word": w["word"], "good": bool(w["good"]), "mine": t.get("", 0), "names": [[k, v] for k, v in sorted(t.items(), key=lambda x: (-x[1], x[0])) if k][:5]} for w in s.q.see.tones(owner, site) if (t := tied.get(w["word"]))], "groups": [{"name": g, "each": [[s._title(owner, a), *v] for a, v in sorted(l.items())]} for g, l in sorted(held.items())], "beside": [[h, *v] for h, v in sorted(with_.items(), key=lambda x: (-sum(x[1]), x[0]))[:R["both_shown"]]], "quotes": quotes, "of": [[k, *v] for k, v in sorted(of.items(), key=lambda x: (-x[1][2], x[0])) if v[2] >= Q.REG["privacy"]["min_group"]], "searches": [{"text": q, "n": n, "questions": l[:3]} for q, (n, l) in sorted(looked.items(), key=lambda x: (-x[1][0], x[0]))[:R["searches_shown"]]], "part": {"now": part, "weeks": parts if len(parts) > 1 else []} if part[1] > part[0] and part[1] >= least else None, "place": {"of": turns, "at": place, "before": [[k, *v] for k, v in sorted(both.items(), key=lambda x: (-x[1][1], x[0]))[:10]]} if turns >= least and both else None, "lead": {"first": first, "of": with_src} if with_src else None, "gap": [{"name": h, "n": n, "rivals": sorted(r)[:5], "fresh": bool(begun and begun < new <= d)} for h, (n, r, d) in sorted(gap.items(), key=lambda x: (-x[1][0], x[0])) if h not in ours][:20], "cited": top(cited), "pages": [{"page": p, "n": n, "questions": q[:3]} for p, (n, q) in sorted(used.items(), key=lambda x: (-x[1][0], x[0]))[:Q.REG["months_together"]["pages"]]], "apart": apart if all(g[0] for g in apart) else None, "own": [{"path": p, "n": n, "questions": q[:3], "shut": p in shut} for p, (n, q) in sorted(own.items(), key=lambda x: (-x[1][0], x[0]))[:200]], "look": [{"id": i, "assistant": s._title(owner, a), "question": q, "fact": f, "text": x[:R["look_text"]]} for i, a, q, f, x in s.db.execute("select id, assistant, question, fact, text from qy_answer where owner=? and site=? and how='unsure' and text<>'' order by day desc, id limit 50", (owner, site)).fetchall()]}
 
     def questions(s, owner, site): return [{"question": q, "fact": f, **({"who": json.loads(w)} if w else {}), **({"country": c} if c else {}), **({"group": g} if g else {}), **({"every": e} if e and e != R["every_days"] else {})} for q, f, w, c, g, e in s.db.execute("select q.question, q.fact, w.assistants, w.country, w.grp, w.every from qy_question q left join qy_askwho w on w.owner=q.owner and w.site=q.site and w.question=q.question where q.owner=? and q.site=? order by q.at, q.question", (owner, site))]
-    def names(s, owner, site): return [{"name": n, "mine": bool(m)} for n, m in s.db.execute("select name, mine from qy_name where owner=? and site=? order by mine desc, name", (owner, site))]
+    def names(s, owner, site): return [{"name": n, "mine": bool(m), **({"also": json.loads(a)} if a != "[]" else {}), **({"near": w} if w else {})} for n, m, a, w in s.db.execute("select name, mine, also, near from qy_name where owner=? and site=? order by mine desc, name", (owner, site))]
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

@@ -444,6 +444,7 @@ class QuerySee:
         front, counted, shown = s.q._site(owner, site)["front"].rstrip("/"), one("select 1 from qy_visit where owner=? and site=? limit 1", owner, site), one("select 1 from qy_shown where owner=? and site=? limit 1", owner, site); out = []
         for x in l:
             if x.startswith("text:"): out.append(s.q.share.whole(owner, site, x[5:], x)); continue
+            if x in ("plain:short", "plain:full"): out.append(s.plain(owner, site, x)); continue
             if x.startswith("answers:"): out.append(s.q.asks.whole(owner, site, x[8:], x)); continue
             if x.startswith("beside:"): out.append(s._beside(owner, site, x[7:], x)); continue
             if x.startswith("group:") and (g := one("select begins from qy_bunch where owner=? and site=? and name=?", owner, site, x[6:])): out.append({"line": x, "kind": "group", "name": x[6:], "begins": json.loads(g[0]), "more": s._group(owner, site, front, json.loads(g[0]), day, counted, shown) if len(l) == 1 else None}); continue
@@ -560,6 +561,18 @@ class QuerySee:
             ans = s.db.execute("select json_extract(answer,'$.status') from qy_page where owner=? and site=? and address=? union all select status from qy_file where owner=? and site=? and kind='out' and address=?", (owner, site, to, owner, site, to)).fetchone()
             out.append([urllib.parse.urlsplit(to).path or "/" if s.q.host_of(to) == site else to, words, ans[0] if ans else None, zone])
         return out
+
+    def plain(s, owner, site, line):
+        """The own pages open in search as plain text for AI assistants, the most visited first: a short list (llms.txt), or with their texts."""
+        T, front = Q.REG["table"], s.q._site(owner, site)["front"]; out, n, size = [], 0, 0; one = lambda x: " ".join(x.split())
+        l = s.db.execute("select l.address, l.title, l.words, coalesce(json_extract(p.answer,'$.share[1]'), '') from qy_list l left join qy_page p on p.owner=l.owner and p.address=l.address left join (select page, sum(visits) n from qy_visit where owner=? and site=? group by page) v on v.page='/'||substr(l.address, length(?)+1) where l.owner=? and l.site=? order by coalesce(v.n, 0) desc, l.address", (owner, site, front, owner, site)).fetchall()
+        about = lambda words, share: one(share) or (one(words) if len(one(words)) <= T["plain_about"] else one(words)[:T["plain_about"]].rsplit(" ", 1)[0] + " …")
+        for a, title, words, share in l:
+            x = f"# {one(title)}\n\n{a}\n\n{words.strip()}\n" if line == "plain:full" else f"- [{one(title).replace('[', '(').replace(']', ')')}]({a}): {about(words, share)}".rstrip(": ") + "\n"
+            if size + len(x) > T["plain_letters"]: break
+            out.append(x); n += 1; size += len(x)
+        home = next((about(w, d) for a, _, w, d in l if a.rstrip("/") == front.rstrip("/")), ""); head = f"# {next(iter(s.q.asks.mine(owner, site)), site)}\n\n" + (f"> {home}\n\n" if home else "")
+        return {"line": line, "kind": "plain", "n": n, "of": len(l), "text": head + ("\n---\n\n".join(out) if line == "plain:full" else "## Pages\n\n" + "".join(out)) if n else ""}
 
     def page_list(s, owner, site):
         """The page list search engines read (sitemap), when a website has more pages than its screen shows. The same as qySiteList in ts/src/querysee.ts."""

@@ -196,7 +196,7 @@ class QueryStart:
             n = s.db.execute("insert into qy_open_copy(id, day) values(?,?)", (new["id"], new["day"])).lastrowid
             s.db.executemany("insert or ignore into qy_open_file values(?,?,'waiting',0,0,0)", [(n, f) for f in s.copy.files(new["id"])]); s._follow(n); s.db.commit(); run = (n, new["id"])
         n, copy = run
-        want = {h for h, in s.db.execute("select host from qy_open_want")}; words = {w for w, in s.db.execute("select distinct word from qy_word")} | {norm(w) for w, in s.db.execute("select distinct name from qy_name where mine=1")}
+        want = {h for h, in s.db.execute("select host from qy_open_want")}; words = {w for w, in s.db.execute("select distinct word from qy_word")} | {norm(y) for w, a in s.db.execute("select distinct name, also from qy_name where mine=1") for y in [w, *json.loads(a)]}
         for _ in range(most):
             f = s.db.execute("select name from qy_open_file where copy=? and (state='waiting' or (state='reading' and at<?)) order by tries, name limit 1", (n, t - O["claim_s"])).fetchone()
             if not f: break
@@ -258,7 +258,7 @@ class QueryStart:
     def mentions(s, owner, site, here):
         """Pages of the copy whose title names the business and whose website does not link to it."""
         out = {}
-        for n, in s.db.execute("select name from qy_name where owner=? and site=? and mine=1 order by name", (owner, site)).fetchall():
+        for n in s.q.asks.mine(owner, site):
             for a, t, x in s.db.execute("select site, title, address from qy_open_title where word=? order by site", (norm(n),)):
                 if a not in here and a != site and not a.endswith("." + site): out.setdefault(a, {"site": a, "title": t, "address": x})
         return list(out.values())[:O["shown"]]

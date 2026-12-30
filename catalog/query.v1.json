@@ -258,7 +258,7 @@
   "outline_max": 10,
   "every_days": 7,
   "questions_max": 500,
-  "names_max": 30,
+  "names_max": 30, "also_max": 10, "recount": 300,
   "asks_max": 100000,
   "text_max": 8000, "look_text": 2000, "fade_least": 5,
   "text_days": 90
@@ -3916,6 +3916,7 @@
   "rule": "How the business's own pages hang together, from the last website check: how many taps each is from the start page, which pages are linked most, which are far away, and which no page links to. The most visited come first, because they lose most."
  },
  "table": {
+  "plain_letters": 1000000, "plain_about": 160,
   "beside_shown": 50, "beside_words_pct": 30, "flow_pages": 200,
   "words": 10,
   "group_pages": 20,

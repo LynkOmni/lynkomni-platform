@@ -15,7 +15,7 @@ export function qyCount(s: string): number | null | undefined { const v = asciiD
 
 export function qySift<T extends QySiftRow>(rows: T[], a: QySiftAsk): T[] {
   const find = qyNorm(a.find ?? ""), low = a.low ?? null, high = a.high ?? null, from = a.from ?? null, to = a.to ?? null;
-  return rows.filter((r) => { const w = qyNorm(r.word); return (!find || w.includes(find)) && (!a.tag || r.tags.includes(a.tag)) && (!a.and || r.tags.includes(a.and)) && (!a.without || !r.tags.includes(a.without))
+  return rows.filter((r) => { const w = qyNorm(r.word); return (!find || w.includes(find)) && (!a.tag || (a.tag === "*" ? !r.tags.length : r.tags.includes(a.tag))) && (!a.and || r.tags.includes(a.and)) && (!a.without || !r.tags.includes(a.without))
     && (low === null || (r.high !== null && r.high >= low)) && (high === null || (r.low !== null && r.low <= high)) && (!a.level || r.hard?.level === a.level) && (!a.want || r.want === a.want)
     && (from === null || (r.price > 0 && r.price >= from)) && (to === null || (r.price > 0 && r.price <= to))
     && (!a.has?.length || a.has.some((x) => qyShows(w, x))) && !(a.not ?? []).some((x) => qyShows(w, x)) && (!a.size || w.split(" ").length >= a.size); });

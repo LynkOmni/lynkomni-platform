@@ -169,6 +169,16 @@ class See(unittest.TestCase):
         self.assertEqual([self.go("tags", rows=r) for r in ([], [["rye bread"]], [["rye bread", ["x" * 41]]], [["rye bread", [5]]])], ["not_complete"] * 4); self.assertEqual(self.go("tags", rows=[["Rye  Bread", ["Shop", "Oats"]], ["never followed", ["Lost"]]]), "accepted"); self.assertEqual(k.tags("m", S)["rye bread"], ["Loaves", "Shop"])
         self.assertEqual(self.go("tags", rows=[["rye bread", [f"t{i}" for i in range(50)]]]), "plan_limit"); self.assertEqual(k.tags("m", S)["rye bread"], ["Loaves", "Shop"], "all or nothing")
 
+    def test_the_own_pages_as_plain_text(self):
+        """The most visited page first; a page hidden from search is not in it, and what does not fit is counted."""
+        k, db = self.q.keep_page, self.q.db.execute; k("m", F, "Ama's Bread", "", "Fresh bread in Kigali.", False, T); k("m", F + "rye", "Rye [new]", "", "Rye bread. " * 40, False, T); k("m", F + "secret", "Secret", "", "x", True, T)
+        db("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,'2026-12-20','/rye','search','phone',9)", (S,)); self.q.asks._name("m", {"site": S, "name": "Ama's", "mine": True}, T, T)
+        x, y = self.s.table("m", "staff", S, ["plain:short", "plain:full"], T); self.assertEqual((x["kind"], x["n"], x["of"]), ("plain", 2, 2)); self.assertTrue(x["text"].startswith(f"# Ama's\n\n> Fresh bread in Kigali.\n\n## Pages\n\n- [Rye (new)]({F}rye): Rye bread. Rye bread."), x["text"][:200]); self.assertIn(f" …\n- [Ama's Bread]({F}): Fresh bread in Kigali.\n", x["text"]); self.assertNotIn("Secret", x["text"] + y["text"])
+        self.assertIn(f"# Rye [new]\n\n{F}rye\n\nRye bread.", y["text"]); T_, old = Q.REG["table"], Q.REG["table"]["plain_letters"]; T_["plain_letters"] = 300
+        try: z = self.s.table("m", "staff", S, ["plain:full"], T)[0]; self.assertEqual((z["n"], z["of"]), (0, 2))
+        finally: T_["plain_letters"] = old
+        with self.assertRaises(PermissionError): self.s.table("m", "client", S, ["plain:short"], T)
+
     def test_pages_that_slowly_lose_visits(self):
         """Four stretches of 28 whole days, the oldest first; today never counts. Worked out by hand."""
         db, day = self.q.db.execute, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400)); F4 = lambda: self.s._fading("m", S, day(0))
