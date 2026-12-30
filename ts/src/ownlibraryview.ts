@@ -24,7 +24,7 @@ const olbFlags = (L: OlbLook, K: OhhKit, a: OhArticle): string => `<ul class="su
 /** Shown articles whose time has come, or that a helper says are wrong: read again, changed, or still right with one press. */
 export function olbDue(L: OlbLook, K: OhhKit, D: OwnHelpDesk, now: number): string {
   const list = D.toCheck(now).map((id) => D.articles.find((a) => a.id === id)!); if (!list.length) return ""; const { t, esc } = L;
-  return `<section class="sup-card"><h2>${esc(t("olb_due"))} ${esc(L.num(list.length))}</h2>${list.map((a) => `<div class="sup-row"><p dir="auto"><strong>${esc(olbOwn(a.title, L.lang))}</strong></p>${a.flags?.length ? olbFlags(L, K, a) : ""}<div class="sup-btns">${K.btn(`ohv:edit:${a.id}`, "ohv_change")}${K.btn(`ohv:stillright:${a.id}`, "olb_right")}</div></div>`).join("")}</section>`;
+  return `<section class="sup-card"><h2>${esc(t("olb_due"))} ${esc(L.num(list.length))}</h2>${list.map((a) => `<div class="sup-row"><p dir="auto"><strong>${esc(olbOwn(a.title, L.lang))}</strong></p>${D.poor(a) ? `<p>${esc(t("olb_poor"))} · ${esc(t("owp_yes"))}: ${esc(L.num(a.yes))} · ${esc(t("owp_no"))}: ${esc(L.num(a.no))}</p>` : ""}${a.flags?.length ? olbFlags(L, K, a) : ""}<div class="sup-btns">${K.btn(`ohv:edit:${a.id}`, "ohv_change")}${K.btn(`ohv:stillright:${a.id}`, "olb_right")}</div></div>`).join("")}</section>`;
 }
 export function olbBlockForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string>>): string {
   const name = (f["name"] ?? "").trim() || L.t("ohv_hours"); return `<p>${L.esc(L.t("olb_blocks_rule", { sign: `{{${name}}}` }))}</p>${K.box("ohvName", "name", "ohv_name", f["name"] ?? "", L.t("ohv_hours"))}${K.box("ohvText", "text", "ohv_text", f["text"] ?? "", L.t("ohv_article_hint"), true)}`;

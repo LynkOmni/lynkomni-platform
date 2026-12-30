@@ -804,5 +804,8 @@
  "ohd_top": "Read these first",
  "ohd_also": "Also in these sections",
  "ohd_pick": "Choose an answer",
- "olv_up_from": "Distance from the bottom"
+ "olv_up_from": "Distance from the bottom",
+ "ohe_any": "One of these is enough",
+ "ohb_norate": "Do not ask for a rating",
+ "olb_poor": "It did not help most readers"
 }
