@@ -19,10 +19,11 @@ import { headerOf, readMail } from "../../src/mime.js";
 import { base64, join, sha256Hex, unbase64, utf8 } from "../../src/bytes.js";
 import { Office, type Carrier } from "../../src/office.js";
 import { Outbox, type Answer, type Load } from "../../src/outbox.js";
+import { buildMail } from "../../src/build.js";
 import { domainOf } from "../../src/address.js";
 import { PushKey, ring, type PushAsk } from "../../src/push.js";
 import type { Dial } from "../../src/old.js";
-import { DeskLine } from "../../src/ticket.js"; import { Checked, type CheckKeep, type CheckKey } from "../../src/checked.js"; import { MarkLine, PlanLine, StopLine, WorkLine } from "../../src/side.js";
+import { DeskLine } from "../../src/ticket.js"; import { Checked, type CheckKeep, type CheckKey } from "../../src/checked.js"; import { Watch, WATCH, type Part, type Watched } from "../../src/watch.js"; import { MarkLine, PlanLine, StopLine, WorkLine } from "../../src/side.js";
 
 // The few parts of Cloudflare the engine uses, written down here so it type-checks with no download.
 interface Cursor { toArray(): Record<string, Value>[] }
@@ -36,7 +37,7 @@ export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
 /** The page itself, put beside the worker when it is set up. */
 export interface Assets { fetch(r: Request): Promise<Response> }
 /** SITE is the address people type (a web name of its own, or a path on one it shares), ALSO further ways in on the same name with a space between them, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
-export interface Env { /** The LynkOmni account people sign up with, in the app that is sold, as text: {"issuer", "client", "secret", "free", "brands"}. A secret. */ HOUSE?: string; /** LynkOmni's plans, as text: {"url", "key", "opens"}. Each company's own key is made from it. A secret. */ DESK_KEY?: string; PLANS?: string; /** The list of checked businesses, as text: {"url": where a part lies, "keys": the open keys of LynkCheck}. */ CHECKS?: string; /** LynkCheck for each company that may ask for the mark, as text: {"company": {"url", "key", "opens"}}. A secret. */ MARKS?: string; /** The regions a company can choose, with a space between them ("eu us"). Each needs its own storage beside it: MAIL_EU, MAIL_US, made in that region. */ REGIONS?: string; MAIL_EU?: Bucket; MAIL_US?: Bucket; /** Carries a company from one region to another. */ MOVER?: Namespace; /** Empties accounts that are closed for good, in the app that is sold. */ CLOSER?: Namespace; /** The master keys of our own lock on everything stored, as text (openRing in vault.ts). A secret. Lost, nothing stored can be read again, so a copy lies in a second safe place. */ VAULT_KEYS?: string; SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** The domains whose alerts are sent to the mailbox a company chose for their kind, with commas between. */ /** Where clients' own web addresses are set up: {"target", "zone", "key"}. */ PLACES?: string; /** The lists of dangerous places we may ask, with commas between. Most want a contract from a company that asks a lot. */ LINK_LISTS?: string; ALERTS?: string; /** The other services of a business that hand over their automatic emails, to go out in its own name: {"company": {"key"}}. A secret. */ AUTOS?: string; /** The list of everybody who stopped the offers of a business, kept outside its mail, as text like DESKS. A secret. */ STOPS?: string; /** The services an email can become work in, as text like DESKS, with the host their links open at ("opens"). A secret. */ WORKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+export interface Env { /** Our own watch: its machine, and as text whom it calls and what it looks at: {"to", "from", "post": a web address that rings a phone, "companies"}. */ WATCH?: Namespace; WATCH_TO?: string; /** The LynkOmni account people sign up with, in the app that is sold, as text: {"issuer", "client", "secret", "free", "brands"}. A secret. */ HOUSE?: string; /** LynkOmni's plans, as text: {"url", "key", "opens"}. Each company's own key is made from it. A secret. */ DESK_KEY?: string; PLANS?: string; /** The list of checked businesses, as text: {"url": where a part lies, "keys": the open keys of LynkCheck}. */ CHECKS?: string; /** LynkCheck for each company that may ask for the mark, as text: {"company": {"url", "key", "opens"}}. A secret. */ MARKS?: string; /** The regions a company can choose, with a space between them ("eu us"). Each needs its own storage beside it: MAIL_EU, MAIL_US, made in that region. */ REGIONS?: string; MAIL_EU?: Bucket; MAIL_US?: Bucket; /** Carries a company from one region to another. */ MOVER?: Namespace; /** Empties accounts that are closed for good, in the app that is sold. */ CLOSER?: Namespace; /** The master keys of our own lock on everything stored, as text (openRing in vault.ts). A secret. Lost, nothing stored can be read again, so a copy lies in a second safe place. */ VAULT_KEYS?: string; SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** The domains whose alerts are sent to the mailbox a company chose for their kind, with commas between. */ /** Where clients' own web addresses are set up: {"target", "zone", "key"}. */ PLACES?: string; /** The lists of dangerous places we may ask, with commas between. Most want a contract from a company that asks a lot. */ LINK_LISTS?: string; ALERTS?: string; /** The other services of a business that hand over their automatic emails, to go out in its own name: {"company": {"key"}}. A secret. */ AUTOS?: string; /** The list of everybody who stopped the offers of a business, kept outside its mail, as text like DESKS. A secret. */ STOPS?: string; /** The services an email can become work in, as text like DESKS, with the host their links open at ("opens"). A secret. */ WORKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 /** The lists of words are tables of another kind: they never give back what was changed in them. */
@@ -49,13 +50,23 @@ export class CloudSql implements Sql {
   tx<T>(f: () => T): T { return this.s.transactionSync(f); }
 }
 export class CloudBlobs implements Blobs {
-  constructor(private b: Bucket) {}
-  async put(k: string, x: Uint8Array): Promise<void> { await this.b.put(k, x); }
-  async putNew(k: string, x: Uint8Array): Promise<void> { await this.b.put(k, x, { onlyIf: { etagDoesNotMatch: "*" } }); }
-  async get(k: string): Promise<Uint8Array | null> { const o = await this.b.get(k); return o ? new Uint8Array(await o.arrayBuffer()) : null; }
+  constructor(private b: Bucket, private env?: Env) {}
+  private async told<T>(part: Part, f: () => Promise<T>): Promise<T> { try { return await f(); } catch (e) { if (this.env) broken(this.env, part, e); throw e; } }
+  async put(k: string, x: Uint8Array): Promise<void> { await this.told("write", () => this.b.put(k, x)); }
+  async putNew(k: string, x: Uint8Array): Promise<void> { await this.told("write", () => this.b.put(k, x, { onlyIf: { etagDoesNotMatch: "*" } })); }
+  async get(k: string): Promise<Uint8Array | null> { return this.told("read", async () => { const o = await this.b.get(k); return o ? new Uint8Array(await o.arrayBuffer()) : null; }); }
   async del(k: string): Promise<void> { await this.b.delete(k); }
   async list(prefix: string, limit = 100_000): Promise<string[]> { const out: string[] = []; let cursor: string | undefined; do { const r = await this.b.list({ prefix, limit: Math.min(1000, limit - out.length), ...(cursor ? { cursor } : {}) }); out.push(...r.objects.map((o) => o.key)); cursor = r.truncated ? r.cursor : undefined; } while (cursor && out.length < limit); return out; }
 }
+/** Tells our own watch what broke, at once and without waiting for it. When the same part breaks again and again, it is told every ten seconds how often. */
+const breaks = new Map<Part, { n: number; at: number }>(), DATA = /database|sqlite|\bdisk\b|\bsql\b/i, ROOMS: Partial<Record<Room, Part>> = { REGISTRY: "register", SIGNIN: "sign_in", COMPANY: "company", MAILBOX: "mailbox", SHARES: "mailbox", OUTBOX: "mailbox" };
+function broken(env: Env, part: Part, e: unknown): void {
+  if (!env.WATCH) return; const words = e instanceof Error ? e.message : String(e), p = DATA.test(words) ? "database" : part, b = breaks.get(p) ?? { n: 0, at: 0 }, now = Date.now(); b.n++; breaks.set(p, b); if (now >= b.at && now - b.at < 10_000) return; const n = b.n; b.n = 0; b.at = now;
+  void (async () => { await env.WATCH!.get(env.WATCH!.idFromName("all")).fetch("https://mail/all", { method: "POST", body: JSON.stringify({ do: "hear", a: [p, words, n] }) }); })().catch(() => { b.n += n; b.at = 0; });
+}
+/** Says that a part works, which matters when it was broken: at once if this program saw it break, and otherwise now and then. */
+function works(env: Env, part: Part): void { if (!env.WATCH) return; const b = breaks.get(part) ?? { n: 0, at: 0 }, last = worked.get(part) ?? 0, now = Date.now(); if (b.at <= last && now >= last && now - last < 300_000) return; worked.set(part, now); void (async () => { await env.WATCH!.get(env.WATCH!.idFromName("all")).fetch("https://mail/all", { method: "POST", body: JSON.stringify({ do: "well", a: [part] }) }); })().catch(() => { worked.delete(part); }); }
+const worked = new Map<Part, number>();
 /** Calls between machines travel as text, so the bytes of a file are written as text on the way and are bytes again on the other side. */
 const pack = (x: unknown): string => JSON.stringify(x, (_k, v: unknown) => v instanceof Uint8Array ? { "\u0000bytes": base64(v) } : v), unpack = (t: string): unknown => JSON.parse(t, (_k, v: unknown) => v && typeof v === "object" && typeof (v as Record<string, unknown>)["\u0000bytes"] === "string" ? unbase64(utf8((v as Record<string, string>)["\u0000bytes"]!)) : v);
 type Room = "REGISTRY" | "SIGNIN" | "MOVER" | "CLOSER" | Kind; const wait = (ms: number): Promise<void> => new Promise((ok) => { setTimeout(ok, ms); }); /** How long a call waits before it asks a machine again that is being moved. */ export const PATIENCE = { ms: 250 };
@@ -65,7 +76,7 @@ const heard = new Map<string, { v: RegionState; at: number }>(), listed = (env: 
 const bucketOf = (env: Env, region: string): Bucket | undefined => region === "eu" ? env.MAIL_EU : region === "us" ? env.MAIL_US : env.MAIL;
 /** Where a company is. Without regions there is nothing to ask and nothing is asked. */
 async function whereIs(env: Env, company: string, fresh = false): Promise<RegionState> { if (!env.REGIONS) return HERE; const now = Date.now(), had = heard.get(company); if (had && !fresh && had.at > now - HEARD && had.at <= now) return had.v; const v = await far<Registry>(env, "REGISTRY", "all").regionOf(company); if (heard.size > 5000) heard.clear(); heard.set(company, { v, at: now }); return v; }
-async function call(env: Env, room: Room, region: string, name: string, body: string): Promise<{ v?: unknown; e?: string }> { const all = env[room]!, ns = region ? all.jurisdiction!(region) : all; return unpack(await (await ns.get(ns.idFromName(name)).fetch(`https://mail/${encodeURIComponent(name)}`, { method: "POST", body })).text()) as { v?: unknown; e?: string }; }
+async function call(env: Env, room: Room, region: string, name: string, body: string): Promise<{ v?: unknown; e?: string }> { const all = env[room]!, ns = region ? all.jurisdiction!(region) : all; try { return unpack(await (await ns.get(ns.idFromName(name)).fetch(`https://mail/${encodeURIComponent(name)}`, { method: "POST", body })).text()) as { v?: unknown; e?: string }; } catch (e) { const p = ROOMS[room]; if (p) broken(env, p, e); throw e; } }
 /** Calls a machine of ours by its name, in the region where its company is. One that has moved says where to; one that is being moved this moment is asked again for a while. What it answers, and what goes wrong there, comes back as if it had happened here. */
 function far<T>(env: Env, room: Room, name: string): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => {
@@ -78,23 +89,23 @@ export const make = { message: async (from: string, to: string, raw: Uint8Array)
 /** What Cloudflare answers. It says "taken", never "arrived": what became of the email is told later. It seals the email itself, takes at
  * most 25 MiB, and sends only for a domain that is set up there, so an email passed on for a stranger goes out through our own server. */
 export class CloudCarrier implements Carrier {
-  constructor(private s: Sender) {}
+  constructor(private s: Sender, private env?: Env) {}
   async carry(l: Load, raw: Uint8Array): Promise<Answer[]> {
     const from = l.from || (readMail(raw).from[0]?.address ?? ""), all = (code: number, words: string): Answer[] => l.to.map((address) => ({ address, how: "never", code, words }));
     if (raw.length > 25 * 1024 * 1024) return all(552, "This email is too large. Please send the files as a link."); if (!domainOf(from)) return all(550, "no_sender");
     return Promise.all(l.to.map(async (address): Promise<Answer> => {
-      try { const r = await this.s.send(await make.message(from, address, raw)); return { address, how: "handed", code: 250, words: "", ref: r?.messageId ?? "" }; }
-      catch (e) { const code = (e as { code?: string }).code ?? "", words = e instanceof Error ? e.message : String(e); return { address, how: /^E_(RECIPIENT_(SUPPRESSED|NOT_ALLOWED)|CONTENT_TOO_LARGE|VALIDATION_ERROR|FIELD_MISSING|HEADERS?_.*)$/.test(code) ? "never" : "later", code: code === "E_CONTENT_TOO_LARGE" ? 552 : 0, words: code ? `${code}: ${words}` : words }; }
+      try { const r = await this.s.send(await make.message(from, address, raw)); if (this.env) works(this.env, "way_out"); return { address, how: "handed", code: 250, words: "", ref: r?.messageId ?? "" }; }
+      catch (e) { const code = (e as { code?: string }).code ?? ""; if (this.env && !/^E_(RECIPIENT|CONTENT|VALIDATION|FIELD|HEADER)/.test(code)) broken(this.env, "way_out", e); const words = e instanceof Error ? e.message : String(e); return { address, how: /^E_(RECIPIENT_(SUPPRESSED|NOT_ALLOWED)|CONTENT_TOO_LARGE|VALIDATION_ERROR|FIELD_MISSING|HEADERS?_.*)$/.test(code) ? "never" : "later", code: code === "E_CONTENT_TOO_LARGE" ? 552 : 0, words: code ? `${code}: ${words}` : words }; }
     }));
   }
 }
 const here = <T extends object>(o: T): Far<T> => new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => (o as Record<string, (...x: unknown[]) => unknown>)[k as string]!(...a) }) as Far<T>;
 /** The storage, in the region of each company, with our own lock on it as soon as the master key is there. */
 let vault: { text: string; env: Env; b: Blobs } | null = null;
-function blobsOf(env: Env): Blobs { const plain = (): Blobs => env.REGIONS ? new RegionBlobs((x) => new CloudBlobs(bucketOf(env, x)!), (c) => whereIs(env, c)) : new CloudBlobs(env.MAIL); if (!env.VAULT_KEYS) return plain(); if (vault?.text !== env.VAULT_KEYS || vault.env.MAIL !== env.MAIL) vault = { text: env.VAULT_KEYS, env, b: new LockedBlobs(plain(), openRing(env.VAULT_KEYS)) }; return vault.b; }
+function blobsOf(env: Env): Blobs { const plain = (): Blobs => env.REGIONS ? new RegionBlobs((x) => new CloudBlobs(bucketOf(env, x)!, env), (c) => whereIs(env, c)) : new CloudBlobs(env.MAIL, env); if (!env.VAULT_KEYS) return plain(); if (vault?.text !== env.VAULT_KEYS || vault.env.MAIL !== env.MAIL) vault = { text: env.VAULT_KEYS, env, b: new LockedBlobs(plain(), openRing(env.VAULT_KEYS)) }; return vault.b; }
 function office(env: Env, me?: { name: string; box: Outbox }): Office | null {
   if (!env.SENDER || !env.OUTBOX) return null;
-  return new Office({ blobs: blobsOf(env), carrier: new CloudCarrier(env.SENDER), seals: async () => [], outbox: (c, l) => me?.name === `${c}/${l}` ? here(me.box) : far<Outbox>(env, "OUTBOX", `${c}/${l}`), company: (c) => far<Company>(env, "COMPANY", c), mailbox: (c, id) => far<Mailbox>(env, "MAILBOX", `${c}/${id}`),
+  return new Office({ blobs: blobsOf(env), carrier: new CloudCarrier(env.SENDER, env), seals: async () => [], outbox: (c, l) => me?.name === `${c}/${l}` ? here(me.box) : far<Outbox>(env, "OUTBOX", `${c}/${l}`), company: (c) => far<Company>(env, "COMPANY", c), mailbox: (c, id) => far<Mailbox>(env, "MAILBOX", `${c}/${id}`),
     ready: async (c, l) => { if (me?.name !== `${c}/${l}`) await far<{ poke(): void }>(env, "OUTBOX", `${c}/${l}`).poke(); }, wake: async (c, id) => { await far<{ poke(): void }>(env, "MAILBOX", `${c}/${id}`).poke(); } });
 }
 let own: { text: string; key: Promise<PushKey> } | null = null;
@@ -154,17 +165,18 @@ abstract class Machine<T extends object> {
         const t = this.open(name) as Record<string, unknown>, f = Object.prototype.hasOwnProperty.call(Object.getPrototypeOf(t), what) || Object.prototype.hasOwnProperty.call(t, what) ? t[what] : undefined; if (typeof f !== "function" || what === "constructor") throw new Error("not_there");
         const v: unknown = await (f as (...x: unknown[]) => unknown).apply(t, a); await this.after(); return new Response(pack({ v }));
       });
-    } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); }
+    } catch (e) { const c = codeOf(e); if (c === "broken") broken(this.env, this.part, e); return new Response(JSON.stringify({ e: c })); }
   }
+  /** What our watch calls this kind of machine. */ protected get part(): Part { return "mailbox"; }
   protected async poke(): Promise<void> { /* only a mailbox has an alarm */ }
   protected async after(): Promise<void> { /* only a mailbox has an alarm */ }
 }
-export class RegistryMachine extends Machine<Registry> { protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
-export class CompanyMachine extends Machine<Company> { protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
+export class RegistryMachine extends Machine<Registry> { protected override get part(): Part { return "register"; } protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
+export class CompanyMachine extends Machine<Company> { protected override get part(): Part { return "company"; } protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
 export class SharesMachine extends Machine<Shares> { protected override roams(): boolean { return true; } protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), blobsOf(this.env), c, id); } }
 /** Cloudflare tries an alarm that fails six more times, within about two minutes, and then never again. So before anything else the next one is set, ten minutes on: whatever breaks after that, the clock goes on. While not even that can be written it waits here and tries again, for up to ten minutes. */
 export const CLOCK = { ahead: 600_000, naps: [2, 5, 10, 20, 40, 60, 60, 60, 60, 60, 60, 60, 60], nap: wait };
-async function clockOn(s: Storage): Promise<number> { for (const x of CLOCK.naps) try { const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; } catch { await CLOCK.nap(x * 1000); } const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; }
+async function clockOn(s: Storage, env: Env): Promise<number> { for (const x of CLOCK.naps) try { const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; } catch (e) { broken(env, "clock", e); await CLOCK.nap(x * 1000); } const at = Date.now() + CLOCK.ahead; await s.setAlarm(at); return at; }
 /** A machine that has things to do at a certain time. It remembers its own name, because an alarm doesn't say it. */
 abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T> {
   protected override roams(): boolean { return true; }
@@ -176,16 +188,17 @@ abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T>
   protected override async after(): Promise<void> { await this.set(this.thing!.nextWake()); }
   /** The alarm: what the clock does, then the jobs. The next one stands before anything can break, and doing it twice is safe. */
   async alarm(): Promise<void> {
-    const st = this.state.storage, net = await clockOn(st), over = async (at: number | null): Promise<void> => { if (await st.getAlarm() !== net) { await this.set(at); return; } if (at === null) await st.deleteAlarm(); else await st.setAlarm(at); };
+    const st = this.state.storage, net = await clockOn(st, this.env), over = async (at: number | null): Promise<void> => { if (await st.getAlarm() !== net) { await this.set(at); return; } if (at === null) await st.deleteAlarm(); else await st.setAlarm(at); };
     try {
       const name = this.thing || (await this.named()) ? (new CloudSql(st).all<{ name: string }>("SELECT name FROM me")[0]?.name ?? "") : ""; if (!name) { await over(null); return; }
       await this.held(name, async () => { const box = this.open(name); await this.due(name, box, Date.now()); await over(box.nextWake()); });
-    } catch (e) { const c = e instanceof Error ? e.message : ""; if (c.startsWith("place_moved")) { await over(null); return; } if (c !== "place_shut") console.error("mail", e); await st.setAlarm(Date.now() + (c === "place_shut" ? 5000 : 60_000)).catch(() => undefined); }                    // while it is moved the clock waits, and after that it runs in the new place only
+    } catch (e) { const c = e instanceof Error ? e.message : ""; if (c.startsWith("place_moved")) { await over(null); return; } if (c !== "place_shut") { console.error("mail", e); broken(this.env, this.part, e); } await st.setAlarm(Date.now() + (c === "place_shut" ? 5000 : 60_000)).catch(() => undefined); }                    // while it is moved the clock waits, and after that it runs in the new place only
   }
   private async named(): Promise<boolean> { return new CloudSql(this.state.storage).all("SELECT 1 FROM sqlite_master WHERE name = 'me'").length > 0; }
 }
 /** Logins lie in 256 machines, by the name people type, so no place holds them all. The clock ends what is over and tells of whoever had a password and gave up. */
 export class SignInMachine extends Timed<SignIn> {
+  protected override get part(): Part { return "sign_in"; }
   protected override roams(): boolean { return false; }
   protected build(s: CloudSql): SignIn { return new SignIn(s, { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule }); }
   protected async due(_name: string, si: SignIn, now: number): Promise<void> { si.tidy(now); if (this.env.SITE && si.toTell(1).length) await tellAll(doorWorld(this.env), si as unknown as Far<SignIn>); }
@@ -210,7 +223,7 @@ export class MoverMachine {
   }
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> { try { const company = decodeURIComponent(new URL(q.url).pathname.slice(1)), { do: what, a } = unpack(await q.text()) as { do: string; a: [string, string] }; if (what !== "go") throw new Error("not_there"); this.mover().start(company, a[0], a[1]); await this.set(); return new Response("{}"); } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); } }
   private async set(): Promise<void> { const at = this.mover().nextWake(); if (at !== null) await this.state.storage.setAlarm(Math.max(at, Date.now() + 1)); }
-  async alarm(): Promise<void> { const st = this.state.storage; await clockOn(st); try { await this.mover().work(Date.now() + MoverMachine.slice); if (this.mover().nextWake() === null) await st.deleteAlarm(); else await this.set(); } catch (e) { console.error("mail", e); await st.setAlarm(Date.now() + 60_000).catch(() => undefined); } }
+  async alarm(): Promise<void> { const st = this.state.storage; await clockOn(st, this.env); try { await this.mover().work(Date.now() + MoverMachine.slice); if (this.mover().nextWake() === null) await st.deleteAlarm(); else await this.set(); } catch (e) { console.error("mail", e); await st.setAlarm(Date.now() + 60_000).catch(() => undefined); } }
 }
 /** Closes one account for good, at its hour and a little at a time. */
 export class CloserMachine {
@@ -225,7 +238,22 @@ export class CloserMachine {
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> { try { const company = decodeURIComponent(new URL(q.url).pathname.slice(1)), { do: what, a } = unpack(await q.text()) as { do: string; a: [number] }; if (what !== "ask") throw new Error("not_there"); this.closer().start(company, a[0]); await this.set(); return new Response("{}"); } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); } }
   private async set(): Promise<void> { const at = this.closer().nextWake(); if (at !== null) await this.state.storage.setAlarm(Math.max(at, Date.now() + 1)); }
   /** When all is done nothing stays here either, not even which account it was. */
-  async alarm(): Promise<void> { const st = this.state.storage; await clockOn(st); try { if (await this.closer().work(Date.now() + CloserMachine.slice)) { this.c = null; await st.deleteAll(); await st.deleteAlarm(); return; } if (this.closer().nextWake() === null) await st.deleteAlarm(); else await this.set(); } catch (e) { console.error("mail", e); await st.setAlarm(Date.now() + 60_000).catch(() => undefined); } }
+  async alarm(): Promise<void> { const st = this.state.storage; await clockOn(st, this.env); try { if (await this.closer().work(Date.now() + CloserMachine.slice)) { this.c = null; await st.deleteAll(); await st.deleteAlarm(); return; } if (this.closer().nextWake() === null) await st.deleteAlarm(); else await this.set(); } catch (e) { console.error("mail", e); await st.setAlarm(Date.now() + 60_000).catch(() => undefined); } }
+}
+/** Our own watch on Cloudflare: one machine that looks once a minute and hears of whatever broke in between. */
+export class WatchMachine {
+  private w: Watch; private turn = 0; constructor(private state: State, private env: Env) { this.w = new Watch(new CloudSql(state.storage)); }
+  private get to(): { to?: string; from?: string; post?: string; companies?: string[] } { return this.env.WATCH_TO ? JSON.parse(this.env.WATCH_TO) as { to?: string; from?: string; post?: string; companies?: string[] } : {}; }
+  private look(): Watched {
+    const env = this.env, st = this.state.storage, to = this.to, companies = to.companies ?? [], slot = `watch/${Math.floor(Date.now() / 60_000) % 10}`, all = [env.MAIL, env.MAIL_EU, env.MAIL_US].filter((b): b is Bucket => !!b), some = async (c: string): Promise<string[]> => { const l = (await far<Company>(env, "COMPANY", c).mailboxes()).map((m) => m.id); return Array.from({ length: Math.min(50, l.length) }, (_x, i) => l[(this.turn * 50 + i) % l.length]!); };
+    return { patience: WATCH.patience, tries: {
+      register: async () => { await far<Registry>(env, "REGISTRY", "all").companyOf("watch@watch.invalid"); }, company: async () => { await Promise.all(companies.map((c) => far<Company>(env, "COMPANY", c).mailboxes())); }, mailbox: async () => { for (const c of companies) { let l: string[] = []; try { l = await some(c); } catch { continue; } await Promise.all(l.map((b) => far<Mailbox>(env, "MAILBOX", `${c}/${b}`).counts())); } this.turn++; },
+      write: async () => { for (const b of all) await b.put(slot, utf8(slot)); }, read: async () => { for (const b of all) await (await b.get("watch/0"))?.arrayBuffer(); }, clock: async () => { await st.setAlarm(Date.now() + WATCH.round); }, ...(env.SIGNIN ? { sign_in: async () => { await far<SignIn>(env, "SIGNIN", "00").toTell(1); } } : {}),
+      time: async () => { let t = 0; try { t = Number(/^ts=([\d.]+)/m.exec(await (await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(5000) })).text())?.[1] ?? 0) * 1000; } catch { return; } if (t && Math.abs(Date.now() - t) > 60_000) throw new Error(`wrong by ${Math.round((Date.now() - t) / 1000)} seconds`); } },
+      call: async (subject, text) => { const ways: Promise<boolean>[] = [], app = env.APP ?? "Mail", yes = (p: Promise<unknown>): Promise<boolean> => p.then(() => true, () => false); if (to.to && to.from && env.SENDER) ways.push(yes((async () => env.SENDER!.send(await make.message(to.from!, to.to!, buildMail({ from: { name: `${app} watch`, address: to.from! }, to: [{ name: "", address: to.to! }], subject, text, date: Date.now(), mid: `watch.${Date.now()}@${domainOf(to.from!)}`, more: [["Auto-Submitted", "auto-generated"]] }))))())); if (to.post) ways.push(yes(cloudPoster(to.post, "text/plain; charset=utf-8", `${app}: ${subject}\n\n${text}`).then((n) => { if (n >= 300) throw new Error(String(n)); }))); return (await Promise.all(ways)).includes(true); } };
+  }
+  async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> { const { do: what, a = [] } = JSON.parse(await q.text()) as { do: string; a?: unknown[] }; if (what === "hear") this.w.hear(a[0] as Part, String(a[1]), Date.now(), Number(a[2]) || 1); if (what === "well") this.w.well(a[0] as Part, Date.now()); if (what === "hear" || what === "start") { const at = await this.state.storage.getAlarm(); if (at === null || at > Date.now() + WATCH.round) await this.state.storage.setAlarm(Date.now() + 1000).catch(() => undefined); } return new Response(JSON.stringify(what === "faults" ? { v: this.w.faults(Number(a[0]) || 0) } : {})); }
+  async alarm(): Promise<void> { await clockOn(this.state.storage, this.env); await this.state.storage.setAlarm(Date.now() + WATCH.round).catch(() => undefined); await this.w.round(this.look(), Date.now); }
 }
 /** Cloudflare checks the sender before it hands us the email, and writes the result on top. Only the first such line counts: any other
  * may have been written by the sender. */
@@ -261,7 +289,7 @@ function frontOf(env: Env, only: Record<string, Call>): Promise<Front> {
   made.catch(() => { front = null; }); front = { env, made }; return made;
 }
 /** The program itself: the web side, and the door where emails come in. */
-export const appOf = (mine: Mine = {}): { fetch(r: Request, env: Env): Promise<Response>; email(m: CloudMail, env: Env): Promise<void> } => {
+export const appOf = (mine: Mine = {}): { fetch(r: Request, env: Env): Promise<Response>; email(m: CloudMail, env: Env): Promise<void>; /** Every minute Cloudflare's own timer (cron `* * * * *`) looks whether our watch is awake. */ scheduled(x: unknown, env: Env): Promise<void> } => {
   const as = (env: Env): Env => mine.name || mine.kind ? { ...env, ...(mine.name ? { APP: mine.name } : {}), ...(mine.kind ? { KIND: mine.kind } : {}) } : env; return {
   async fetch(r: Request, env0: Env): Promise<Response> { const env = as(env0); if (!env.SITE || !env.ASSETS || !env.SIGNIN || !env.SHARES) return new Response("", { status: 404 }); try { return await (await frontOf(env, (env.KIND === "sold" ? mine.sold : mine.only) ?? {})).answer(r, r.headers.get("cf-connecting-ip") ?? "", String((r as { cf?: { country?: string } }).cf?.country ?? "")); } catch (e) { console.error("mail", e); return new Response("", { status: 500 }); } },
   /** When keeping it fails this throws: Cloudflare then tells the sender to try again, and trying again never makes a second copy. */
@@ -271,5 +299,6 @@ export const appOf = (mine: Mine = {}): { fetch(r: Request, env: Env): Promise<R
     const raw = join(parts), a = await new PostRoom(world(env)).receive({ from: m.from, to: [m.to], raw, proof: cloudProof(raw), at: Date.now() });
     if (!a.ok) { if (a.again) throw new Error(a.text); m.setReject(a.text); }
   },
+  async scheduled(_x: unknown, env: Env): Promise<void> { if (env.WATCH) await env.WATCH.get(env.WATCH.idFromName("all")).fetch("https://mail/all", { method: "POST", body: JSON.stringify({ do: "start" }) }); },
 }; };
 export default appOf({ sold: SOLD });
