@@ -3,7 +3,8 @@
  *  and its results. Drawn inside ts/src/blogview.ts, with the same parts editor as a post. Words lb_lt_ live in web/blog. */
 import type { Desk } from "./blogview.js";
 import { blNewPart, blPartTyped } from "./blogedit.js";
-import { BL_TIERS, blMarks } from "./bloglive.js";
+import { BL_TIERS } from "./bloglive.js";
+import { blMarks } from "./blogmarks.js";
 import { BLOG } from "./blog.generated.js";
 import type { BlBlock, BlPost, BlProblem } from "./bloglive.js";
 import { hintFor } from "./hints.js";

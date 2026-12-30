@@ -8,7 +8,8 @@
  *  post appears, labelled, with the English original one tap away. Pages are plain strings (no DOM). */
 import { copyFieldHtml } from "./copyfield.js";
 import { BLOG } from "./blog.generated.js";
-import { BL_TIERS, LiveBlog, blPlain, blReadingMinutes, blToc, blFactValue, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
+import { BL_TIERS, LiveBlog, blReadingMinutes, blToc, blFactValue, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
+import { blPlain } from "./blogmarks.js";
 import type { BlBlock, BlPost, BlogFacts, BlProblem, BlStaff, BlTopic, BlSubscriber, BlState, BlKind } from "./bloglive.js";
 import { esc } from "./shell.js";
 import { blDeskList, blInl, blMore, blPostPanels, blPostPreview, blTools } from "./blogedit.js";

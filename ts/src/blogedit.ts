@@ -2,7 +2,8 @@
  *  preview, earlier versions, the team's notes, corrected translations and deleted drafts. Rules only in ts/src/bloglive.ts; drawn into
  *  the desk by ts/src/blogview.ts; words lb_ in web/blog. */
 import { BLOG } from "./blog.generated.js";
-import { BL_TIERS, blDiff, blMarks, blRows, blTexts } from "./bloglive.js";
+import { BL_TIERS, blDiff, blRows, blTexts } from "./bloglive.js";
+import { blMarks } from "./blogmarks.js";
 import type { BlBlock, BlPost, BlRes, BlState } from "./bloglive.js";
 import { blockHtml, tx } from "./blogview.js";
 import type { BlogPage, Desk } from "./blogview.js";
