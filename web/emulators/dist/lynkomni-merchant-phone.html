@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wZuciv473MuP0Rv0mUXR3tFif8/TfldVfJCq21qGyjo=' 'sha256-1zrehfFe6p6kuNgDK0/Ck5GKXv5HDaqO5Vk111QsYrs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wZuciv473MuP0Rv0mUXR3tFif8/TfldVfJCq21qGyjo=' 'sha256-dulxzGNZCoSoYSAASAvQQAfqolWoyzCde0vUIYgeUe8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -140345,8 +140345,16 @@ class VoteRunView {
       ${kind === "results" ? `<p class="note">${e(t("vg_rm_results_rule"))}</p>` : kind === "reminder" ? `<p class="note">${e(t("vg_rm_reminder_rule"))}</p>` : ""}<div class="acl-form">${this.box("subject", "ca_f_title", "", t("vg_rm_h_subject"), "text", ` maxlength="${VRUN.messages.subject_most}"`)}</div><label class="of-field" for="vgr-words"><span>${e(t("vg_rm_words"))}</span><textarea id="vgr-words" class="of-note" data-in="of:vg:r:words" data-draft maxlength="${VRUN.messages.words.most}" placeholder="${e(t("vg_rm_h_words"))}">${e(this.f["words"] ?? "")}</textarea></label><p class="note">${e(t("vg_rm_fields", this.fields()))}</p>${see}
       <p>${e(t("vg_rm_reach", { n: int(g.send.length) }))}${g.no_address ? ` ${e(t("vg_rm_none", { n: int(g.no_address) }))}` : ""}</p>${acts(btn("r:mplan", "vg_rm_new", "primary"))}`, "vg_rm_rule")}`;
     }
-    first(v, kind) { const now = this.now(); if (kind === "invitation")
-        return Math.max(v.opens, Math.ceil(now / 3600) * 3600); return Math.max(Math.ceil(now / 3600) * 3600 + 3600, v.closes - VU_DAY); }
+    first(v, kind) {
+        const now = this.now();
+        if (kind === "invitation")
+            return Math.max(v.opens, Math.ceil(now / 3600) * 3600);
+        const has = this.R.of(v.id).msgs.filter((m) => m.kind === "reminder" && m.state !== "stopped").map((m) => m.at), day = Math.max(Math.ceil(now / 3600) * 3600, v.closes - VU_DAY);
+        for (const at of [day, day - VU_DAY, day - 2 * VU_DAY, day - 3 * VU_DAY, v.closes - 4 * 3600])
+            if (!vrDayProblem("reminder", at, now, v.opens, v.closes, has))
+                return at;
+        return day;
+    }
     corrections(v) {
         if (v.state !== "ready" && v.state !== "open")
             return "";
