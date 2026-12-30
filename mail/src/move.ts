@@ -35,8 +35,8 @@ async function books(w: Bringer, company: string, me: MailboxInfo, f: OldFirm, u
   const box = w.mailbox(company, me.id), x = { talk: w.talk!, now }, out = { people: 0, events: 0 }, cards = await oldCards(f, user, x); for (let i = 0; i < cards.length; i += 500) { const { v } = await box.takeBook(cards.slice(i, i + 500), now); out.people += v.added + v.joined + v.same; }
   for (const c of await oldCals(f, user, x)) { const { events } = readIcs(c.ics, await box.calHome("", now)); if (!events.length) continue; const name = c.name.slice(0, 100), id = !name ? "main" : (await box.cals(now)).cals.find((y) => y.name.toLowerCase() === name.toLowerCase())?.id ?? await box.calSave({ name }, now); for (let i = 0; i < events.length; i += 2000) await box.calBring(events.slice(i, i + 2000), id, now); out.events += events.length; } return out;
 }
-/** One round: signs in again, brings the next emails and writes down how far it came. A line that broke goes on behind the last email that came. */
-export async function bringRound(w: Bringer, company: string, me: MailboxInfo, id: string, now: number, clock: () => number = Date.now): Promise<void> {
+/** One round: signs in again, brings the next emails and writes down how far it came. A line that broke goes on behind the last email that came, and right away when some came: only a line that brings nothing waits longer and longer. After five days without anything (`last`) it is given up, and the person or the admin is told and can let it go on. */
+export async function bringRound(w: Bringer, company: string, me: MailboxInfo, id: string, now: number, last = false, clock: () => number = Date.now): Promise<void> {
   const box = w.mailbox(company, me.id), co = w.company(company), m = await box.moveOne(id); if (m.state !== "going" && m.state !== "follows") return; const old: OldHome | null = await box.moveOld(id), firm = old?.firm === true, key = firm ? "" : await co.keyOf(id), again = m.state === "follows", got: { people?: number; events?: number } = {};
   /** The admin sees how far this one is, says whether it may go on, and the next ones start. */
   const tell = async (): Promise<void> => {
@@ -50,7 +50,7 @@ export async function bringRound(w: Bringer, company: string, me: MailboxInfo, i
   try {
     line = house ? await openFirm(house, old.user, { talk: w.talk!, dial: w.dial, now }) : await OldBox.open(w.dial, old.host, old.user, await openWords(old.box, key));
     if (house && !old.parts.length) { await tell(); if ((await box.moveOne(id)).state !== "going") { line.end(); return; } let l: OldFolder[]; try { l = await line.folders(); } catch (e) { line.end(); throw e; } old.parts = l.filter((f) => !["trash", "spam"].includes(folderMarks(f.way, f.use).place)).map((f) => ({ ...f, last: 0, valid: 0, over: false })); await box.moveParts(id, old, old.parts.reduce((a, p) => a + p.count, 0)); }
-  } catch (e) { if (house) forgetWords(); if (e instanceof OldError && e.why === "login") { await over("old_login"); return; } await box.moveNote(id, "old_line"); await tell(); throw e; }
+  } catch (e) { if (house) forgetWords(); if (e instanceof OldError && e.why === "login") { await over("old_login"); return; } if (last) { await over("old_line"); return; } await box.moveNote(id, "old_line"); await tell(); throw e; }
   try {
     if (house && !old.books) { try { Object.assign(got, await books(w, company, me, house, old.user, now)); old.books = "in"; } catch (e) { if (!(e instanceof OldError) || e.why === "line") throw e; old.books = "shut"; } await box.moveKept(id, old); }
     for (const p of old.parts) {
@@ -60,5 +60,5 @@ export async function bringRound(w: Bringer, company: string, me: MailboxInfo, i
       p.last = r.last; p.valid = r.valid; p.over = r.over; if (!r.over) break;
     }
     if (again) await box.moveLooked(id, old, now); else await box.moveOn(id, old, now); if (!firm && ["done", "failed", "undone"].includes((await box.moveOne(id)).state)) await co.dropKey(id); await tell();
-  } catch (e) { if (house && e instanceof OldError && e.why === "login") forgetWords(); if (n) await box.moveKept(id, old); await box.moveNote(id, "old_line"); await tell(); throw e; } finally { line.end(); }
+  } catch (e) { if (house && e instanceof OldError && e.why === "login") forgetWords(); if (n && !again && e instanceof OldError && e.why === "line") { await box.moveOn(id, old, now); await box.moveNote(id, "old_line"); await tell(); return; } if (last) { await over("old_line"); return; } if (n) await box.moveKept(id, old); await box.moveNote(id, "old_line"); await tell(); throw e; } finally { line.end(); }
 }

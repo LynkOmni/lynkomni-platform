@@ -213,7 +213,7 @@ export class PostRoom {
         if (here.length) { const r = await this.receive({ from, to: here, raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(as)], locked: true }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }
         if (far.length) await this.out(c, { key: j.key, mailbox: me.id, from, to: far, raw }, now); return [];
       }
-      case "bring": await bringRound(this.w, c, me, String(d["move"]), now); return [];
+      case "bring": await bringRound(this.w, c, me, String(d["move"]), now, j.tries >= 27); return [];
       case "unbring": await box.moveOut(String(d["move"]), now); return [];
       case "poll_over": await box.pollDone(String(d["poll"]), now); return [];
       case "poll_again": {                                              // whoever is still missing: a colleague sees the email again, everybody else gets the question once more
