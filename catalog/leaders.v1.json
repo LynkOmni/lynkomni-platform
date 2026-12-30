@@ -1755,9 +1755,10 @@
     {
      "id": "chat_pictures",
      "leader": "ChatGPT: ask about any picture or a film, make a picture",
-     "lynkomni": "Any picture is asked about and nothing of it is kept; of a film a few moments are looked at on the person's own device and never its sound. A picture is made on the business's own computer, the words are sorted first and the finished picture is looked at before anybody sees it, and every one says that AI made it. Switched on once the free models have passed their trial",
-     "built": true,
-     "where": "core/rian_chat.py pictured, core/rian_draw.py, services/rian_painter.py, services/rian_host.py; ts/src/rianfilm.ts, ts/src/riandraw.ts"
+     "lynkomni": "Any picture is asked about and nothing of it is kept; of a film a few moments are looked at on the person's own device and never its sound. A picture is made on the business's own computer, the words are sorted first and the finished picture is looked at before anybody sees it, and every one says that AI made it. The rules, the screens and the shop computer's side are written; the screens show samples, and it counts as built once the free models have passed their trial",
+     "built": false,
+     "where": "core/rian_chat.py pictured, core/rian_draw.py, services/rian_painter.py, services/rian_host.py; ts/src/rianfilm.ts, ts/src/riandraw.ts",
+     "build_in": "14"
     },
     {
      "id": "chat_web",
