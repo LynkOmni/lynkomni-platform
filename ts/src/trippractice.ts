@@ -17,7 +17,7 @@ interface TrGroup { id: string; made: number; state: "held" | "confirmed" | "off
 export interface TrHost { me: string; by: string; now: () => number; code: () => string; m: string; hold: (a: Record<string, unknown>) => BdAnswer; /** A company answered a question. */ told: () => void; /** How long the company thinks; the samples of the tests need less. */ wait?: number }
 
 export class PracticeTrips {
-  groups = new Map<string, TrGroup>(); private asked: OcQuestion[] = []; private n = 0;
+  groups = new Map<string, TrGroup>(); private asked: OcQuestion[] = []; private saved = new Set<string>(); private n = 0;
   constructor(private T: RidePart, private h: TrHost) {}
   private o(i: string): LnOrder { return this.T.L.orders.get(i)!; }
   private live(o: LnOrder): LnTicket[] { return o.tickets.map((k) => this.T.L.tickets.get(k)!).filter((t) => t.state === "live" || t.state === "boarded"); }
@@ -33,6 +33,7 @@ export class PracticeTrips {
   answer(op: string, a: Record<string, unknown>): BdAnswer | null {
     const { L } = this.T, { me, now } = this.h;
     if (op === "answers_first") return { ok: true, asks: [{ id: "s1", q: "Can I sit next to my friend?", a: "Yes. Choose your seats on the plan before you pay." }, ...this.asked] };
+    if (op === "saved") return { ok: true, saved: [...this.saved].map((id) => ({ id, kind: "line" })) }; if (op === "save") { if (a["on"] === false) this.saved.delete(String(a["id"])); else this.saved.add(String(a["id"])); return { ok: true }; }
     if (op === "ask_first") { const q: OcQuestion = { id: `q${++this.n}`, q: String(a["words"]), a: null, mine: true }; this.asked.push(q); setTimeout(() => { q.a = "Yes. We are happy to help."; this.h.told(); }, this.h.wait ?? 5000); return { ok: true, id: q.id }; }
     if (op === "review") { const o = L.orders.get(String(a["order"])), l = o && o.customer === me ? this.live(o) : []; if (!o || !l.length || o.review || now() < Math.max(...l.map((t) => L.at(t.trip, t.to, true)))) return TR_NO("state"); o.review = { stars: a["stars"] as number, t: now(), words: String(a["words"] ?? ""), reply: "" }; return { ok: true }; }
     if (!op.startsWith("trip")) return null;

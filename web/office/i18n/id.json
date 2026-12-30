@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Belum diserahkan",
   "ln_of_air": "AC",
   "ln_of_bikes": "Menerima sepeda",
+  "ln_of_co2": "Gram karbon untuk satu orang, seluruh jalur",
   "ln_of_code_no": "Gunakan 3 sampai 20 huruf dan angka, tanpa spasi.",
   "ln_of_eg_said": "Tepat waktu, dan sopirnya teliti.",
   "ln_of_free": "Bebas diubah",

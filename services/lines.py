@@ -31,7 +31,7 @@ class LiveLines:
         links.paid_in_full = lambda m, i: s._all_paid(m, i) if s.pub.get(i) else paid(m, i)
         auto.fee = lambda m, i: s._fee(m, i) if s.pub.get(i) else fee(m, i)
         auto.options = lambda m, i, after: [] if s.pub.get(i) else options(m, i, after)                    # another trip is the company's to offer, never moved by itself
-        s.ops = {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "say": s._say, "bag": s._bag, "meal": s._meal, "help": s._help, "desk": s._desk, "acts": s._acts, "number": s._number, "pass_buy": s._pass_buy, "pass_pay": s._pass_pay, "pass_use": s._pass_use, "pass_off": s._pass_off}
+        s.ops = {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "say": s._say, "bag": s._bag, "meal": s._meal, "give": s._give, "help": s._help, "desk": s._desk, "acts": s._acts, "number": s._number, "pass_buy": s._pass_buy, "pass_pay": s._pass_pay, "pass_use": s._pass_use, "pass_off": s._pass_off}
         act = lambda op: lambda e, by, a: getattr(e, op)(*a, by)                                             # the engine itself asks who may do it
         s.does = {**{op: act(op) for op in ("add_route", "add_vehicle", "add_trip", "set_fares", "set_pass", "set_joined", "set_offer", "set_deck", "set_cars", "put_car", "measure", "set_cabins", "set_night", "put_bed", "put_meal", "no_meal", "refit", "late", "reseat", "cancel_trip", "set_costs", "add_bag", "claim", "claim_yes", "left_out", "other_stop", "platform", "set_help", "delay")},
                   "swap": lambda e, by, a: e.swap(a[0], a[1], by, a[2]), "close_stop": act("close_stop"), "hand": lambda e, by, a: e.hand(a[0], a[1], by, a[2]), "cancel": lambda e, by, a: e.cancel(a[0], "operator", by), "rescue": lambda e, by, a: e.rescue(a[0], a[1], a[2], by), "look": s._a_look, "help_for": lambda e, by, a: e.help_for(a[0]), "sell": s._a_sell}
@@ -209,7 +209,7 @@ class LiveLines:
     def _card(s, e, o, l):
         money = lambda x: [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(x)]
         ids = {t["id"] for t in l}; me = lambda w: w if "#" in w else "" if w == o["customer"] else w
-        return {**{k: o[k] for k in ("company", "source", "tickets", "total", "currency", "rule", "free_until", "late_bp", "state", "until", "made", "owed_back", "extra")}, "id": o["told"]["id"], "pass": bool(o.get("pass")), "paid": money(o["paid"]), "back": money(o["back"]), "tickets": [{**{k: v for k, v in t.items() if k not in ("digest", "seen_by", "order", "who")}, "who": me(t["who"])} for t in l],
+        return {**{k: o[k] for k in ("company", "source", "tickets", "total", "currency", "rule", "free_until", "late_bp", "state", "until", "made", "owed_back", "extra")}, "id": o["told"]["id"], "pass": bool(o.get("pass")), "paid": money(o["paid"]), "back": money(o["back"]), "tickets": [{**{k: v for k, v in t.items() if k not in ("digest", "seen_by", "order", "who")}, "who": me(t["who"]), **({"given": s.p.vault.get(t["given"]) or ""} if t.get("given") else {})} for t in l],
                 "bags": [{k: b[k] for k in ("id", "tag", "ticket", "kind", "kg", "price", "steps")} | {"steps": [{"step": x["step"], "place": x["place"], "t": x["t"]} for x in b["steps"]]} for b in e.s["bags"].values() if b["ticket"] in ids], "way": o.get("way") or "", "kind": o.get("kind") or "", "kind_bp": o.get("kind_bp", 0), "trip_of": o.get("trip_of") or "", "review": s.trips.said(o), "waits": bool(o.get("waits")), "told": {t: e.s["told"][t] for t in ids if t in e.s["told"]}, "claims": {t: e.s["claims"][t] for t in ids if t in e.s["claims"]}, "helps": {t: e.s["helps"][t] for t in ids if t in e.s["helps"]}}
 
     # ---- the traveller's steps
@@ -252,7 +252,7 @@ class LiveLines:
     def _let_go(s, e, m, who, a): return e.let_go(s._own(e, m, who, a)["id"])
     def _codes(s, e, m, who, a):
         """The codes of the person's own tickets for the phone they hold now. Each time they are new, and the ones before stop: a picture of an old ticket opens nothing."""
-        o = s._own(e, m, who, a); return {"ok": True, "codes": {k: e.new_code(t) for k in o["tickets"] if (t := e.ticket(k))["state"] == "live"}} if o["state"] == "confirmed" else no("state")
+        o = s._own(e, m, who, a); return {"ok": True, "codes": {k: e.new_code(t) for k in o["tickets"] if (t := e.ticket(k))["state"] == "live" and not t.get("given")}} if o["state"] == "confirmed" else no("state")
     def _cancel(s, e, m, who, a):
         o = s._own(e, m, who, a); l = [k for k in o["tickets"] if e.ticket(k)["state"] == "live" and a.get("ticket") in (None, k)]; r = no("state"); o["off_by"] = "customer"
         for k in l: r = e.cancel(k, "customer", who); e.s["told"].pop(k, None)
@@ -274,6 +274,16 @@ class LiveLines:
         if k not in o["tickets"]: return no("state")
         r = e.add_bag(k, str(a["kind"]), a["kg"], m); return {"ok": True, "price": r["price"], "tag": r["tag"]} if r["ok"] else r
 
+    def _give(s, e, m, who, a):
+        """A ticket for somebody else: only their name, kept in the vault. The person sends them the new code; their own has stopped. An empty name takes it back."""
+        o, k, w = s._own(e, m, who, a), str(a["ticket"]), str(a.get("name") or "").strip(); t = e.ticket(k) if k in o["tickets"] else None
+        if t is None or len(w) > 80: return no("name" if t else "state")
+        had = t.get("given"); ref = s.p.vault.put(f"line|{m}", "traveller_name", w) if w else ""; r = e.give(k, ref, who)
+        if not r["ok"]:
+            if ref: s.p.vault.delete(ref)
+            return r
+        if had: s.p.vault.delete(had)
+        return {"ok": True, "code": r["code"], "given": w}
     def _meal(s, e, m, who, a): return e.put_meal(s._own(e, m, who, a)["id"], who)
     def _help(s, e, m, who, a):
         o = s._own(e, m, who, a); l = [k for k in o["tickets"] if e.ticket(k)["chair"] and e.ticket(k)["state"] == "live"]; return e.help_for(l[0]) if l else no("state")
@@ -460,7 +470,7 @@ class LiveLines:
         if not e.may(who, "crew"): return no("not_allowed")
         e.sweep(); e.follow(); full = e.may(who, "desk"); trips = [t for t in e.s["trips"].values() if e.end(t) > s.t - KEPT_DAYS * DAY]; on = {t["id"] for t in trips}; tickets = [t for i in on for t in e.by_trip.get(i, [])]; orders = {t["order"] for t in tickets}
         tickets = [e.ticket(k) for i in sorted(orders, key=lambda i: int(i[2:])) for k in e.order(i)["tickets"]]; on |= {t["trip"] for t in tickets}; ids = {t["id"] for t in tickets}
-        bare = lambda t: {**t, "who": s._name(t["who"]), **({} if full else {"nation": "", "price": 0, "fee": 0})}; order = lambda o: {**{k: v for k, v in o.items() if k not in ("told", "off_by", "trip_of", "code")}, **({"review": s.trips.said(o)} if o.get("review") else {}), "customer": s._name(o["customer"]), "payer": "", "key": o["id"], **({} if full else {"paid": [], "back": [], "total": 0, "owed_back": 0, "extra": 0})}
+        bare = lambda t: {**{k: v for k, v in t.items() if k != "given"}, "who": s._name(t.get("given") or t["who"]), **({} if full else {"nation": "", "price": 0, "fee": 0})}; order = lambda o: {**{k: v for k, v in o.items() if k not in ("told", "off_by", "trip_of", "code")}, **({"review": s.trips.said(o)} if o.get("review") else {}), "customer": s._name(o["customer"]), "payer": "", "key": o["id"], **({} if full else {"paid": [], "back": [], "total": 0, "owed_back": 0, "extra": 0})}
         return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "passes": [{**{k: p[k] for k in ("id", "trips", "left", "price", "company", "svc", "from", "to")}, "holder": s._name(p["holder"]), "uses": [{"trip": u["trip"], "who": "", "t": u["t"]} for u in p["uses"]], "over": []} for p in e.s["passes"].values() if full and p["paid"] and not p["gone"] and p["left"]], "routes": [{k: v for k, v in r.items() if k != "public"} for r in e.s["routes"].values()], "vehicles": list(e.s["vehicles"].values()), "trips": [t for t in e.s["trips"].values() if t["id"] in on],
                 "tickets": [bare(t) for t in tickets], "orders": [order(e.order(i)) for i in sorted(orders, key=lambda i: int(i[2:]))], "bags": [b if full else {**b, "price": 0, "claim": None} for b in e.s["bags"].values() if b["ticket"] in ids], "costs": [c for i, c in e.s["costs"].items() if full and i in on],
                 "resume": {k: v for k, v in e.s["resume"].items() if k in ids}, "linked": {k: v for k, v in e.s["linked"].items() if k in ids}, "told": {k: v for k, v in e.s["told"].items() if k in ids}, "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in on}, "staff": {k: v for k, v in e.s["staff"].items() if k[-10:] >= date_of(s.t - DAY, "UTC")}, "ramps": e.s["ramps"], "helps": {k: v for k, v in e.s["helps"].items() if k in ids}, "claims": {k: v for k, v in e.s["claims"].items() if full and k in ids}}

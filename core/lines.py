@@ -87,6 +87,9 @@ class Lines:
         codes = x.get("codes")                                                      # a code of the company, in capitals: how much less; a card such as a student's stays as it is
         if codes is not None and any(not re.fullmatch("[A-Z0-9]{3,20}", c) or isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 10000 for c, n in codes.items()): return no("code")
         if codes is not None: r["rules"] = {**r["rules"], "codes": {**{c: n for c, n in r["rules"]["codes"].items() if c != c.upper()}, **codes}}
+        if "co2" in x:                                                                # grams for one person on the whole line, as the company itself says; None: it says nothing
+            if x["co2"] is not None and (isinstance(x["co2"], bool) or not isinstance(x["co2"], int) or not 1 <= x["co2"] <= 1_000_000): return no("not_whole")
+            r["rules"] = {**r["rules"], "co2": x["co2"]}
         r["rules"] = {**r["rules"], "kinds": dict(x["kinds"]), "facts": list(x["facts"])}; s._t("routes", route); return {"ok": True}
     def set_joined(s, route, on, by):
         """This line is also sold together with other companies' lines, as one journey. Who comes too late because of the first company gets a free seat on this line's next trip."""
@@ -337,28 +340,42 @@ class Lines:
         if not 0 <= a < z < len(r["stops"]): return no("stops")
         if a in x["closed"] or z in x["closed"]: return no("stop_closed")
         if s.now() > s.at(trip, a, True): return no("past")
-        if (trip, a, z) == (l[0]["trip"], l[0]["from"], l[0]["to"]): return no("same")
+        stay = (trip, a, z) == (l[0]["trip"], l[0]["from"], l[0]["to"])                    # the same trip: only for the lower price it has today
         ids, taken, got = {t["id"] for t in l}, set(), []; bags = sum(b["kg"] for b in s.s["bags"].values() if b["ticket"] in ids and (not b["steps"] or b["steps"][-1]["step"] != "given"))
         if trip == l[0]["trip"]:                                                      # other stops of the same trip: their own seats are free for them
             for t in l: s._rise(t)
         try:
-            if bags and s.load(trip, a, z) + (0 if trip == l[0]["trip"] else bags) > s.s["vehicles"][x["vehicle"]]["hold_kg"]: return no("no_room")
+            if not stay and bags and s.load(trip, a, z) + (0 if trip == l[0]["trip"] else bags) > s.s["vehicles"][x["vehicle"]]["hold_kg"]: return no("no_room")
             for t in sorted(l, key=lambda t: (not t["chair"], _num(t["id"]))):
                 if not t["seat"]: got.append((t, None)); continue
-                seat = next(iter(sorted((y for y in s.free(trip, a, z, t, taken)), key=lambda y: y["no"] != t["seat"])), None)
+                seat = next((y for y in s.s["vehicles"][x["vehicle"]]["seats"] if y["no"] == t["seat"]), None) if stay else next(iter(sorted((y for y in s.free(trip, a, z, t, taken)), key=lambda y: y["no"] != t["seat"])), None)
                 if not seat: return no("full")
                 taken.add(seat["no"]); got.append((t, seat))
         finally:
             if trip == l[0]["trip"]:
                 for t in l: s._sit(t)
         A, meal = L["ages"], r["rules"].get("meal"); ages = {"baby": 0, "child": A["lap_under"], "adult": A["child_under"], "senior": A["senior_from"]}; bp = 10000 + o.get("kind_bp", 0)
-        price = [share(s.price(trip, a, z, {"age": ages[t["age"]], "lap": not t["seat"]}, seat["add"] if seat else 0, o.get("code") or "")["total"], bp) for t, seat in got]; dinner = sum((meal or 0) - t["meal"]["price"] for t in l if t.get("meal"))
+        price = [share(s.price(trip, a, z, {"age": ages[t["age"]], "lap": not t["seat"]}, seat["add"] if seat else 0, o.get("code") or "")["total"], bp) for t, seat in got]; dinner = 0 if stay else sum((meal or 0) - t["meal"]["price"] for t in l if t.get("meal"))
         was = s.due(o); now = was - sum(t["price"] for t in l) + sum(price) + dinner; had = s.paid_in(o) - sum(b["amount"] for b in o["back"]) - o["owed_back"]; tell = {"ok": True, "id": order, "was": was, "now": now, "ask": max(0, now - had) if had else 0}
+        if stay and now >= was: return no("same")
         if look: return tell
+        if stay:
+            for (t, _), n in zip(got, price): t["price"] = n; s._t("tickets", t["id"])
+            o["total"] = now; s.settle(o); return tell
         for (t, seat), n in zip(got, price):
             s._rise(t); t["state"] = "moved"; s._stop(t); i = s._id("tk"); t["moved"] = i; s._t("tickets", t["id"])
             s._add({**t, "id": i, "trip": trip, "from": a, "to": z, "seat": seat["no"] if seat else None, "price": n, "state": "live", "moved": None, **({"meal": {"price": meal} if meal else None} if t.get("meal") else {})}); o["tickets"].append(i)
         until = RULES["cancel"][r["rules"]["cancel"]]["free_until_s"]; o["free_until"] = s.at(trip, a) if o.get("kind") else None if until is None else s.at(trip, a) - until; o["extra"] += dinner; o["total"] = now; s.follow(); s.settle(o); return tell
+    def give(s, ticket, name, who):
+        """The traveller gives a ticket to somebody else, or takes it back with an empty name. The old code stops at once and a new one is made. Over a border the papers belong to one person."""
+        t = s.ticket(ticket); o = t and s.order(t["order"])
+        if not o or o["customer"] != who or o["state"] != "confirmed" or o.get("pass") or t["state"] != "live" or s.now() >= s.at(t["trip"], t["from"], True): return no("state")
+        if s.route(s.trip(t["trip"]))["papers"]: return no("papers")
+        name = name.strip()
+        if len(name) > 80: return no("name")
+        t.pop("given", None)
+        if name: t["given"] = name
+        return {"ok": True, "id": ticket, "code": s.new_code(t)}
     def wants(s, order, to, now):
         """A dearer trip waits for its money; None: it was put aside."""
         o = s.order(order)

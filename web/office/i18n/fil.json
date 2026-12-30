@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Hindi pa naiaabot",
   "ln_of_air": "Aircon",
   "ln_of_bikes": "Tumatanggap ng bisikleta",
+  "ln_of_co2": "Gramo ng carbon para sa isang tao, buong linya",
   "ln_of_code_no": "Gumamit ng 3 hanggang 20 titik at numero, walang puwang.",
   "ln_of_eg_said": "Nasa oras, at maingat ang driver.",
   "ln_of_free": "Libreng palitan",

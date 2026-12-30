@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Ikke levert inn ennå",
   "ln_of_air": "Klimaanlegg",
   "ln_of_bikes": "Tar med sykler",
+  "ln_of_co2": "Gram karbon for én person, hele linjen",
   "ln_of_code_no": "Bruk 3 til 20 bokstaver og tall, uten mellomrom.",
   "ln_of_eg_said": "Presis, og en forsiktig sjåfør.",
   "ln_of_free": "Fri endring",

@@ -24,7 +24,7 @@ export class PracticeLines {
   constructor(readonly T: RidePart, private h: YqHost) {
     const L = new LiveLine([], h.now, { code: () => "", digest: (x) => x }); this.W = new LineWays(T.L, h.me, h.by); this.sells();
     this.J = new PracticeTrips(T, { me: h.me, by: h.by, now: h.now, code: h.code, m: YP_M, hold: (a) => this.hold(a), told: () => h.told?.(), ...(h.wait === undefined ? {} : { wait: 3 }) });
-    this.C = new LineRide(async (_m, op, a) => { const quiet = ["shelf", "look", "mine", "ways", "codes", "trips", "trip_price", "answers_first"].includes(op); await new Promise((r) => setTimeout(r, h.wait ?? (quiet ? 120 : 450))); if (!h.online()) throw new Error("offline"); const r = this.answer(op, a); if (!quiet) h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, after: h.after, refused: h.refused, code: h.ticket }, L, new LineOps(L));
+    this.C = new LineRide(async (_m, op, a) => { const quiet = ["shelf", "look", "mine", "ways", "codes", "trips", "trip_price", "answers_first", "saved"].includes(op); await new Promise((r) => setTimeout(r, h.wait ?? (quiet ? 120 : 450))); if (!h.online()) throw new Error("offline"); const r = this.answer(op, a); if (!quiet) h.heard(op, r.ok); return structuredClone(r); }, { me: h.me, after: h.after, refused: h.refused, code: h.ticket }, L, new LineOps(L));
   }
   /** What the companies of the sample town sell beside seats: a pass, a deck for vehicles, beds and dinner. */
   private sells(): void {
@@ -76,12 +76,12 @@ export class PracticeLines {
     if (op === "way_next") return this.W.next(String(a["way"])) ? { ok: true } : no("full"); if (op === "way_drop" || op === "way_cancel") { const l = op === "way_drop" ? this.W.drop(String(a["way"])) : this.W.cancel(String(a["way"])); for (const o of l) this.later(o); return l.length ? { ok: true } : no("state"); }
     const trip = this.J.answer(op, a); if (trip) return trip; const o = this.mine(a["order"]);
     if (op === "pay") { L.sweep(); const n = this.due(o); return o.state === "released" ? no("hold_over") : n <= 0 ? no("nothing_due") : { ok: true, order: o.id, pay: this.h.code(), amount: n }; }
-    if (op === "codes") return o.state !== "confirmed" ? no("state") : { ok: true, codes: Object.fromEntries(this.live(o).filter((t) => t.state === "live").map((t) => [t.id, L.newCode(t)])) };
+    if (op === "codes") return o.state !== "confirmed" ? no("state") : { ok: true, codes: Object.fromEntries(this.live(o).filter((t) => t.state === "live" && !t.given).map((t) => [t.id, L.newCode(t)])) };
     if (op === "cancel") { const p = this.packs.get(String(o.pass ?? "")), l = this.live(o).filter((t) => t.state === "live"), in_time = o.free_until !== null && this.h.now() <= o.free_until; let r: BdAnswer = no("state"); for (const t of l) { r = res(L.cancel(t.id, "customer", me)); told.delete(t.id); if (r.ok && p && in_time) L.passBack(p.pass, t.trip, me); } this.later(o.id); return r; }
     if (op === "say") {
       let done = false; for (const t of this.live(o)) { const d = told.get(t.id); if (!d || (d.kind !== "left" && d.kind !== "closed")) continue; const r = d.kind === "left" ? L.leftOut(t.id, a["yes"] ? "next" : "back", by) : L.otherStop(t.id, a["yes"] ? d.other : null, by); if (!r.ok) continue; done = true; told.delete(t.id); const lost = r as { car_off?: boolean; less?: boolean }; if (r.id && (lost.car_off || lost.less)) told.set(r.id, { kind: lost.car_off ? "car" : "less" }); } this.later(o.id); return done ? { ok: true } : no("full");
     }
-    if (op === "bag") return res(O.addBag(String(a["ticket"]), a["kind"] as LnBagKind, a["kg"] as number, by)); if (op === "meal") return res(L.putMeal(o.id, by)); if (op === "help") { const t = this.live(o).find((x) => x.chair); return t ? res(R.helpFor(t.id)) : no("state"); }
+    if (op === "give") return res(L.give(String(a["ticket"]), String(a["name"] ?? ""), me)); if (op === "bag") return res(O.addBag(String(a["ticket"]), a["kind"] as LnBagKind, a["kg"] as number, by)); if (op === "meal") return res(L.putMeal(o.id, by)); if (op === "help") { const t = this.live(o).find((x) => x.chair); return t ? res(R.helpFor(t.id)) : no("state"); }
     return no("none");
   }
   private later(id: string): void { setTimeout(() => void this.back(id), 6000); }

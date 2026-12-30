@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Még nem adták le",
   "ln_of_air": "Légkondicionáló",
   "ln_of_bikes": "Visz kerékpárt",
+  "ln_of_co2": "Szén-dioxid grammban egy főre, a teljes vonalon",
   "ln_of_code_no": "Használjon 3–20 betűt és számot, szóköz nélkül.",
   "ln_of_eg_said": "Pontosan jött, és óvatos volt a sofőr.",
   "ln_of_free": "Szabadon módosítható",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Belum diserahkan",
   "ln_of_air": "Penyaman udara",
   "ln_of_bikes": "Menerima basikal",
+  "ln_of_co2": "Gram karbon bagi seorang, seluruh laluan",
   "ln_of_code_no": "Gunakan 3 hingga 20 huruf dan nombor, tanpa ruang.",
   "ln_of_eg_said": "Tepat masa, dan pemandunya cermat.",
   "ln_of_free": "Bebas ditukar",

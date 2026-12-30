@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "E leʻi tuʻuina mai",
   "ln_of_air": "Faʻamalulu ea",
   "ln_of_bikes": "E ave uila vilivae",
+  "ln_of_co2": "Kalama o le kaponi mo le tagata e toʻatasi, le laina atoa",
   "ln_of_code_no": "Faaaoga le 3 i le 20 mataitusi ma numera, e aunoa ma ni avanoa.",
   "ln_of_eg_said": "I le taimi tonu, ma o se avetaavale faaeteete.",
   "ln_of_free": "Sui e aunoa ma se tau",

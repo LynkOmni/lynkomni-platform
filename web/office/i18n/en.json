@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Not handed in yet",
   "ln_of_air": "Air conditioning",
   "ln_of_bikes": "Takes bicycles",
+  "ln_of_co2": "Grams of carbon for one person, whole line",
   "ln_of_code_no": "Use 3 to 20 letters and numbers, without spaces.",
   "ln_of_eg_said": "On time, and a careful driver.",
   "ln_of_free": "Free to change",

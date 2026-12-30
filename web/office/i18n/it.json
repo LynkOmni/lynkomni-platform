@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Non ancora consegnato",
   "ln_of_air": "Aria condizionata",
   "ln_of_bikes": "Accetta biciclette",
+  "ln_of_co2": "Grammi di carbonio per una persona, tutta la linea",
   "ln_of_code_no": "Usi da 3 a 20 lettere e numeri, senza spazi.",
   "ln_of_eg_said": "In orario, e un autista prudente.",
   "ln_of_free": "Cambio gratuito",

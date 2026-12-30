@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "A kò tíì fi sílẹ̀",
   "ln_of_air": "Ẹ̀rọ amúlétutù",
   "ln_of_bikes": "Ó ń gbé kẹ̀kẹ́",
+  "ln_of_co2": "Gíráàmù kábọ́ọ̀nù fún ẹnì kan, gbogbo ọ̀nà",
   "ln_of_code_no": "Lo lẹ́tà àti nọ́ńbà 3 sí 20, láìsí àlàfo.",
   "ln_of_eg_said": "Ó dé lásìkò, awakọ̀ sì ṣọ́ra.",
   "ln_of_free": "Yíyípadà ọ̀fẹ́",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "Bado haujakabidhiwa",
   "ln_of_air": "Kiyoyozi",
   "ln_of_bikes": "Hubeba baiskeli",
+  "ln_of_co2": "Gramu za kaboni kwa mtu mmoja, njia nzima",
   "ln_of_code_no": "Tumia herufi na nambari 3 hadi 20, bila nafasi.",
   "ln_of_eg_said": "Kwa wakati, na dereva makini.",
   "ln_of_free": "Kubadilisha bure",

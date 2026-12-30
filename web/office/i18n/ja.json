@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "まだ預けていません",
   "ln_of_air": "エアコン",
   "ln_of_bikes": "自転車可",
+  "ln_of_co2": "路線全体の1人あたりの炭素（グラム）",
   "ln_of_code_no": "3～20文字の英数字を、空白なしで使ってください。",
   "ln_of_eg_said": "時間どおりで、運転も丁寧でした。",
   "ln_of_free": "自由に変更可",

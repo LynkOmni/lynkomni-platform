@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "cd12075807aba640d3a8dcfb7686a83583726889aac2e272610583c86810f4c2",
+ "source_sha256": "3acf9c0ea20233997b79f9ac9965a89fc60bc86167859493c25b378444739c49",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7285,6 +7285,7 @@
   "ln_not_taken": "尚未交付",
   "ln_of_air": "空調",
   "ln_of_bikes": "可帶單車",
+  "ln_of_co2": "全程每人的碳量（克）",
   "ln_of_code_no": "請使用 3 到 20 個字母和數字，不留空格。",
   "ln_of_eg_said": "準時，司機也很小心。",
   "ln_of_free": "可免費改票",

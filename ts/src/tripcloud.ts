@@ -75,6 +75,11 @@ export class TripCloud {
   /** After the partner's page: only what the cloud says then is booked. */
   async paid(id: string): Promise<SoOrder | undefined> { const g = this.group(id); if (!g) return undefined; await this.C.go("trips", {}, this.of(g)); if (this.O.get(id)?.next?.paying) this.forget(id); this.fill(); if (this.O.get(id)?.state === "booked") { this.waits.delete(id); await this.news(id); } return this.O.get(id); }
 
+  // ---- ways that were saved, on the person's own account
+  saved = new Set<string>();
+  async kept(): Promise<void> { const r = await this.C.tell("", "saved", {}); if (r) this.saved = new Set((r["saved"] as { id: string; kind: string }[]).filter((x) => x.kind === "line").map((x) => x.id)); }
+  async save(id: string, on: boolean): Promise<void> { const r = await this.C.tell("", "save", { kind: "line", id, on }); if (r) { if (on) this.saved.add(id); else this.saved.delete(id); } }
+
   // ---- questions before booking
   questions(shop: string): OcQuestion[] { return this.asks.get(shop) ?? []; }
   async read(shop: string): Promise<void> { const r = await this.C.tell(shop, "answers_first", {}); if (r) this.asks.set(shop, r["asks"] as OcQuestion[]); }
