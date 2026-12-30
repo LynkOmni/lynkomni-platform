@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-v2bBd4iJoqoRRHGbIW75pKt5BPWU1/42HIxqLjXB07Y=' 'sha256-pHGRBRmu9OqNHSmeVIzkMT0nRMCDziU2sojHblLAFUU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-v2bBd4iJoqoRRHGbIW75pKt5BPWU1/42HIxqLjXB07Y=' 'sha256-igA7iNV76IMor9pysgTFk/qUt0UDhPHZi6eaAVnxnmc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -78038,7 +78038,11 @@ function asQuestionsOut(X, by, id, yes, no, say = (s) => s) {
     const res = files.map(([n], i) => `<resource identifier="R${i + 1}" type="imsqti_item_xmlv2p1" href="${n}"><file href="${n}"/></resource>`).join("");
     return { ok: true, left: live.length - fit.length, files: [["imsmanifest.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<manifest identifier="LYNK-${acPrint(X.org, id, "q").slice(0, 12)}" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"><metadata><schema>IMS Content</schema><schemaversion>1.1</schemaversion></metadata><organizations/><resources>${res}</resources></manifest>\n`], ...files] };
 }
-const asPlain = (s) => stXml(s.replace(/<[!]--[\s\S]*?-->|<(scrip[t]|style)\b[\s\S]*?<\/\1>/gi, "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")).replace(/<[^>]*>/g, " ").replace(/&#x([0-9a-f]{1,6});/gi, (_, h) => asChar(parseInt(h, 16))).replace(/&#(\d{1,7});/g, (_, d) => asChar(Number(d)))).replace(/\s+/g, " ").trim();
+const asBare = (s) => { for (let was = ""; was !== s;) {
+    was = s;
+    s = s.replace(/<[!]--[\s\S]*?-->|<(scrip[t]|style)\b[\s\S]*?<\/\1>/gi, "");
+} return s; };
+const asPlain = (s) => stXml(asBare(s).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")).replace(/<[^>]*>/g, " ").replace(/&#x([0-9a-f]{1,6});/gi, (_, h) => asChar(parseInt(h, 16))).replace(/&#(\d{1,7});/g, (_, d) => asChar(Number(d)))).replace(/\s+/g, " ").trim();
 const asChar = (n) => (n > 31 && n < 0x110000 && !(n >= 0xD800 && n < 0xE000) ? String.fromCodePoint(n) : " ");
 const asAttr = (tag, name) => new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i").exec(tag)?.slice(1).find((x) => x !== undefined) ?? "";
 function asQuestionsIn(files) {
