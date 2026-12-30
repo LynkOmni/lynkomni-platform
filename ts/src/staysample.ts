@@ -24,5 +24,6 @@ export function stSamples(E: LiveStays, h: { unit: number; zone: string; currenc
   // what some of them say about themselves: a group, a certificate, no children, and the rooms of the homes
   const says: Record<string, Partial<StHouse> & { size?: readonly [number, number] }> = { lakeview: { chain: "Sample Collection", speaks: ["en", "fr", "sw"], age: 18 }, palm: { speaks: ["ar", "en", "fr", "zh"], age: 21, chain: "Sample Collection", green: "Sample Green Leaf" }, hilltop: { green: "Sample Green Leaf" }, garden: { speaks: ["en", "sw"], size: [1, 1] }, hillside: { size: [2, 1] }, river: { size: [3, 2] } };
   for (const [id, { size, ...x }] of Object.entries(says)) { const h = E.houses.find((y) => y.id === id)!; E.put({ ...h, ...x, rooms: h.rooms.map((q) => ({ ...q, ...(size ? { bedrooms: size[0], baths: size[1] } : {}) })) }); }
+  for (const h of [...E.houses]) if (!h.handle && SX_AT[h.id]) E.put({ ...h, handle: h.id });
   const old = E.houses.find((y) => y.id === "oldtown")!; E.put({ ...old, rules: { ...old.rules, children: false } });
 }
