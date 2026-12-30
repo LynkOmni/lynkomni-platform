@@ -1,0 +1,18 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { SlvView, slvEsc } from "../src/stattableview.js"; import { SL_PICS } from "../src/statlive.js";
+const EN: Record<string, string> = {}; for (const d of ["office", "fields", "shell"]) { const j = JSON.parse(readFileSync(new URL(`../../../web/${d}/strings.en.json`, import.meta.url), "utf8")); Object.assign(EN, j.strings ?? j); }
+let who = "own"; const make = () => new SlvView({ t: (k, v) => (EN[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (_m, x) => String(v?.[x] ?? "")), today: () => "2026-12-30", who: () => who, people: () => "", staff: () => [["own", "Owner", "owner"], ["ama", "Ama", "cashier"]], locale: () => "en" });
+const go = (v: SlvView, ...A: string[]): void => { for (const a of A) assert.ok(v.act(`of:slv:${a}`), a); }, set = (v: SlvView, o: Record<string, string>): void => { for (const [k, x] of Object.entries(o)) v.input(`of:slv:${k}`, x); };
+test("a table is pasted, tidied and made into a report down to its rows", () => {
+  who = "own"; const v = make(); assert.ok(v.draw("stat_reports").includes(EN["slt_none"]!)); set(v, { "f:name": "Till", "f:paste": "Day;Branch;Amount\n2026-11-03;Huye;10\n2026-12-03;Huye;20\n2026-12-04;Kigali;30\n" }); go(v, "bring"); let h = v.draw("stat_tables"); assert.ok(h.includes(EN["acl_ok_kept"]!), h.slice(0, 900)); assert.ok(h.includes("3 rows, 3 columns"));
+  set(v, { "f:step": "formula", "f:s_name": "Twice", "f:s_expr": "[Amount]*2" }); go(v, "addstep"); assert.ok(v.draw("stat_tables").includes(EN["acl_ok_kept"]!)); go(v, "report:T1"); assert.equal(v.takeJump(), "stat_reports"); h = v.draw("stat_reports"); assert.ok(h.includes("Dec 2026")); assert.ok(h.includes('class="sp-p0"'));
+  go(v, "pick:1:0:0"); h = v.draw("stat_reports"); assert.ok(h.includes("50")); go(v, "behind"); h = v.draw("stat_reports"); assert.ok(h.includes("Dec 4, 2026")); go(v, "deeper"); h = v.draw("stat_reports"); assert.ok(h.includes(EN["slt_up"]!)); assert.ok(h.includes("Nov 30, 2026")); go(v, "up");
+  set(v, { "f:rname": "Mine" }); go(v, "keep"); assert.equal(v.X.reports.length, 1); for (const p of SL_PICS) { set(v, { pic: p }); h = v.draw("stat_reports"); assert.ok(!/MISSING|NaN|undefined/.test(h), `${p}: ${/.{60}(MISSING|NaN|undefined).{40}/.exec(h)?.[0]}`); }
+  go(v, "dropreport"); assert.equal(v.X.reports.length, 0); go(v, "drop"); assert.ok(v.draw("stat_tables").includes(EN["slt_none"]!));
+});
+test("the sample, its ready reports and every step's form draw with their words", () => {
+  who = "own"; const v = make(); go(v, "sample"); assert.equal(v.X.reports.length, 2); const id = v.X.tablesFor("own").find((t) => t.name === "Sales")!.id; go(v, `table:${id}`);
+  for (const s of ["rename", "kind", "tidy", "fill", "replace", "drop_empty", "once", "split", "merge", "formula", "join", "hide"]) { set(v, { "f:step": s }); const h = v.draw("stat_tables"); assert.ok(!/MISSING|NaN|undefined/.test(h), `${s}: ${/.{60}(MISSING|NaN|undefined).{40}/.exec(h)?.[0]}`); }
+  set(v, { "f:step": "join" }); go(v, "stick:Region", "addstep"); assert.equal(v.X.view(id, "own")!.cols.length, 6); const R = v.ready(id); R.forEach((_, i) => { go(v, `ready:${i}`); const h = v.draw("stat_reports"); assert.ok(!/MISSING|NaN|undefined/.test(h), String(i)); });
+  go(v, "ready:1", "pick:0:0:0", "only"); assert.ok(v.draw("stat_reports").includes(EN["slt_up"]!)); set(v, { goal: "x" }); go(v, "colours"); assert.ok(v.draw("stat_reports").includes(slvEsc(EN["crw_why_number"]!))); set(v, { goal: "5000", rgood: "100", rbad: "50" }); go(v, "colours"); assert.ok(v.draw("stat_reports").includes("sp-good"));
+  who = "ama"; assert.ok(!v.draw("stat_tables").includes('data-act="of:slv:drop"'));
+});

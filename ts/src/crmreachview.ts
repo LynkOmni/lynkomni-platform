@@ -8,6 +8,7 @@ import type { LiveCRM } from "./crmlive.js";
 import { CD_TYPES } from "./crmday.js";
 import type { LiveCrmDay } from "./crmday.js";
 import { noticeHtml } from "./errorbox.js";
+import { uploadHtml } from "./placeholder.js";
 import { sniffType } from "./drivers.js";
 import { DataGrid } from "./datagrid.js";
 
@@ -20,7 +21,7 @@ const cxEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/
 const CX_DO: Record<CxStep["do"], string> = { write: "crd_write", task: "crd_add_task", label: "crw_put_on", stage: "crx_do_stage", follow: "crd_follow" };
 
 export class CrxView {
-  X: LiveCrmReach; private f: Record<string, string> = {}; private note: { ok: boolean; text: string } | null = null; private jump: string | null = null; private card: DataGrid | null = null; private edit = ""; private steps: Record<string, string>[] = [{ do: "write" }];
+  X: LiveCrmReach; private f: Record<string, string> = {}; private note: { ok: boolean; text: string } | null = null; private jump: string | null = null; private card: DataGrid | null = null; private cardFile = ""; private edit = ""; private steps: Record<string, string>[] = [{ do: "write" }];
   constructor(private c: CrxCtx) {
     this.X = new LiveCrmReach(c.crm(), c.day(), c.today, { mail: () => c.open(), mailboxOf: c.mailbox, call: () => c.open(),
       card: (bytes): CxCard | null => (c.open() && ["png", "jpeg", "webp"].includes(sniffType(bytes)) ? { name: "Ada Mensah", email: "ada@mensah.example", phone: "+233 30 555 0142", title: "Buyer", company: "Mensah Trading" } : null) });
@@ -50,11 +51,11 @@ export class CrxView {
 
   // ---- a photo of a business card ----------------------------------------------------------------------------------------------------
   cardHtml(): string {
-    if (this.card) return `<h2>${cxEsc(this.t("crx_card"))}</h2><p class="note">${cxEsc(this.t("crx_card_check"))}</p>${this.card.html(this.t, cxEsc, "of:crx:grid")}<div class="acl-acts">${this.btn("cardkeep", "crl_check_add", "primary")}${this.btn("cardleave", "of_cancel", "link")}</div>`;
+    if (this.card) return `<h2>${cxEsc(this.t("crx_card"))}</h2><p>${uploadHtml(this.cardFile, 100, "confirmed", this.t)}</p><p class="note">${cxEsc(this.t("crx_card_check"))}</p>${this.card.html(this.t, cxEsc, "of:crx:grid")}<div class="acl-acts">${this.btn("cardkeep", "crl_check_add", "primary")}${this.btn("cardleave", "of_cancel", "link")}</div>`;
     return `<details class="of-form"><summary>${cxEsc(this.t("crx_card"))}</summary>${this.c.open() ? `<label class="of-field" for="crxCard"><span>${cxEsc(this.t("pp_under_file"))}</span><input id="crxCard" type="file" accept="image/png,image/jpeg,image/webp" data-file="of:crx:card"></label><p class="note">${cxEsc(this.t("crx_card_how"))}</p>` : `<p class="note">${cxEsc(this.t("gr_chan_soon"))}</p>`}</details>`;
   }
-  fileIn(key: string, bytes: Uint8Array): boolean {
-    if (key !== "of:crx:card") return false; const r = this.X.read(bytes); if (!r.card) { this.say(r, ""); return true; } this.note = null;
+  fileIn(key: string, bytes: Uint8Array, name = ""): boolean {
+    if (key !== "of:crx:card") return false; const r = this.X.read(bytes); if (!r.card) { this.say(r, ""); return true; } this.note = null; this.cardFile = name;
     this.card = new DataGrid("cxc", [{ key: "name", label: "crl_f_name", kind: "text", hint: "crl_hint_person" }, { key: "email", label: "crl_f_email", kind: "text", format: "email" }, { key: "phone", label: "crl_f_phone", kind: "text", format: "phone" }, { key: "title", label: "crl_f_title", kind: "text", hint: "crl_hint_title" }, { key: "company", label: "crl_f_account", kind: "text", hint: "crl_hint_company" }], 1); this.card.one = true; this.card.rows = [{ ...r.card }]; return true;
   }
 

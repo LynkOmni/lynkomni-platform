@@ -34,6 +34,6 @@ test("the pages are found by search, and their long topic opens and closes", () 
   assert.equal(H.search(reader, "ONVIF RTSP UVC", day, "en")[0]?.id, "hw_camera");
   const L: HpLook = { t: (k) => k, esc: (s) => s, lang: "en", today: day, date: (d) => d }, st: HpState = { reader, q: "", asked: "", open: "", saying: "", stuck: "", online: true, packDay: day, service: "" };
   const rows = (): number => (helpPageHtml(H, L, st).match(/hp:open:hw_/g) ?? []).length;
-  assert.equal(rows(), 0); helpAct(H, st, L, "hp:more:hardware"); assert.equal(rows(), 45);
+  assert.equal(rows(), 0); helpAct(H, st, L, "hp:more:hardware"); assert.equal(rows(), 46);
   helpAct(H, st, L, "hp:open:hw_scale"); helpAct(H, st, L, "hp:more:hardware"); assert.deepEqual([rows(), st.open], [0, ""]);
 });

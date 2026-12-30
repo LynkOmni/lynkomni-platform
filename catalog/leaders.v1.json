@@ -1267,6 +1267,27 @@
      "lynkomni": "Every figure over the months of issued packs (the latest issued of each month, never a draft) as bars or a table with the change month to month, in layouts an owner or manager saves, typed figures and estimates marked, out as print, PDF, Word, Excel or CSV",
      "built": true,
      "where": "ts/src/boardlive.ts trend, saveLayout; ts/src/boardview.ts stat_trends (v0.210.0)"
+    },
+    {
+     "id": "own_tables",
+     "leader": "Data from files, cleaned by kept steps, joined, with calculated columns",
+     "lynkomni": "A table comes in as Excel, CSV or pasted rows; the kind of each column is found; twelve kinds of step are kept and done again for a newer file; columns from another table and from a formula; who may open it, which rows and which columns each person sees; whole ten-thousandths, never floats",
+     "built": true,
+     "where": "ts/src/statlive.ts, stattableview.ts; page stat_tables"
+    },
+    {
+     "id": "own_reports",
+     "leader": "Self-service visuals: pivots, many chart kinds, filters, sort, top N, drill down, underlying data",
+     "lynkomni": "Up to three groupings, one across, six values with nine ways of working out, days put together, filters, order, the first few, goal and colours, ten pictures, one step deeper and the rows behind every number, ready reports, asked in one's own words, estimate ahead with its range, numbers far from the rest, what changed, what if, words with a colleague named, limits that call",
+     "built": true,
+     "where": "ts/src/statlive.ts, statpics.ts, statboards.ts; page stat_reports, stat_look"
+    },
+    {
+     "id": "own_boards",
+     "leader": "Dashboards and stories built by anyone, full screen, exported to PowerPoint, shared by link",
+     "lynkomni": "Reports, headings and words on up to twelve pages, moved by drag or buttons, one filter for all, press a part to filter the rest, shown large with pages that turn by themselves, slides as a PPTX file, and a frozen page for people outside that ends by itself, with a password and small groups left out",
+     "built": true,
+     "where": "ts/src/statboards.ts, statboardview.ts, statslides.ts; page stat_boards"
     }
    ],
    "tasks_target": 20,

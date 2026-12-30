@@ -147,7 +147,12 @@ export function deliverOutput(d: OutDoc, kind: OutputKind): void {
     printPage(toPrintHtml(d));
     return;
   }
-  const file = outputFile(d, kind), blob = new Blob([file.data as BlobPart], { type: file.type });
+  deliverFile(outputFile(d, kind));
+}
+/** Hand a made file to the person: the browser's own download, or the host that saves files for the page. */
+export function deliverFile(file: { name: string; type: string; data: Uint8Array | string }): void {
+  if (typeof document === "undefined") return;
+  const blob = new Blob([file.data as BlobPart], { type: file.type });
   const plain = (): void => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
