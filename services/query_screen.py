@@ -9,6 +9,7 @@ import sqlite3
 import types
 
 from services import query as Q
+from services.query_ask import names_in
 from services.query_keep import _today
 from services.query_see import OPEN, PAGE
 
@@ -88,7 +89,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "goals": [{"site": g["website"], "kind": g["kind"], "word": g["word"], "target": g["target"], "by_day": g["by_day"]} for g in c.keep.goals(owner, t) if g["website"] in names],
         "facts": desk.facts(owner, site), "meanings": desk.meanings(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
         "questions": c.asks.questions(owner, site), "names": c.asks.names(owner, site), "rivals": [r["rival"] for r in rv["rivals"]], "club": rv["club"], "hand": rv["places"], "rival_words": rv["words"], "said_no": c.begin.said_no(owner),
-        "home": c.keep.home(owner, who), "boards": [] if me else c.keep.boards(owner), "matters": see.matters(owner, site), "daily": [] if me else c.check.dailies(owner, site), "watching": [] if me else see.watched(owner, site), "lookats": [] if me else st.lookats(owner, site), "wishes": [] if me else desk.wishes(owner, site), "linkline": {} if me else desk.link_line(owner, site), "tell": dict(zip(("part", "least"), db.execute("select part, least from qy_limit where owner=? and site=?", (owner, site)).fetchone() or ("", 0))), "limit": (db.execute("select places from qy_limit where owner=? and site=?", (owner, site)).fetchone() or [None])[0], "ad_results": see.ad_results(owner, site),
+        "home": c.keep.home(owner, who), "boards": [] if me else c.keep.boards(owner), "matters": see.matters(owner, site), "daily": [] if me else c.check.dailies(owner, site), "watching": [] if me else see.watched(owner, site), "label_rules": [] if me else c.keep.label_rules(owner, site), "lookats": [] if me else st.lookats(owner, site), "wishes": [] if me else desk.wishes(owner, site), "linkline": {} if me else desk.link_line(owner, site), "tell": dict(zip(("part", "least"), db.execute("select part, least from qy_limit where owner=? and site=?", (owner, site)).fetchone() or ("", 0))), "limit": (db.execute("select places from qy_limit where owner=? and site=?", (owner, site)).fetchone() or [None])[0], "ad_results": see.ad_results(owner, site),
         "sheets": [{k: x[k] for k in ("name", "note", "parts", "monthly", "weekly", "day")} for x in c.write.sheets(owner, site)], "marks": see.marks(owner, site), "writing": [{**x, **({"who": "", "note": ""} if me else {})} for x in see.writing(owner, site)], "scope": c.check.scope(owner, site), "soon": c.check.soon(owner, site), "tries": [] if me else see.tries(owner, site), "rules": c.check.rules(owner, site), "aims": {} if me else see.aims(owner, site), "apart": [x for x, in db.execute("select term from qy_apart where owner=? and site=? order by term", (owner, site))], "views": [] if me else see.views(owner, site), "bunches": see.bunches(owner, site, today, t // 3600), "asides": [{**x, "who": "" if me else x["who"]} for x in c.check.asides(owner, site)], "tones": see.tones(owner, site),
         "stall": [] if me else c.begin.stall(owner, site), "announcing": bool((db.execute("select on_now from qy_tell where owner=? and site=?", (owner, site)).fetchone() or [0])[0]), "history": [], "tags": c.keep.tags(owner, site),
         "listings": [x["address"] for x in st.listings(owner, site)], "fixes": [{"site": site, **f} for f in st.fixes(owner, site)], "log": [x for x in reversed(c.keep.history(owner, S["log"]))],
@@ -125,8 +126,11 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     drop, many["drop"] = drops(c, owner, site, t, S["drop"])
     # a searched word without own visits counts in the whole; without any own figures nothing is known
     voice = [{"word": w, "mine": had.get(w, (0, 0))[1], "all": most[w]} for w in mine if had and w in most and most[w] >= had.get(w, (0, 0))[1]]
+    brand = [n["name"] for n in c.asks.names(owner, site) if n["mine"]]
+    for v in voice if brand else ():
+        if names_in(v["word"], brand): v["own"] = True
     if len(voice) > S["voice"]:                                             # the rest in one line, so the sum stays whole
-        voice.sort(key=lambda v: (-v["all"], v["word"])); rest = voice[S["voice"] - 1:]; voice = voice[:S["voice"] - 1] + [{"word": "", "mine": sum(v["mine"] for v in rest), "all": sum(v["all"] for v in rest)}]
+        voice.sort(key=lambda v: (-v["all"], v["word"])); rest = voice[S["voice"] - 2:]; voice = voice[:S["voice"] - 2] + [{"word": "", "mine": sum(v["mine"] for v in l), "all": sum(v["all"] for v in l), **({"own": True} if o else {})} for o in (False, True) if (l := [v for v in rest if bool(v.get("own")) is o])]
     texts = {}
     for p, said in db.execute("select page, said from qy_where where owner=? and site=? order by page, said", (owner, site)): texts.setdefault(p, []).append(said)
     last = found["last"]

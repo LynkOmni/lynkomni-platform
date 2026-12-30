@@ -16,6 +16,10 @@ T, S, F = 1798156800, "bakery.example", "https://bakery.example/"
 def page(path, title="A", **x): return {"address": F + path, "title": title, "desc": "", "h1": "", "mark": "m", "hidden": False, "status": 200, "hops": 0, **x}
 
 
+
+def K_day(t): return Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 2 * 86400))
+
+
 class See(unittest.TestCase):
     def setUp(self):
         self.web, self.p = {}, platform("pro"); self.q = Q.QueryCloud(self.p, lambda a: self.web.get(a)); self.s = self.q.see; self.q.add_site("m", F); self.n = 0
@@ -87,6 +91,20 @@ class See(unittest.TestCase):
         got = lambda: self.s.watched("m", S)[0]; self.assertEqual((got()["value"], got()["since"]), (None, None), "no check yet, so nothing is passed")
         def health(n, t): self.q.db.execute("insert into qy_run(owner, site, began, ended, health) values('m',?,?,?,?)", (S, t, t, n)); self.s.watch_day("m", t); return got()["value"], got()["since"]
         self.assertEqual(health(80, T), (80, None)); a = health(60, T + 86400); self.assertEqual(a[0], 60); self.assertTrue(a[1]); self.assertEqual(health(50, T + 5 * 86400), (50, a[1]), "told once, by the first day"); self.assertEqual(health(90, T + 6 * 86400), (90, None)); b = health(69, T + 7 * 86400)[1]; self.assertGreater(b, a[1]); self.assertEqual(W(what="health", way="below", least=None), "accepted"); self.assertEqual(self.s.watched("m", S), [])
+
+    def test_labels_that_fill_themselves(self):
+        """By hand: rye bread has 900 searches and place 4, cheap rye 100 and place 9, oat cake 600 and no place."""
+        k, run = self.q.keep, self.q.db.execute; self.go("follow", words=["rye bread", "cheap rye", "oat cake"]); day = K_day(T)
+        [run("insert into qy_fig values('m',?,'planner',?,?,'')", (w, day, n)) for w, n in (("rye bread", 900), ("cheap rye", 100), ("oat cake", 600))]; k._places("m", S, [("rye bread", "phone", day, 40, 10, 1), ("cheap rye", "phone", day, 90, 10, 1)])
+        [run("insert into qy_shown(owner, site, day, page, word, shows, clicks) values('m',?,?,?,?,10,1)", (S, day, f"https://{S}{p}", w)) for p, w in (("/rye", "rye bread"), ("/cakes", "cheap rye"))]
+        rule = lambda tag="R", **d: self.go("tagrule", tag=tag, rule={"has": [], "least": None, "first": None, "begins": "", **d}); got = lambda tag="R": sorted(w for w, l in k.tags("m", S).items() if tag in l)
+        self.assertEqual([rule(), rule(first=7), rule(least=0), rule(begins="rye"), rule(tag=" ")], ["not_complete"] * 5)
+        for d, want in (({"has": ["rye"]}, ["cheap rye", "rye bread"]), ({"least": 600}, ["oat cake", "rye bread"]), ({"first": 3}, []), ({"first": 10}, ["cheap rye", "rye bread"]), ({"begins": "/ry"}, ["rye bread"]), ({"has": ["rye"], "least": 200}, ["rye bread"])): self.assertEqual(rule(**d), "accepted"); self.assertEqual(got(), want, d)
+        self.assertEqual(self.go("tag", word="oat cake", tag="R", on=True), "by_rule"); run("update qy_fig set value=300 where word='cheap rye'"); k.fill_day("m"); self.assertEqual(got(), ["cheap rye", "rye bread"], "the next day it is given by itself"); self.assertEqual(k.label_rules("m", S)[0]["n"], 2)
+        # taken over to another website of the same business
+        O = "second.example"; self.q.add_site("m", "https://" + O); self.go("tag", word="oat cake", tag="By hand", on=True); self.go("bunch", name="Bread", begins=["/rye"]); self.go("follow", site=O, words=["oat cake", "rye bread"])
+        self.assertEqual([self.go("carry", site=O, **{"from": S}), self.go("carry", **{"from": S}), self.go("carry", role="viewer", site=O, **{"from": S})], ["accepted", "not_complete", "not_allowed"]); self.assertEqual(k.tags("m", O), {"oat cake": ["By hand"], "rye bread": ["R"]}); self.assertEqual(run("select name, begins from qy_bunch where site=?", (O,)).fetchall(), [("Bread", '["/rye"]')])
+        self.assertEqual(self.go("tagrule", tag="R", rule=None), "accepted"); self.assertEqual(got(), []); self.assertEqual(k.tags("m", O)["rye bread"], ["R"])
 
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""

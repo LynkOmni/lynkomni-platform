@@ -20,11 +20,11 @@ WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
 LAND = r"([A-Z]{2}(:[^\W_][^:\n@<>]{0,39})?)?"                  # a country, or a city or region in it: "RW:Kigali"
-KINDS = {"home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"home": "read", "scope": "approve", "rule": "research", "rule_out": "research", "bunch": "research", "bunch_out": "research", "view": "research", "view_out": "research", "view_tell": "research", "view_seen": "research", "aim": "research", "site_rest": "connect", "soon": "approve", "half": "draft", "matter": "research", "daily": "draft", "watching": "research", "tagrule": "research", "carry": "research", "wish": "research", "wish_out": "research", "lookat": "research", "board": "research", "board_out": "research", "apart": "research", "aside": "approve", "cut": "connect", "looked": "research", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "show_out": "approve", "pass_out": "research", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "advertiser": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "stall": "research", "stall_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "writing": "research", "writing_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
-ONE = {"watching": ("watching", "what", "way"), "scope": ("scope",), "rule": ("rule", "part", "how", "words"), "rule_out": ("rule", "part", "how", "words"), "bunch": ("bunch", "name"), "bunch_out": ("bunch", "name"), "view": ("view", "list", "name"), "view_out": ("view", "list", "name"), "view_tell": ("view_tell", "list", "name"), "aim": ("aim", "word"), "site_rest": ("site_rest",), "soon": ("soon", "id"), "half": ("half", "name"), "matter": ("matter", "word"), "daily": ("daily", "path"), "board": ("board", "name"), "board_out": ("board", "name"), "aside": ("aside", "id", "page"), "apart": ("apart", "term"), "near": ("near", "word"), "advertiser": ("advertiser", "rival"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "stall": ("stall", "day"), "stall_out": ("stall", "day"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
+ONE = {"tagrule": ("tagrule", "tag"), "watching": ("watching", "what", "way"), "scope": ("scope",), "rule": ("rule", "part", "how", "words"), "rule_out": ("rule", "part", "how", "words"), "bunch": ("bunch", "name"), "bunch_out": ("bunch", "name"), "view": ("view", "list", "name"), "view_out": ("view", "list", "name"), "view_tell": ("view_tell", "list", "name"), "aim": ("aim", "word"), "site_rest": ("site_rest",), "soon": ("soon", "id"), "half": ("half", "name"), "matter": ("matter", "word"), "daily": ("daily", "path"), "board": ("board", "name"), "board_out": ("board", "name"), "aside": ("aside", "id", "page"), "apart": ("apart", "term"), "near": ("near", "word"), "advertiser": ("advertiser", "rival"), "meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "stall": ("stall", "day"), "stall_out": ("stall", "day"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
        "name": ("name", "name"), "name_out": ("name", "name"), "question": ("question", "question"), "question_out": ("question", "question"), "law": ("law", "page"), "unfollow": ("follow", "word"), "writing": ("writing", "word"), "writing_out": ("writing", "word"), "mark": ("mark", "day", "text"), "mark_out": ("mark", "day", "text"), "listing": ("listing", "address"), "listing_out": ("listing", "address")}
 
 
@@ -86,7 +86,7 @@ _back = lambda day, n: (dt.date.fromisoformat(day) - dt.timedelta(days=n)).isofo
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_home", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
+    TABLES = ("qy_word", "qy_tag", "qy_tagrule", "qy_limit", "qy_home", "qy_board", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -99,6 +99,7 @@ class QueryKeep:
         create index if not exists qy_place_day on qy_place(owner, site, day) where word<>'';
         create table if not exists qy_last(owner text, site text, thing text, at integer, primary key(owner, site, thing)) without rowid;
         create table if not exists qy_known(owner text, site text, what text, day text, value text, primary key(owner, site, what));
+        create table if not exists qy_tagrule(owner text, site text, tag text, rule text, n integer, primary key(owner, site, tag)) without rowid;
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_board(owner text, name text, cards text, by_who text, at integer, primary key(owner, name));
         create table if not exists qy_home(owner text, person text, cards text, at integer, primary key(owner, person));
@@ -274,11 +275,61 @@ class QueryKeep:
         site, w, tag = s._own(owner, d["site"]), norm(d["word"]), " ".join(d["tag"].split())
         if not tag or len(tag) > REG["hard"]["tag_letters"]: raise Refused("not_complete")
         if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone(): raise Refused("not_found")
+        if s.db.execute("select 1 from qy_tagrule where owner=? and site=? and tag=?", (owner, site, tag)).fetchone(): raise Refused("by_rule")
         if not d["on"]: s.db.execute("delete from qy_tag where owner=? and site=? and word=? and tag=?", (owner, site, w, tag)); s.anew(owner, site); return site
         have = {t for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
         if len(have | {tag}) > REG["hard"]["tags_most"]: raise Refused("plan_limit")
         s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, tag)); s.anew(owner, site)
         return site
+
+    # ---- labels that fill themselves (catalog "label_rules")
+    def _tagrule(s, owner, d, at, now):
+        site, L, tag = s._own(owner, d["site"]), REG["label_rules"], " ".join(d["tag"].split()); r = d["rule"]
+        if not tag or len(tag) > REG["hard"]["tag_letters"]: raise Refused("not_complete")
+        if r is None:
+            if not s.db.execute("delete from qy_tagrule where owner=? and site=? and tag=?", (owner, site, tag)).rowcount: raise Refused("not_found")
+            s.db.execute("delete from qy_tag where owner=? and site=? and tag=?", (owner, site, tag)); s.anew(owner, site); return site
+        if not isinstance(r, dict) or set(r) != {"has", "least", "first", "begins"} or not isinstance(r["has"], list) or len(r["has"]) > L["words_most"] or any(not isinstance(x, str) or not x.strip() or len(x) > L["letters"] for x in r["has"]): raise Refused("not_complete")
+        if r["least"] is not None and not _whole(r["least"], 1, 10 ** 12) or r["first"] is not None and r["first"] not in L["firsts"] or not isinstance(r["begins"], str) or len(r["begins"]) > L["letters"] or r["begins"] and not r["begins"].startswith("/") or not (r["has"] or r["least"] or r["first"] or r["begins"]): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_tagrule where owner=? and site=? and tag<>?", (owner, site, tag)).fetchone()[0] >= L["most"] or len({t for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))} | {t for t, in s.db.execute("select tag from qy_tagrule where owner=? and site=?", (owner, site))} | {tag}) > REG["hard"]["tags_most"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_tagrule values(?,?,?,?,null)", (owner, site, tag, json.dumps({**r, "has": [norm(x) for x in r["has"]]}, ensure_ascii=False))); s._fill(owner, site); return site
+
+    def _fill(s, owner, site):
+        """Gives and takes away the labels that have a rule, by the figures known now. A condition whose figure is not known does not hold."""
+        from services.query_ask import names_in
+        rules = [(t, json.loads(r)) for t, r in s.db.execute("select tag, rule from qy_tagrule where owner=? and site=? order by tag", (owner, site))]
+        if not rules: return
+        words = [w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))]; most = dict(s.db.execute("select word, max(value) from (select word, value, max(day) from qy_fig where owner=? group by word, source, country) group by word", (owner,))) if any(r["least"] for _, r in rules) else {}
+        place = s.standing(owner, site, words) if any(r["first"] for _, r in rules) else {}; page = {}
+        top = s._newest(owner, site) if any(r["begins"] for _, r in rules) else None
+        for w, p, _ in s.db.execute("select word, page, sum(shows) n from qy_shown where owner=? and site=? and day>=? group by word, page order by n, page desc", (owner, site, _back(top, REG["steps"]["days_apart"] - 1))) if top else (): page[w] = urllib.parse.urlsplit(p).path or "/"
+        for tag, r in rules:
+            l = [w for w in words if (not r["has"] or names_in(w, r["has"])) and (not r["least"] or most.get(w, 0) >= r["least"]) and (not r["first"] or 0 < (place.get(w) or 0) <= r["first"] * 10) and (not r["begins"] or page.get(w, "").startswith(r["begins"]))]
+            s.db.execute("delete from qy_tag where owner=? and site=? and tag=?", (owner, site, tag)); s.db.executemany("insert into qy_tag values(?,?,?,?)", [(owner, site, w, tag) for w in l]); s.db.execute("update qy_tagrule set n=? where owner=? and site=? and tag=?", (len(l), owner, site, tag))
+        s.anew(owner, site)
+
+    def fill_day(s, owner):
+        for site, in s.db.execute("select distinct site from qy_tagrule where owner=?", (owner,)).fetchall(): s._fill(owner, site)
+        s.db.commit()
+
+    def label_rules(s, owner, site): return [{"tag": t, **json.loads(r), "n": n} for t, r, n in s.db.execute("select tag, rule, n from qy_tagrule where owner=? and site=? order by tag", (owner, site))]
+
+    def _carry(s, owner, d, at, now):
+        """Labels of words both websites follow, rules for labels and own groups of pages, from one own website to another. What is there already stays."""
+        site, other = s._own(owner, d["site"]), s._own(owner, d["from"]); L, H = REG["label_rules"], REG["hard"]["tags_most"]
+        if site == other: raise Refused("not_complete")
+        ruled = {t for t, in s.db.execute("select tag from qy_tagrule where owner=? and site in (?,?)", (owner, site, other))}
+        here = {t for t, in s.db.execute("select tag from qy_tag where owner=? and site=? union select tag from qy_tagrule where owner=? and site=?", (owner, site, owner, site))}
+        for t, r in s.db.execute("select tag, rule from qy_tagrule where owner=? and site=? order by tag", (owner, other)).fetchall():
+            if t in here or len(here) >= H or s.db.execute("select count(*) from qy_tagrule where owner=? and site=?", (owner, site)).fetchone()[0] >= L["most"]: continue
+            here.add(t); s.db.execute("insert into qy_tagrule values(?,?,?,?,null)", (owner, site, t, r))
+        for w, t in s.db.execute("select g.word, g.tag from qy_tag g join qy_word w on w.owner=g.owner and w.site=? and w.word=g.word where g.owner=? and g.site=? order by g.tag, g.word limit ?", (site, owner, other, L["carry_most"])).fetchall():
+            if t in ruled or t not in here and len(here) >= H: continue
+            here.add(t); s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, t))
+        names = {n for n, in s.db.execute("select name from qy_bunch where owner=? and site=?", (owner, site))}
+        for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, other)).fetchall():
+            if n not in names and len(names) < REG["page_groups"]["most"]: names.add(n); s.db.execute("insert into qy_bunch values(?,?,?,?)", (owner, site, n, b))
+        s._fill(owner, site); s.anew(owner, site); return site
 
     def _limit(s, owner, d, at, now):
         site = s._own(owner, d["site"])

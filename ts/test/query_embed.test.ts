@@ -38,3 +38,7 @@ test("an own limit for a figure is set again, taken away, and told only once it 
   const w = qsWorld(1798156800); const q = w.live, S = w.site, n = q.watched(S).length; assert.ok(n >= 2); assert.equal(q.watchFigure("Ama", S, "health", "below", 50).ok, true); assert.equal(q.watched(S).length, n); assert.equal(q.watched(S).find((x) => x.what === "health")!.least, 50);
   assert.equal(q.watchFigure("Ama", S, "health", "beside", 1).ok, false); assert.equal(q.watchFigure("Ama", S, "faults", "above", -1).ok, false); assert.equal(q.watchFigure("Ama", S, "faults", "above", null).ok, false); assert.equal(q.watchFigure("Ama", S, "health", "below", null).ok, true); assert.equal(q.watched(S).length, n - 1);
 });
+test("a label with a rule is not given by hand, and nothing is taken over from the same website", () => {
+  const w = qsWorld(1798156800), q = w.live, S = w.site, R = { has: ["Rye "], least: null, first: null, begins: "" }, word = q.followed(S)[0]!; assert.equal(q.labelRule("Ama", S, "Rye", R).ok, true); assert.deepEqual(q.labelRules(S).find((x) => x.tag === "Rye"), { tag: "Rye", has: ["rye"], least: null, first: null, begins: "", n: null });
+  assert.deepEqual(q.tag("Ama", S, word, "Rye", true), { ok: false, why: "by_rule" }); for (const bad of [{ has: [] }, { first: 7 }, { least: 0 }, { begins: "rye" }]) assert.equal(q.labelRule("Ama", S, "Bad", { ...R, has: [], ...bad }).ok, false); assert.equal(q.labelRule("Ama", S, "Rye", null).ok, true); assert.equal(q.labelRule("Ama", S, "Rye", null).ok, false); assert.equal(q.carry("Ama", S, S).ok, false);
+});
