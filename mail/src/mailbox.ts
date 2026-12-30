@@ -392,7 +392,7 @@ export class Mailbox {
   /** True when a person did something with it, here or in any mailbox that holds a copy. */
   touched(family: string): boolean { return !!one(this.s, "SELECT 1 FROM marks WHERE family = ? AND what IN ('opened', 'answered', 'closed') LIMIT 1", family) || !!one(this.s, "SELECT 1 FROM messages WHERE id = ? AND (answered = 1 OR closed = 1)", family); }
   /** Where an email stands on the ladder: the mailboxes with a copy, what was done with it, and who is called when. */
-  standing(family: string): { kin: string[]; marks: Mark[]; next: { to: string; at: number }[] } { return { kin: this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", family).map((x) => x.mailbox), marks: this.handled(family), next: this.touched(family) ? [] : this.s.all<{ data: string; due: number }>("SELECT data, due FROM jobs WHERE kind = 'unopened' AND state = 'open' AND json_extract(data, '$.family') = ? ORDER BY due", family).map((r) => ({ to: (JSON.parse(r.data) as { to: string }).to, at: r.due })) }; }
+  standing(family: string): { kin: string[]; marks: Mark[]; next: { to: string; at: number }[] } { return { kin: this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", family).map((x) => x.mailbox), marks: this.handled(family), next: this.touched(family) ? [] : this.s.all<{ data: string; due: number }>("SELECT data, due FROM jobs WHERE key >= ? AND key < ? AND state = 'open' ORDER BY due", `unopened:${family}:`, `unopened:${family};`).map((r) => ({ to: (JSON.parse(r.data) as { to: string }).to, at: r.due })) }; }
   /** A person sends an email up themselves, for a step that never climbs alone. */
   sendUp(id: string, to: string, now: number): void { const m = this.message(id); need(m, "message_unknown", id); this.s.tx(() => this.climb(id, to, m!.info.path, m!.wrote_to[0] ?? "", true, now)); }
 
@@ -1061,7 +1061,7 @@ export class Mailbox {
     return this.s.tx(() => {
       const on = this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", id).map((x) => x.mailbox), r = one<{ n: number; thread: number; mine: number; read: number; from_address: string; from_name: string }>(this.s, "SELECT n, thread, mine, read, from_address, from_name FROM messages WHERE id = ?", id);
       if (!r) return { how: one(this.s, "SELECT 1 FROM taken WHERE id = ?", id) ? "back" : "none", on }; if (r.mine || plain(r.from_address) !== plain(from)) return { how: "none", on }; if (r.read) return { how: "read", on };
-      this.forget(r.n, now, true); this.s.run("DELETE FROM jobs WHERE state = 'open' AND kind != 'drop' AND json_extract(data, '$.family') = ?", id); this.s.run("INSERT OR IGNORE INTO taken (id, at, name, address) VALUES (?, ?, ?, ?)", id, now, r.from_name, plain(from)); this.settle([r.thread]); return { how: "back", on };
+      this.forget(r.n, now, true); for (const j of this.s.all<{ n: number; data: string }>("SELECT n, data FROM jobs WHERE state = 'open' AND kind != 'drop'")) if ((JSON.parse(j.data) as { family?: string }).family === id) this.s.run("DELETE FROM jobs WHERE n = ?", j.n); this.s.run("INSERT OR IGNORE INTO taken (id, at, name, address) VALUES (?, ?, ?, ?)", id, now, r.from_name, plain(from)); this.settle([r.thread]); return { how: "back", on };
     });
   }
   /** Whether an email was taken back by its sender, for whoever still holds an alert of it. */

@@ -2,7 +2,7 @@
  * it: only passwords, only signatures, or everything for one office. Running mail never opens anybody's email. */
 import { asciiDomain, domainOf, plain } from "./address.js";
 import { mustBe as need } from "./deeds.js";
-import { one, shape, type Sql } from "./store.js";
+import { ordered, one, shape, type Sql } from "./store.js";
 
 /** people: who works here; doors: passwords and devices; boxes: mailboxes, who opens them, groups; ways: domains, forwarding, mail flow; look: signatures and
  * ready answers; safety: following an email, pulling back bad mail, who asked for no more offers; reports; record: who did what; law: how long mail is kept. */
@@ -34,7 +34,7 @@ export interface Duty { kind: "owner" | "admin" | "role" | ""; areas: Area[]; /*
 
 export class Roles {
   constructor(private s: Sql) { shape(s, "roles", [["CREATE TABLE roles (id TEXT PRIMARY KEY, name TEXT NOT NULL, areas TEXT NOT NULL)", "CREATE TABLE role_of (person TEXT PRIMARY KEY, role TEXT NOT NULL, only_at TEXT NOT NULL DEFAULT '[]')"]]); }
-  all(): Role[] { return [...READY.map((r) => ({ id: r.id, name: "", areas: [...r.areas], ready: true })), ...this.s.all<{ id: string; name: string; areas: string }>("SELECT id, name, areas FROM roles ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, areas: JSON.parse(r.areas) as Area[], ready: false }))]; }
+  all(): Role[] { return [...READY.map((r) => ({ id: r.id, name: "", areas: [...r.areas], ready: true })), ...this.s.all<{ id: string; name: string; areas: string }>("SELECT id, name, areas FROM roles ORDER BY id").sort(ordered("name")).map((r) => ({ id: r.id, name: r.name, areas: JSON.parse(r.areas) as Area[], ready: false }))]; }
   save(id: string, name: string, areas: string[]): void { const l = AREAS.filter((a) => areas.includes(a)); need(/^[a-z0-9]{4,40}$/.test(id), "id_wrong", id); need(name.trim(), "name_missing"); need(l.length, "role_empty"); this.s.run("INSERT INTO roles (id, name, areas) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, areas = excluded.areas", id, name.trim().slice(0, 80), JSON.stringify(l)); }
   drop(id: string): void { need(!one(this.s, "SELECT 1 FROM role_of WHERE role = ?", id), "role_used", id); this.s.run("DELETE FROM roles WHERE id = ?", id); }
   give(person: string, role: string, only: string[]): void { if (!role) { this.s.run("DELETE FROM role_of WHERE person = ?", person); return; } need(this.all().some((r) => r.id === role), "role_unknown", role); this.s.run("INSERT INTO role_of (person, role, only_at) VALUES (?, ?, ?) ON CONFLICT (person) DO UPDATE SET role = excluded.role, only_at = excluded.only_at", person, role, JSON.stringify([...new Set(only.map(asciiDomain))])); }

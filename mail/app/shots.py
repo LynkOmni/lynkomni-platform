@@ -428,6 +428,12 @@ if len(sys.argv) > 4: HALF = int(sys.argv[4]); mid = next(i for i in range(len(S
 def why(e):
     """What went wrong, and what stood in the way."""
     l = str(e).splitlines(); return " ".join([l[0], *[x.strip(" -")[:240] for x in l if "waiting for" in x or "intercepts" in x or "not visible" in x or "not enabled" in x][-2:]])
+HANDS = """(() => { const l = window.__hands = [], t0 = Date.now(), of = (e) => { const x = e?.closest?.('button, a, [data-act]') ?? e; return x?.tagName ? `${x.tagName.toLowerCase()} ${x.dataset?.act ?? ''} ${x.className?.baseVal ?? x.className ?? ''}`.trim().slice(0, 50) : '?'; }; let was = null;
+ for (const n of ['pointerdown', 'pointerup', 'click', 'resize', 'blur']) addEventListener(n, (e) => { const x = e.target?.closest?.('button, a, [data-act]'); l.push(`${n} ${Date.now() - t0} ${of(e.target)}${n === 'pointerup' && was && !was.isConnected ? ' (drawn again)' : ''}`); if (n === 'pointerdown') was = x; if (l.length > 9) l.shift(); }, true); })()"""
+def hands(p):
+    """The last presses, so that a press that got lost can be told from a page that didn't answer."""
+    try: return " | hands: " + "; ".join(p.evaluate("window.__hands ?? []")) + " | " + p.evaluate("[...document.querySelectorAll('.pop.up, .ol-ask, .tools2, .toast.up')].map((e) => e.className + ' ' + e.textContent.trim().slice(0, 90)).join(' / ')")
+    except Exception: return ""
 bad = []
 with sync_playwright() as pw:
     b = getattr(pw, ENGINE).launch()
@@ -435,7 +441,7 @@ with sync_playwright() as pw:
         for size, (w, h) in SIZES.items():
             if which and size not in ("phone", "tablet", "computer"): continue
             for theme in ("light", "dark"):
-                c = b.new_context(viewport={"width": w, "height": h}, locale="es-ES" if w <= 360 else "en-GB", color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); p = c.new_page(); p.set_default_timeout(8000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
+                c = b.new_context(viewport={"width": w, "height": h}, locale="es-ES" if w <= 360 else "en-GB", color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); c.add_init_script(HANDS); p = c.new_page(); p.set_default_timeout(8000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
                 for name, steps in STEPS:
                     if which and "MAIL_SECOND" in os.environ and name.startswith(("plan", "closing", "own-look", "sign-up")): continue         # only in the app that is sold: the other one has no such page
                     s = "the start"
@@ -443,7 +449,7 @@ with sync_playwright() as pw:
                         for s in steps: do(p, s, size)
                         p.wait_for_timeout(60); seen = p.evaluate(CHECK); bad += [f"{at} {name}: {x}" for x in seen]
                         if any(x.startswith("covered") for x in seen): p.wait_for_timeout(700); bad += [f"{at} {name}, a moment later: {x}" for x in p.evaluate(CHECK)] or [f"{at} {name}: a moment later it is gone"]
-                    except Exception as e: bad.append(f"{at} {name}: at {s}: {why(e)}"); p.goto(PAGE)
+                    except Exception as e: bad.append(f"{at} {name}: at {s}: {why(e)}{hands(p)}"); p.goto(PAGE)
                     if not which and ENGINE == "chromium" and (size, theme) in (("phone", "light"), ("phone-sideways", "light"), ("computer", "light")): print(f"PLAN {size} {name}: {p.evaluate(PLAN)}")
                     if ENGINE == "chromium" and theme == "light" and name.startswith("sign-in"): print(f"CARD {which}{size} {name}: {p.evaluate(LAID)}")
                     p.screenshot(path=str(OUT / f"{which.replace(' ', '-')}{size}-{theme}-{name}.png"))
@@ -454,7 +460,7 @@ with sync_playwright() as pw:
                         try:
                             for s in steps: do(p, s, size)
                             p.wait_for_timeout(60); bad += [f"{at} large {name}: {x}" for x in p.evaluate(CHECK)]
-                        except Exception as e: bad.append(f"{at} large {name}: at {s}: {why(e)}"); do(p, "reset", size)
+                        except Exception as e: bad.append(f"{at} large {name}: at {s}: {why(e)}{hands(p)}"); do(p, "reset", size)
                         p.screenshot(path=str(OUT / f"{size}-{theme}-large-{name}.png"))
                     BIG = False
                 # the keyboard is open: half the height is gone, and every line of the email keeps its place and its size

@@ -19,12 +19,13 @@ export interface HouseOptions { /** The key that locks the lists of the mailboxe
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
   private queue = new Set<string>(); private going = new Set<string>(); private ways = new Map<string, Outbox>(); private office: Office | null = null; /** The keys that seal the emails of every domain; the records a customer puts in come from here too. */ readonly keyRoom: KeyRoom | null = null; readonly post: PostRoom;
-  constructor(private o: HouseOptions) { if (HUSH && !o.hush) this.o = { ...o, hush: new Uint8Array(32).fill(5) }; if (o.dial) this.dial = o.dial; this.reg = new Registry(o.sql("registry")); if (o.keys) this.keyRoom = new KeyRoom(o.sql("keys"), o.keys); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
+  /** The database as the engine sees it: with the lock in between, where there is a key. */ private under(s: Sql): Sql { return this.o.hush ? new HushSql(s, new Hush(this.o.hush)) : s; }
+  constructor(private o: HouseOptions) { if (HUSH && !o.hush) this.o = { ...o, hush: new Uint8Array(32).fill(5) }; if (o.dial) this.dial = o.dial; this.reg = new Registry(this.under(o.sql("registry"))); if (o.keys) this.keyRoom = new KeyRoom(this.under(o.sql("keys")), o.keys); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
     if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? (this.keyRoom && this.reg.ours(d, c) ? await this.keyRoom.seals(d) : []), outbox: (c, l) => far(() => this.outboxHere(c, l)), company: (c) => this.company(c), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
   private dbs = new Map<string, Sql & { close?: () => void }>(); private db(name: string): Sql & { close?: () => void } { const s = this.o.sql(name); this.dbs.set(name, s); return s; }
   /** Empties one database for good, when an account is closed. */
   erase(kind: Kind, name: string): void { const [c, id] = name.split("/") as [string, string | undefined], at = kind === "COMPANY" ? `co/${c}/company` : kind === "MAILBOX" ? `co/${c}/box/${id}` : `co/${c}/out/${id}`, s = this.dbs.get(at) ?? this.o.sql(at); new Ground(s).wipe(); s.close?.(); this.dbs.delete(at); if (kind === "COMPANY") this.companies.delete(c); else if (kind === "MAILBOX") this.boxes.delete(name); else this.ways.delete(name); }
-  outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.db(`co/${company}/out/${lane}`)); this.ways.set(k, b); } return b; }
+  outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.under(this.db(`co/${company}/out/${lane}`))); this.ways.set(k, b); } return b; }
   dial?: Dial;
   async work(company: string): Promise<WorkHouse | null> { return (await this.o.work?.(company)) ?? null; }
   get alertsFrom(): string[] { return this.o.alertsFrom ?? []; }
@@ -32,13 +33,13 @@ export class House implements World {
   get site(): string { return this.o.site ?? ""; }
   get registryHere(): Registry { return this.reg; }
   companyHere(id: string): Company {
-    let c = this.companies.get(id); if (c) { this.companies.delete(id); this.companies.set(id, c); return c; } const sql = this.db(`co/${id}/company`); c = new Company(sql, id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c);
+    let c = this.companies.get(id); if (c) { this.companies.delete(id); this.companies.set(id, c); return c; } const sql = this.db(`co/${id}/company`); c = new Company(this.under(sql), id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c);
     if (this.companies.size > (this.o.open ?? 500) && sql.close) { const old = this.companies.keys().next().value!, at = `co/${old}/company`; this.companies.delete(old); this.dbs.get(at)?.close?.(); this.dbs.delete(at); } return c;
   }
   mailboxHere(company: string, id: string): Mailbox {
     const k = `${company}/${id}`; let b = this.boxes.get(k);
     if (b) { this.boxes.delete(k); this.boxes.set(k, b); return b.box; }                       // the newest used is last
-    const sql = this.db(`co/${company}/box/${id}`); b = { box: new Mailbox(this.o.hush ? new HushSql(sql, new Hush(this.o.hush)) : sql, id), sql }; this.boxes.set(k, b);
+    const sql = this.db(`co/${company}/box/${id}`); b = { box: new Mailbox(this.under(sql), id), sql }; this.boxes.set(k, b);
     if (this.boxes.size > (this.o.open ?? 500) && sql.close) { const [old, x] = this.boxes.entries().next().value!; this.boxes.delete(old); this.dbs.delete(`co/${old.replace("/", "/box/")}`); x.sql.close?.(); }
     return b.box;
   }

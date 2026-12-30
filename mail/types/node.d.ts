@@ -27,7 +27,7 @@ declare module "node:test" { export function test(name: string, f: () => void | 
 declare module "node:assert/strict" { const a: { equal(x: unknown, y: unknown, m?: string): void; notEqual(x: unknown, y: unknown, m?: string): void; deepEqual(x: unknown, y: unknown, m?: string): void; ok(x: unknown, m?: string): asserts x; throws(f: () => unknown, m?: unknown, why?: string): void; rejects(f: () => Promise<unknown>, m?: unknown): Promise<void>; match(x: string, r: RegExp, m?: string): void; doesNotMatch(x: string, r: RegExp, m?: string): void }; export default a; }
 declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; export function deflateSync(b: Uint8Array): Uint8Array; export function gzip(b: Uint8Array, o: object, done: (e: Error | null, b: Uint8Array) => void): void; export function brotliCompress(b: Uint8Array, o: object, done: (e: Error | null, b: Uint8Array) => void): void; export const constants: { BROTLI_PARAM_QUALITY: number }; }
 declare function setTimeout(f: () => void, ms: number): { unref(): void };
-declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };
+declare const process: { report?: { getReport(): { userLimits?: { open_files?: { soft: number | string } } } }; env: Record<string, string | undefined>; memoryUsage(): { rss: number } };
 declare module "node:crypto" { export interface Hash { update(b: Uint8Array): Hash; digest(e: "hex"): string } export function createHash(a: string): Hash; }
 declare module "node:http" {
   import type { Socket } from "node:net";

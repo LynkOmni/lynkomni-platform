@@ -33,3 +33,8 @@ test("The mail door: whoever only holds a line gives it back when others need it
     await nap(3000); const later = call("127.0.3.1"); await nap(60); assert.match(later.heard(), /^220 /); assert.equal(held[1]!.over(), true); assert.equal(friend.over(), false); for (const x of [...held, stranger, friend, later]) x.s.destroy();
   } finally { await s.stop(); }
 });
+test("The mail door: a line that was given up is really gone, also when the other side never hangs up", async () => {
+  interface Sock { on(n: string, f: (x: Uint8Array) => void): void; write(b: string): void; destroy(): void } const net = await import("node:net" as string) as { connect(o: { port: number; host: string; localAddress: string; allowHalfOpen: boolean }): Sock };
+  const s = new SmtpServer({ name: "mx.bank.example", maxCalls: 1, post: { knows: async () => false } as never }), port = await s.listen(), call = (from: string): { s: Sock; over: () => boolean } => { const c = net.connect({ port, host: "127.0.0.1", localAddress: from, allowHalfOpen: true }); let over = false; c.on("data", () => undefined); c.on("close", () => { over = true; }); c.on("error", () => undefined); return { s: c, over: () => over }; };
+  try { const first = call("127.0.2.1"); await nap(50); const refused = call("127.0.2.2"); await nap(50); first.s.write("QUIT\r\n"); await nap(2200); for (const x of [first, refused]) { x.s.write("NOOP\r\n"); await nap(20); x.s.write("NOOP\r\n"); } await nap(60); assert.equal(refused.over(), true, "the one who was refused"); assert.equal(first.over(), true, "the one who said goodbye"); } finally { await s.stop(); }
+});

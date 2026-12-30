@@ -35,9 +35,9 @@ class Call {
   /** When it began, when it last said something, and whether anybody here was wanted. */ readonly since = Date.now(); heard = Date.now(); useful = false; private helo = ""; private from: string | null = null; private to: string[] = []; private faults = 0; private mails = 0; private tls = false;
   constructor(private s: Socket, private o: SmtpOptions & { /** An email from there was taken. */ known?: (ip: string) => void }, private ip: string, private closing: () => boolean) { this.hook(s); this.say(220, `${o.name} ready`); }
   private hook(s: Socket): void { s.setTimeout(this.o.idle ?? 300_000); s.on("data", (b) => { this.take(b); }); s.on("error", () => { this.end(); }); s.on("timeout", () => { this.say(421, "4.4.2 You were quiet for too long"); this.end(); }); s.on("close", () => { this.over = true; }); }
-  /** Makes room for somebody else. */ away(): void { this.say(421, "4.3.2 Too busy, please come back in a few minutes"); this.end(); setTimeout(() => { this.s.destroy(); }, 1000); }
+  /** Makes room for somebody else. */ away(): void { this.say(421, "4.3.2 Too busy, please come back in a few minutes"); this.end(); }
   private say(code: number, text: string | string[]): void { if (this.over || this.s.destroyed) return; const l = [text].flat(); this.s.write(l.map((t, i) => `${code}${i < l.length - 1 ? "-" : " "}${t}\r\n`).join("")); }
-  end(): void { if (!this.over) { this.over = true; this.s.end(); } }
+  /** Says goodbye and lets go. Whoever doesn't hang up loses the line two seconds later: a line that nobody reads from any more would stay open for ever. */ end(): void { if (!this.over) { this.over = true; const s = this.s; s.resume(); s.end(); setTimeout(() => { s.destroy(); }, 2000); } }
   private take(b: Uint8Array): void {
     if (this.over) return; this.heard = Date.now();
     if (this.reading) this.coming.push(b);
@@ -115,7 +115,7 @@ export class SmtpServer {
   constructor(private o: SmtpOptions) {
     this.server = createServer({ pauseOnConnect: false }, (s) => {
       const ip = (s.remoteAddress ?? "").replace(/^::ffff:/, ""), same = this.from.get(ip) ?? 0, most = o.maxCalls ?? 1000, friend = this.friends.has(ip), each = friend || this.calls.size < most / 2 ? o.maxCallsEach ?? 50 : Math.min(5, o.maxCallsEach ?? 50);
-      if (this.stopping || same >= each || this.calls.size >= most && !this.room(friend)) { s.on("error", () => undefined); s.end("421 4.7.0 Too busy, please try again in a few minutes\r\n"); return; }
+      if (this.stopping || same >= each || this.calls.size >= most && !this.room(friend)) { s.on("error", () => undefined); s.resume(); s.end("421 4.7.0 Too busy, please try again in a few minutes\r\n"); setTimeout(() => { s.destroy(); }, 2000); return; }
       s.setNoDelay(true); const c = new Call(s, { ...o, known: (x) => { this.friends.delete(x); this.friends.add(x); if (this.friends.size > 100_000) this.friends.delete(this.friends.values().next().value!); } }, ip, () => this.stopping); this.calls.set(c, ip); this.from.set(ip, same + 1); s.on("close", () => { this.drop(c, ip); });
     });
   }

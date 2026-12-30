@@ -7,7 +7,7 @@ import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, ty
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
-import { marks, one, pieces, shape, type Sql } from "./store.js";
+import { ordered, marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward, type SealAt, SealsApart, type Whole } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
@@ -339,7 +339,7 @@ export class Company {
     checkDesign(design); const old = one(this.s, "SELECT 1 FROM masters WHERE id = ?", id); need(/^[a-z0-9_-]{1,64}$/.test(id), "id_wrong", id); need(old || this.limits.masters === null || this.count("SELECT count(*) n FROM masters") < this.limits.masters, "masters_full", String(this.limits.masters));
     this.s.run("INSERT INTO masters (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, name, JSON.stringify(design));
   }
-  masters(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM masters ORDER BY name").map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
+  masters(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM masters").sort(ordered("name")).map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
   dropMaster(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM master_of WHERE master = ?", id); this.s.run("DELETE FROM masters WHERE id = ?", id); this.signs.gone("master", id); }); }
   /** An address, or "*" for every address without one of its own. `person` is whose details fill it; empty means whoever is sending. */
   giveMaster(address: string, master: string | null, person: string | null = null): void {
