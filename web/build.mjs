@@ -361,13 +361,18 @@ bundle.part = (files, flat) => files.map((m) => {
 // can read them and the file stays small. Everything else (other languages, country packs, pictures, brand) is
 // deflate-compressed, about a quarter of its size, and unpacked by the browser's own DecompressionStream before the app
 // starts. A real app downloads one language and one country at a time; this demo file carries them all.
-function packData(D) {
+/** Words with the same English text stand next to each other, so a sentence used twice (a page's lead and its description) travels once. */
+function sameTogether(K, en) {
+  const by = new Map(); for (const k of K) { const t = en[k] ?? `\0${k}`; if (by.has(t)) by.get(t).push(k); else by.set(t, [k]); }
+  return [...by.values()].flat();
+}
+function packData(D, tight = false) {
   const { i18n = {}, ...rest } = D;
   const { en, ...langs } = i18n;
   // Each language's words are packed on their own (section 4C, 25 November 2026): a page shows one language, so it unpacks only
   // that one, the moment it is first used; the names and writing direction of every language stay ready for the pickers.
   // The word names are written once (K); each language is the list of its words in that order (null where it has none).
-  const meta = {}, L = {}, K = [...new Set(Object.values(langs).flatMap((p) => Object.keys(p.texts ?? {})))];
+  const meta = {}, L = {}, all = [...new Set(Object.values(langs).flatMap((p) => Object.keys(p.texts ?? {})))], K = tight ? sameTogether(all, en?.texts ?? {}) : all;
   for (const [k, p] of Object.entries(langs)) { const { texts = {}, ...m } = p; meta[k] = m; L[k] = deflateRawSync(Buffer.from(JSON.stringify(K.map((w) => (w in texts ? texts[w] : null)))), { level: 9 }).toString("base64"); }
   const Z = deflateRawSync(Buffer.from(JSON.stringify({ ...rest, i18n: meta, K })), { level: 9 }).toString("base64");
   return { i18n: en ? { en } : {}, Z, L };
@@ -492,7 +497,7 @@ for (const e of EMULATORS) {
     .replace("</head>", () => `${faviconLinks(D.brand.favicon)}\n</head>`)
     .replace(/\/\*@I:([a-z0-9-]+)@\*\//g, (_, id) => `<span class="ic" aria-hidden="true">${D.icons[id] ?? (() => { throw new Error(`unknown icon ${id}`); })()}</span>`)
     // restAfter: the page puts what stands below its first screen into window.__rest; it is drawn right after the first screen is shown, before the page calls itself ready
-    .replace("<script>/*@SCRIPT@*/</script>", () => { const { L, ...P } = packData(D); const all = ["ts/src/inpage.js", ...e.modules], split = splitLater(all); return `<script>const DATA = ${JSON.stringify(P).replace(/</g, "\\u003c")};\n(async () => {\n${INFLATE_RAW}\n${UNPACK}\n${INFLATE}\n${split ? laterFirst(split, all, e.lateQuiet) : bundle(all)}\ndocument.documentElement.dataset.shown = "1"; window.__readyAt = performance.now();\nconst R = () => { document.documentElement.dataset.ready = "1"; }; ${e.restAfter ? "setTimeout(() => { window.__rest?.(); " : ""}if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", R, { once: true }); else R();${e.restAfter ? " }, 0);" : ""}\n})();</script>\n${langBlock(L)}${split ? laterSecond(split, e.lateQuiet) : ""}`; });
+    .replace("<script>/*@SCRIPT@*/</script>", () => { const { L, ...P } = packData(D, e.id === "website"); const all = ["ts/src/inpage.js", ...e.modules], split = splitLater(all); return `<script>const DATA = ${JSON.stringify(P).replace(/</g, "\\u003c")};\n(async () => {\n${INFLATE_RAW}\n${UNPACK}\n${INFLATE}\n${split ? laterFirst(split, all, e.lateQuiet) : bundle(all)}\ndocument.documentElement.dataset.shown = "1"; window.__readyAt = performance.now();\nconst R = () => { document.documentElement.dataset.ready = "1"; }; ${e.restAfter ? "setTimeout(() => { window.__rest?.(); " : ""}if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", R, { once: true }); else R();${e.restAfter ? " }, 0);" : ""}\n})();</script>\n${langBlock(L)}${split ? laterSecond(split, e.lateQuiet) : ""}`; });
   html = withScriptCover(html);
   html = withPolicy(html);
   // Every finished script is read once by the real JavaScript reader (never run): a name declared twice or a broken join stops the build here, not in a person's hand.
