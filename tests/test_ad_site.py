@@ -84,6 +84,19 @@ class Site(Base):
         for w in ("document.cookie", "userAgent", "referrer", "canvas", "sessionStorage", "screen."): self.assertNotIn(w, js)
         out = play([["p", f"{SHOP}/?ad={self.i}.meta", DAY, self.code, [["yes", None]]], ["p", SHOP, DAY + 1, self.code, []], ["p", SHOP, DAY + 1, self.code, [["no", None]]], ["p", SHOP, DAY + 1, self.code, [["order", {"id": "1"}]]], ["q", f"{SHOP}/?ad=<b>.meta", DAY, self.code, [["yes", None]]]])
         self.assertEqual((out["codes"], out["sent"], out["kept"]["p"]), ([f"{self.i}.meta", f"{self.i}.meta", "", "", ""], [], {}))
+    def test_other_results(self):
+        """By hand: 3 accounts opened by the ad (one page opened twice), 2 baskets, 1 form and 1 call asked for, 1 order. An account number equal to an order's number is another thing."""
+        ad, site = f"{SHOP}/?ad={self.i}.meta", self.code; yes = ["yes", None]
+        v = [[f"v{n}", ad, DAY, site, [yes, ["did", ["sign_up", str(n)]]]] for n in range(3)] + [["v0", SHOP, DAY, site, [["did", ["sign_up", "0"]]]], ["w", ad, DAY, site, [yes, ["did", ["basket", "1"]], ["did", ["basket", "2"]], ["did", ["form", "1"]], ["did", ["call", "1"]], ["did", ["moon", "1"]], ["order", {"id": "1", "value": 1_000, "currency": "USD"}]]], ["no", ad, DAY, site, [["did", ["sign_up", "9"]]]]]
+        out = play(v); self.assertEqual(len(out["sent"]), 8); self.assertEqual(set(self.hear(out)), {""}); k = self.x.kinds("una", self.i)
+        self.assertEqual({x: k[x] for x in ("sale", "sign_up", "basket", "form", "call")}, {"sale": 1, "sign_up": 3, "basket": 2, "form": 1, "call": 1})
+        for _, _, b in out["sent"]: self.assertLessEqual(set(json.loads(b)), {"site", "id", "ad", "yes", "value", "currency", "what"})
+        self.x.look(self.i); self.assertEqual(self.x.truth("una", self.i)["orders"], 1)                                            # an order by itself
+        self.assertEqual(self.x.lead_.change("una", self.i, {"counts": "sign_up"}), []); self.assertEqual(self.x.truth("una", self.i)["platforms"]["meta"]["counted"], 3)
+        c = self.x.camps[self.i]; self.assertNotIn("counts", self.x.lead_._of(c, "meta", "meta_feed")); self.s.tag("una", "meta", True); self.assertEqual(self.x.lead_._of(c, "meta", "meta_feed")["counts"], "sign_up")   # it can aim only with its own tag there
+        self.assertEqual(self.x.lead_.change("una", self.i, {"counts": "moon"}), [[-1, "lead", "counts", "word"]])
+        key = self.s.connect("una", self.code); self.now += 60; self.assertEqual(self.s.page(SHOP, json.dumps({"site": site, "id": "7", "what": "basket", "yes": True})), ""); self.assertEqual(self.s.server(key, json.dumps({"id": "8", "what": "form", "yes": True})), "")
+        self.assertEqual({o["state"] for o in self.x.orders["m1"].values() if o["kind"] in ("basket", "form")}, {"confirmed"}); self.assertEqual(self.s.page(SHOP, json.dumps({"site": site, "id": "7", "what": ["x"], "yes": True})), "form")
 
 
 for n in [n for n in dir(Base) if n.startswith("test_")]: setattr(Site, n, None)

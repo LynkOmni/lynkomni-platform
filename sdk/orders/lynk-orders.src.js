@@ -4,10 +4,12 @@
  *   lynkOrders.yes()                                          when your visitor has said yes to it, in your own question
  *   lynkOrders.no()                                           when they say no, or change their mind: what was kept is taken away
  *   lynkOrders.order({ id: "1001", value: 4500, currency: "XAF" })     on the page after a paid order; value in the smallest units
+ *   lynkOrders.did("sign_up", "7001")                         what else may count as a result: sign_up, basket, form or call; the number is yours
  *   lynkOrders.code()                                         the ad's code, for your own server; "" without a yes or without an ad
  *
  * Before a yes this file keeps nothing and sends nothing. After it, it keeps one thing in this browser, on your website only: the code of
- * the ad and the day, for @DAYS@ days. It sends the order's number, its value, its currency and the ad's code. Never who your visitor
+ * the ad and the day, for @DAYS@ days. It sends the order's number, its value, its currency and the ad's code; for
+ * anything else only what it was, its number and the ad's code. Never who your visitor
  * is, which pages they saw or which device they use. It sets no cookie and gives nobody a number to follow. */
 (() => {
   "use strict";
@@ -21,18 +23,19 @@
     code = now || (old ? old.code : ""); keep({ yes: true, ...(code ? { code, day: now ? today() : old.day } : {}), sent: was?.sent ?? [] });
   };
   if (read()) { agreed = true; take(); }
+  const say = (what, id, more) => {
+    const n = String(id ?? "").trim(); if (!agreed || !site || !n || n.length > 80) return false;
+    const x = read(), sent = x?.sent ?? [], one = what === "order" ? n : `${what}:${n}`; if (sent.includes(one)) return false;      // the page was opened again: the same one is not sent twice
+    const body = JSON.stringify({ site, id: n, ad: code, yes: true, ...more });
+    if (!navigator.sendBeacon?.(TO, body)) fetch(TO, { method: "POST", body, keepalive: true, credentials: "omit", mode: "no-cors" }).catch(() => {});
+    if (x) keep({ ...x, sent: [...sent, one].slice(-5) }); return true;
+  };
   window.lynkOrders = Object.freeze({
     yes() { agreed = true; take(); },
     no() { agreed = false; code = ""; keep(null); },
     code: () => (agreed ? code : ""),
-    order({ id, value, currency } = {}) {
-      const n = String(id ?? "").trim(); if (!agreed || !site || !n || n.length > 80) return false;
-      const x = read(), sent = x?.sent ?? []; if (sent.includes(n)) return false;                    // the page was opened again: the same order is not sent twice
-      const money = Number.isSafeInteger(value) && value >= 0 && /^[A-Z]{3}$/.test(currency ?? "") ? { value, currency } : {};
-      const body = JSON.stringify({ site, id: n, ad: code, yes: true, ...money });
-      if (!navigator.sendBeacon?.(TO, body)) fetch(TO, { method: "POST", body, keepalive: true, credentials: "omit", mode: "no-cors" }).catch(() => {});
-      if (x) keep({ ...x, sent: [...sent, n].slice(-5) }); return true;
-    },
+    order: ({ id, value, currency } = {}) => say("order", id, Number.isSafeInteger(value) && value >= 0 && /^[A-Z]{3}$/.test(currency ?? "") ? { value, currency } : {}),
+    did: (what, id) => ["sign_up", "basket", "form", "call"].includes(what) && say(what, id, { what }),
   });
   document.dispatchEvent(new Event("lynk-orders"));
 })();

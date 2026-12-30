@@ -1,7 +1,7 @@
 {
  "version": 1, "agreed": "Owner, 26 December 2026 (ADS, pieces 8 to 11; improvements 177, 178, 186, 187, 189, 191, 200, 201, 207, 208 and 233)",
  "rule": "What a business can add to an ad at one platform beyond its photo, video and words: tags on products, a reminder, more links, the tag of an offer. Each stands in the kinds of ad named in formats and nowhere else; the ad runs without it elsewhere. kind says what is asked for: products (the shop's own, in stock), event (its name and when it begins), links (pages of the same website), offer (one the shop really has, so that no discount is made up), texts (short words in named fields, some with the offer whose end they count down to), pick (one or more of options), lines (search words, one on each line; \"quotes\" and [brackets] narrow a word; handle: account names instead), post (a post that is there already: the business's own, or a creator's by the code that shows the creator's yes, with its last day), facts (what an answer given by AI may say, and nothing else; a price is written as {price:product} and always read from the shop), places (the business's own, from its own addresses, only in lands). An extra whose product is sold out or whose offer ends leaves by itself, at once. letters counts a wide sign, as in Chinese, Japanese and Korean, as wide says. Every entry names its source and the day it was read; unsure marks what could not be confirmed. Working values.",
- "kinds": ["products", "event", "links", "offer", "texts", "pick", "lines", "post", "facts", "places"],
+ "kinds": ["list", "products", "event", "links", "offer", "texts", "pick", "lines", "post", "facts", "places"],
  "name": 60,
  "sources": {
   "ig_tags": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/product-tagging",
@@ -28,6 +28,8 @@
   "tt_vote": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-voting-sticker",
   "tt_count": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-countdown-sticker",
   "tt_code": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker",
+  "g_list": "https://developers.google.com/google-ads/api/reference/rpc/v20/StructuredSnippetAsset",
+  "m_list": "https://msdn.microsoft.com/library/bing-ads-campaign-management-structuredsnippetadextension(msads.100).aspx",
   "g_words": "https://developers.google.com/google-ads/api/docs/best-practices/system-limits",
   "g_words_no": "https://support.google.com/google-ads/answer/6372658",
   "g_links": "https://support.google.com/google-ads/answer/2375416",
@@ -60,10 +62,12 @@
   {"id": "x_with", "platform": "x", "kind": "lines", "formats": ["x_sponsor"], "least": 1, "most": 1, "letters": 15, "handle": true, "source": "x_with", "day": "2026-12-26"},
   {"id": "sc_places", "platform": "snapchat", "kind": "places", "formats": ["snap_places"], "least": 1, "most": 1000, "lands": ["US", "SA"], "source": "sc_places", "day": "2026-12-26", "unsure": true},
   {"id": "g_words", "platform": "google", "kind": "lines", "formats": ["google_search", "google_maps"], "least": 1, "most": 2000, "letters": 80, "source": "g_words", "day": "2026-12-29"},
+  {"id": "g_list", "platform": "google", "kind": "list", "formats": ["google_search", "google_maps"], "options": ["amenities", "brands", "courses", "degrees", "destinations", "hotels", "insurance", "models", "neighbourhoods", "services", "shows", "styles", "types"], "least": 3, "most": 10, "good": 4, "letters": 25, "wide": 2, "source": "g_list", "day": "2026-12-30"},
   {"id": "g_words_no", "platform": "google", "kind": "lines", "formats": ["google_search", "google_maps"], "with": "g_words", "least": 1, "most": 10000, "letters": 80, "source": "g_words_no", "day": "2026-12-29"},
   {"id": "g_links", "platform": "google", "kind": "links", "formats": ["google_search", "google_maps"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "g_links", "day": "2026-12-29"},
   {"id": "g_more", "platform": "google", "kind": "lines", "formats": ["google_search", "google_maps"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "g_more", "day": "2026-12-29"},
   {"id": "m_words", "platform": "microsoft", "kind": "lines", "formats": ["microsoft_search"], "least": 1, "most": 2000, "letters": 100, "source": "m_words", "day": "2026-12-29"},
+  {"id": "m_list", "platform": "microsoft", "kind": "list", "formats": ["microsoft_search"], "options": ["amenities", "brands", "courses", "degrees", "destinations", "hotels", "insurance", "models", "neighbourhoods", "services", "shows", "styles", "types"], "least": 3, "most": 10, "good": 4, "letters": 25, "wide": 2, "source": "m_list", "day": "2026-12-30"},
   {"id": "m_words_no", "platform": "microsoft", "kind": "lines", "formats": ["microsoft_search"], "with": "m_words", "least": 1, "most": 10000, "letters": 100, "source": "m_words_no", "day": "2026-12-29"},
   {"id": "m_links", "platform": "microsoft", "kind": "links", "formats": ["microsoft_search"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "m_links", "day": "2026-12-29"},
   {"id": "m_more", "platform": "microsoft", "kind": "lines", "formats": ["microsoft_search"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "m_more", "day": "2026-12-29"}

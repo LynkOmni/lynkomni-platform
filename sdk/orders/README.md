@@ -29,6 +29,19 @@ On the page after a paid order. The value is in the smallest units of the curren
 lynkOrders.order({ id: "1001", value: 4500, currency: "XAF" });
 ```
 
+## If something else counts for you
+
+An account opened, something put in the basket, a form sent or a call asked for. Give each one your own number, never a name, an email address or a phone number.
+
+```js
+lynkOrders.did("sign_up", "7001");
+lynkOrders.did("basket", "7002");
+lynkOrders.did("form", "7003");
+lynkOrders.did("call", "7004");
+```
+
+Then choose in LynkAds, for each ad, which of them is its result. Your server can say the same with `"what": "sign_up"` beside the number.
+
 ## Better: from your own server
 
 A browser can be closed too early, and anybody can call a page. Your server can say the same, and it can also say when an order comes back.

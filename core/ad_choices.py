@@ -211,6 +211,10 @@ def people_wrong(who):
         if not some(f, None, 20): out.append(f)
     for f, known in (("devices", P["devices"]), ("systems", P["systems"])):
         if not some(f, known): out.append(f)
+    if "wifi" in who and who["wifi"] is not True: out.append("wifi")
+    if not some("carriers", None, P["carriers"]) or any(not str(w).strip() or len(str(w)) > P["letters"] for w in who.get("carriers", [])): out.append("carriers")
+    c = who.get("phone_price"); step, top = P["phone_price"]
+    if c is not None and not (isinstance(c, list) and len(c) == 2 and type(c[0]) is int and 0 <= c[0] <= top and c[0] % step == 0 and (c[1] is None or (type(c[1]) is int and c[0] < c[1] <= top and c[1] % step == 0)) and c != [0, None]): out.append("phone_price")
     c = who.get("channels")
     if c is not None and not (isinstance(c, dict) and set(c) <= {"in", "out"} and 0 < len(c.get("in", [])) + len(c.get("out", [])) <= P["channels"] and all(channel(x) for x in [*c.get("in", []), *c.get("out", [])])): out.append("channels")
     if not some("topics", None, P["topics"]) or any(not str(w).strip() or len(str(w)) > P["letters"] for w in who.get("topics", [])): out.append("topics")

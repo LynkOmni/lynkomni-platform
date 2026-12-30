@@ -659,9 +659,9 @@ class AdOutside:
         """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once.
         money: {value, goods, delivery, fees, tax} in US cents, what is not known yet left out; a later call adds to it.
         first: whether the shop's own records say this is this customer's first order here; only that yes or no is kept, never who.
-        kind: sale (till or online), booking, call or visit (a visit the shop itself wrote down with the ad's code; never a position); a call or visit is counted beside the orders, never as one. of: the order this belongs to (a till that hands over an
+        kind: sale (till or online), booking, sign_up, basket or form (on the business's own website), call or visit (a visit the shop itself wrote down with the ad's code; never a position); a call or visit is counted beside the orders, never as one. of: the order this belongs to (a till that hands over an
         online order), so it is no second one. rate: [units, US cents] of that day when money is in another currency's smallest units."""
-        if kind not in ("sale", "booking", "call", "visit"): raise ValueError("kind")
+        if kind not in ("sale", "booking", "call", "visit", "sign_up", "basket", "form"): raise ValueError("kind")
         if of is not None and of in self.orders.get(org, {}): return
         if set(money or ()) - {"value", *N.COSTS} or any(not isinstance(v, int) or v < 0 for v in (money or {}).values()): raise ValueError("money")
         was = self.orders.setdefault(org, {}).get(order_id, {})
@@ -669,7 +669,7 @@ class AdOutside:
 
     def kinds(self, who, i):
         """What came of one campaign, each once: {sale, booking, call, visit, returned}."""
-        c = self._mine(who, i); out = {"sale": 0, "booking": 0, "call": 0, "visit": 0, "returned": 0}
+        c = self._mine(who, i); out = {"sale": 0, "booking": 0, "call": 0, "visit": 0, "sign_up": 0, "basket": 0, "form": 0, "returned": 0}
         for o in self.orders.get(c["org"], {}).values():
             if o["code"].startswith(i + "."):
                 if o["state"] == "confirmed": out[o.get("kind", "sale")] += 1
@@ -696,8 +696,8 @@ class AdOutside:
         self._mine(who, i); return self.truth_of(i)
 
     def truth_of(self, i):
-        c = self.camps[i]; org = c["org"]
-        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values() if o.get("kind") not in ("call", "visit")]
+        c = self.camps[i]; org = c["org"]; want = (c.get("lead") or {}).get("counts") or "order"; want = ("sale", "booking") if want == "order" else (want,)
+        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values() if o.get("kind", "sale") in want]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
 
     def advice(self, who, i):

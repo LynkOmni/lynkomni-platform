@@ -64,7 +64,7 @@ class Learning(T.Base):
     def test_visits_and_returns_stand_beside_the_orders(self):
         i, _ = self.one(["meta_feed"]); org = self.x._org("una"); k = next(iter(self.x.camps[i]["by"]))
         for n, (kind, state) in enumerate((("sale", "confirmed"), ("sale", "returned"), ("visit", "confirmed"), ("call", "confirmed"))): self.x.order(org, f"o{n}", f"{i}.{k}", state=state, kind=kind)
-        self.assertEqual(self.x.kinds("una", i), {"sale": 1, "booking": 0, "call": 1, "visit": 1, "returned": 1})
+        self.assertEqual(self.x.kinds("una", i), {"sale": 1, "booking": 0, "call": 1, "visit": 1, "sign_up": 0, "basket": 0, "form": 0, "returned": 1})
 
 
 if __name__ == "__main__": unittest.main()

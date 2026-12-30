@@ -44,6 +44,7 @@ def wrong(v, need=()):
         if _long(f.get("end")) > FORM["end"]: out.append(["end", "long"])
     if _long(c.get("hello")) > CHAT["hello"]: out.append(["hello", "long"])
     if len(r := c.get("ready") or []) > CHAT["ready"] or _same(r) or any(not 1 <= _long(q) <= CHAT["question"] for q in r): out.append(["ready", "many"])
+    if v.get("counts") and v["counts"] not in R["counts"]["what"]: out.append(["counts", "word"])
     if set(v.get("closed") or []) - set(R["closed"]["what"]): out.append(["closed", "word"])
     out += [["by", k] for k in ("good", "pays") if ("by" in need or by) and not 1 <= _long(by.get(k)) <= BY["name"]]
     return out
@@ -65,6 +66,7 @@ def sent(v, platform, opens, lands):
     if "form" in opens: out["form"] = {k: x for k, x in v["form"].items() if x}
     if "chat" in opens and platform in CHAT["on"] and any((c := v.get("chat") or {}).values()): out["chat"] = {k: x for k, x in c.items() if x}
     if v.get("closed") and platform in R["closed"]["on"]: out["closed"] = [k for k in R["closed"]["what"] if k in v["closed"]]
+    if v.get("counts") and platform in R["counts"]["on"]: out["counts"] = v["counts"]
     if v.get("live") and platform in R["place"]["on"]: out["live"] = True
     if v.get("by") and platform in BY["on"] and set(lands) & set(BY["lands"]): out["by"] = {k: v["by"][k].strip() for k in ("good", "pays")}
     return out
@@ -72,12 +74,12 @@ def sent(v, platform, opens, lands):
 
 def misses(v, platforms):
     """The platforms that keep their own way: {choice: [platform]}; the ad runs there without the choice."""
-    has = {"button": R["buttons"]["on"], "closed": R["closed"]["on"], "live": R["place"]["on"]}
+    has = {"button": R["buttons"]["on"], "counts": R["counts"]["on"], "closed": R["closed"]["on"], "live": R["place"]["on"]}
     return {k: [p for p in platforms if p not in on] for k, on in has.items() if v.get(k) and any(p not in on for p in platforms)}
 
 
 def problems():
     """What is wrong with the register itself."""
-    b = R["buttons"]; on = [*b["on"], *CHAT["on"], *R["closed"]["on"], *R["place"]["on"], *BY["on"]]
+    b = R["buttons"]; on = [*b["on"], *CHAT["on"], *R["closed"]["on"], *R["place"]["on"], *R["counts"]["on"], *BY["on"]]
     from core import ad_formats as F
     return [["button", g] for g, w in b["first"].items() if w not in b["words"] or g not in F.R["goals"]] + [["platform", p] for p in on if p not in F.PLATFORM]

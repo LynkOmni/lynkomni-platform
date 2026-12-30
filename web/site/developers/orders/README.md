@@ -5,7 +5,7 @@ LynkAds shows which of your ads brought an order. For your own website it needs 
 ## 1. Add the file to every page
 
 ```html
-<script src="https://lynkomni.com/developers/orders/lynk-orders.js" integrity="sha384-LT/1ERCImY756FrKgPZNFU4dLsQslypju+Pfe0T7a7EQHxuZS9gfYZ2uf0Nl/ugy" crossorigin="anonymous" data-site="your code" defer></script>
+<script src="https://lynkomni.com/developers/orders/lynk-orders.js" integrity="sha384-iSBeRWNZgwXzTjK2Mrak5NpWpPqQgCb6ntFMtWCkoAT/4522Y6Ywo5TZGUOe7Rzn" crossorigin="anonymous" data-site="your code" defer></script>
 ```
 
 Your code is in LynkAds, under "Sales on my website".
@@ -28,6 +28,19 @@ On the page after a paid order. The value is in the smallest units of the curren
 ```js
 lynkOrders.order({ id: "1001", value: 4500, currency: "XAF" });
 ```
+
+## If something else counts for you
+
+An account opened, something put in the basket, a form sent or a call asked for. Give each one your own number, never a name, an email address or a phone number.
+
+```js
+lynkOrders.did("sign_up", "7001");
+lynkOrders.did("basket", "7002");
+lynkOrders.did("form", "7003");
+lynkOrders.did("call", "7004");
+```
+
+Then choose in LynkAds, for each ad, which of them is its result. Your server can say the same with `"what": "sign_up"` beside the number.
 
 ## Better: from your own server
 

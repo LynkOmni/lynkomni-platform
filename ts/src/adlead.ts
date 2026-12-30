@@ -4,8 +4,8 @@ import { adLinkHost } from "./adextras.js";
 import { AD_LEAD } from "./adlead.generated.js";
 
 export interface AdLeadForm { greet?: string; asks?: readonly string[]; /** the business's own questions: [question, its answers; none: people write] */ own?: readonly (readonly [string, readonly string[]])[]; privacy?: string; end?: string }
-export interface AdLeadAsk { page?: string; tags?: readonly (readonly [string, string])[]; button?: string; call?: string; form?: AdLeadForm; chat?: { hello?: string; ready?: readonly string[] }; closed?: readonly string[]; live?: boolean; by?: { good: string; pays: string } }
-interface AdlReg { page: { letters: number }; tags: { most: number; name: number; value: number; own: readonly string[] }; buttons: { words: readonly string[]; first: Readonly<Record<string, string>>; on: readonly string[] }; form: { asks: readonly string[]; own: number; question: number; answers: readonly [number, number]; answer: number; greet: number; end: number }; chat: { hello: number; ready: number; question: number; on: readonly string[] }; closed: { what: readonly string[]; on: readonly string[] }; place: { on: readonly string[] }; by: { name: number; on: readonly string[]; lands: readonly string[] } }
+export interface AdLeadAsk { page?: string; tags?: readonly (readonly [string, string])[]; button?: string; call?: string; form?: AdLeadForm; chat?: { hello?: string; ready?: readonly string[] }; /** what counts as a result on the business's own website */ counts?: string; closed?: readonly string[]; live?: boolean; by?: { good: string; pays: string } }
+interface AdlReg { counts: { what: readonly string[]; goals: readonly string[]; on: readonly string[] }; page: { letters: number }; tags: { most: number; name: number; value: number; own: readonly string[] }; buttons: { words: readonly string[]; first: Readonly<Record<string, string>>; on: readonly string[] }; form: { asks: readonly string[]; own: number; question: number; answers: readonly [number, number]; answer: number; greet: number; end: number }; chat: { hello: number; ready: number; question: number; on: readonly string[] }; closed: { what: readonly string[]; on: readonly string[] }; place: { on: readonly string[] }; by: { name: number; on: readonly string[]; lands: readonly string[] } }
 export const ADLEAD_R = AD_LEAD as unknown as AdlReg;
 const adlLong = (s?: string): number => [...(s ?? "").normalize("NFC").trim()].length;
 const adlSame = (rows: readonly string[]): boolean => new Set(rows.map((x) => x.normalize("NFC").trim().toLowerCase())).size < rows.length;
@@ -35,6 +35,7 @@ export function adLeadWrong(v: AdLeadAsk, need: readonly string[] = []): [string
   }
   const c = v.chat ?? {}, r = c.ready ?? []; if (adlLong(c.hello) > ADLEAD_R.chat.hello) out.push(["hello", "long"]);
   if (r.length > ADLEAD_R.chat.ready || adlSame(r) || r.some((q) => { const n = adlLong(q); return n < 1 || n > ADLEAD_R.chat.question; })) out.push(["ready", "many"]);
+  if (v.counts && !ADLEAD_R.counts.what.includes(v.counts)) out.push(["counts", "word"]);
   if ((v.closed ?? []).some((k) => !ADLEAD_R.closed.what.includes(k))) out.push(["closed", "word"]);
   if (need.includes("by") || (v.by && Object.keys(v.by).length)) for (const k of ["good", "pays"] as const) { const n = adlLong(v.by?.[k]); if (n < 1 || n > ADLEAD_R.by.name) out.push(["by", k]); }
   return out;
@@ -53,11 +54,11 @@ export function adLeadSent(v: AdLeadAsk, platform: string, opens: readonly strin
   if (opens.includes("call")) out["call"] = v.call; if (opens.includes("form")) out["form"] = full(v.form ?? {});
   if (opens.includes("chat") && ADLEAD_R.chat.on.includes(platform)) { const c = full(v.chat ?? {}); if (Object.keys(c).length) out["chat"] = c; }
   if (v.closed?.length && ADLEAD_R.closed.on.includes(platform)) out["closed"] = ADLEAD_R.closed.what.filter((k) => v.closed!.includes(k));
-  if (v.live && ADLEAD_R.place.on.includes(platform)) out["live"] = true;
+  if (v.counts && ADLEAD_R.counts.on.includes(platform)) out["counts"] = v.counts; if (v.live && ADLEAD_R.place.on.includes(platform)) out["live"] = true;
   if (v.by && ADLEAD_R.by.on.includes(platform) && lands.some((c) => ADLEAD_R.by.lands.includes(c))) out["by"] = { good: v.by.good.trim(), pays: v.by.pays.trim() };
   return out;
 }
 /** The platforms that keep their own way; the ad runs there without the choice. */
 export function adLeadMisses(v: AdLeadAsk, platforms: readonly string[]): Record<string, string[]> {
-  const out: Record<string, string[]> = {}; for (const [k, on, has] of [["button", ADLEAD_R.buttons.on, v.button], ["closed", ADLEAD_R.closed.on, v.closed?.length], ["live", ADLEAD_R.place.on, v.live]] as const) { const no = platforms.filter((p) => !on.includes(p)); if (has && no.length) out[k] = no; } return out;
+  const out: Record<string, string[]> = {}; for (const [k, on, has] of [["button", ADLEAD_R.buttons.on, v.button], ["counts", ADLEAD_R.counts.on, v.counts], ["closed", ADLEAD_R.closed.on, v.closed?.length], ["live", ADLEAD_R.place.on, v.live]] as const) { const no = platforms.filter((p) => !on.includes(p)); if (has && no.length) out[k] = no; } return out;
 }

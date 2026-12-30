@@ -9,6 +9,7 @@ from core.secrethash import lookup_digest
 
 R = FORMATS["website"]
 HOST = re.compile(r"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$")
+KINDS = {"order": "sale", "sign_up": "sign_up", "basket": "basket", "form": "form", "call": "call"}                         # what a visitor did there
 STATES = {"paid": "confirmed", "returned": "returned", "cancelled": "cancelled"}
 
 
@@ -76,21 +77,21 @@ class AdSite:
         if not isinstance(text, str) or len(text) > 2_000: return None
         try: b = json.loads(text)
         except ValueError: return None
-        return b if isinstance(b, dict) and isinstance(b.get("id"), str) and 0 < len(b["id"].strip()) <= 80 and isinstance(b.get("site", ""), str) and isinstance(b.get("ad") or "", str) else None
+        return b if isinstance(b, dict) and isinstance(b.get("id"), str) and 0 < len(b["id"].strip()) <= 80 and isinstance(b.get("site", ""), str) and isinstance(b.get("what", "order"), str) and b.get("what", "order") in KINDS and isinstance(b.get("ad") or "", str) else None
 
     def _take(self, code, b, via):
         s, now = self.sites[code], int(self.clock()); m = self.calls.setdefault(code, [0, 0])
         if m[0] != now // 60: m[:] = [now // 60, 0]
         if m[1] >= R["a_minute"]: return "many"
-        m[1] += 1; org = s["org"]; n = f"site:{lookup_digest(code + ':' + b['id'].strip())[:32]}"; was = self.seen.get((org, n))
+        m[1] += 1; org = s["org"]; what = b.get("what", "order"); n = f"site:{lookup_digest(code + ':' + ('' if what == 'order' else what + ':') + b['id'].strip())[:32]}"; was = self.seen.get((org, n))
         o = was or {"day": now // 86400, "ad": "", "page": False, "server": None, "money": {}}
         if via == "server" and o["server"] in ("returned", "cancelled") and b.get("state", "paid") == "paid": return ""              # an old call that arrives late never brings an order back
         if b.get("yes") is True and not o["ad"] and self._ours(org, b.get("ad") or ""): o["ad"] = b["ad"]                       # the first ad said stays; without the yes there is none
         o[via] = STATES[b.get("state", "paid")] if via == "server" else True
-        if via == "server" or not o["money"]: o["money"] = self._money(b) or o["money"]
+        if what == "order" and (via == "server" or not o["money"]): o["money"] = self._money(b) or o["money"]
         self.seen[(org, n)] = o; s["last"] = now
         if not was: s["count"] += 1
-        state = o["server"] or ("waiting" if s["key"] else "confirmed"); self.x.order(org, n, o["ad"], state, o["money"]); return ""
+        state = o["server"] or ("waiting" if s["key"] and what == "order" else "confirmed"); self.x.order(org, n, o["ad"], state, o["money"], kind=KINDS[what]); return ""
 
     def _ours(self, org, ad):
         i, _, k = ad.partition("."); c = self.x.camps.get(i); return bool(c and c["org"] == org and k in c["of"])

@@ -5,6 +5,9 @@
  "sources": {
   "tt_open": "https://ads.tiktok.com/resources/help/article/how-to-turn-off-comments-for-an-ad-group",
   "tt_button": "https://ads.tiktok.com/help/article?aid=10007090",
+  "meta_counts": "https://developers.facebook.com/documentation/meta-pixel/reference",
+  "google_counts": "https://developers.google.com/google-ads/api/reference/rpc/v22/ConversionActionCategoryEnum.ConversionActionCategory",
+  "tt_counts": "https://ads.tiktok.com/help/article/standard-events-parameters",
   "meta_form": "https://adsuploader.com/blog/facebook-instant-form",
   "meta_privacy": "https://adsuploader.com/blog/facebook-lead-ads-privacy-policy",
   "meta_by": "https://developers.facebook.com/blog/post/2023/05/16/new-marketing-mpa-api-requirements-for-facebook-and-instagram-ads-targeting-eu/",
@@ -53,6 +56,12 @@
   "ready": 4,
   "question": 80,
   "on": ["lynkomni", "meta"]
+ },
+ "counts": {
+  "what": ["order", "sign_up", "basket", "form", "call"],
+  "goals": ["sales", "contacts", "visits"],
+  "on": ["google", "meta", "tiktok"],
+  "why": "What the business wants to be counted as a result on its own website. LynkOmni counts it by its own small file, after the visitor's yes; a platform aims for it only where its own tag stands on the website."
  },
  "closed": {
   "what": ["comments", "save", "share"],

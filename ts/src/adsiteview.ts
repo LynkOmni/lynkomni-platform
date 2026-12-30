@@ -14,6 +14,7 @@ export function adSiteHost(text: string): string {
   return /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/.test(h) && h !== "lynkomni.com" && !h.endsWith(".lynkomni.com") ? h : "";
 }
 const ASV_YES = "lynkOrders.yes();\nlynkOrders.no();", asvOrder = (money: string): string => `lynkOrders.order({ id: "1001", value: 4500, currency: "${money}" });`;
+const ASV_DID = ["sign_up", "basket", "form", "call"].map((k, i) => `lynkOrders.did("${k}", "${7001 + i}");`).join("\n");
 const asvServer = (key: string, money: string): string => `POST ${AD_SITE_TO}\nAuthorization: Bearer ${key}\n\n{"id": "1001", "state": "paid", "value": 4500, "currency": "${money}", "ad": "", "yes": true}`;
 
 export class AdSitePage {
@@ -21,7 +22,7 @@ export class AdSitePage {
   /** The sample visitor: what they said, and what came of their order. */
   private said: "" | "yes" | "no" = ""; private got: "" | "counted" | "none" = "";
   constructor(private h: AdSiteHost) {}
-  private text(k: string): string { const code = this.own?.code ?? ""; return k === "tag" ? AD_SITE_TAG.replace("@SITE@", code) : k === "yes" ? ASV_YES : k === "order" ? asvOrder(this.h.currency()) : asvServer(this.key, this.h.currency()); }
+  private text(k: string): string { const code = this.own?.code ?? ""; return k === "tag" ? AD_SITE_TAG.replace("@SITE@", code) : k === "yes" ? ASV_YES : k === "did" ? ASV_DID : k === "order" ? asvOrder(this.h.currency()) : asvServer(this.key, this.h.currency()); }
   input(w: string, v: string): "typed" | "" { if (w !== "o_ws_site") return ""; this.site = v; this.bad = false; return "typed"; }
   act(w: string, v: string): boolean {
     
@@ -39,7 +40,7 @@ export class AdSitePage {
     const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), may = this.h.may(), note = (k: string, v?: Record<string, string | number>): string => `<p class="sv-note">${esc(t(k, v))}</p>`, btn = (act: string, word: string, main = false, on?: boolean): string => `<button type="button" class="${main ? L.btn.primary : L.btn.secondary}"${on === undefined ? "" : ` aria-pressed="${on}"`} data-act="adp:${act}">${esc(t(word))}</button>`;
     const code = (k: string, label: string): string => copyFieldHtml(t, { name: label, value: this.text(k), long: true }), step = (n: number, k: string): string => `<h3>${num(n)}. ${esc(t(k))}</h3>`;
     const o = this.own, setup = o ? `<ul class="sv-rows"><li><span class="sv-main"><span class="sv-nm" dir="ltr" data-names="off">${esc(o.host)}</span><span class="sv-sub">${esc(t("adp_ws_heard", { n: num(o.heard) }))}</span></span>${may ? btn("o_ws_off", "adp_c_remove") : ""}</li></ul>
-      ${step(1, "adp_ws_step1")}${code("tag", t("adp_ws_step1"))}${step(2, "adp_ws_step2")}${note("adp_ws_only")}${code("yes", t("adp_ws_step2"))}${step(3, "adp_ws_step3")}${code("order", t("adp_ws_step3"))}
+      ${step(1, "adp_ws_step1")}${code("tag", t("adp_ws_step1"))}${step(2, "adp_ws_step2")}${note("adp_ws_only")}${code("yes", t("adp_ws_step2"))}${step(3, "adp_ws_step3")}${code("order", t("adp_ws_step3"))}${step(4, "adp_ws_step4")}${code("did", t("adp_ws_step4"))}
       ${this.h.practice() ? `<h3>${esc(t("adp_ws_try"))}</h3><div class="sv-chips" role="group" aria-label="${esc(t("adp_ws_try"))}">${btn("o_ws_said:yes", "adp_ws_said_yes", false, this.said === "yes")}${btn("o_ws_said:no", "adp_ws_said_no", false, this.said === "no")}</div><p class="sv-btns">${btn("o_ws_try", "adp_ws_order")}</p><div aria-live="polite">${this.got ? noticeHtml(t, { level: this.got === "counted" ? "success" : "info", text: t(this.got === "counted" ? "adp_ws_counted" : "adp_ws_none") }) : ""}</div>` : ""}
       <h3>${esc(t("adp_ws_server"))}</h3>${note("adp_ws_server_h")}${this.key ? `${noticeHtml(t, { level: "warning", text: t("adp_ws_key_h") })}${code("server", t("adp_ws_server"))}` : ""}${may ? `<p class="sv-btns">${btn("o_ws_key", "adp_ws_key")}${o.server ? btn("o_ws_key_off", "adp_ws_key_off") : ""}</p>` : ""}`
       : `<label class="sv-field" for="adWs"><span>${esc(t("adp_ws_site"))}</span><input class="text" id="adWs" type="url" inputmode="url" dir="ltr" data-in="adp:o_ws_site" placeholder="bakery.example" value="${esc(this.site)}" autocomplete="off"></label>${this.bad ? problem(t("adp_ws_e_site")) : ""}${may ? `<p class="sv-btns">${btn("o_ws_add", "adp_ws_add", true)}</p>` : ""}`;

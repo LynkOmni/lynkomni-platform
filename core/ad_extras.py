@@ -29,7 +29,7 @@ def offered(formats, goal=""): return [i for i in E if fits(i, formats, goal)]
 
 def wrong(i, v, c, have=()):
     """What is wrong with an extra, each reason once. v: products [ids]; event {name, at: minutes, remind}; links [[words, address]]; offer: its id;
-    texts {field: words, "offer": id}; pick [options]; lines [search words]; post {"own": True} or {"code", "last": the last day the creator allows}.
+    texts {field: words, "offer": id}; pick [options]; lines [search words]; list {"head": one of the options, "lines": [what belongs to it]}; post {"own": True} or {"code", "last": the last day the creator allows}.
     c: {goods: {id: in stock}, offers: {id: {first, last, goods}}, first, last: days, now: minutes, link}. have: the other extras of the ad."""
     x, out = E[i], []
     if "with" in x and x["with"] not in have: out.append("with")
@@ -55,6 +55,12 @@ def wrong(i, v, c, have=()):
         if x.get("offer") and not _runs(c, v.get("offer")): out.append("offer")
     elif x["kind"] == "pick":
         if not x["least"] <= len(v) <= x["most"] or set(v) - set(x["options"]): out.append("pick")
+    elif x["kind"] == "list":
+        w = [" ".join(unicodedata.normalize("NFC", a).split()) for a in v.get("lines") or []]
+        if v.get("head") not in x["options"]: out.append("pick")
+        if len(w) < x["least"]: out.append("few")
+        if len(w) > x["most"] or len({a.casefold() for a in w}) < len(w): out.append("many")
+        if any(not 1 <= letters(a, x["wide"]) <= x["letters"] or re.search(r"[!►★]", a) for a in w): out.append("lines")
     elif x["kind"] == "lines":
         w = [line(a) for a in v]
         if len(v) < x["least"]: out.append("few")

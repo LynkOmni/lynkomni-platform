@@ -4,10 +4,12 @@ import { adHandle } from "./adchoices.js";
 import { adFactLoose, adFactPriced } from "./adfacts.js";
 import { AD_EXTRAS } from "./adextras.generated.js";
 
-export type AdExtraKind = "products" | "event" | "links" | "offer" | "texts" | "pick" | "lines" | "post" | "facts" | "places";
+export type AdExtraKind = "list" | "products" | "event" | "links" | "offer" | "texts" | "pick" | "lines" | "post" | "facts" | "places";
 export interface AdExtra { id: string; platform: string; kind: AdExtraKind; formats: readonly string[]; goals?: readonly string[]; least?: number; most?: number; each?: number; letters?: number; wide?: number; remind?: readonly string[]; ends_after?: boolean; with?: string; fields?: readonly (readonly [string, number])[]; no?: string; offer?: boolean; options?: readonly string[]; good?: number; days?: readonly number[]; lands?: readonly string[]; handle?: boolean; own_only?: boolean }
 export interface AdEvent { name: string; /** in minutes */ at: number | null; remind: string }
-export type AdExtraValue = readonly string[] | AdEvent | readonly (readonly [string, string])[] | string | AdTexts | AdPost;
+export type AdExtraValue = readonly string[] | AdEvent | readonly (readonly [string, string])[] | string | AdTexts | AdPost | AdList;
+/** One heading of the platform and what belongs to it. */
+export interface AdList { head: string; lines: readonly string[] }
 export type AdTexts = Readonly<Record<string, string>>;
 /** The business's own post, or a creator's by the code that shows the creator's yes; last: the last day the creator allows. */
 export interface AdPost { own?: boolean; code?: string; last?: number | null }
@@ -37,6 +39,10 @@ export function adExtraWrong(id: string, v: AdExtraValue, c: AdExtraAt, have: re
     for (const [k, most] of x.fields!) { const n = adLetters((f[k] ?? "").trim(), x.wide); if (n < 1 || n > most || (x.no && f[k]!.includes(x.no))) out.push(`text_${k}`); }
     if (x.fields!.length > 2 && low("one") && low("one") === low("two")) out.push("same"); if (x.offer && !axtRuns(c, f["offer"] ?? "")) out.push("offer");
   } else if (x.kind === "pick") { const l = v as readonly string[]; if (l.length < x.least! || l.length > x.most! || l.some((o) => !x.options!.includes(o))) out.push("pick"); }
+  else if (x.kind === "list") {
+    const l = v as AdList, w = (l.lines ?? []).map((a) => a.normalize("NFC").trim().split(/\s+/).join(" ")); if (!x.options!.includes(l.head)) out.push("pick"); if (w.length < x.least!) out.push("few"); if (w.length > x.most! || new Set(w.map((a) => a.toLowerCase())).size < w.length) out.push("many");
+    if (w.some((a) => { const n = adLetters(a, x.wide); return n < 1 || n > x.letters! || /[!►★]/.test(a); })) out.push("lines");
+  }
   else if (x.kind === "lines") { const w = (v as readonly string[]).map(adSearchWord); if (w.length < x.least!) out.push("few"); if (w.length > x.most! || new Set(w.map(([a, b]) => `${b} ${a}`)).size < w.length) out.push("many"); if (w.some(([a]) => { const n = adLetters(x.handle ? a.replace(/^@+/, "") : a, x.wide); return n < 1 || n > x.letters! || (x.handle && !adHandle(a)); })) out.push("lines"); }
   else if (x.kind === "facts") {
     const l = v as readonly string[]; if (l.length < x.least!) out.push("few"); if (l.length > x.most! || new Set(l.map((a) => a.trim().toLowerCase())).size < l.length) out.push("many"); if (l.some((a) => { const n = [...a.trim()].length; return n < 1 || n > x.letters!; })) out.push("facts");

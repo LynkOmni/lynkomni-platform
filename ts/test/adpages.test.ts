@@ -1,4 +1,5 @@
 /** A business's own adverts: the page writes, sends, follows and pays by the real rules of ts/src/adsales.ts. */
+import { adPeopleWho } from "../src/adwhoview.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { adMediaHtml } from "../src/admediaview.js";
@@ -373,4 +374,11 @@ test("products and sales from a file are shown first, a rule keeps an ad's produ
   p.input("adp:o_ow_sales", `p1;${day};25;out0.${k}`); act("adp:o_ow_see:sales"); assert.match(p.html(L), /adp_ow_e_had/);
   act("adp:o_page:results"); p.input("adp:o_of_name", "Clicks a result"); act("adp:o_of_add"); assert.match(p.html(L), /Clicks a result/); p.input("adp:o_of_name", "x"); p.input("adp:o_of_b", "clicks"); act("adp:o_of_add"); assert.equal(o.wrong[0]!.text, "adp_ow_e_pair"); act("adp:o_of_off:0"); assert.doesNotMatch(p.html(L), /Clicks a result/);
   act("adp:tab:in"); act("adp:bill_open"); act("adp:bill_save"); assert.match(p.html(L), /adp_ow_e_address/); p.input("adp:bill_name", "Bakery"); p.input("adp:bill_address", "1 Main Street"); act("adp:bill_save"); assert.match(p.html(L), /1 Main Street/);
+});
+test("only on Wi-Fi, phone companies, the price of the phone, and a list under a search ad", () => {
+  const { p, act } = make(), o = p.outside!; act("adp:tab:out"); o.accounts.push("tiktok"); (o as any).h.plan = "max"; act("adp:o_new"); p.input("adp:o_name", "Game"); p.input("adp:o_text", "New game"); p.input("adp:o_head", "Game"); const h = (): string => p.html(L); h();
+  p.input("adp:o_se_more", "wifi"); assert.equal(o.crowd.wifi, true); assert.match(h(), /adp_se_wifi_h/); p.input("adp:o_se_more", "carriers"); h(); p.input("adp:o_se_carriers", "Kofare Mobile\nKofare Mobile\nLake"); p.input("adp:o_se_more", "phone_price"); p.input("adp:o_se_cheap", "300"); assert.match(h(), /adoSeCheap[\s\S]*value="300" selected/); p.input("adp:o_se_dear", "200"); act("adp:o_send"); assert.ok(o.wrong.some((x) => x.field === "adoSeDear" && x.text === "adp_se_e_phone"), JSON.stringify(o.wrong)); p.input("adp:o_se_dear", "");
+  assert.deepEqual(adPeopleWho(o.crowd), { wifi: true, carriers: ["Kofare Mobile", "Lake"], phone_price: [300, null] }); assert.ok(Object.keys(o.button.sent()).every((k) => k !== "lynkomni" && k !== "meta" && k !== "google"), Object.keys(o.button.sent()).join());
+  act("adp:o_se_off:phone_price"); act("adp:o_se_off:carriers"); act("adp:o_se_off:wifi"); assert.deepEqual(adPeopleWho(o.crowd), {});
+  const x = o.extraP; x.act("o_ex_on", "g_list"); x.input("o_ex_p_g_list", "brands"); x.input("o_ex_l_g_list", "Rye\nWhite\nBrown"); x.act("o_ex_on", "m_list"); assert.equal(x.f.lines["m_list"], "Rye\nWhite\nBrown"); assert.equal(x.f.pick["m_list"], "brands");
 });

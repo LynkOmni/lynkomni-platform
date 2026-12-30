@@ -19,7 +19,11 @@ class AdLead:
     def of(self, c, k, f):
         a = self.x._row(c["org"])["accounts"].get(platform_of(k), {}); return {**({"as": a["face"]} if a.get("face") else {}), **self._of(c, k, f)}
 
-    def _of(self, c, k, f): return LEAD.sent(c["lead"], platform_of(k), F.FORMAT[f].get("opens", []), {x for g in c["of"].values() for x in g["who"].get("countries", [])}) if c.get("lead") else {}
+    def _of(self, c, k, f):
+        if not c.get("lead"): return {}
+        out = LEAD.sent(c["lead"], platform_of(k), F.FORMAT[f].get("opens", []), {x for g in c["of"].values() for x in g["who"].get("countries", [])})
+        if "counts" in out and platform_of(k) not in self.x._row(c["org"]).get("tags", ()): del out["counts"]                     # without its own tag there a platform cannot see it; LynkOmni still counts it
+        return out
 
     def face(self, who, platform, ref=None):
         """Which of the business's own pages or profiles speaks in its ads there: the list, and with ref the choice; new ads carry it."""

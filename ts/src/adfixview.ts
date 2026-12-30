@@ -22,9 +22,9 @@ export function adCreditHtml(L: AfxLook, rule: AdCredit, sales: readonly AfxSale
   return `<h3>${esc(t("adp_cr_title"))}</h3><label class="sv-field" for="adoCredit"><span>${esc(t("adp_cr_note"))}</span><select id="adoCredit" data-in="adp:o_credit">${AD_CREDIT.map((k) => `<option value="${k}"${k === rule ? " selected" : ""}>${esc(t(AFX_RULE[k]))}</option>`).join("")}</select></label><ul class="sv-rows">${Object.entries(sum).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, n]) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(name(k))}</span></span><strong>${esc(L.money(n))}</strong></li>`).join("")}</ul>`;
 }
 /** Orders, bookings and calls, each once; a call is never an order. */
-export function adKindsHtml(L: AfxLook, n: { sale: number; booking: number; call: number }): string {
-  const num = (x: number): string => new Intl.NumberFormat(L.locale).format(x); if (!n.booking && !n.call) return "";
-  return `<h3>${L.esc(L.t("adp_kd_title"))}</h3><ul class="sv-rows">${([["adp_r_orders", n.sale], ["adp_g_bookings", n.booking], ["adp_kd_calls", n.call]] as const).map(([w, x]) => `<li><span class="sv-main"><span class="sv-nm">${L.esc(L.t(w))}</span></span><strong>${num(x)}</strong></li>`).join("")}</ul>`;
+export function adKindsHtml(L: AfxLook, n: { sale: number; booking: number; call: number; sign_up?: number; basket?: number; form?: number }): string {
+  const num = (x: number): string => new Intl.NumberFormat(L.locale).format(x); if (!n.booking && !n.call && !n.sign_up && !n.basket && !n.form) return "";
+  return `<h3>${L.esc(L.t("adp_kd_title"))}</h3><ul class="sv-rows">${([["adp_r_orders", n.sale], ["adp_g_bookings", n.booking], ["adp_kd_calls", n.call], ["adp_ct_sign_up", n.sign_up ?? 0], ["adp_ct_basket", n.basket ?? 0], ["adp_ct_form", n.form ?? 0]] as const).filter(([w, x]) => x || !w.startsWith("adp_ct_")).map(([w, x]) => `<li><span class="sv-main"><span class="sv-nm">${L.esc(L.t(w))}</span></span><strong>${num(x)}</strong></li>`).join("")}</ul>`;
 }
 export function adMixHtml(L: AfxLook, spent: Readonly<Record<string, readonly number[]>>, sold: readonly number[], name: (k: string) => string): string {
   if (!sold.length) return ""; const { t, esc } = L, num = (x: number): string => new Intl.NumberFormat(L.locale).format(x), m = adMix(spent, sold), twin = new Set(m.alike.flat());
