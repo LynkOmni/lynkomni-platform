@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+UsaQ8AGhZPZntTO6cxRbuxTmxREvS5YL7JlPWffV6g=' 'sha256-lLyS14fhPjXzhHUsM9qyMffpNdkzcg9+b9FMCCFwaq8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+UsaQ8AGhZPZntTO6cxRbuxTmxREvS5YL7JlPWffV6g=' 'sha256-HYPtmWNf8N5N6EEdsqhZ/q9oqqu4nnuLALPZc70S0a4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -39857,7 +39857,7 @@ class WheelPart extends ShopPart {
             return `${this.sub(`${this.t("bo_stars_n", { n: this.num(x.stars) })}${x.words ? ` · ${x.words}` : ""}`)}${x.reply ? this.info(`${this.t("bc_st_reply")} ${x.reply}`) : ""}`;
         if (r.state !== "back")
             return "";
-        return `<section class="bc-ask">${this.h2(this.t("bc_rate"))}${this.form(this.pick("stars", this.t("bo_stars"), String(this.S.stars), [5, 4, 3, 2, 1].map((n) => [String(n), this.t("bo_stars_n", { n: this.num(n) })])))}<label class="bc-f" for="mpwords"><span>${this.e(this.t("bc_rate_more"))}</span><textarea id="mpwords" rows="3" maxlength="1000" data-in="mp:words" placeholder="${this.e(this.t("bc_rate_eg"))}">${this.e(this.S.words)}</textarea></label>${this.acts(this.btn("rate", this.t("bc_rate_send"), "primary"))}</section>`;
+        return `<section class="bc-ask">${this.h2(this.t("bc_rate"))}${this.form(this.pick("stars", this.t("bo_stars"), String(this.S.stars), [5, 4, 3, 2, 1].map((n) => [String(n), this.t("bo_stars_n", { n: this.num(n) })])))}<label class="bc-f" for="mpwords"><span>${this.e(this.t("bc_rate_more"))}</span><textarea id="mpwords" rows="3" maxlength="1000" data-in="mp:words" data-draft="car-stars" placeholder="${this.e(this.t("bc_rate_eg"))}">${this.e(this.S.words)}</textarea></label>${this.acts(this.btn("rate", this.t("bc_rate_send"), "primary"))}</section>`;
     }
     brings(l) { return l.some((e) => e.n > 0 && (e.kind === "deliver" || e.kind === "collect")); }
     fits() { const S = this.S, f = S.flight.replace(/\s+/g, "").toUpperCase(); S.noFlight = !!f && !/^(?=.*[A-Z])[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(f); S.noSpot = this.brings(this.bought()) && S.spot.trim().length < 3; return !S.noFlight && !S.noSpot; }
