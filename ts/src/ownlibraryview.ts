@@ -22,7 +22,7 @@ export function olbForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string
 }
 const olbFlags = (L: OlbLook, K: OhhKit, a: OhArticle): string => `<ul class="sup-list" data-order="fixed" data-why="time_size">${a.flags!.map((x) => `<li class="sup-row sup-k"><span class="sup-title" dir="auto">${L.esc(x.text)}</span><span dir="auto">${L.esc(K.name(x.by))} · ${L.esc(L.when(x.at))}</span></li>`).join("")}</ul>`;
 /** A page of the business's own website for the search of its help page. */
-export function olbPageForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string>>): string { return `<p>${L.esc(L.t("olp_rule"))}</p>${K.box("ohvName", "name", "ohv_name", f["name"] ?? "", L.t("sud_t_orders"))}${K.box("otcUrl", "url", "gw_slug", f["url"] ?? "", "https://shop.example/delivery")}${K.box("olpAbout", "pabout", "ohv_words", f["pabout"] ?? "", L.t("ohv_words_hint"), true)}`; }
+export function olbPageForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string>>): string { return `${K.box("ohvName", "name", "ohv_name", f["name"] ?? "", L.t("sud_t_orders"))}${K.box("otcUrl", "url", "gw_slug", f["url"] ?? "", "https://shop.example/delivery")}${K.box("olpAbout", "pabout", "ohv_words", f["pabout"] ?? "", L.t("ohv_words_hint"), true)}`; }
 /** Shown articles whose time has come, or that a helper says are wrong: read again, changed, or still right with one press. */
 export function olbDue(L: OlbLook, K: OhhKit, D: OwnHelpDesk, now: number): string {
   const list = D.toCheck(now).map((id) => D.articles.find((a) => a.id === id)!); if (!list.length) return ""; const { t, esc } = L;

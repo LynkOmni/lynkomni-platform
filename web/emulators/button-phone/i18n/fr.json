@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "58da998a689fcf249099fddc9db59cab2941dddb852fec8cb0dfa03fae13ae3a",
+ "source_sha256": "50e36c21cbc77431f96345fa6a4fe01fd509049d141da12205446a7d99eb8e70",
  "texts": {
   "bp_agree": "{n}. J'accepte",
   "bp_alert": "Alerte de sécurité en attente. Ouvrez Messages pour la lire.",
@@ -147,7 +147,7 @@
   "sup_s_received": "Reçue",
   "sup_s_resolved": "Résolue",
   "sup_s_waiting_for_you": "En attente de votre réponse",
-  "sup_s_with": "Avec un conseiller",
+  "sup_s_with": "Avec un assistant",
   "sup_st_all": "Je ne peux plus travailler du tout",
   "sup_st_part": "Une partie ne fonctionne pas",
   "sup_st_question": "Juste une question",

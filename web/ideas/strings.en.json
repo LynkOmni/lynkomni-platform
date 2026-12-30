@@ -37,7 +37,6 @@
  "fk_star_excellent": "Excellent",
  "fk_follow": "What would make it a 5? (optional)",
  "fk_follow_hint": "Faster search",
- "fk_private_note": "Only LynkOmni staff see ratings. They are never shown to anyone else.",
  "fk_rated": "Thank you for rating it.",
  "fk_low": "Sorry it fell short. Would you like help?",
  "fk_talk": "Talk to support",
@@ -99,6 +98,6 @@
  "fk_leave_not_needed": "I no longer need it",
  "fk_leave_something_else": "I use something else",
  "fk_leave_other": "Another reason",
- "fk_leave_thanks": "Thank you. LynkOmni staff see only a total, never who answered.",
+ "fk_leave_thanks": "Thank you.",
  "fk_qr": "An idea to make this better? Scan with your phone."
 }

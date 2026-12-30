@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "58da998a689fcf249099fddc9db59cab2941dddb852fec8cb0dfa03fae13ae3a",
+ "source_sha256": "50e36c21cbc77431f96345fa6a4fe01fd509049d141da12205446a7d99eb8e70",
  "texts": {
   "bp_agree": "{n}. मैं सहमत हूँ",
   "bp_alert": "सुरक्षा अलर्ट इंतज़ार में है। पढ़ने के लिए संदेश खोलें।",
@@ -147,7 +147,7 @@
   "sup_s_received": "प्राप्त हुआ",
   "sup_s_resolved": "हल हो गया",
   "sup_s_waiting_for_you": "आपका इंतज़ार है",
-  "sup_s_with": "सहायक के पास",
+  "sup_s_with": "एजेंट के पास",
   "sup_st_all": "मैं बिल्कुल काम नहीं कर सकता",
   "sup_st_part": "इसका कुछ हिस्सा काम नहीं करता",
   "sup_st_question": "बस एक सवाल",

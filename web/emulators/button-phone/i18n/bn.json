@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "58da998a689fcf249099fddc9db59cab2941dddb852fec8cb0dfa03fae13ae3a",
+ "source_sha256": "50e36c21cbc77431f96345fa6a4fe01fd509049d141da12205446a7d99eb8e70",
  "texts": {
   "bp_agree": "{n}. আমি সম্মত",
   "bp_alert": "নিরাপত্তা সতর্কতা অপেক্ষায় আছে। পড়তে বার্তা খুলুন।",
@@ -147,7 +147,7 @@
   "sup_s_received": "পাওয়া গেছে",
   "sup_s_resolved": "সমাধান হয়েছে",
   "sup_s_waiting_for_you": "আপনার অপেক্ষায়",
-  "sup_s_with": "একজন সহায়কের কাছে",
+  "sup_s_with": "একজন এজেন্টের কাছে",
   "sup_st_all": "আমি একেবারেই কাজ করতে পারছি না",
   "sup_st_part": "এর কিছু অংশ কাজ করছে না",
   "sup_st_question": "শুধু একটি প্রশ্ন",

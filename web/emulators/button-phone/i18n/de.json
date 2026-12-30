@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "58da998a689fcf249099fddc9db59cab2941dddb852fec8cb0dfa03fae13ae3a",
+ "source_sha256": "50e36c21cbc77431f96345fa6a4fe01fd509049d141da12205446a7d99eb8e70",
  "texts": {
   "bp_agree": "{n}. Ich stimme zu",
   "bp_alert": "Sicherheitswarnung wartet. Öffnen Sie Nachrichten, um sie zu lesen.",
@@ -147,7 +147,7 @@
   "sup_s_received": "Eingegangen",
   "sup_s_resolved": "Gelöst",
   "sup_s_waiting_for_you": "Wartet auf Sie",
-  "sup_s_with": "In Bearbeitung bei einem Helfer",
+  "sup_s_with": "In Bearbeitung bei einem Mitarbeiter",
   "sup_st_all": "Ich kann gar nicht arbeiten",
   "sup_st_part": "Ein Teil funktioniert nicht",
   "sup_st_question": "Nur eine Frage",
