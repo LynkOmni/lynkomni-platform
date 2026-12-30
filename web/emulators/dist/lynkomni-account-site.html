@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5lrnlkqOJd43poISkUnw7PuIwvdpzLdk1XVJYIckbC8=' 'sha256-QUwDqrdfC0e/iPY5XZLKr4La/x3zeu9vmmWAy5O0yys='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5lrnlkqOJd43poISkUnw7PuIwvdpzLdk1XVJYIckbC8=' 'sha256-QCsNxNrWcamgPXGeZ7oGACFxVfcPVM00QLVOmnbXpe4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1783,7 +1783,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .al-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px; }
 .al-file { display: grid; gap: 8px; } .al-file p { margin: 0; overflow-wrap: anywhere; }
 .al-cert { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 20px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: inset 0 0 0 6px var(--bg-surface), inset 0 0 0 7px var(--brand-ink); text-align: center; }
-.al-cert-logo { inline-size: 72px; block-size: 72px; object-fit: contain; } .al-cert-sign { font-weight: 600; padding-block-start: 8px; border-block-start: 1px solid var(--border-strong); min-inline-size: 180px; } .al-cert-plain { box-shadow: none; } .al-cert-band { box-shadow: none; border-block-start: 12px solid var(--brand-ink); }
+.al-cert-logo { inline-size: 72px; } .al-cert-sign { font-weight: 600; padding-block-start: 8px; border-block-start: 1px solid var(--border-strong); min-inline-size: 180px; } .al-cert-plain { box-shadow: none; } .al-cert-band { box-shadow: none; border-block-start: 12px solid var(--brand-ink); }
 .al-cert p, .al-cert h2, .al-cert h3 { margin: 0; overflow-wrap: anywhere; max-inline-size: 100%; } .al-cert-org { font-weight: 600; color: var(--text-secondary); } .al-cert .al-cert-of { font: 700 1.5em/1.3 var(--font-heading); color: var(--brand-ink); }
 .al .al-at { min-block-size: 44px; padding-block: 0; padding-inline: 0 8px; border: 0; background: none; color: var(--brand-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
@@ -24536,7 +24536,7 @@ class LearnMore {
         this.recOpen = true;
     } }
 }
-function amCertLook(L, inside) { return `<article class="al-cert al-cert-${L.frame}">${L.logo ? `<img class="al-cert-logo" src="${amEsc(L.logo)}" alt="">` : ""}${inside}${L.line ? `<p data-names="off">${amEsc(L.line)}</p>` : ""}${L.signer ? `<p class="al-cert-sign" data-names="off">${amEsc(L.signer)}</p>` : ""}</article>`; }
+function amCertLook(L, inside) { return `<article class="al-cert al-cert-${L.frame}">${L.logo ? `<div class="al-cert-logo">${pictureHtml(L.logo, "", "1 / 1")}</div>` : ""}${inside}${L.line ? `<p data-names="off">${amEsc(L.line)}</p>` : ""}${L.signer ? `<p class="al-cert-sign" data-names="off">${amEsc(L.signer)}</p>` : ""}</article>`; }
 
 // ---- ts/src/academylearn.js
 

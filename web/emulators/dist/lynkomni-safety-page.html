@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ycAOQud+OAw1eKcDhx905tnof1bJBEYKjbqRmIRw6kk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0snIv5fGa4TCjpyu9zlTNQclWy85sNsceyooYUAZyAc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Safety Page</title>
 <meta name="description" content="Interactive emulator of the safety page: one report form for everything, danger first, and decisions explained with a way to ask for another look.">
@@ -9396,7 +9396,7 @@ const HELP_RULES = { "version": 1, "agreed": "2026-12-23 (build section 6, lane 
 function deviceVoice() {
     const S = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
     return {
-        speak: (text, lang, done) => {
+        speak: (text, lang, done, rate = 1) => {
             const base = lang.toLowerCase().split("-")[0], voice = S?.getVoices().find((v) => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base);
             if (!S || !voice)
                 return false;
@@ -9404,6 +9404,7 @@ function deviceVoice() {
             u.voice = voice;
             u.lang = voice.lang;
             u.volume = { low: 0.4, medium: 0.7, high: 1 }[loadPrefs().volume];
+            u.rate = rate;
             u.onend = done;
             u.onerror = done;
             S.cancel();
