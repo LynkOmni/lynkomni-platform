@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3/nDMwrv11RC8BGitEOpQhQZ6yg493FK2x4ow0iNBbk=' 'sha256-7xLuEIw00Ef6JgGySBoSJL5U8VZaEhI45pzp6MPQSRY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3/nDMwrv11RC8BGitEOpQhQZ6yg493FK2x4ow0iNBbk=' 'sha256-N3A/tvJwkPZaeSbNZqJyaZh6Y9E2YB78aB0T9mnfZP0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -699,6 +699,7 @@ section.sl-filt > * + * { margin-block-start: 12px; }
 ul.bc-list.sl-big, .bk ul.bc-list.sl-big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); } .sl-big .bc-open.sl-open { grid-template-columns: minmax(0, 1fr); } .sl-big .sl-open .sl-pic { inline-size: 100%; block-size: 190px; } .sl-big .bc-open.sl-open .bc-price { grid-column: 1 / -1; max-inline-size: none; padding-block-start: 8px; border-block-start: 1px solid var(--border-subtle); }
 details.sl-more { border-block-start: 1px solid var(--border-subtle); } .sl-more summary { min-block-size: 44px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 14px; cursor: pointer; } .sl-more summary::after { content: ""; inline-size: 8px; block-size: 8px; margin-inline: 4px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); } .sl-more[open] summary::after { transform: rotate(-135deg); }
 .sl-big .sl-row { grid-template-rows: minmax(0, 1fr) auto; } .sl-big .bc-open.sl-open { align-content: start; } .bk .sl-big .sl-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); } .bk .sl-big .sl-acts > button { max-inline-size: none; inline-size: 100%; }
+.sl-hist > div { display: flex; align-items: flex-end; gap: 3px; block-size: 56px; } .sl-hist i { flex: 1; background: var(--brand-primary); border-radius: var(--radius-small) var(--radius-small) 0 0; } .sl-hist i.off { background: var(--border-subtle); } .sl-hist p { display: flex; justify-content: space-between; margin-block-start: 6px; }
 
 /* The LynkOmni footer (blueprint section 26): the main footer on websites and web apps, the one-line short footer inside
    apps. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -1998,7 +1999,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .bc-hero.bc-photo { overflow: hidden; block-size: clamp(180px, 34cqi, 340px); padding: 0; } .bc-photo .bk-th { inline-size: 100%; block-size: 100%; background-size: cover; background-position: center; display: block; }
 .bc-two { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
 .fv-pickn { grid-template-columns: minmax(0, 1fr); } .fv-pickn legend { margin-block-start: 6px; } .fv-pickn label > span { flex: 1; } .fv-pickn small { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--text-secondary); white-space: nowrap; } .fv-pickn small strong { color: var(--text-primary); }
-.bc-row:has(> .fv-open) { align-items: stretch; } .fv-in { border-block-start: 1px solid var(--border-subtle); margin-inline: 12px; } .fv-in summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 600; font-size: 14px; color: var(--brand-ink); cursor: pointer; } .fv-in[open] { padding-block-end: 12px; } .fv-link { overflow-wrap: anywhere; font-size: 13px; user-select: all; }
+.bc-row:has(> .fv-open) { align-items: stretch; } .fv-in { border-block-start: 1px solid var(--border-subtle); margin: 6px 12px 0; } .fv-in summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 600; font-size: 14px; color: var(--brand-ink); cursor: pointer; } .fv-in[open] { padding-block-end: 12px; } .fv-link { overflow-wrap: anywhere; font-size: 13px; user-select: all; }
 .fv-turn { grid-column: 1 / -1; display: grid; } .fv-turn button { min-block-size: 44px; padding: 0 16px; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .bc-code) { letter-spacing: 0 !important; text-transform: none !important; }
@@ -33969,6 +33970,11 @@ class CiYear {
 
 
 
+const mpPlain = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+function mpCounted(html, left, num) {
+    return html.replace(/<div class="bc-needs">/g, '<div class="bc-needs fv-pickn">').replace(/(<input type="checkbox" data-in="mp:([^"]+)"[^>]*><span>[^<]*<\/span>)<\/label>/g, (_, a, id) => `${a}<small>${num(left(mpPlain(id), ""))}</small></label>`)
+        .replace(/(<select [^>]*data-in="mp:([^"]+)"[^>]*>)([\s\S]*?)<\/select>/g, (_, top, id, l) => `${top}${l.replace(/<option value="([^"]*)"([^>]*)>([^<]*)<\/option>/g, (all, v, more, w) => (v === "" || v === "0" ? all : `<option value="${v}"${more}>${w} (${num(left(mpPlain(id), mpPlain(v)))})</option>`))}</select>`);
+}
 class MpPart {
     h;
     svcs;
@@ -33992,7 +33998,7 @@ class MpPart {
     namedFor(html, word, name) { return html.replace('<button type="button"', `<button type="button" aria-label="${this.e(`${word}: ${name}`)}"`); }
     acts(...b) { const l = b.filter(Boolean); return l.length ? `<div class="bc-acts">${l.join("")}</div>` : ""; }
     head(word) { return `<div class="bc-head"><button type="button" class="bc-back" data-act="mp:back" aria-label="${this.e(this.t("back"))}">${this.k.icon("ui-arrow-left")}</button><h1>${this.e(word)}</h1></div>`; }
-    pick(id, label, value, list, order = "time_size") { const l = order === "alpha" ? menuOrder(list.map(([i, w]) => ({ id: i, label: w })), this.k.lang).map((x) => [x.id, x.label]) : list; return `<label class="bc-f" for="mp${id}"><span>${this.e(label)}</span><select id="mp${id}" data-in="mp:${id}"${order === "alpha" ? ' data-order="alpha"' : ` data-order="fixed" data-why="${order}"`}>${l.map(([v, w]) => `<option value="${this.e(v)}"${v === value ? " selected" : ""}>${this.e(w)}</option>`).join("")}</select></label>`; }
+    pick(id, label, value, list, order = "time_size") { const l = order === "alpha" ? [...list.filter(([i]) => !i), ...menuOrder(list.filter(([i]) => i).map(([i, w]) => ({ id: i, label: w })), this.k.lang).map((x) => [x.id, x.label])] : list; return `<label class="bc-f" for="mp${id}"><span>${this.e(label)}</span><select id="mp${id}" data-in="mp:${id}"${order === "alpha" ? ' data-order="alpha"' : ` data-order="fixed" data-why="${order}"`}>${l.map(([v, w]) => `<option value="${this.e(v)}"${v === value ? " selected" : ""}${v || order !== "alpha" ? "" : ' data-place="first"'}>${this.e(w)}</option>`).join("")}</select></label>`; }
     count(id, label, value, most, from = 0) { return this.pick(id, label, String(value), Array.from({ length: most - from + 1 }, (_, i) => [String(i + from), this.num(i + from)])); }
     tick(id, on, word) { return `<label><input type="checkbox" data-in="mp:${this.e(id)}"${on ? " checked" : ""}><span>${this.e(word)}</span></label>`; }
     ticks(...l) { return `<div class="bc-needs">${l.join("")}</div>`; }
@@ -38608,7 +38614,24 @@ class ShopPart extends MpPart {
     heart(id) { const on = this.saved.has(id); return `<button type="button" class="secondary" aria-pressed="${on}" data-act="mp:save:${this.e(id)}">${this.k.icon(on ? "ui-check" : "ui-plus")}<span>${this.e(this.t(on ? "bc_st_saved_one" : "bc_st_save"))}</span></button>`; }
     cmpBtn(id, most = 3) { const l = this.S.cmp, on = l.includes(id); return `<button type="button" class="secondary" aria-pressed="${on}" data-act="mp:cmp:${this.e(id)}"${!on && l.length >= most ? ` disabled data-why="${this.e(this.t("bc_st_cmp_most", { n: this.num(most) }))}"` : ""}>${this.e(this.t(on ? "bc_st_cmp_off" : "bc_st_cmp"))}</button>`; }
     table(names, lines) { const e = this.e; return `<section class="bc-ask">${this.h2(this.t("bc_sm_cmp"))}<div class="sl-cmp" tabindex="0" role="region" aria-label="${e(this.t("bc_sm_cmp"))}"><table><thead><tr><td></td>${names.map(([, n]) => `<th scope="col" data-names="off">${e(n)}</th>`).join("")}</tr></thead><tbody>${lines.map(([w, l]) => `<tr><th scope="row">${e(w)}</th>${l.map((x) => `<td>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${this.acts(...names.map(([id, n]) => this.btn(`one:${id}`, n, "secondary", false)), this.btn("cmpoff", this.t("close"), "secondary", false))}</section>`; }
-    filterBox(set0, body0) { const set = set0 + Number(this.S.mine), body = () => `${body0()}${this.saved.size || this.S.mine ? this.ticks(this.tick("mine", this.S.mine, this.t("bc_sm_mine"))) : ""}`, wide = this.h.wide?.() ?? false, open = wide || this.S.filt; return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}${set ? ` (${this.e(this.num(set))})` : ""}</button>`}${open ? body() : ""}${open && set ? this.acts(this.btn("clear", this.t("bc_st_clear"), "secondary", false)) : ""}</section>`; }
+    countNow() { return null; }
+    keeping(_on) { }
+    counted(html) {
+        this.keeping(true);
+        try {
+            return this.tried(html);
+        }
+        finally {
+            this.keeping(false);
+        }
+    }
+    tried(html) {
+        if (this.countNow() === null)
+            return html;
+        const S = this.S, keep = { ...S }, f = structuredClone(S.f);
+        return mpCounted(html, (id, v) => { this.input(id, v, true); const n = this.countNow() ?? 0; Object.assign(S, keep, { f: structuredClone(f) }); return n; }, (n) => this.num(n));
+    }
+    filterBox(set0, body0) { const set = set0 + Number(this.S.mine), body = () => `${body0()}${this.saved.size || this.S.mine ? this.ticks(this.tick("mine", this.S.mine, this.t("bc_sm_mine"))) : ""}`, wide = this.h.wide?.() ?? false, open = wide || this.S.filt; return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}${set ? ` (${this.e(this.num(set))})` : ""}</button>`}${open ? this.counted(body()) : ""}${open && set ? this.acts(this.btn("clear", this.t("bc_st_clear"), "secondary", false)) : ""}</section>`; }
     foundBar(n) { return `<div class="bc-acts sl-acts"><span class="bc-sub">${this.e(this.t("bc_found_n", { n: this.num(n) }))}</span><button type="button" class="secondary" aria-pressed="${this.S.map}" data-act="mp:map">${this.k.icon("ui-locate")}<span>${this.e(this.t("bc_map"))}</span></button></div>${this.S.map ? '<div class="bc-map" data-staymap></div>' : ""}`; }
     radios(name, label, on, l) { return `<div class="fv-yes" role="radiogroup" aria-label="${this.e(label)}">${l.map(([v, w]) => `<label class="fv-opt"><input type="radio" name="sp${name}" data-in="mp:${name}" value="${this.e(v)}"${v === on ? " checked" : ""}> <span>${this.e(w)}</span></label>`).join("")}</div>`; }
     addBox(l, had, id = "x") { return l.length ? `<div class="bc-form"><div class="bc-grid">${l.map((x) => `<div class="sl-x">${x.most === 1 ? this.pick(`${id}.${x.kind}`, `${x.word} (${x.price})`, String(had[x.kind] ?? 0), [["0", this.t("bc_f_v_no")], ["1", `${this.t("bc_st_yes")} (${this.money(x.of(1))})`]]) : this.pick(`${id}.${x.kind}`, `${x.word} (${x.price})`, String(had[x.kind] ?? 0), Array.from({ length: x.most + 1 }, (_, n) => [String(n), n ? `${this.num(n)} (${this.money(x.of(n))})` : this.t("bc_f_v_no")]))}</div>`).join("")}</div></div>` : ""; }
@@ -39034,13 +39057,17 @@ class LiveWheels {
         return "closed"; const bad = s.C.problems(q)[0]; if (bad)
         return bad; if (s.C.wayFee(q) === null)
         return "way_home"; return s.C.free(q) ? { shop: s, car, out, back, quote: x, day: Math.round(x.total / Math.max(1, x.days + (x.hours ? 1 : 0))) } : "full"; }
+    kept = null;
+    rowed(s, car, b, a) { if (!this.kept)
+        return this.row(s, car, b, a); const k = `${s.id}|${car.model}|${b}|${JSON.stringify(a)}`, had = this.kept.get(k); if (had !== undefined)
+        return had; const r = this.row(s, car, b, a); this.kept.set(k, r); return r; }
     find(a, f = {}, sort = "best") {
         const out = [];
         for (const s of this.shops)
             for (const car of s.cars) {
                 if (car.kind !== a.kind || (f.sizes?.length && !f.sizes.includes(car.size)) || (f.gear && car.gear !== f.gear) || (f.fuel && car.fuel !== f.fuel) || (f.seats && car.seats < f.seats) || (f.shop && s.id !== f.shop) || (f.air && !car.air) || (f.there && !s.there) || (f.who && (f.who === "person") !== !!s.C.shop?.person) || (f.score && (s.score?.tenths ?? 0) < f.score))
                     continue;
-                const l = [...s.where].filter(([, w]) => (!a.where || w.town === a.where) && (!f.place || w.place === f.place)).flatMap(([b]) => { const r = this.row(s, car, b, a); return typeof r === "string" ? [] : [r]; }).sort((x, y) => x.quote.total - y.quote.total || s.where.get(x.out).metres - s.where.get(y.out).metres), r = l[0];
+                const l = [...s.where].filter(([, w]) => (!a.where || w.town === a.where) && (!f.place || w.place === f.place)).flatMap(([b]) => { const r = this.rowed(s, car, b, a); return typeof r === "string" ? [] : [r]; }).sort((x, y) => x.quote.total - y.quote.total || s.where.get(x.out).metres - s.where.get(y.out).metres), r = l[0];
                 if (!r)
                     continue;
                 if ((f.most && r.day > f.most) || (f.deposit && r.quote.rate.deposit > f.deposit) || (f.unlimited && r.quote.km !== null) || (f.free && this.now() > this.ask(s, car, r.out, r.back, a).from - r.quote.rules.cancel_free_h * 3600))
@@ -39280,12 +39307,16 @@ class LiveOffers {
         const s = this.svcOf(x, a), prefer = a.who ? x.unitIds[a.who] : undefined;
         return this.B.free(s, a.day, n, { ...(w === "hours" ? { minutes: a.minutes } : {}), ...(prefer ? { prefer } : {}) }).map((from) => { const m = bkMinute(from, x.zone), q = this.quote(x, { ...a, time: m }); return { minute: m, left: null, price: typeof q === "string" ? 0 : q.total }; });
     }
+    kept = null;
+    timed(x, a) { if (!this.kept)
+        return this.times(x, a); const k = `${x.id}|${JSON.stringify(a)}`, had = this.kept.get(k); if (had)
+        return had; const l = this.times(x, a); this.kept.set(k, l); return l; }
     find(svc, a, f = {}, sort = "best") {
         const words = (f.text ?? "").trim().toLowerCase(), rows = this.items.filter((x) => x.svc === svc && (!f.cat || x.cat === f.cat) && (f.facts ?? []).every((k) => x.facts.includes(k)) && (!f.score || (x.score?.tenths ?? 0) >= f.score) && (!f.near || x.metres <= f.near) && (!f.lang || x.langs.includes(f.lang)) && (!f.there || x.there) && (!f.free || x.free_h === "flexible") && (!f.where || x.area === f.where) && (!words || `${x.name} ${x.by} ${x.about} ${x.area}`.toLowerCase().includes(words))).flatMap((item) => {
             const day = item.on ? (a.day ? a.day : item.on.find((d) => d >= bkDate(this.B.now(), item.zone)) ?? "") : a.day || bkDate(this.B.now(), item.zone);
             if (!day)
                 return [];
-            const span = f.part ? OFFERS.day_parts[f.part] : [0, 1440], b = { ...a, day, seats: [], option: "", who: "", area: "", minutes: this.way(item) === "hours" ? a.minutes || item.options[0].minutes : 0 }, n = this.people(a), times = this.times(item, b).filter((t) => t.minute >= span[0] && t.minute < span[1] && (t.left === null || t.left >= n));
+            const span = f.part ? OFFERS.day_parts[f.part] : [0, 1440], b = { ...a, day, seats: [], option: "", who: "", area: "", minutes: this.way(item) === "hours" ? a.minutes || item.options[0].minutes : 0 }, n = this.people(a), times = this.timed(item, b).filter((t) => t.minute >= span[0] && t.minute < span[1] && (t.left === null || t.left >= n));
             if (!times.length)
                 return [];
             const low = Math.min(...times.map((t) => t.price));
@@ -40224,6 +40255,8 @@ class OfferPart extends ShopPart {
         const S = this.S, f = S.f, u = this.h.unit(), any = this.t("bc_everything"), items = this.L.items.filter((x) => x.svc === S.svc), langs = [...new Set(items.flatMap((x) => x.langs))], set = f.facts.length + [f.most, f.score, f.near, f.lang, f.free, f.there].filter(Boolean).length, facts = OFFERS.facts[S.svc].filter((k) => items.some((x) => x.facts.includes(k)));
         return this.filterBox(set, () => `${this.form(...(items.some((x) => x.options.some((o) => o.price)) ? [this.pick("f.most", this.t(OFFERS.ways[S.svc] === "session" || S.svc === "table" ? "bc_of_most_each" : "bc_of_most"), String(f.most), [["0", any], ...[10, 20, 40, 60, 100].map((n) => [String(n * u), this.money(n * u)])])] : []), this.pick("f.score", this.t("bc_st_score"), String(f.score), [["0", any], ...[90, 80, 70].map((n) => [String(n), this.t("bc_st_least", { n: this.num(n / 10) })])]), ...(S.svc === "ride" ? [] : [this.pick("f.near", this.t("bc_st_o_near"), String(f.near), [["0", any], ...[1000, 3000, 5000].map((m) => [String(m), this.t("bc_st_km", { n: this.num(m / 1000) })])])]), ...(langs.length > 1 ? [this.pick("f.lang", this.t("bc_of_lang"), f.lang, [["", any], ...langs.map((l) => [l, this.tongue(l)])], "alpha")] : []))}${this.ticks(this.tick("f.free", f.free, this.t("bc_st_free")), this.tick("f.there", f.there, this.t("bc_st_p_there")), ...facts.map((k) => this.tick(`fact.${k}`, f.facts.includes(k), this.fact(S.svc, k))))}`);
     }
+    keeping(on) { this.L.kept = on ? new Map() : null; }
+    countNow() { return this.rows().length; }
     rows() { const l = this.L.find(this.S.svc, this.S.ask, this.S.f, this.S.sort); return this.S.mine ? l.filter((r) => this.saved.has(r.item.id)) : l; }
     relook(o) { return this.L.other(o.id, {}, true); }
     when2(o) { const b = this.L.B.get(o.refs[0]), x = this.L.item(this.L.books.get(o.id).item); return { to: b.to, where: [x.meet, x.area].filter(Boolean).join(", ") }; }
@@ -41693,6 +41726,7 @@ class LinePart extends ShopPart {
         this.queue = this.queue.filter((w) => (this.trip({ ...w.x, trip: w.trip })?.from ?? 0) > this.h.now());
         return this.queue.flatMap((w) => { const was = R.S; R.S = { ...w.x }; const ok = R.found().some((r) => r.trip.id === w.trip && r.enough); R.S = was; const t = this.trip({ ...w.x, trip: w.trip }); return ok ? [`${this.info(`${this.t("bc_sm_free")} ${w.x.from} – ${w.x.to}, ${this.when(t.from)}`, "success")}${this.acts(this.btn(`freed:${w.trip}`, this.t("bc_open"), "primary", false), this.btn(`nowait:${w.trip}`, this.t("bc_not_now"), "secondary", false))}`] : []; }).join("");
     }
+    countNow() { return this.rows().length; }
     listPage() {
         const wait = this.R.waiting();
         if (wait)
@@ -42616,6 +42650,8 @@ class WheelPart extends ShopPart {
     viewNow() { return JSON.stringify(this.S.ask); }
     wanted(view) { const A = JSON.parse(view), S = this.S; return { name: this.t(WV_KIND[A.kind]) + (A.where ? `, ${A.where}` : ""), sub: this.span(A.day, A.until), until: A.day, low: () => this.W.find(A, {}, "price")[0]?.quote.total ?? null, back: () => { S.ask = { ...A }; S.sort = "price"; S.at = "list"; } }; }
     wantNow() { const a = this.S.ask; return { date: a.day, list: this.W.find(a, {}, "price").map((r) => { const { drivers, ...ask } = this.W.ask(r.shop, r.car, r.out, r.back, a); return { in: "rentals", business: r.shop.id, ask: { ask, drivers: drivers.map((d) => ({ age: d.age, licence: d.licence })) } }; }) }; }
+    keeping(on) { this.W.kept = on ? new Map() : null; }
+    countNow() { return this.rows().length; }
     rows() { const l = this.W.find(this.S.ask, this.S.f, this.S.sort); return this.S.mine ? l.filter((r) => this.saved.has(this.key(r))) : l; }
     carRow(r, no = 0) {
         const id = this.key(r);
@@ -44100,7 +44136,12 @@ class SleepPart extends MpPart {
         const mark = (id, on, w, x) => this.tick(id, on, w).replace("</label>", `<small>${this.e(this.num(n(x)))}</small></label>`), many = (k, had, all, word, as, or = false) => all.map((x) => mark(`${k}.${x}`, had.includes(x), word(x), as(or ? [x] : [...new Set([...had, x])]))).join("");
         const homes = this.E.houses.filter((h) => kinds.includes(h.kind)), uniq = (l) => [...new Set(l)], group = (w, body, why = 'data-order="alpha"') => body ? `<fieldset class="bc-needs fv-pickn" ${why}><legend>${this.e(w)}</legend>${body}</fieldset>` : "", more = (w, on, body) => body ? `<details class="sl-more"${on ? " open" : ""}><summary>${this.e(w)}</summary><div class="bc-needs fv-pickn" role="group" aria-label="${this.e(w)}" data-order="alpha">${body}</div></details>` : "", least = (l) => l.map((x) => [x, this.t("bc_st_least", { n: this.num(x) })]);
         const areas = this.alpha(uniq(homes.map((h) => h.area).filter(Boolean)), (x) => x), chains = this.alpha(uniq(homes.flatMap((h) => (h.chain ? [h.chain] : []))), (x) => x), parts = STAYS.scores.filter((k) => homes.some((h) => h.score?.parts[k] !== undefined));
-        const body = `${this.form(this.pick("f.most", this.t("bc_st_most"), String(f.most), opt("most", [40, 60, 80, 120, 200, 300].map((x) => [x * u, this.money(x * u)]))), this.pick("f.score", this.t("bc_st_score"), String(f.score), opt("score", [90, 80, 70].map((x) => [x, this.t("bc_st_least", { n: this.num(x / 10) })]))), S.svc === "hotel" ? this.pick("f.stars", this.t("bo_stars"), String(f.stars), opt("stars", least([5, 4, 3, 2]))) : `${this.pick("f.bedrooms", this.t("bc_st_beds_n"), String(f.bedrooms), opt("bedrooms", least([1, 2, 3, 4])))}${this.pick("f.baths", this.t("bc_st_baths_n"), String(f.baths), opt("baths", least([1, 2, 3])))}`, this.pick("f.near", this.t("bc_st_o_near"), String(f.near), opt("near", [1000, 3000, 5000].map((m) => [m, this.t("bc_st_km", { n: this.num(m / 1000) })]))))}
+        S.f = { ...f, most: 0 };
+        const nights = this.rows().map((r) => r.best.night);
+        S.f = f;
+        const lo = Math.min(...nights), hi = Math.max(...nights), bands = 12, band = (x) => Math.min(bands - 1, Math.floor(((x - lo) * bands) / Math.max(1, hi - lo))), bars = Array.from({ length: bands }, (_, i) => nights.filter((x) => band(x) === i).length), top = Math.max(...bars);
+        const chart = nights.length > 3 && hi > lo ? `<div class="sl-hist"><div aria-hidden="true">${bars.map((x, i) => `<i style="block-size:${x ? Math.max(12, Math.round((x * 100) / top)) : 4}%"${f.most && lo + ((hi - lo) * i) / bands > f.most ? ' class="off"' : ""}></i>`).join("")}</div><p class="bc-sub"><span>${this.e(this.money(lo))}</span><span>${this.e(this.money(hi))}</span></p></div>` : "";
+        const body = `${chart}${this.form(this.pick("f.most", this.t("bc_st_most"), String(f.most), opt("most", [40, 60, 80, 120, 200, 300].map((x) => [x * u, this.money(x * u)]))), this.pick("f.score", this.t("bc_st_score"), String(f.score), opt("score", [90, 80, 70].map((x) => [x, this.t("bc_st_least", { n: this.num(x / 10) })]))), S.svc === "hotel" ? this.pick("f.stars", this.t("bo_stars"), String(f.stars), opt("stars", least([5, 4, 3, 2]))) : `${this.pick("f.bedrooms", this.t("bc_st_beds_n"), String(f.bedrooms), opt("bedrooms", least([1, 2, 3, 4])))}${this.pick("f.baths", this.t("bc_st_baths_n"), String(f.baths), opt("baths", least([1, 2, 3])))}`, this.pick("f.near", this.t("bc_st_o_near"), String(f.near), opt("near", [1000, 3000, 5000].map((m) => [m, this.t("bc_st_km", { n: this.num(m / 1000) })]))))}
       ${group("", `${mark("f.free", f.free, this.t("bc_st_free"), { free: true })}${mark("f.board", f.board, this.t("bc_st_m_breakfast"), { board: true })}${mark("f.there", f.there, this.t("bc_st_p_there"), { there: true })}${mark("f.saved", f.saved, this.t("bc_st_saved"), { saved: true })}${homes.some((h) => !h.rules.children) ? mark("f.grown", f.grown, this.t("bc_st_grown"), { grown: true }) : ""}${homes.some((h) => h.green) ? mark("f.green", f.green, this.t("bc_st_green"), { green: true }) : ""}`, 'data-order="fixed" data-why="most_used"').replace("<legend></legend>", "")}
       ${group(this.t("bc_st_kind"), many("kind", f.kinds, kinds.filter((k) => homes.some((h) => h.kind === k)), (k) => this.t(`bc_st_k_${k}`), (l) => ({ kinds: l }), true), 'data-order="fixed" data-why="most_used"')}${group(this.t("bc_st_area"), many("area", f.areas, areas, (x) => x, (l) => ({ areas: l }), true))}${group(this.t("bc_st_high"), many("part", f.parts, this.alpha(parts, (k) => this.t(`bc_st_s_${k}`)), (k) => this.t(`bc_st_s_${k}`), (l) => ({ parts: l })))}${group(this.t("bc_st_chain"), many("chain", f.chains, chains, (x) => x, (l) => ({ chains: l }), true))}${group(this.t("bc_st_speaks"), many("speak", f.speaks, this.alpha(uniq(homes.flatMap((h) => h.speaks ?? [])), (k) => this.tongue(k)), (k) => this.tongue(k), (l) => ({ speaks: l })))}
       ${more(this.t("bc_st_house_has"), f.has.length, many("has", f.has, this.alpha(uniq(homes.flatMap((h) => h.has)), (k) => this.has(k)), (k) => this.has(k), (l) => ({ has: l })))}${more(this.t("bc_st_room_has"), f.room.length, many("room", f.room, this.alpha(uniq(homes.flatMap((h) => h.rooms.flatMap((q) => q.has))), (k) => this.rhas(k)), (k) => this.rhas(k), (l) => ({ room: l })))}`;
@@ -46359,6 +46400,7 @@ class DeskWays extends CabWays {
 class CabDesk extends ActDesk {
     door;
     host;
+    /** Who each booking is for, as the customer wrote it. */ whos = new Map();
     C;
     T;
     M;
@@ -46402,6 +46444,7 @@ class CabDesk extends ActDesk {
         return cbNo("state"); const key = this.D.next("b"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, key], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
     take(x) {
         this.spots = x["spots"] ?? [];
+        this.whos = new Map(Object.entries((x["whos"] ?? {})));
         if (x["register"])
             this.register = x["register"];
         const C = this.C, T = this.T;
@@ -47148,7 +47191,8 @@ class DeskRail extends LiveRail {
 class LineDesk {
     call;
     h;
-    /** The page's own word when something could not stand. */ heard = null;
+    /** Who each booking is for, as the customer wrote it. */ whos = new Map(); /** The page's own word when something could not stand. */
+    heard = null;
     jobs = [];
     loaded = false;
     L;
@@ -47243,6 +47287,7 @@ class LineDesk {
                 this.R.whole(x);
                 this.O.bags = new Map(x["bags"].map((b) => [b.id, b]));
                 this.O.costs = new Map(x["costs"].map(({ id, ...c }) => [id, c]));
+                this.whos = new Map(Object.entries((x["whos"] ?? {})));
                 this.told = x["told"];
                 this.count();
                 this.loaded = true;
@@ -48303,6 +48348,7 @@ class DeskShows extends LiveShows {
     peopleIn(n, by) { return this.told("people_in", by, [n], () => super.peopleIn(n, by)); }
 }
 class ShowDesk extends ActDesk {
+    /** Who each booking is for, as the customer wrote it. */ whos = new Map();
     S;
     money = new Map();
     currency = "";
@@ -48311,7 +48357,7 @@ class ShowDesk extends ActDesk {
     who(by) { this.D.by = by; }
     cashBack(id) { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0)
         return swNo("state"); const key = this.D.next("b"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, key], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
-    take(x) { this.money.clear(); this.currency = x["currency"]; const orders = x["orders"].map(({ acct, ...o }) => { this.money.set(o.id, acct); return o; }); const passes = (x["passes"] ?? []).map(({ acct, ...p }) => { this.money.set(p.id, acct); return p; }); this.S.load({ events: x["events"], orders, plans: (x["plans"] ?? []), passes, tickets: x["tickets"], gives: x["gives"], house: x["house"] }); }
+    take(x) { this.money.clear(); this.currency = x["currency"]; this.whos = new Map(Object.entries((x["whos"] ?? {}))); const orders = x["orders"].map(({ acct, ...o }) => { this.money.set(o.id, acct); return o; }); const passes = (x["passes"] ?? []).map(({ acct, ...p }) => { this.money.set(p.id, acct); return p; }); this.S.load({ events: x["events"], orders, plans: (x["plans"] ?? []), passes, tickets: x["tickets"], gives: x["gives"], house: x["house"] }); }
 }
 class FarShows extends LiveShows {
     far(l) { this.events = new Map(l.map(({ sold: _s, taken: _t, ...e }) => [e.id, e])); this.phases.clear(); this.at.clear(); for (const e of l) {
@@ -48490,7 +48536,8 @@ class HousePart extends MpPart {
     }
     sieve(all) {
         const f = this.f, svc = this.S.svc, u = this.h.unit(), wide = this.h.wide?.() ?? false, facts = SHOWS.event.page.facts[svc].filter((k) => all.some(({ e }) => e.facts?.includes(k)));
-        return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${f.open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}</button>`}${wide || f.open ? `${this.form(this.pick("f_most", this.t("bc_of_most_each"), String(f.most), [["0", this.t("bc_everything")], ...[10, 20, 40, 60, 100].map((n) => [String(n * u), this.money(n * u)])]))}${facts.length ? this.ticks(...facts.map((k) => this.tick(`f_has_${k}`, f.facts.includes(k), this.t(`bc_of_h_${k}`)))) : ""}` : ""}</section>`;
+        const count = (html) => { const keep = structuredClone(this.f); return mpCounted(html, (id, v) => { this.input(id, v, true); const n = all.filter(({ x, e }) => this.fits(x, e)).length; Object.assign(this.f, structuredClone(keep)); return n; }, (n) => this.num(n)); };
+        return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${f.open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}</button>`}${wide || f.open ? count(`${this.form(this.pick("f_most", this.t("bc_of_most_each"), String(f.most), [["0", this.t("bc_everything")], ...[10, 20, 40, 60, 100].map((n) => [String(n * u), this.money(n * u)])]))}${facts.length ? this.ticks(...facts.map((k) => this.tick(`f_has_${k}`, f.facts.includes(k), this.t(`bc_of_h_${k}`)))) : ""}`) : ""}</section>`;
     }
     events() {
         const S = this.S, C = this.C, top = this.head(this.t(`bc_s_${S.svc}`)), all = [...C.shops.values()].flatMap((x) => [...x.E.events.values()].filter((e) => e.kind === S.svc).map((e) => ({ x, e })));
