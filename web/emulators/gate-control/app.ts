@@ -13,7 +13,7 @@ import { AlertBell, alertListHtml, alertNoteHtml, alertRead, alertRing, type Ale
 import { alertOrder, type AlertDo } from "../../../ts/src/alerts.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { feelFor } from "../../../ts/src/notify.js";
-import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, randomBelow } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -99,7 +99,7 @@ function seed(): void {
 /** What an owner or a manager sets; every rule is in ts/src/gatesetlive.ts. */
 const weekday = (d: number): string => new Intl.DateTimeFormat(C.locale(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 5 + d)));
 const longOf = (m: number): string => { const [n, unit] = m < 60 ? [m, "minute"] : m < 1_440 || m % 1_440 ? [m / 60, "hour"] : [m / 1_440, "day"]; return new Intl.NumberFormat(C.locale(), { style: "unit", unit: unit as string, unitDisplay: "long" }).format(n as number); };
-const GS = gateSettings({ t: (k, v) => t(k, v), esc, num: (n) => num(n), money: (n) => money(n), unit: () => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), when: (x) => `${C.date(x * 1000)} · ${clock(x)}`, hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), day: weekday, long: longOf, now: () => now(), me: () => me(), name: (id) => NAME[id] ?? "", lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), redraw: () => draw(), G: () => P, S: () => SET, H: () => HOME, K: () => SHOP, B: () => B, site: () => SITE });
+const GS = gateSettings({ t: (k, v) => t(k, v), esc, num: (n) => num(n), money: (n) => money(n), unit: () => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), when: (x) => `${C.date(x * 1000)} · ${clock(x)}`, hours: (m) => new Intl.DateTimeFormat(C.locale(), { timeStyle: "short", timeZone: "UTC" }).format(new Date(m * 60_000)), day: weekday, long: longOf, now: () => now(), me: () => me(), name: (id) => NAME[id] ?? "", lane: (id) => laneName(id), staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), redraw: () => draw(), random: (n) => randomBelow(n), owner: () => GATE.role() === "owner", siteName: () => P.site(SITE)?.name ?? "", dir: () => ({ lang: S.lang, dir: DATA.i18n[S.lang]?.dir ?? "ltr" }), G: () => P, S: () => SET, H: () => HOME, K: () => SHOP, B: () => B, site: () => SITE });
 /** The made-up backup power of the site. */
 function cut(percent: number, minutes: number, ago = 0, source: "battery" | "mains" = "battery"): void { POWER.says(SITE, { t: now() + ago, source, percent, minutes, low: false, worn: false }); }
 /** The sample spaces' sensors speak every few minutes, as real ones do. */

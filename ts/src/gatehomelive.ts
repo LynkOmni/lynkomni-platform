@@ -4,7 +4,7 @@
  *  space kept ahead. It stands on LiveMyGates and the site's own engine. A visitor is only ever shown as come or gone, never where. */
 import { GATE_RULES } from "./gate.generated.js";
 import type { GtHours } from "./gate.js";
-import { gtMark, type GtAccount, type GtPass, type GtRes } from "./gatelive.js";
+import { gtMark, type GtAccount, type GtPass, type GtRes, type LiveGate } from "./gatelive.js";
 import type { LiveMyGates } from "./gatemine.js";
 import type { GsKind, LiveGateSpots } from "./gatespotslive.js";
 
@@ -13,16 +13,28 @@ export type HoKind = "visitor" | "delivery" | "weekly" | "family";
 export interface HoVisit { kind: HoKind; name: string; plate?: string; /** The start of the day at the gate, in UTC seconds. */ day: number; from_min: number; to_min: number; /** For every week: the days of the week and for how many weeks. */ days?: number[]; weeks?: number; /** For a key: for how many days. */ long?: number }
 /** Somebody stands at the gate without a pass and the guard asks. */
 export interface HoAsk { id: string; site: string; name: string; host: string; by: string; t: number; state: "waiting" | "yes" | "no" | "no_answer"; pass: string | null }
+/** What guards ask and people answer, for a whole site: the guard's phone and each person's phone read the same list. */
+export class LiveGateAsks {
+  asks: HoAsk[] = [];
+  /** What each person wrote for their visitors; the guard reads it with the pass. */
+  notes: Record<string, string> = {};
+  private n = 0;
+  constructor(public g: LiveGate) {}
+  /** The guard asks; only people who are at the site as staff may. */
+  ask(site: string, name: string, host: string, by: string): GtRes { const r = this.g.people.find((p) => p.id === by)?.role; if (!r || !(GATE_RULES.roles.booth as readonly string[]).includes(r)) return ghrNo("not_allowed"); if (!name.trim()) return ghrNo("name_missing"); if (!this.g.people.some((p) => p.id === host)) return ghrNo("no_person"); const id = `ho${++this.n}`; this.asks.push({ id, site, name: name.trim().slice(0, 60), host, by, t: this.g.now(), state: "waiting", pass: null }); return { ok: true, id }; }
+  /** Nobody answered in time: that is never a yes. */
+  tick(): void { const t = this.g.now(); for (const a of this.asks) if (a.state === "waiting" && t >= a.t + GHR.ask_s) a.state = "no_answer"; }
+  /** Yes makes a pass for one visit today; the guard sees the answer at once. */
+  answer(id: string, yes: boolean, me: string): GtRes { this.tick(); const a = this.asks.find((q) => q.id === id); if (!a || a.host !== me) return ghrNo("not_yours"); if (a.state !== "waiting") return ghrNo("too_late"); if (!yes) { a.state = "no"; return { ok: true, id }; } const g = this.g, end = (Math.floor((g.now() + g.offset) / GHR_DAY) + 1) * GHR_DAY - g.offset, r = g.invite({ kind: "visitor", site: a.site, name: a.name, from: g.now(), until: end }, me); if (!r.ok) return r; a.state = "yes"; a.pass = r.id!; return r; }
+}
 
 export class LiveGateHome {
-  asks: HoAsk[] = [];
   /** What visitors read at the gate, by host. */
-  notes: Record<string, string> = {};
+  get notes(): Record<string, string> { return this.desk.notes; }
   /** Told when a visitor comes; the person's own switch. */
   tell = true;
   private seen: number;
-  private n = 0;
-  constructor(public m: LiveMyGates, public b: LiveGateSpots | null = null) { this.seen = m.g.now(); }
+  constructor(public m: LiveMyGates, public b: LiveGateSpots | null = null, public desk = new LiveGateAsks(m.g)) { this.seen = m.g.now(); }
   /** The start of a day at the gate, so many days from today. */
   dayStart(ahead = 0): number { const g = this.m.g; return (Math.floor((g.now() + g.offset) / GHR_DAY) + ahead) * GHR_DAY - g.offset; }
 
@@ -42,13 +54,9 @@ export class LiveGateHome {
   /** Visitors who came in since the person last looked. */
   news(): { name: string; t: number }[] { return this.tell ? this.m.invited().flatMap((p) => p.used.filter((t) => t >= this.seen).map((t) => ({ name: p.name, t }))).sort((a, b) => a.t - b.t) : []; }
   read(): void { this.seen = this.m.g.now() + 1; }
-  /** The guard asks; only people who are at the site as staff may. */
-  ask(site: string, name: string, by: string): GtRes { const r = this.m.g.people.find((p) => p.id === by)?.role; if (!r || !(GATE_RULES.roles.booth as readonly string[]).includes(r)) return ghrNo("not_allowed"); if (!name.trim()) return ghrNo("name_missing"); const id = `ho${++this.n}`; this.asks.push({ id, site, name: name.trim().slice(0, 60), host: this.m.me, by, t: this.m.g.now(), state: "waiting", pass: null }); return { ok: true, id }; }
-  /** Nobody answered in time: that is never a yes. */
-  tick(): void { const t = this.m.g.now(); for (const a of this.asks) if (a.state === "waiting" && t >= a.t + GHR.ask_s) a.state = "no_answer"; }
-  waiting(): HoAsk[] { this.tick(); return this.asks.filter((a) => a.state === "waiting" && a.host === this.m.me); }
-  /** Yes makes a pass for one visit today; the guard sees the answer at once. */
-  answer(id: string, yes: boolean): GtRes { this.tick(); const a = this.asks.find((q) => q.id === id); if (!a || a.host !== this.m.me) return ghrNo("not_yours"); if (a.state !== "waiting") return ghrNo("too_late"); if (!yes) { a.state = "no"; return { ok: true, id }; } const g = this.m.g, r = g.invite({ kind: "visitor", site: a.site, name: a.name, from: g.now(), until: this.dayStart(1) }, this.m.me); if (!r.ok) return r; a.state = "yes"; a.pass = r.id!; return r; }
+  ask(site: string, name: string, by: string): GtRes { return this.desk.ask(site, name, this.m.me, by); }
+  waiting(): HoAsk[] { this.desk.tick(); return this.desk.asks.filter((a) => a.state === "waiting" && a.host === this.m.me); }
+  answer(id: string, yes: boolean): GtRes { return this.desk.answer(id, yes, this.m.me); }
   note(text: string): GtRes { const w = text.trim().slice(0, GHR.note_max); if (w) this.notes[this.m.me] = w; else delete this.notes[this.m.me]; return { ok: true }; }
 
   // ---- my vehicles

@@ -11,6 +11,7 @@ import type { GsKind, LiveGateSpots } from "./gatespotslive.js";
 import type { LiveGateSetup } from "./gatesetlive.js";
 import { noticeHtml } from "./errorbox.js";
 import { uploadHtml } from "./placeholder.js";
+import { printPage } from "./outputs.js";
 import { splitCsv } from "./statements.js";
 import { handleFieldHtml } from "./usernames.js";
 
@@ -21,12 +22,13 @@ const GS_WAY: Record<string, string> = { plate: "ga_plate", tag: "ga_st_w_tag", 
 const GS_BAD: Record<"name" | "plate" | "group" | "twice", string> = { name: "ga_st_need_name", plate: "ga_st_p_plate", group: "ga_st_p_group", twice: "ga_st_p_twice" };
 const GS_KIND: Record<GsKind, string> = { any: "ga_st_k_any", wide: "ga_st_k_wide", family: "ga_st_k_family", charging: "ga_r_bays", motorbike: "ga_st_k_moto", bicycle: "ga_st_k_bike" };
 const GS_FIX = 'data-order="fixed" data-why="most_used"', GS_TIME = 'data-order="fixed" data-why="time_size"';
+const gsSpaced = (c: string): string => `${c.slice(0, 5)} ${c.slice(5)}`;
 export interface GsHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number) => string; money: (n: number) => string; /** How many of the smallest coins one unit of the site's money has. */ unit: () => number; when: (s: number) => string; hours: (minute: number) => string; day: (weekday: number) => string; long: (minutes: number) => string; now: () => number; me: () => string; name: (id: string) => string; lane: (id: string) => string; staff: () => readonly { id: string; name: string }[]; redraw: () => void;
-  G: () => LiveGate; S: () => LiveGateSetup; /** Permits and companies, the desk, and the spaces. */ H: () => LiveGatePlace; K: () => LiveGateDesk; B: () => LiveGateSpots; site: () => string;
+  /** A random whole number below this one, from the device's own secure source. */ random: (below: number) => number; owner: () => boolean; siteName: () => string; dir: () => { lang: string; dir: "ltr" | "rtl" }; G: () => LiveGate; S: () => LiveGateSetup; /** Permits and companies, the desk, and the spaces. */ H: () => LiveGatePlace; K: () => LiveGateDesk; B: () => LiveGateSpots; site: () => string;
 }
 export function gateSettings(h: GsHost) {
-  const { t, esc, num, money } = h; let part: GsPart = "site", open = "", ask = "", reading = "", done = "", days = new Set<number>(), lanes = new Set<string>(), bad: { at: string; word: string; how: string } | null = null;
+  const { t, esc, num, money } = h; let part: GsPart = "site", codes: string[] = [], open = "", ask = "", reading = "", done = "", days = new Set<number>(), lanes = new Set<string>(), bad: { at: string; word: string; how: string } | null = null;
   const F: Record<string, string> = {}, blank = (): void => { for (const k of Object.keys(F)) delete F[k]; days = new Set(); lanes = new Set(); };
   const btn = (a: string, word: string, main = false, off = false): string => `<button class="${main ? "primary" : "secondary"}" data-act="gs:${a}"${off ? " disabled" : ""}>${esc(t(word))}</button>`, one = (a: string, word: string, about: string): string => `<button class="secondary" data-act="gs:${a}" aria-label="${esc(`${t(word)}: ${about}`)}">${esc(t(word))}</button>`;
   /** "Add" under a title; its name for a screen reader carries the title. */
@@ -94,7 +96,11 @@ export function gateSettings(h: GsHost) {
     return card("gs_k", t("ga_st_look"), `<p class="sub">${esc(t("ga_st_look_how"))}</p>${error("look", "gs_wplate")}<div class="two">${field("wplate", "ga_plate", "LK 317 B", "")}${field("wwhy", "ga_reason", t("ga_st_look_eg"), "")}</div>${group("ga_st_look_do", press("stop:no", t("ga_st_look_check"), F["stop"] !== "yes") + press("stop:yes", t("ga_st_look_stop"), F["stop"] === "yes"))}<div class="acts">${btn("look", "ga_st_look_add", true)}</div>${h.G().watch.map((w) => `<div class="row"><div><strong><bdi>${esc(w.note)}</bdi></strong><span class="sub">${facts(t(w.stop ? "ga_st_look_stop" : "ga_st_look_check"), h.name(w.by))}</span></div>${one(`unlook:${w.code}`, "ga_st_remove", w.note)}</div>`).join("")}`);
   }
   function toldHtml(): string {
-    const l = h.S().told, more = h.staff().filter((p) => !l.includes(p.id)); return card("gs_o", t("ga_st_told"), `<p class="sub">${esc(t("ga_st_told_how"))}</p>${error("told", "gs_o")}${l.map((p, i) => `<div class="gs-one"><p><strong>${esc(num(i + 1))}. ${esc(h.name(p))}</strong></p><div class="acts">${i ? one(`up:${p}`, "ga_st_up", h.name(p)) : ""}${one(`untell:${p}`, "ga_st_remove", h.name(p))}</div></div>`).join("")}${more.length ? `<div class="acts" role="group" aria-label="${esc(t("ga_st_told"))}">${more.map((p) => `<button class="secondary" data-act="gs:tell:${p.id}">${esc(t("ga_st_tell", { name: p.name }))}</button>`).join("")}</div>` : ""}`);
+    const l = h.S().told, more = h.staff().filter((p) => !l.includes(p.id)); return card("gs_o", t("ga_st_told"), `<p class="sub">${esc(t("ga_st_told_how"))}</p>${error("told", "gs_o")}${l.map((p, i) => `<div class="gs-one"><p><strong>${esc(num(i + 1))}. ${esc(h.name(p))}</strong></p><div class="acts">${i ? one(`up:${p}`, "ga_st_up", h.name(p)) : ""}${one(`untell:${p}`, "ga_st_remove", h.name(p))}</div></div>`).join("")}${more.length ? `<div class="acts" role="group" aria-label="${esc(t("ga_st_told"))}">${more.map((p) => `<button class="secondary" data-act="gs:tell:${p.id}">${esc(t("ga_st_tell", { name: p.name }))}</button>`).join("")}</div>` : ""}`) + sealed();
+  }
+  /** Sealed codes for the day when nothing else works: only the owner makes them, and only their fingerprints stay. */
+  function sealed(): string {
+    if (!h.owner()) return ""; const left = h.G().glass.filter((x) => x.used === null).length; return card("gs_gl", t("ga_g_codes"), `${codes.length ? "" : `<p class="sub">${esc(t("ga_g_codes_how"))}</p>`}${left ? `<p>${esc(t("ga_g_codes_left", { n: num(left) }))}</p>` : ""}${codes.length ? `${noticeHtml(t, { level: "warning", text: t("ga_g_codes_once"), how: t("ga_g_codes_how") })}<ul class="gs-try" data-order="fixed" data-why="numbered">${codes.map((c) => `<li><bdi>${esc(gsSpaced(c))}</bdi></li>`).join("")}</ul>` : ""}<div class="acts">${codes.length ? btn("glassprint", "ga_g_codes_print", true) : ""}${btn("glass", "ga_g_codes_make", !codes.length)}</div>`);
   }
   // ---- spaces: rows by kind, who may use the wide ones, and charging bays
   function baysHtml(): string {
@@ -125,6 +131,7 @@ export function gateSettings(h: GsHost) {
 
   function act(k: string, v: string, x: string): void {
     const G = h.G(), S = h.S(), site = h.site(), me = h.me(), s = G.site(site)!; done = ""; bad = null; const whole = (w: string): number | null => (/^\d{1,6}$/.test(w.trim()) ? Number(w) : null);
+    if (k !== "glass" && k !== "glassprint") codes = [];
     if (k === "part") { part = v as GsPart; open = ""; ask = ""; blank(); }
     else if (k === "ask") { ask = v ? `${v}${x ? `:${x}` : ""}` : ""; if (!["leave", "drop"].includes(v)) { blank(); if (v === "lane") lanes = new Set(["plate", "qr", "manual"]); } } else if (k === "hold") { ask = ask === `hold:${v}` ? "" : `hold:${v}`; blank(); }
     else if (k === "open") { open = open === v ? "" : v; ask = ""; const keep = F["find"]; blank(); if (keep) F["find"] = keep; }
@@ -154,6 +161,8 @@ export function gateSettings(h: GsHost) {
     else if (k === "area" || k === "area_save") { const P = h.H(), a = P.areas.find((q) => q.id === v), n = whole(F["an"] ?? String(a?.permits ?? "")), d = whole(F["adays"] ?? String(a?.days ?? 30)), p = coins(F["aprice"] ?? (a ? plain(a.price) : "")), w = (F["aname"] ?? "").trim(); if (!a && !w) tell("area", "ga_st_need_name"); else if (n === null || !d) tell("area", "ga_st_whole"); else if (p === null) tell("area", "ga_st_price_need"); else if (ok("area", a ? P.setArea(v, { permits: n, days: d, price: p }, me) : P.addArea({ site, name: w, permits: n, days: d, price: p }, me))) { ask = ""; open = ""; blank(); } }
     else if (k === "join") { const r = S.join(site, me); if (r.ok) done = t("ga_st_file_done", { n: num(r.added ?? 0) }); }
     else if (k === "look") { if (ok("look", G.lookOut({ plate: F["wplate"] ?? "", note: F["wwhy"] ?? "", stop: F["stop"] === "yes" }, me))) blank(); } else if (k === "unlook") ok("look", S.unlook(v, me));
+    else if (k === "glass") { const r = h.G().makeGlass(GATE_RULES.guarding.glass_new, me, h.random); if (ok("told", r, false)) codes = r.codes ?? []; }
+    else if (k === "glassprint") { const d = h.dir(); printPage(`<!DOCTYPE html><html lang="${esc(d.lang)}" dir="${d.dir}"><head><meta charset="utf-8"><title>${esc(t("ga_g_codes"))}</title><style>body{font-family:sans-serif;margin:14mm}li{font-size:18pt;padding:3mm 0}p{font-size:12pt}</style></head><body><h1>${esc(t("ga_g_codes"))}</h1><p>${esc(h.siteName())}</p><p>${esc(t("ga_g_code_how"))}</p><ol>${codes.map((c) => `<li><bdi>${esc(gsSpaced(c))}</bdi></li>`).join("")}</ol></body></html>`); }
     else if (k === "tell") ok("told", S.setTold([...S.told, v], me)); else if (k === "untell") ok("told", S.setTold(S.told.filter((p) => p !== v), me)); else if (k === "up") { const l = [...S.told], i = l.indexOf(v); if (i > 0) { l.splice(i, 1); l.splice(i - 1, 0, v); ok("told", S.setTold(l, me)); } }
   }
   /** Typed or chosen; true when the screen must be drawn again. While a price is typed only the tried amounts change, so nobody loses the box. */

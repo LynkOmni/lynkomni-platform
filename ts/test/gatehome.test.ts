@@ -25,7 +25,7 @@ test("every week in its hours, and a key for family that ends", () => {
 });
 test("somebody at the gate: only a yes in time opens", () => {
   const { h, g, site, at } = place(); assert.equal(h.ask(site, "Yaw", "me").why, "not_allowed"); const a = h.ask(site, "Yaw", "x").id!, b = h.ask(site, "Efua", "x").id!, c = h.ask(site, "Kojo", "x").id!; assert.equal(h.waiting().length, 3); const r = h.answer(a, true); assert.ok(r.ok); assert.equal(g.passes.at(-1)!.until, MON + 16 * H); assert.ok(h.answer(b, false).ok); assert.equal(g.passes.length, 1);
-  at(MON + 180); assert.equal(h.waiting().length, 0); assert.equal(h.answer(c, true).why, "too_late"); assert.equal(h.asks[2]!.state, "no_answer"); h.note(" House 12 "); assert.equal(h.notes["me"], "House 12"); h.note(""); assert.equal(h.notes["me"], undefined);
+  at(MON + 180); assert.equal(h.waiting().length, 0); assert.equal(h.answer(c, true).why, "too_late"); assert.equal(h.desk.asks[2]!.state, "no_answer"); h.note(" House 12 "); assert.equal(h.notes["me"], "House 12"); h.note(""); assert.equal(h.notes["me"], undefined);
 });
 test("my own vehicles, and a hired one that ends by itself", () => {
   const { g, h, acc, site, a, at, sees } = place(); assert.equal(h.room(acc), 1); assert.equal(h.car(acc, "LK 1 A", null).why, "already_there"); assert.ok(h.car(acc, "LK 2 B", 3).ok); assert.equal(h.car(acc, "LK 3 C", null).why, "no_room"); assert.equal(h.car("ga999", "LK 3 C", null).why, "not_yours"); assert.equal(sees({ plate: "LK 2 B" }).how, "account"); g.turnBack(a, "x");

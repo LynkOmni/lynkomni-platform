@@ -451,6 +451,18 @@
   "book_hours": [1, 2, 4, 8, 12, 24],
   "book_days": 60
  },
+ "guarding": {
+  "rule": "A guard writes in a visitor nobody expected and asks the person they visit on that person's own phone; without a yes only a reason of the guard opens. What happened is written down with who and when and never changed. A picture is made smaller on the phone, which also takes out where it was taken; pictures of cars and of what happened are only for the site's managers and go by themselves after some days. A picture never knows a face.",
+  "happened": ["damage", "accident", "found", "other"],
+  "text_max": 500,
+  "pictures": 4,
+  "picture_side": 1280,
+  "picture_bytes": 12000000,
+  "car_days": 30,
+  "happened_days": 180,
+  "find_most": 10,
+  "glass_new": 10
+ },
  "setting_up": {
   "rule": "The owner and the managers set a site up on the screen. A new parking price is tried on the screen before it starts and starts on a day to come or at once; a car always pays the price that was shown when it came in. A lane can be kept open for some time or every week, with who said so and why; what passes is still written down and nobody is asked to pay. Of a plate or a tag only its one-way code and its last two signs are kept. A group gives many people the same rights at once. A list from a file is checked row by row and shown before anything is added.",
   "hold_hours": [1, 4, 12, 24],

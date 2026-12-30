@@ -4605,6 +4605,13 @@
      "where": "ts/src/gatehomelive.ts, ts/src/gatehome.ts"
     },
     {
+     "id": "guard_work",
+     "leader": "A guard writes in walk-in visitors, calls the resident, prints a paper pass, checks trucks in by booked time and logs what happened with pictures",
+     "lynkomni": "All of it on the guard's phone; the person visited says yes or no on their own phone, a guard who lets somebody in without a yes gives a reason that is kept, pictures lose the place they were taken and go by themselves, and sealed codes open once when nothing else works",
+     "built": true,
+     "where": "ts/src/gateguardlive.ts, ts/src/gateguard.ts"
+    },
+    {
      "id": "owner_setup",
      "leader": "An owner sets prices, opening hours, lanes, people, companies in the building, permits and what the desk sells",
      "lynkomni": "All of it on one screen; a new price shows what people would pay before it starts, a car inside keeps the price it saw, the last way out can never be removed, and only a code and the last two signs of a plate are kept",
