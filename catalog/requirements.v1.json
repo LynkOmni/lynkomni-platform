@@ -25624,6 +25624,71 @@
    "report": "ts/test/johnny_rwd_setup.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
   },
   {
+   "id": "RWD-27",
+   "title": "A member's points line by line",
+   "does": "A member buys, takes a reward, gives back part of a purchase, gives points away and lets the rest run out: every line is there and they add up to the balance, 31 and later 0.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_member.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-28",
+   "title": "A voucher for somebody else",
+   "does": "A member gives a voucher to a sister: the old code stops, the new one works once in any writing, needs a connection, is never passed on twice, and a sixth in one month is refused.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_member.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-29",
+   "title": "Joining from a poster or a friend's link",
+   "does": "A poster and a friend's link open only a question; only the person's own yes joins, joining brings nothing, and the friend's present comes with the first real purchase.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_member.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-30",
+   "title": "A challenge with steps, every month",
+   "does": "A monthly challenge with two steps on the way: each step is paid once, a purchase given back takes its step with it, and the next month starts at nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_member.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
+   "id": "RWD-31",
+   "title": "The member's own code at the till",
+   "does": "The till reads a member's own code and the code of a voucher given as a present: money off needs the bill and its smallest sum, and a used code is refused.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_rwd_member.test.ts; project doc claude/lynkomni-options-lynkrewards.md"
+  },
+  {
    "id": "REC-01",
    "title": "No money on monday paid a week later",
    "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 7 whole days.",
