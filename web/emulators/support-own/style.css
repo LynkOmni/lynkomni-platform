@@ -219,4 +219,4 @@
 .owp-may > [data-form] { display: grid; }
 .sup-card > div.sup-row { display: grid; gap: var(--space-2, 8px); }
 /* a title longer than its box ends in three dots until the person is in it, and is never cut in the middle of a letter */
-#display input:not([type="checkbox"], [type="radio"], [type="file"]) { text-overflow: ellipsis; }
+#screen input:not([type="checkbox"], [type="radio"], [type="file"]) { text-overflow: ellipsis; }
