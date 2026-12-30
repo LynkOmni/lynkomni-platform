@@ -13145,6 +13145,45 @@
    "report": "tests/test_johnny_vot_written.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-51",
+   "title": "One election online, in a hall and on paper",
+   "does": "Twelve voters vote on their own phones, on the hall's tablet and on paper; each is counted once, a spoilt paper counts for nobody and a paper that never came is named as missing.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_rooms.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-52",
+   "title": "Two people type a pile of paper",
+   "does": "The two typings are compared ballot by ballot; what differs is named and nothing joins until both agree, and never more ballots than people who asked for paper.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_rooms.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-53",
+   "title": "A vote inside a meeting",
+   "does": "The code on the shared screen opens nothing by itself: a stranger learns nothing, a member gets their own link, the number voted shows only from five, and the result stands on the organiser's own page.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_rooms.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",

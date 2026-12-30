@@ -5441,9 +5441,9 @@
     {
      "id": "rooms_and_meetings",
      "leader": "Voting on a shared device in a room, on paper, and during a video meeting",
-     "lynkomni": "The code sheet and the basic phone already work without an own device",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "A helper opens the room tablet with their own PIN, knows the person and lets them in with a code that works once or by handing it over; the tablet never learns who votes and forgets each vote. Who asked for paper can no longer vote online, two people type every pile, and what differs never joins. In a meeting the shared code opens nothing by itself: each member gets their own link. The organiser's own page shows only the votes they choose",
+     "built": true,
+     "where": "core/vote_room.py, services/vote_room.py, ts/src/voteroom.ts, voterooms.ts, voteroomview.ts, voteview.ts, web/emulators/vote-room"
     }
    ],
    "tasks_target": 20,
