@@ -1,7 +1,8 @@
 /** LynkBlog's staff desk (staff.lynkomni.com/blog), kept apart from the public pages of ts/src/blogview.ts so that a reader never downloads it
  *  (LITE UPDATE 96). The rules of both are in catalog/blog.v1.json and ts/src/bloglive.ts. */
 import { BLOG } from "./blog.generated.js";
-import { LiveBlog, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
+import { blRivals, LiveBlog, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
+import { BLOG_RIVALS } from "./blogrivals.generated.js";
 import type { BlBlock, BlPost, BlProblem, BlTopic, BlSubscriber, BlState, BlKind } from "./bloglive.js";
 import { esc } from "./shell.js";
 import { blDeskList, blMore, blPostPanels, blPostPreview, blTools } from "./blogedit.js";
@@ -14,6 +15,7 @@ import { BL_TOPICS } from "./blogview.js";
 
 type BdT = (k: string, vars?: Record<string, string | number>) => string;
 const BD = BLOG;
+blRivals.names = BLOG_RIVALS;                  // the desk checks posts and letters for them; no public page brings this file in
 // ---------------------------------------------------------------------------------------------------------------------------------
 // The staff desk at staff.lynkomni.com/blog
 

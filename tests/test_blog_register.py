@@ -46,6 +46,23 @@ class BlogRegister(unittest.TestCase):
         self.assertEqual(acts["blog_draft"]["class"], "B")
         self.assertEqual(acts["blog_ask"]["class"], "A")
 
+    def test_leaders_names_never_reach_a_public_page(self):
+        """Leaders' names stay internal: only the staff's blog desk, which refuses them in a post, carries the list (found by the watch, 24 December 2026)."""
+        import glob
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import blog_register as BR
+        # names an ordinary page may say for another reason: the places an ad can be sent to, and what LynkOmni connects to
+        names = [n for n in BR.leaders() if n not in {"Amazon", "WordPress"}]
+        self.assertGreater(len(names), 40)
+        for path in sorted(glob.glob(os.path.join(ROOT, "web", "emulators", "dist", "**", "*.html"), recursive=True)):
+            if "blog-desk" in path:
+                continue
+            with open(path, encoding="utf-8") as f:
+                page = f.read()
+            for n in names:
+                if n in page:
+                    self.assertNotRegex(page, r"(?<!\w)" + re.escape(n) + r"(?!\w)", f"{os.path.basename(path)} holds the leader's name {n}")
+
     def test_every_word_exists(self):
         used = set()
         for f in ("blogview.ts", "blogdesk.ts"):
