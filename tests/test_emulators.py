@@ -128,6 +128,7 @@ class Emulators(unittest.TestCase):
             urls = {u for u in urls if not re.match(r"http://(www\.)?(adlnet\.(org|gov)|imsproject\.org|imsglobal\.org)/(xsd|expapi)/", u)}   # names inside the course, result and question files LynkAcademy writes for other learning systems (ts/src/academystd.ts); never loaded
             urls = {u for u in urls if not u.startswith("https://${QUERY_REG.guests.address}")}   # a guest report's own LynkOmni address, read from catalog/query.v1.json (ts/src/queryview.ts); never loaded
             urls -= {"https://${s}`"}   # how LynkAds reads the site name of an address a person typed (ts/src/adsiteview.ts); never loaded
+            urls = {u for u in urls if not re.match(r"http://localhost(:|,|$)", u)}   # the developer's own computer, named in the help of LynkDev's command line (ts/src/devcli.ts); never loaded
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")
             # the only <link> allowed is the favicon, built in as data (brand surface favicon: the emblem for light and for dark)
