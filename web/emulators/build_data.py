@@ -249,7 +249,7 @@ def checkout_words(emulator, texts):
     src = ""
     for name in ("cartdesk.ts", "cartlinkdesk.ts", "cartdemo.ts"):
         with open(os.path.join(ROOT, "ts", "src", name), encoding="utf-8") as f: src += f.read()
-    named = set(re.findall(r"[\"'`](ckd?_[a-z0-9_]+)[\"'`]", src)) | {f"ck_c_every_{e}" for e in ("week", "two_weeks", "month")} | imported_literals(emulator)
+    named = set(re.findall(r"[\"'`](ckd?_[a-z0-9_]+)[\"'`]", src)) | {f"ck_c_every_{e}" for e in ("week", "two_weeks", "month", "year")} | imported_literals(emulator)
     return {k for k in texts if k in named}
 
 

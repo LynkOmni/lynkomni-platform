@@ -123,7 +123,7 @@ export class CartDesk {
       if (!about) return this.bad(o, "about", "mk_need", "ckd_e_about"); if (amount === null) return this.bad(o, "amount", "ck_e_bad_amount", "ck_e_bad_how"); if (most === null) return this.bad(o, "most", "ck_e_bad_amount", "ck_e_bad_how");
       const why = caPlanOk(every, trial, amount, most); if (why === "trial") return this.bad(o, "trial", "ckd_e_whole", "ckd_e_trial_how"); if (why) return this.bad(o, "most", "ckd_e_most", "ckd_e_most_how"); 
       const raw2 = CD_OTHER[every] ? (this.f["other"] ?? "").trim() : "", two = raw2 ? this.money(o, "other") : null; if (raw2 && two === null) return this.bad(o, "other", "ck_e_bad_amount", "ck_e_bad_how"); const other = two === null ? null : { every: CD_OTHER[every]!, amount: two, most: two };
-      if (this.f["noway"] && !trial) return this.bad(o, "trial", "mk_need", "ckd_e_trial_how");
+      if (this.f["noway"] && !trial) return this.bad(o, "trial", "mk_need", "ck_l_needed");
       const once = this.d.goods.flatMap((g, i) => (this.f[`o_${i}`] ? [{ ref: g.ref, name: g.name, price: g.price, n: Number(clDigits((this.f[`on_${i}`] ?? "").trim() || "1")) }] : [])), wrong = this.d.goods.findIndex((_g, i) => !!this.f[`o_${i}`] && !/^[1-9]\d{0,2}$/.test(clDigits((this.f[`on_${i}`] ?? "").trim() || "1"))); if (once.length > CHECKOUT.cart.plan.once_most) return this.bad(o, "about", "ck_l_long", "ck_l_long_how"); if (wrong >= 0) return this.bad(o, `on_${wrong}`, "ckd_e_whole", "fd_type_again");
       return { what: "plan", about, amount, every, trial, most, other, noWay: !!this.f["noway"], once };
     }

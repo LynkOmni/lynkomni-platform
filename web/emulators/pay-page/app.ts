@@ -127,9 +127,9 @@ function basketBody(): string {
 }
 const PLAN_ONCE = (): { name: string; amount: number }[] => [{ name: t("p_rice"), amount: unit(30) }, { name: t("p_bread"), amount: unit(8) }];
 function planBody(): string {
-  const X = S.sample, first = C.date(Date.now() + (X === "plan_once" ? 0 : 14) * CK_DAY * 1000), noWay = X.startsWith("plan_free");
+  const X = S.sample, first = C.date(Date.now() + 14 * CK_DAY * 1000), noWay = X.startsWith("plan_free");
   const mail = !noWay ? "" : emailFieldHtml(fields(), { id: "ckEmail", label: t("ck_l_email"), text: LS.answers.email ?? "", submitted: B.tried, dataIn: "ck:l:email" });
-  return caPlanHtml({ shop: t("sample_shop"), what: t("pn_sample", { what: t("pp_box") }), amount: unit(15), most: unit(18), every: "month", trial: X === "plan_once" ? 0 : 14, first, agreed: B.agreed, tried: B.tried, state: B.plan, online: S.online, colour: SHOP_COLOUR, dark: S.dark, chosen: B.every,
+  return caPlanHtml({ shop: t("sample_shop"), what: t("pn_sample", { what: t("pp_box") }), amount: unit(15), most: unit(18), every: "month", trial: 14, first, agreed: B.agreed, tried: B.tried, state: B.plan, online: S.online, colour: SHOP_COLOUR, dark: S.dark, chosen: B.every,
     ...(X === "plan_two" ? { other: { every: "year", amount: unit(150), most: unit(150) } } : {}), ...(noWay ? { noWay: { emailHtml: mail, ok: planMail() } } : {}), ...(X === "plan_once" ? { once: { rows: PLAN_ONCE(), total: unit(38) } } : {}),
     soonHtml: ready() ? "" : linkView().comingSoonHtml }, look());
 }
@@ -318,7 +318,7 @@ function act(a: string): void {
     if (v === "close") { if (B.first && B.plan === "offer") planWaits(); if (LS.setup && !LS.thanks && L.step === "done") { LS.answers = {}; LS.picked = clFirst(LS.setup.goods ?? []); } L.view = "link"; L.step = "review"; L.amount = null; L.typed = ""; L.tried = false; }
   }
   if (k === "toggle" && v === "payway") L.way = x;
-  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "receive") LS.receive = LS.setup?.receive?.[Number(a.split(":")[3])]?.name ?? ""; if (x === "terms") { LS.answers.agreed = !LS.answers.agreed; LS.newTerms = false; } if (x === "own") B.own = !B.own; if (x === "way") { B.way = a.split(":")[3] === "pickup" ? "pickup" : "delivery"; B.quote = null; } if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; if (x === "every") B.every = a.split(":")[3] ?? ""; }
+  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "receive") LS.receive = LS.setup?.receive?.[Number(a.split(":")[3])]?.name ?? ""; if (x === "terms") { LS.answers.agreed = !LS.answers.agreed; LS.newTerms = false; } if (x === "own") B.own = !B.own; if (x === "way") { B.way = a.split(":")[3] === "pickup" ? "pickup" : "delivery"; B.quote = null; } if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; if (x === "every") { B.every = a.split(":")[3] ?? ""; B.agreed = false; B.tried = false; } }
   draw();
 }
 /** What the buyer types on a link stays while the page is drawn again; nothing is sent before they go on. */
