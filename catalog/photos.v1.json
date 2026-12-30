@@ -19,6 +19,11 @@
   "faces": false,
   "note": "No recognisable face (Claude's safe choice, 30 December 2026; the owner may change it). Hands, and people too small or turned away to know, are fine. The check only looks whether a face is there; it never recognises anyone."
  },
+ "store": {
+  "photos": "lynkphotos/pixabay",
+  "videos": "lynkvideos/pixabay",
+  "rule": "Owner, 30 December 2026: the photos and videos LynkOmni uses are kept in these two folders, once each, named by their number at the source, so every service can use them again. Only what is approved goes in, finished and in its sizes, by tools/photos/keep.py; approved below is their index, with who made each, where it came from and which uses show it."
+ },
  "take": {
   "keep": 2,
   "try": 8,

@@ -6,7 +6,6 @@ asks the network for anything, so a failure of the photo source can never leave 
 import hashlib, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STORE = os.path.join(ROOT, "web", "photos")
 with open(os.path.join(ROOT, "catalog", "photos.v1.json"), encoding="utf-8") as _f:
     P = json.load(_f)
 USES = {u["id"]: u for u in P["uses"]}
@@ -54,19 +53,31 @@ def choose(use, hits):
     return sorted(out, key=lambda h: (-strength(use, h.get("tags")), -h.get("likes", 0), h["id"]))
 
 
-def _whole(row, store):
-    path = os.path.realpath(os.path.join(store, row["file"]))
-    if not path.startswith(os.path.realpath(store) + os.sep):
-        return False
-    try:
-        with open(path, "rb") as f:
-            return hashlib.sha256(f.read()).hexdigest() == row["sha256"]
-    except OSError:
-        return False
+def _whole(files, folder):
+    """Every file is in the folder and is the very one that was approved."""
+    base = os.path.realpath(folder)
+    for f in files:
+        path = os.path.realpath(os.path.join(base, f["file"]))
+        if not path.startswith(base + os.sep):
+            return False
+        try:
+            with open(path, "rb") as o:
+                if hashlib.sha256(o.read()).hexdigest() != f["sha256"]:
+                    return False
+        except OSError:
+            return False
+    return bool(files)
 
 
-def show(use_id, screen=None, lite=False, contrast=False, doc=None, store=STORE):
-    """{"kind": "photo", "photo": row} or {"kind": "drawing", "visual": id, "why": reason}."""
+def files_of(row, place=None):
+    """The files of an approved photo (of one place) or video."""
+    if row["kind"] == "video":
+        return row["files"]
+    return [f for p, shapes in row["places"].items() if place in (None, p) for s in shapes.values() for f in s["files"]]
+
+
+def show(use_id, screen=None, lite=False, contrast=False, doc=None, root=ROOT):
+    """{"kind": "photo", "photo": row, "video": row or None} or {"kind": "drawing", "visual": id, "why": reason}."""
     d = doc or P
     use = next(u for u in d["uses"] if u["id"] == use_id)
 
@@ -80,10 +91,12 @@ def show(use_id, screen=None, lite=False, contrast=False, doc=None, store=STORE)
         return drawing("lite" if lite else "contrast")
     if d["status"] != "live":
         return drawing("not_live")
-    rows = [r for r in d["approved"] if r["use"] == use_id]
+    mine = [r for r in d["approved"] if use_id in r["uses"]]
+    rows = [r for r in mine if r["kind"] == "photo"]
     if not rows:
         return drawing("none_approved")
+    video = next((r for r in mine if r["kind"] == "video" and _whole(files_of(r), os.path.join(root, d["store"]["videos"]))), None)
     for r in rows:
-        if _whole(r, store):
-            return {"kind": "photo", "photo": r}
+        if _whole(files_of(r, use["place"]), os.path.join(root, d["store"]["photos"])):
+            return {"kind": "photo", "photo": r, "video": video}
     return drawing("file_missing_or_changed")

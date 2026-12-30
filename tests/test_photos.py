@@ -9,6 +9,7 @@ import visuals
 from core import photos as PH
 from tools.photos import design as DS
 from tools.photos import gather as G
+from tools.photos import keep as K
 
 
 def hit(i=1, tags="warehouse, shelves, boxes", **k):
@@ -57,16 +58,44 @@ class Match(unittest.TestCase):
 
 
 class Fallback(unittest.TestCase):
+    """From a gathered photo, through the shared library, to what a page shows."""
+
     def setUp(self):
         self.d = tempfile.TemporaryDirectory(); self.addCleanup(self.d.cleanup)
+        self.root, self.got = os.path.join(self.d.name, "repo"), os.path.join(self.d.name, "got")
+        os.makedirs(self.root); os.makedirs(self.got)
         body = b"picture"
-        with open(os.path.join(self.d.name, "a.webp"), "wb") as f:
-            f.write(body)
-        self.doc = copy.deepcopy(PH.P); self.doc["status"] = "live"
-        self.doc["approved"] = [{"use": "lynkstock", "file": "a.webp", "sha256": hashlib.sha256(body).hexdigest()}]
+        for n in ("a.webp", "v.mp4", "v.webp"):
+            with open(os.path.join(self.got, n), "wb") as f:
+                f.write(body)
+        photo = {"use": "lynkstock", "id": 7, "maker": "m", "page": "p", "tags": "warehouse, boxes, goods, market", "taken_on": "d", "enhanced": [], "subject_at": [0.5, 0.5], "first_look": "",
+                 "shapes": {"phone": {"veil": {}, "files": [{"file": "a.webp", "width": 480, "bytes": 7, "sha256": hashlib.sha256(body).hexdigest()}]}}}
+        video = {"use": "market", "id": 8, "maker": "m", "page": "p", "tags": "market, fruit", "taken_on": "d", "seconds": 9, "file": "v.mp4", "still": "v.webp"}
+        with open(os.path.join(self.got, "photos.json"), "w") as f:
+            json.dump({"uses": [{"photos": [photo], "videos": [video]}]}, f)
+        self.doc = copy.deepcopy(PH.P); self.doc.update(status="live", approved=[])
+        K.keep(self.got, ["lynkstock:7", "market:8"], self.doc, self.root)
 
     def show(self, use="lynkstock", **k):
-        return PH.show(use, doc=self.doc, store=self.d.name, **k)
+        return PH.show(use, doc=self.doc, root=self.root, **k)
+
+    def test_the_library_holds_each_once_in_the_owner_s_two_folders(self):
+        self.assertTrue(os.path.exists(os.path.join(self.root, "lynkphotos", "pixabay", "7.section.phone.480.webp")))
+        self.assertTrue(os.path.exists(os.path.join(self.root, "lynkvideos", "pixabay", "8.mp4")))
+        self.doc["uses"].append({**PH.USES["lynkstock"], "id": "again"})
+        K.keep(self.got, ["again:7"], self.doc, self.root)
+        self.assertEqual([r["uses"] for r in self.doc["approved"]], [["lynkstock", "again"], ["market"]])
+        self.assertEqual(self.show("again")["photo"]["id"], 7)
+
+    def test_only_a_fitting_unchanged_photo_goes_in(self):
+        for pick in ("lynkvote:7", "booking_flights:7", "lynkpos:7"):
+            with self.assertRaises(ValueError):
+                K.keep(self.got, [pick], self.doc, self.root)
+        with open(os.path.join(self.got, "a.webp"), "wb") as f:
+            f.write(b"other")
+        self.doc["approved"] = []
+        with self.assertRaises(ValueError):
+            K.keep(self.got, ["lynkstock:7"], self.doc, self.root)
 
     def test_an_approved_whole_photo_shows(self):
         self.assertEqual(self.show()["kind"], "photo")
@@ -74,16 +103,24 @@ class Fallback(unittest.TestCase):
     def test_the_drawing_steps_in_every_other_time(self):
         self.assertEqual(self.show("lynkvote")["why"], "decided")
         self.assertEqual(self.show("lynkpos")["why"], "none_approved")
+        self.assertEqual(self.show("market")["why"], "none_approved")         # a video alone never stands without its photo
         self.assertEqual(self.show(screen="payment")["why"], "protected_screen")
         self.assertEqual(self.show(lite=True)["why"], "lite")
         self.assertEqual(self.show(contrast=True)["why"], "contrast")
-        with open(os.path.join(self.d.name, "a.webp"), "wb") as f:
+        path = os.path.join(self.root, "lynkphotos", "pixabay", "7.section.phone.480.webp")
+        with open(path, "wb") as f:
             f.write(b"changed")
         self.assertEqual(self.show(), {"kind": "drawing", "visual": "product-stock", "why": "file_missing_or_changed"})
-        os.remove(os.path.join(self.d.name, "a.webp"))
+        os.remove(path)
         self.assertEqual(self.show()["visual"], "product-stock")
-        self.doc["approved"][0]["file"] = "../../etc/passwd"
+        self.doc["approved"][0]["places"]["section"]["phone"]["files"][0]["file"] = "../../../got/a.webp"
         self.assertEqual(self.show()["kind"], "drawing")
+
+    def test_the_library_and_its_index_agree(self):
+        for kind in ("photo", "video"):
+            folder = os.path.join(ROOT, PH.P["store"][kind + "s"])
+            have = set(os.listdir(folder)) if os.path.isdir(folder) else set()
+            self.assertEqual(have, {f["file"] for r in PH.P["approved"] if r["kind"] == kind for f in PH.files_of(r)}, folder)
 
     def test_nothing_shows_before_the_owner_says_so(self):
         for u in PH.uses("photo"):
