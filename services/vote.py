@@ -130,6 +130,7 @@ class Voting:
         if weights:                                                                    # shares: every question marks one choice, worth the votes the person holds
             if federation_id or any(BL.kind(q["method"]) != "choose" for q in BL.questions(rules)): raise ValueError("people with several votes can only mark one choice in each question")
             rules["weights"] = True
+        if BL.REG["room"]["way"]["paper"] in ways and (weights or method == "weighted" or any(q.get("only") for q in BL.questions(rules))): raise ValueError("this vote cannot be on paper")
         contests = rules["contests"] = BL.contests(rules)
         s.votes.put(vid, {"id": vid, "public_id": public, "merchant": m, "by": by, "state": "set_up", "rules": rules, "publics": [],
                           "roll": [], "roll_locked": False, "extra_voters": 0, "federation_id": federation_id, "federation": None, "branches": []})
@@ -317,6 +318,7 @@ class Voting:
             raise PermissionError("this code is not on the roll")
         if R.window(v["rules"].get("opens_at"), v["rules"].get("closes_at"), s.now(), v["rules"].get("early_from"), v["rules"].get("early_groups") or (), s._place(v, voter["ref"])["group"]) in ("soon", "closed"):
             raise PermissionError("voting is not open now")
+        if voter["used"] == "paper": raise PermissionError("this person votes on paper")
         fp = f"{vid}|{R.ballot_print(ballot)}"
         twin = s.seen.get(fp)                                     # every locked ballot is unlike any other
         if twin and sheet:
@@ -353,6 +355,17 @@ class Voting:
         s._emit(m, "BallotCast", {"vote_id": vid, "tracking_code": tcode, "way": way})
         s.publish_mirrors(vid)                                # every witness's copy follows the list at once
         return tcode
+
+    def cast_paper(s, m, vid, ballot):
+        """A paper ballot that two people typed alike (services/vote_room.py): locked, checked and chained like every other. It belongs to no
+        place on the roll, because nobody knows whose it is."""
+        v = s._vote(m, vid); s._need(v, "open"); fp = f"{vid}|{R.ballot_print(ballot)}"; answers = [f"{vid}|part|{x}" for x in R.part_prints(ballot)]
+        if fp in s.seen or any(x in s.seen for x in answers): raise PermissionError("a copy of another ballot is never cast")
+        if not V.check_ballot(s.key(v), vid, v["rules"]["contests"], ballot): raise ValueError("ballot_proof_failed")
+        tcode = V.tracking_code(v["head"], vid, ballot)
+        for x in [fp, *answers]: s.seen.put(x, {"code": tcode if x == fp else ""})
+        s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": True, "place": v.get("cast", 0)}); v["cast"] = v.get("cast", 0) + 1; v["head"] = tcode
+        s._emit(m, "BallotCast", {"vote_id": vid, "tracking_code": tcode, "way": BL.REG["room"]["way"]["paper"]}); s.publish_mirrors(vid); return tcode
 
     def _back_to(s, m, vid, key, voter, tcode):
         """A sheet's own ballot is already on the public list: it is never listed twice. The same code sent again gives the same receipt;

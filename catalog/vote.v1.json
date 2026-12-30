@@ -723,6 +723,10 @@
     "voter_corrected",
     "stepped_back",
     "joined",
+    "room_opened",
+    "room_closed",
+    "on_paper",
+    "paper_joined",
     "later",
     "closed",
     "trustee_opened",
@@ -809,6 +813,48 @@
    "blocks": 3,
    "longest": 250,
    "rule": "Comments are read by the organiser once five or more ballots count, in a mixed order, with no name, place or time."
+  }
+ },
+ "room": {
+  "agreed": "Every option on screen (owner, 29 December 2026), LynkVote piece 5.",
+  "rule": "A vote may also be held in a room, on paper and in a meeting, and every voter still counts once. In a room a helper knows the person and lets them in; the tablet never learns who is voting and forgets everything after each vote. On paper nobody writes a name or a number, two people type each pile without seeing each other, and what they typed is locked and joins the public list like every other ballot. In a meeting the shared screen opens the vote for everybody, and only a person on the voter list gets a link, sent to their own address.",
+  "way": {
+   "room": "supervised",
+   "paper": "postal"
+  },
+  "code": {
+   "length": 6,
+   "minutes": 10,
+   "wrong": 5,
+   "wait_seconds": 60,
+   "rule": "A room code opens the ballot once, on a tablet of that room only, and never on another device. A new one stops the one before."
+  },
+  "finished_seconds": 20,
+  "paper": {
+   "most_in_pile": 200,
+   "most_at_once": 500,
+   "never": [
+    "weights",
+    "only"
+   ],
+   "rule": "A person who votes on paper no longer votes online. There are never more paper ballots counted than people who asked for paper. A pile joins only when both people typed the same; the places where they differ are shown by their number in the pile, and nobody is asked who is right: both look again."
+  },
+  "meeting": {
+   "length": 6,
+   "minutes": {
+    "least": 2,
+    "most": 240
+   },
+   "rule": "The time the vote closes is shown as a time of day, never as a countdown. The code of a meeting names the vote, never a voter, and by itself opens nothing."
+  },
+  "home": {
+   "path": "/(username)",
+   "states": [
+    "open",
+    "soon",
+    "results"
+   ],
+   "rule": "The organisation's own page shows only the votes it chose to show there: open, coming, and results it shows to its voters. It never shows who may vote or how many are on the list."
   }
  }
 }

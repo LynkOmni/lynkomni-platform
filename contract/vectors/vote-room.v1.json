@@ -1,0 +1,982 @@
+{
+ "codes": [
+  [
+   "k7 q2-m9",
+   "K7Q2M9"
+  ],
+  [
+   "0O1I",
+   ""
+  ],
+  [
+   "abc234",
+   "ABC234"
+  ]
+ ],
+ "show": [
+  [
+   "K7Q2M9",
+   "K7Q 2M9"
+  ]
+ ],
+ "new": {
+  "seed": "room",
+  "code": "MWY8SW"
+ },
+ "room": [
+  [
+   [
+    "open",
+    [
+     "online_link",
+     "supervised"
+    ],
+    "open"
+   ],
+   null
+  ],
+  [
+   [
+    "open",
+    [
+     "online_link"
+    ],
+    "open"
+   ],
+   "off"
+  ],
+  [
+   [
+    "closed",
+    [
+     "supervised"
+    ],
+    "closed"
+   ],
+   "state"
+  ],
+  [
+   [
+    "open",
+    [
+     "supervised"
+    ],
+    "soon"
+   ],
+   "soon"
+  ],
+  [
+   [
+    "open",
+    [
+     "supervised"
+    ],
+    "early"
+   ],
+   null
+  ]
+ ],
+ "let_in": [
+  [
+   [
+    false,
+    false
+   ],
+   null
+  ],
+  [
+   [
+    true,
+    false
+   ],
+   "voted"
+  ],
+  [
+   [
+    true,
+    true
+   ],
+   null
+  ],
+  [
+   [
+    "paper",
+    true
+   ],
+   "paper"
+  ],
+  [
+   [
+    "proxy",
+    false
+   ],
+   null
+  ]
+ ],
+ "wait": [
+  [
+   [
+    0,
+    0,
+    10
+   ],
+   0
+  ],
+  [
+   [
+    4,
+    100,
+    101
+   ],
+   0
+  ],
+  [
+   [
+    5,
+    100,
+    101
+   ],
+   59
+  ],
+  [
+   [
+    5,
+    100,
+    200
+   ],
+   0
+  ],
+  [
+   [
+    10,
+    100,
+    101
+   ],
+   119
+  ],
+  [
+   [
+    6,
+    100,
+    101
+   ],
+   0
+  ]
+ ],
+ "paper": [
+  [
+   {
+    "id": "main",
+    "method": "plurality",
+    "candidates": [
+     "Ama",
+     "Ben",
+     "Cy"
+    ]
+   },
+   null
+  ],
+  [
+   {
+    "id": "main",
+    "method": "plurality",
+    "candidates": [
+     "Ama",
+     "Ben",
+     "Cy"
+    ],
+    "weights": true
+   },
+   "weights"
+  ],
+  [
+   {
+    "id": "main",
+    "method": "weighted",
+    "candidates": [
+     "Ama",
+     "Ben",
+     "Cy"
+    ]
+   },
+   "weights"
+  ],
+  [
+   {
+    "id": "main",
+    "method": "plurality",
+    "candidates": [
+     "Ama",
+     "Ben",
+     "Cy"
+    ],
+    "only": [
+     "North"
+    ]
+   },
+   "only"
+  ],
+  [
+   {
+    "id": "main",
+    "method": "plurality",
+    "candidates": [
+     "Ama",
+     "Ben",
+     "Cy"
+    ],
+    "more": [
+     {
+      "id": "q2",
+      "method": "yes_no",
+      "candidates": [
+       "Yes",
+       "No"
+      ],
+      "only": [
+       "South"
+      ]
+     }
+    ]
+   },
+   "only"
+  ]
+ ],
+ "to_paper": [
+  [
+   [
+    false,
+    "open"
+   ],
+   null
+  ],
+  [
+   [
+    true,
+    "open"
+   ],
+   "voted"
+  ],
+  [
+   [
+    "paper",
+    "open"
+   ],
+   "asked"
+  ],
+  [
+   [
+    false,
+    "closed"
+   ],
+   "state"
+  ],
+  [
+   [
+    "proxy",
+    "roll_ready"
+   ],
+   null
+  ]
+ ],
+ "ballots": [
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ],
+     "blank": true
+    }
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     1,
+     0
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [],
+   "questions"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ],
+     "written": 1
+    }
+   ],
+   [
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "irv",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     1,
+     2,
+     0
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "irv",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     1,
+     3,
+     0
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "irv",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "quadratic",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "quadratic",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     3,
+     1,
+     0
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "approval",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ],
+     "least": 1,
+     "most": 2
+    }
+   ],
+   [
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "marks"
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "cumulative",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ],
+     "points": 4
+    }
+   ],
+   [
+    [
+     3,
+     1,
+     0
+    ]
+   ],
+   null
+  ],
+  [
+   [
+    {
+     "id": "main",
+     "method": "plurality",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    },
+    {
+     "id": "q2",
+     "method": "yes_no",
+     "candidates": [
+      "Ama",
+      "Ben",
+      "Cy"
+     ]
+    }
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   null
+  ]
+ ],
+ "pile": [
+  [
+   [
+    5,
+    0,
+    0
+   ],
+   "empty"
+  ],
+  [
+   [
+    5,
+    0,
+    5
+   ],
+   null
+  ],
+  [
+   [
+    5,
+    1,
+    5
+   ],
+   "many"
+  ],
+  [
+   [
+    500,
+    0,
+    201
+   ],
+   "long"
+  ]
+ ],
+ "differs": [
+  [
+   [
+    {
+     "answers": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "names": [
+      [
+       "Nia "
+      ]
+     ],
+     "comment": "Good  room"
+    },
+    {
+     "answers": [
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "names": [
+      [
+       ""
+      ]
+     ],
+     "comment": ""
+    },
+    null
+   ],
+   [
+    {
+     "answers": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "names": [
+      [
+       "nia"
+      ]
+     ],
+     "comment": "good room"
+    },
+    {
+     "answers": [
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "names": [
+      [
+       ""
+      ]
+     ],
+     "comment": ""
+    },
+    null
+   ],
+   []
+  ],
+  [
+   [
+    {
+     "answers": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "names": [
+      [
+       "Nia "
+      ]
+     ],
+     "comment": "Good  room"
+    },
+    {
+     "answers": [
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "names": [
+      [
+       ""
+      ]
+     ],
+     "comment": ""
+    }
+   ],
+   [
+    {
+     "answers": [
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "names": [
+      [
+       ""
+      ]
+     ],
+     "comment": ""
+    },
+    {
+     "answers": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "names": [
+      [
+       "Nia "
+      ]
+     ],
+     "comment": "Good  room"
+    }
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    {
+     "answers": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "names": [
+      [
+       "Nia "
+      ]
+     ],
+     "comment": "Good  room"
+    }
+   ],
+   [
+    {
+     "answers": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "names": [
+      [
+       "Nia "
+      ]
+     ],
+     "comment": "Good  room"
+    },
+    {
+     "answers": [
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "names": [
+      [
+       ""
+      ]
+     ],
+     "comment": ""
+    }
+   ],
+   [
+    2
+   ]
+  ],
+  [
+   [
+    null
+   ],
+   [
+    {
+     "answers": [
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "names": [
+      [
+       ""
+      ]
+     ],
+     "comment": ""
+    }
+   ],
+   [
+    1
+   ]
+  ],
+  [
+   [],
+   [],
+   []
+  ]
+ ],
+ "meeting": [
+  [
+   1,
+   "minutes"
+  ],
+  [
+   2,
+   null
+  ],
+  [
+   240,
+   null
+  ],
+  [
+   241,
+   "minutes"
+  ]
+ ],
+ "home": {
+  "now": 345600,
+  "votes": [
+   {
+    "id": "a",
+    "title": "",
+    "state": "open",
+    "opens": 0,
+    "closes": 864000,
+    "listed": true
+   },
+   {
+    "id": "b",
+    "title": "",
+    "state": "open",
+    "opens": 0,
+    "closes": 432000,
+    "listed": true
+   },
+   {
+    "id": "c",
+    "title": "",
+    "state": "ready",
+    "opens": 777600,
+    "closes": 1036800,
+    "listed": true
+   },
+   {
+    "id": "d",
+    "title": "",
+    "state": "certified",
+    "opens": 0,
+    "closes": 86400,
+    "listed": true,
+    "shown": true
+   },
+   {
+    "id": "e",
+    "title": "",
+    "state": "certified",
+    "opens": 0,
+    "closes": 86400,
+    "listed": true,
+    "shown": false
+   },
+   {
+    "id": "f",
+    "title": "",
+    "state": "open",
+    "opens": 0,
+    "closes": 864000
+   },
+   {
+    "id": "g",
+    "title": "",
+    "state": "certified",
+    "opens": 0,
+    "closes": 172800,
+    "listed": true,
+    "shown": true
+   },
+   {
+    "id": "h",
+    "title": "",
+    "state": "closed",
+    "opens": 0,
+    "closes": 172800,
+    "listed": true
+   }
+  ],
+  "rows": [
+   [
+    "b",
+    "open"
+   ],
+   [
+    "a",
+    "open"
+   ],
+   [
+    "c",
+    "soon"
+   ],
+   [
+    "g",
+    "results"
+   ],
+   [
+    "d",
+    "results"
+   ]
+  ]
+ }
+}

@@ -219,6 +219,8 @@ class Platform(_Base):
         s.vote_forward = Forward(s)                           # putting people forward before a vote (LynkVote, every option on screen; section 7)
         from services.vote_running import Running
         s.vote_running = Running(s)                           # running a vote: messages, corrections by two people, the book, results (piece 3; section 7)
+        from services.vote_room import Rooms
+        s.vote_room = Rooms(s)                                # voting in a room, on paper and in a meeting, and the organisation's own page (piece 5; section 7)
         register_vote_7(s.flow, s)
         from services.short_pay import ShortPay
         s.short_pay = ShortPay(s)                             # what the QR code on a printed receipt, invoice or quote opens (blueprint 110.9; section 9)
