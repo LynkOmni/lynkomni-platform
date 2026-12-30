@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "להוסיף משהו",
   "bc_a_alone": "אם מבטלים חלק אחד, האחרים נשארים.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "אם לא ישולם עד אז, ההזמנה מסתיימת ואינה עולה דבר.",
   "bc_st_least": "{n} או יותר",
   "bc_st_left": "חדרים שנותרו: {n}",
+  "bc_st_like": "מקומות אירוח דומים",
   "bc_st_m2": "{n} מ״ר",
   "bc_st_m_all_in": "כל הארוחות והמשקאות",
   "bc_st_m_breakfast": "עם ארוחת בוקר",

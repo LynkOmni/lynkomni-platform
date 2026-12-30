@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "কিছু যোগ করুন",
   "bc_a_alone": "একটি অংশ বাতিল করলে বাকিগুলো থাকে।",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "ততদিনে টাকা না দিলে বুকিং শেষ হয়ে যায়, কোনো খরচ হয় না।",
   "bc_st_least": "{n} বা বেশি",
   "bc_st_left": "বাকি ঘর: {n}",
+  "bc_st_like": "একই রকম থাকার জায়গা",
   "bc_st_m2": "{n} বর্গমিটার",
   "bc_st_m_all_in": "সব খাবার ও পানীয়",
   "bc_st_m_breakfast": "সকালের নাশতাসহ",

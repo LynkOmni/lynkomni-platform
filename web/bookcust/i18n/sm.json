@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "Afai e leʻi totogia i lena taimi, e muta le faʻapolopologa ma e leai se tau.",
   "bc_st_least": "{n} pe sili atu",
   "bc_st_left": "Potu o loʻo totoe: {n}",
+  "bc_st_like": "Nofoaga e tutusa",
   "bc_st_m2": "{n} m²",
   "bc_st_m_all_in": "Taumafataga uma ma vai inu",
   "bc_st_m_breakfast": "Faʻatasi ma le taumafataga o le taeao",

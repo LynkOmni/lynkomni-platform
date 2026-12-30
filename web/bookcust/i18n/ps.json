@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "یو څه زیات کړئ",
   "bc_a_alone": "که یوه برخه لغوه کړئ، نورې پاتې کېږي.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "که تر هغه وخته ورنه کړل شي، بکنګ پای ته رسېږي او هېڅ لګښت نه لري.",
   "bc_st_least": "{n} یا ډېر",
   "bc_st_left": "پاتې خونې: {n}",
+  "bc_st_like": "ورته استوګنځایونه",
   "bc_st_m2": "{n} متر مربع",
   "bc_st_m_all_in": "ټول خواړه او څښاک",
   "bc_st_m_breakfast": "له ناشتې سره",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "그때까지 결제하지 않으면 예약이 끝나고 비용은 없습니다.",
   "bc_st_least": "{n} 이상",
   "bc_st_left": "남은 방: {n}",
+  "bc_st_like": "비슷한 숙소",
   "bc_st_m2": "{n}제곱미터",
   "bc_st_m_all_in": "모든 식사와 음료",
   "bc_st_m_breakfast": "아침 식사 포함",

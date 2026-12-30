@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "أضف شيئًا",
   "bc_a_alone": "إذا ألغيت جزءًا تبقى الأجزاء الأخرى.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "إذا لم يُدفع حتى ذلك الحين، ينتهي الحجز ولا يكلف شيئًا.",
   "bc_st_least": "{n} أو أكثر",
   "bc_st_left": "الغرف المتبقية: {n}",
+  "bc_st_like": "أماكن إقامة مشابهة",
   "bc_st_m2": "{n} م²",
   "bc_st_m_all_in": "كل الوجبات والمشروبات",
   "bc_st_m_breakfast": "مع الفطور",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "Dodaj nešto",
   "bc_a_alone": "Ako otkažete jedan dio, ostali ostaju.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "Ako do tada nije plaćeno, rezervacija završava i ne košta ništa.",
   "bc_st_least": "{n} ili više",
   "bc_st_left": "Preostalo soba: {n}",
+  "bc_st_like": "Slični smještaji",
   "bc_st_m2": "{n} m²",
   "bc_st_m_all_in": "Svi obroci i pića",
   "bc_st_m_breakfast": "S doručkom",

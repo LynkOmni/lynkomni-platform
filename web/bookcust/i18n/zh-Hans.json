@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "添加其他",
   "bc_a_alone": "取消其中一项，其他的仍然保留。",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "到时仍未付款，预订即结束，不收任何费用。",
   "bc_st_least": "{n} 或以上",
   "bc_st_left": "剩余房间：{n}",
+  "bc_st_like": "类似住宿",
   "bc_st_m2": "{n} 平方米",
   "bc_st_m_all_in": "所有餐食和饮料",
   "bc_st_m_breakfast": "含早餐",

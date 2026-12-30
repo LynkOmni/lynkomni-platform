@@ -1990,5 +1990,6 @@
  "bc_st_age_l": "Minimum check-in age",
  "bc_st_tell": "Share this property",
  "bc_pax": "Passenger {n}",
- "bc_guest_n": "Guest {n}"
+ "bc_guest_n": "Guest {n}",
+ "bc_st_like": "Similar properties"
 }

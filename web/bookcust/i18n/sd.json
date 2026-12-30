@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "ڪجهه شامل ڪريو",
   "bc_a_alone": "هڪ حصو منسوخ ڪريو ته باقي رهن ٿا.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "جيڪڏهن تيستائين ادا نه ٿئي ته بڪنگ ختم ٿئي ٿي ۽ ڪو خرچ نٿو اچي.",
   "bc_st_least": "{n} يا وڌيڪ",
   "bc_st_left": "باقي ڪمرا: {n}",
+  "bc_st_like": "ساڳئي قسم جون رهائشون",
   "bc_st_m2": "{n} چورس ميٽر",
   "bc_st_m_all_in": "سڀ کاڌا ۽ مشروب",
   "bc_st_m_breakfast": "ناشتي سان",

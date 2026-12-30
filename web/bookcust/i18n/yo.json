@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "39ae5e8c4f70d3eaa79415c0f113f4c02aadd59c53ddf3937461beb8af55966d",
+ "source_sha256": "aae16ef69a85f7e86423b5f053c58a6511467e2faf3357f46808e1574e090f27",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -1218,6 +1218,7 @@
   "bc_st_later_how": "Tí a kò bá san án títí di ìgbà náà, ìfipamọ́ máa parí láìsí owó kankan.",
   "bc_st_least": "{n} tàbí jù bẹ́ẹ̀",
   "bc_st_left": "Yàrá tó kù: {n}",
+  "bc_st_like": "Àwọn ibùgbé tó jọra",
   "bc_st_m2": "{n} m²",
   "bc_st_m_all_in": "Gbogbo oúnjẹ àti ohun mímu",
   "bc_st_m_breakfast": "Pẹ̀lú oúnjẹ àárọ̀",
