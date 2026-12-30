@@ -74,14 +74,14 @@ const asks = (): Ask[] => {
     { id: "q2", kind: "choose", method: "yes_no", title: t("vp_fee"), words: t("vp_fee_w"), photo: hall(), papers: [paper(t("vp_report"), "report.pdf")], note: t("vp_note"), blank: true, way: "fixed", names: [{ name: t("vp_yes") }, { name: t("vp_no") }] },
     { id: "q3", kind: "approve", method: "approval", title: t("vp_order"), least: 1, most: 2, way: "alphabet", names: works }];
 };
-const kept = (k: number): { picked: number[]; given: Record<number, number> } => (k === V.at ? { picked: V.picked, given: V.given } : V.marks[k] ?? { picked: [], given: {} });
-const lookAt = (a: Ask, k: number): VvLook => { const m = kept(k); return vvLook(a.kind, a.names.length, a.kind === "points" || a.kind === "scores" || a.kind === "credits" ? m.given : m.picked, { top: a.top ?? TOP, points: POINTS, blank: a.blank, least: a.least, most: a.most }); };
+const markedAt = (k: number): { picked: number[]; given: Record<number, number> } => (k === V.at ? { picked: V.picked, given: V.given } : V.marks[k] ?? { picked: [], given: {} });
+const lookAt = (a: Ask, k: number): VvLook => { const m = markedAt(k); return vvLook(a.kind, a.names.length, a.kind === "points" || a.kind === "scores" || a.kind === "credits" ? m.given : m.picked, { top: a.top ?? TOP, points: POINTS, blank: a.blank, least: a.least, most: a.most }); };
 const look = (): VvLook => lookAt(asks()[V.at]!, V.at);
 const contests = (): Contest[] => asks().map((a) => vbContest({ ...a, candidates: a.names.map((n) => n.name) }, a.id));
 const goAt = (k: number): void => { V.marks[V.at] = { picked: V.picked, given: V.given }; const m = V.marks[k] ?? { picked: [], given: {} }; V.at = k; V.picked = m.picked; V.given = m.given; V.tried = false; };
 const num = (n: number): string => new Intl.NumberFormat(W.htmlLang()).format(n);
 const o = (): VtLook => ({ t, esc, icon, num, online: S.online, when: (at) => `${C.date(at)}, ${C.clock(at)}`, pct: (bp) => new Intl.NumberFormat(W.htmlLang(), { style: "percent", maximumFractionDigits: 1 }).format(bp / 10000) });
-const views = (): VtBallotView[] => { const all = asks(); return all.map((a, k) => ({ title: voteTitle(), from: ORG, ballot: a.kind, choices: a.names, order: vbStanding(a.names.map((n) => n.name), a.way, `${V.seed}${k || ""}`, (_n, seed) => vvOrder(a.names.map((_, i) => `n${i}`), seed)), ...kept(k), top: a.top ?? TOP, points: POINTS, look: lookAt(a, k), tried: V.tried, large: V.large, at: k, of: all.length, question: a.title, words: a.words, photo: a.photo, note: a.note, papers: a.papers, least: a.least, most: a.most, way: a.way })); };
+const views = (): VtBallotView[] => { const all = asks(); return all.map((a, k) => ({ title: voteTitle(), from: ORG, ballot: a.kind, choices: a.names, order: vbStanding(a.names.map((n) => n.name), a.way, `${V.seed}${k || ""}`, (_n, seed) => vvOrder(a.names.map((_, i) => `n${i}`), seed)), ...markedAt(k), top: a.top ?? TOP, points: POINTS, look: lookAt(a, k), tried: V.tried, large: V.large, at: k, of: all.length, question: a.title, words: a.words, photo: a.photo, note: a.note, papers: a.papers, least: a.least, most: a.most, way: a.way })); };
 const REASONS = { r1: "vp_r_for", r2: "vp_r_against" } as const;
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 
@@ -107,7 +107,7 @@ function load(sample: Sample): void {
 }
 function body(): string {
   const L = o(), v = V.view, now = Date.now();
-  if (v === "door") return vtDoorHtml({ title: voteTitle(), from: ORG, logo: crest(), when: V.when, opens: V.when === "soon" ? now + 30 * HOUR : null, closes: now + 53 * HOUR, voted: V.voted, again: V.again, sheet: true, pressure: true, passing: true, pass: V.pass, badCode: V.badCode, second: V.second }, L);
+  if (v === "door") return vtDoorHtml({ title: voteTitle(), from: ORG, logo: crest(), when: V.when, opens: V.when === "soon" ? now + 30 * HOUR : null, closes: now + 53 * HOUR, voted: V.voted, again: V.again, sheet: true, pressure: true, passing: true, pass: V.pass, badCode: V.badCode, second: V.second, names: V.when === "soon" }, L);
   if (v === "my_name") return ME.html({ title: t("vp_chair"), from: ORG, question: "", supporters: 3, state: N.state, answer_by: plan().answer_by * 1000, over: false, asks: plan().asks, reason: t("vp_why") }, L);
   const back = `<button type="button" class="vt-link vt-back" data-act="vt:go:door">${esc(t("back"))}</button>`;
   const page = v === "ballot" ? vtBallotHtml(views()[V.at]!, L) : v === "review" ? vtReviewHtml(views(), L, V.busy) : v === "test" && V.test ? vtTestHtml(vtTestAddress(V.test.id, V.test.seed), L)

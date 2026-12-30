@@ -417,6 +417,9 @@ def language_packs(emulator):
     if imports_part(emulator, "checkreport.ts"):                      # LynkCheck's yearly report brings its own words to a page without the shell's (table 117.16)
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ctr_")}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "voteforwardview.ts"):                  # a person who was put forward adds a photo with the shared picture rules (LynkVote)
+        shell = _packs(os.path.join(ROOT, "web", "shell")); face = ("bd_rules", "bd_rule_best", "bd_rule_min", "bd_rule_max", "bd_rule_file", "bd_rule_types", "bd_rule_square", "bd_rule_clean", "bd_rule_circle", "bd_ask_check", "bd_how_ask", "bd_marked", "bd_asked")
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in face or k.startswith(("bd_why_", "bd_fix_", "bd_rule_avatar"))}, **own[lang]["texts"]}} for lang in own}
     if imports_part(emulator, "supportownview.ts"):                   # a business's own help desk chooses its logo with the shared picture rules (SUPPORT)
         shell = _packs(os.path.join(ROOT, "web", "shell")); logo = ("bd_logo", "bd_add", "bd_change", "bd_remove", "bd_rules", "bd_rule_best", "bd_rule_min", "bd_rule_max", "bd_rule_file", "bd_rule_types", "bd_rule_logo_shape", "bd_rule_clean_logo", "bd_ask_check", "bd_how_ask", "bd_marked", "bd_me_wait", "bd_from_logo")
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in logo or k.startswith(("bd_why_", "bd_fix_"))}, **own[lang]["texts"]}} for lang in own}
