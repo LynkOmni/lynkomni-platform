@@ -342,9 +342,21 @@ class QueryCheck:
     def _own(s, x, kept, facts, t):
         """What a page looked like at the check before, and what changed since. At a website's first check every page would be new, so nothing is."""
         if not kept or not kept["print"]: return
-        key = (x["owner"], x["site"], x["address"]); s.db.execute("insert or replace into qy_print values(?,?,?,?)", (*key, json.dumps(kept["print"])))
+        key = (x["owner"], x["site"], x["address"]); old = s.db.execute("select kept from qy_print where owner=? and site=? and address=?", key).fetchone(); s.db.execute("insert or replace into qy_print values(?,?,?,?)", (*key, json.dumps(s._since(old, kept["print"], t))))
         path, day = urllib.parse.urlsplit(x["address"]).path or "/", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t))
         s.db.executemany("insert into qy_own(owner, site, address, path, day, what, was, now) values(?,?,?,?,?,?,?,?)", [(*key, path, day, c["what"], c["was"], c["now"]) for c in kept["changes"] if facts.get("known") or c["what"] != "new"])
+
+    def _since(s, old, now, t):
+        """Since when a page's text is the same. Read once with its scripts and once without, the difference is ours, so the day stays."""
+        old = json.loads(old[0]) if old else {}
+        if now.get("sum") and (now["sum"] != old.get("sum") and (old.get("drawn") == now.get("drawn") or not old.get("since"))): return {**now, "since": _today(t)}
+        return {**now, "since": old["since"]} if old.get("since") else now
+
+    def still(s, owner, site, visits, day):
+        """Own pages allowed in search whose text nobody changed for as many months as the business chose, the most visited first; before that, since when texts are compared."""
+        m = s.scope(owner, site)["still"]; d = dt.date.fromisoformat(day); n = d.year * 12 + d.month - 1 - m; line = dt.date(n // 12, n % 12 + 1, min(d.day, calendar.monthrange(n // 12, n % 12 + 1)[1])).isoformat()
+        l = [(urllib.parse.urlsplit(a).path or "/", k["since"]) for a, k in ((a, json.loads(k)) for a, k in s.db.execute("select address, kept from qy_print where owner=? and site=?", (owner, site))) if k.get("since") and k["status"] == 200 and not k["hops"] and not k["hidden"]]
+        rows = sorted(([p, x, visits.get(p, 0)] for p, x in l if x <= line), key=lambda x: (-x[2], x[1], x[0])); return {"months": m, "from": min(x for _, x in l), "all": len(rows), "rows": rows[:20]} if l else None
 
     def own_changes(s, owner, site, now=None):
         """The list below, worked out once a day and again after a check that found something; a check under way is not told in pieces."""
@@ -373,7 +385,7 @@ class QueryCheck:
 
     # ---- what a check reads (through query_keep.apply)
     def scope(s, owner, site):
-        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None}
+        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None, "still": Q.REG["scope"]["still_usual"], "few": 1}
         return {"leave": json.loads(r[0]), "most": r[1], "every": r[2], **plain, **json.loads(r[3] or "{}")} if r else {"leave": [], "most": None, "every": "week", **plain}
 
     def _scope(s, owner, d, at, now):
@@ -382,9 +394,10 @@ class QueryCheck:
         only, drop = ([str(x).strip() for x in d.get(k) or []] if isinstance(d.get(k) or [], list) else None for k in ("only", "drop")); day, hour, zone = d.get("day"), d.get("hour"), d.get("zone") or ""
         if only is None or drop is None or len(only) > R["only_most"] or len(drop) > R["drop_most"] or any(not x.startswith("/") or len(x) > R["letters"] for x in only) or any(not re.fullmatch(r"[\w.\[\]-]{1,60}\*?|\*", x) for x in drop): raise Refused("not_complete")
         if (day is not None and (type(day) is not int or not 0 <= day <= 6)) or (hour is not None and (type(hour) is not int or not 0 <= hour <= 23)) or ((day is None) != (hour is None)) or (day is not None and zone not in zoneinfo.available_timezones()): raise Refused("not_complete")
-        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep")}
+        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep"), "still": d.get("still", R["still_usual"]), "few": d.get("few", 1)}
         if not isinstance(more["limits"], dict) or not set(more["limits"]) <= set(R["limits"]) or any(type(v) is not int or not 2 <= v <= R["limits_kb"].get(k, R["limit_most"]) for k, v in more["limits"].items()): raise Refused("not_complete")
         if more["deep"] is not None and (type(more["deep"]) is not int or not 0 <= more["deep"] <= R["deep_most"]): raise Refused("not_complete")
+        if type(more["still"]) is not int or more["still"] not in R["still_months"] or type(more["few"]) is not int or not 1 <= more["few"] <= R["few_most"]: raise Refused("not_complete")
         if not more["copy"]: s.db.execute("delete from qy_copy where owner=? and site=?", (owner, site))
         if not isinstance(more["lang"], str) or not re.fullmatch(r"([a-z]{2,3}(-[A-Za-z]{2,4})?)?", more["lang"]): raise Refused("not_complete")
         s.db.execute("insert or replace into qy_scope values(?,?,?,?,?,?)", (owner, site, json.dumps(l), d["most"], d["every"], json.dumps(more))); s._left_out(owner, site); return site
@@ -480,7 +493,8 @@ class QueryCheck:
         files.update(looser={"all": len(free_), "rows": [[a, -(-x // 1000), -(-b // 1000), n] for a, x, b, n in free_[:L["shown"]]]}, phrases=[list(x) for x in said_], differ=s.differ(owner, site, came))
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
-        return {**s.q.alike.report(owner, site), **files, "answers": s.answers(owner, site), "robot_parts": s.q.logs.parts(owner, site, since), "elsewhere": s.q.elsewhere(owner, site, since), "builds": s.builds(owner, site, came), "tongues": s.tongues(owner, site, came), "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        few = s.scope(owner, site)["few"]; low = one("select w.path, w.links, coalesce(v.n,0) from qy_web w left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=w.path where w.owner=? and w.site=? and w.links<? and w.taps>0 order by coalesce(v.n,0) desc, w.links, w.path", owner, site, since, owner, site, few) if few > 1 else []
+        return {**s.q.alike.report(owner, site), **files, "still": s.still(owner, site, came, (dt.date.fromisoformat(since) + dt.timedelta(days=27)).isoformat()), "few": {"n": few, "all": len(low), "rows": [list(x) for x in low[:20]]} if few > 1 else None, "answers": s.answers(owner, site), "robot_parts": s.q.logs.parts(owner, site, since), "elsewhere": s.q.elsewhere(owner, site, since), "builds": s.builds(owner, site, came), "tongues": s.tongues(owner, site, came), "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
     def answers(s, owner, site):

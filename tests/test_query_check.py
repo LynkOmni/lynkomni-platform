@@ -75,6 +75,20 @@ class Check(unittest.TestCase):
         self.w.pages["/rye"] = self.w.pages["/rye"].replace(b"<h1>", b"<h2>").replace(b"</h1>", b"</h2>"); self.run_all(); self.assertEqual(self.c.report("m", SITE)["last"]["back"], len(came)); self.assertEqual(made()["gone"]["all"], 0, "what came back was not done"); self.assertEqual(len(self.c.report("m", SITE)["history"]), 4)
         row = next(r for r in self.c.rows("m") if r["id"] == f"{one} {AT}/rye"); self.assertEqual((row["state"], row["came_back"]), ("open", 1)); self.assertGreater(row["first_seen"], T)
 
+    def test_texts_nobody_changed_and_few_own_links(self):
+        """The text counts from the day it was last different; a price that changes starts it again; menus do not count."""
+        P = lambda text, menu="": f'<html lang="en"><head><title>Rye bread of the bakery</title></head><body><nav>{menu}</nav><main><h1>Rye</h1><p>{text}</p></main></body></html>'
+        x = {"owner": "m", "site": SITE, "address": f"https://{SITE}/still"}; day = lambda d: time.strftime("%Y-%m-%d", time.gmtime(T + d * 86400)); self.q.keep.apply("m", "Ama", "owner", "x", [], T); had = self.q.db.execute("select kept from qy_print where address=?", (x["address"],)).fetchone(); self.assertIsNone(had)
+        def look(html, d, status=200): self.c._daily_seen({**x, "answer": {"status": status, "hops": [], "loop": False, "address": x["address"], "body": html.encode(), "headers": {"content-type": "text/html; charset=utf-8"}, "ms": 100}}, T + d * 86400)
+        since = lambda: json.loads(self.q.db.execute("select kept from qy_print where address=?", (x["address"],)).fetchone()[0])["since"]
+        look(P("A loaf costs 1,200 francs."), 0); look(P("A loaf costs 1,200 francs.", "Home"), 5); look("", 6, 503); self.assertEqual(since(), day(0)); s = self.c.still("m", SITE, {"/still": 4}, day(364)); self.assertEqual((s["months"], s["all"]), (12, 0))
+        s = self.c.still("m", SITE, {"/still": 4}, day(367)); self.assertEqual((s["from"], s["rows"]), (day(0), [["/still", day(0), 4]])); look(P("A loaf costs 1,300 francs."), 20); self.assertEqual(since(), day(20))
+        n = [0]
+        def go(**d): n[0] += 1; r = self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n[0], "at": T + n[0], "kind": "scope", "data": {"site": SITE, "leave": [], "most": None, "every": "week", **d}}], T + 900)[0]; return r["why"] or r["state"]
+        self.assertEqual([go(still=4), go(few=0), go(few=21), go(still="3"), go(still=3, few=2)], ["not_complete"] * 4 + ["accepted"]); c = self.c.scope("m", SITE); self.assertEqual((c["still"], c["few"]), (3, 2))
+        self.q.db.execute("delete from qy_web"); [self.q.db.execute("insert into qy_web(owner, site, address, path, links, taps) values('m',?,?,?,?,?)", (SITE, p, p, l, t)) for p, l, t in (("/", 0, 0), ("/a", 1, 1), ("/b", 2, 1), ("/lost", 0, None))]
+        w = self.c.web("m", SITE, day(-27)); self.assertEqual(w["few"], {"n": 2, "all": 1, "rows": [["/a", 1, 0]]})
+
     def test_a_finding_set_aside_until_a_day(self):
         self.q.keep.apply("m", "Ama", "owner", "x", [], T); n = [0]; self.run_all(); one = self.c.report("m", SITE)["findings"][0]; health = self.c.report("m", SITE)["last"]["health"]; day = lambda d: time.strftime("%Y-%m-%d", time.gmtime(T + d * 86400))
         def do(until): n[0] += 1; return self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n[0], "at": T + n[0], "kind": "aside", "data": {"site": SITE, "id": one["id"], "page": "", "why": "New shop in spring", "on": True, "until": until}}], T + 900)[0]["why"]

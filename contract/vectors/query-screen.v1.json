@@ -300,7 +300,9 @@
      "lang": "",
      "limits": {},
      "copy": false,
-     "deep": null
+     "deep": null,
+     "still": 12,
+     "few": 1
     },
     "soon": {},
     "cap": null,
@@ -2037,6 +2039,13 @@
        ]
       ]
      },
+     "still": {
+      "months": 12,
+      "from": "2026-12-25",
+      "all": 0,
+      "rows": []
+     },
+     "few": null,
      "answers": {
       "all": 3,
       "ranges": [
@@ -3006,7 +3015,9 @@
      "lang": "",
      "limits": {},
      "copy": false,
-     "deep": null
+     "deep": null,
+     "still": 12,
+     "few": 1
     },
     "soon": {},
     "cap": null,
@@ -4240,6 +4251,13 @@
        ]
       ]
      },
+     "still": {
+      "months": 12,
+      "from": "2026-12-25",
+      "all": 0,
+      "rows": []
+     },
+     "few": null,
      "answers": {
       "all": 3,
       "ranges": [
@@ -4973,7 +4991,9 @@
      "lang": "",
      "limits": {},
      "copy": false,
-     "deep": null
+     "deep": null,
+     "still": 12,
+     "few": 1
     },
     "soon": {},
     "cap": null,
