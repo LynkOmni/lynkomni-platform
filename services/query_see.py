@@ -21,7 +21,7 @@ OPEN = PAGE + " and json_extract(answer,'$.status')=200 and coalesce(json_extrac
 SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 class QuerySee:
-    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half", "qy_watched", "qy_matter")
+    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half", "qy_watched", "qy_round", "qy_matter")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
@@ -29,6 +29,7 @@ class QuerySee:
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
         create table if not exists qy_matter(owner text, site text, word text, level text, primary key(owner, site, word)) without rowid;
+        create table if not exists qy_round(owner text, site text, what text, reached integer, day text, first integer, primary key(owner, site, what, reached)) without rowid;
         create table if not exists qy_watched(owner text, site text, what text, way text, least integer, value integer, since text, primary key(owner, site, what, way)) without rowid;
         create table if not exists qy_half(owner text, site text, name text, day text, change text, leave text, answer text, low integer, high integer, primary key(owner, site, name));
         create table if not exists qy_view(owner text, site text, list text, name text, chosen text, primary key(owner, site, list, name)) without rowid;
@@ -157,7 +158,20 @@ class QuerySee:
             v = s._figure(owner, site, what, t); over = v is not None and (v < n if way == "below" else v > n)
             s.db.execute("update qy_watched set value=?, since=? where owner=? and site=? and what=? and way=?", (v, (since or today) if over else since if v is None else None, owner, site, what, way))
 
+    def _round_day(s, owner, site, t):
+        """The highest round number of visits this website reached, once each (catalog "rounds")."""
+        L = Q.REG["rounds"]; day = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - n * Q.DAY)); one = lambda sql, *a: s.db.execute(sql, a).fetchone()
+        if not one("select 1 from qy_visit where owner=? and site=? and day<=?", owner, site, day(28)): return
+        for what in L["figures"]:
+            n = one("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and day between ? and ?" + (" and source='search'" if what == "search" else ""), owner, site, day(28), day(1))[0]; top = max((x for x in L["steps"] if x <= n), default=None)
+            had = one("select max(reached) from qy_round where owner=? and site=? and what=?", owner, site, what)[0]
+            if had is None: s.db.execute("insert into qy_round values(?,?,?,?,?,1)", (owner, site, what, top or 0, day(1)))
+            elif top and top > had: s.db.execute("insert into qy_round values(?,?,?,?,?,0)", (owner, site, what, top, day(1)))
+
+    def rounds(s, owner, site): return [list(r) for r in s.db.execute("select what, reached, day, first from qy_round where owner=? and site=? and reached>0 order by day desc, reached desc, what limit ?", (owner, site, Q.REG["rounds"]["shown"]))]
+
     def watch_day(s, owner, t):
+        for site, in s.db.execute("select site from qy_site where owner=?", (owner,)).fetchall(): s._round_day(owner, site, t)
         for site, in s.db.execute("select distinct site from qy_watched where owner=?", (owner,)).fetchall(): s._watched(owner, site, t)
         s.db.commit()
 

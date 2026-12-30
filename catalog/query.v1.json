@@ -368,6 +368,10 @@
   },
   "rule": "What a person wants with a question put to an AI assistant, by the words in it and only in the languages the own pages are written in: to compare, to buy, or else to know. Comparing comes first: the best place to buy something is a comparison. Nothing is guessed from meaning."
  },
+ "rounds": {
+  "figures": ["visits", "search"], "steps": [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000, 100000000, 1000000000], "shown": 10,
+  "rule": "Round numbers of visits in 28 whole days, all together and from search, looked at once a day. Each is told once, on the day it is reached for the first time; what a business had already when this began is kept without news. Nothing is said before 28 days were counted."
+ },
  "goods": {
   "of_page": 20, "shown": 30, "file_most": 20000, "name_most": 150, "about_most": 5000, "brand_most": 70, "id_most": 50, "file": "products.txt",
   "rule": "A list of the own products for shops of search engines and AI assistants (the column names Google Merchant Center publishes, which OpenAI reads too), only from the data the own pages carry. Nothing is made up: a product without a name, a description, a price with its currency, whether it is in stock or a picture stays out of the file and is named with what is missing. Prices stay the exact text of the page. A product number counts only when its last digit is right."

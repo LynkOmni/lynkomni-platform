@@ -1,6 +1,6 @@
 """LynkQuery's whole picture in the cloud, on made-up websites: ways as totals, all websites at a glance, how assistants speak of a business,
 the robots' own published addresses, and telling search engines."""
-import json
+import time, json
 import os
 import sys
 import unittest
@@ -93,6 +93,15 @@ class See(unittest.TestCase):
         got = lambda: self.s.watched("m", S)[0]; self.assertEqual((got()["value"], got()["since"]), (None, None), "no check yet, so nothing is passed")
         def health(n, t): self.q.db.execute("insert into qy_run(owner, site, began, ended, health) values('m',?,?,?,?)", (S, t, t, n)); self.s.watch_day("m", t); return got()["value"], got()["since"]
         self.assertEqual(health(80, T), (80, None)); a = health(60, T + 86400); self.assertEqual(a[0], 60); self.assertTrue(a[1]); self.assertEqual(health(50, T + 5 * 86400), (50, a[1]), "told once, by the first day"); self.assertEqual(health(90, T + 6 * 86400), (90, None)); b = health(69, T + 7 * 86400)[1]; self.assertGreater(b, a[1]); self.assertEqual(W(what="health", way="below", least=None), "accepted"); self.assertEqual(self.s.watched("m", S), [])
+
+    def test_round_numbers_of_visits_are_told_once(self):
+        """By hand: 4 visits a day are 112 in 28 days (100 reached at the start), 10 a day are 280 (250), falling and coming back tells nothing again."""
+        D, run = 86400, self.q.db.execute; day = lambda n: time.strftime("%Y-%m-%d", time.gmtime(T + n * D)); names = [r[1] for r in run("pragma table_info(qy_visit)")]; self.assertIn("source", names)
+        def visits(a, b, n, source="direct"): run("delete from qy_visit where owner='m' and day between ? and ? and source=?", (day(a), day(b), source)); [run(f"insert into qy_visit({', '.join(names)}) values({', '.join('?' * len(names))})", [{"owner": "m", "site": S, "day": day(x), "source": source, "visits": n}.get(c, 0 if c in ("engaged",) else "") for c in names]) for x in range(a, b + 1)]
+        run("delete from qy_visit"); visits(-20, -1, 50); self.s.watch_day("m", T); self.assertEqual(self.s.rounds("m", S), [], "fewer than 28 days are no figure")
+        visits(-40, -1, 4); self.s.watch_day("m", T); self.assertEqual(self.s.rounds("m", S), [["visits", 100, day(-1), 1]], "what was there at the start is kept as such")
+        visits(0, 27, 10); self.s.watch_day("m", T + 28 * D); self.assertEqual(self.s.rounds("m", S)[0], ["visits", 250, day(27), 0]); visits(28, 55, 1); self.s.watch_day("m", T + 56 * D); visits(56, 83, 10); self.s.watch_day("m", T + 84 * D); self.assertEqual(len(self.s.rounds("m", S)), 2, "told once")
+        visits(56, 83, 10, "search"); self.s.watch_day("m", T + 84 * D); self.assertEqual(sorted(self.s.rounds("m", S))[:2], [["search", 250, day(83), 0], ["visits", 100, day(-1), 1]]); self.assertEqual(self.s.rounds("m", S)[0][:2], ["visits", 500])
 
     def test_labels_that_fill_themselves(self):
         """By hand: rye bread has 900 searches and place 4, cheap rye 100 and place 9, oat cake 600 and no place."""
