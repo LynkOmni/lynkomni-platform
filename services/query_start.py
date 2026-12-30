@@ -116,15 +116,15 @@ class QueryStart:
         return site
 
     def _cites(s, owner, d, at, now):
-        """How often own pages were named as a source in Microsoft's AI answers, from the owner's own file: [search, path or day, times, own part or None]. It stays apart from every other figure."""
-        site, kind, rows, C = s.q.keep._own(owner, d["site"]), d["kind"], d["rows"], Q.REG["cites"]; most = C["days" if kind == "day" else "rows"]
-        good = {"search": lambda k: not fault(k), "page": lambda k: k.startswith("/") and len(k) <= Q.ROBOT["address_max"] and "?" not in k and "#" not in k, "day": lambda k: _day(k) and k <= _today(now)}.get(kind)
-        if not good or not _day(d["day"]) or d["day"] > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= most or any(not isinstance(r, list) or len(r) != 3 or not isinstance(r[0], str) or not good(r[0]) or not _whole(r[1]) or not (r[2] is None or _whole(r[2], 0, 10000)) for r in rows): raise Refused("not_complete")
+        """How often own pages were named as a source in Microsoft's AI answers, from the owner's own file: [search, path or day, times, own part or None]; Google's (gpage, gday) hold [path or day, times shown, clicks or None]. It stays apart from every other figure."""
+        site, kind, rows, C = s.q.keep._own(owner, d["site"]), d["kind"], d["rows"], Q.REG["cites"]; most, days, google = C["days" if kind in ("day", "gday") else "rows"], kind in ("day", "gday"), kind in ("gpage", "gday")
+        good = {"search": lambda k: not fault(k), "page": lambda k: k.startswith("/") and len(k) <= Q.ROBOT["address_max"] and "?" not in k and "#" not in k, "day": lambda k: _day(k) and k <= _today(now)}.get(kind[1:] if google else kind)
+        if not good or not _day(d["day"]) or d["day"] > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= most or any(not isinstance(r, list) or len(r) != 3 or not isinstance(r[0], str) or not good(r[0]) or not _whole(r[1]) or not (r[2] is None or _whole(r[2], 0, r[1] if google else 10000)) for r in rows): raise Refused("not_complete")
         rows = [[norm(r[0]) if kind == "search" else r[0], r[1], r[2]] for r in rows]
         if len({r[0] for r in rows}) != len(rows): raise Refused("not_complete")
-        if kind == "day":
-            old = s.db.execute("select rows from qy_cites where owner=? and site=? and kind='day'", (owner, site)).fetchone(); rows = sorted({**({r[0]: r for r in json.loads(old[0])} if old else {}), **{r[0]: r for r in rows}}.values(), key=lambda r: r[0], reverse=True)[:most]
-            s.db.execute("delete from qy_cites where owner=? and site=? and kind='day'", (owner, site)); d = {**d, "day": rows[0][0]}
+        if days:
+            old = s.db.execute("select rows from qy_cites where owner=? and site=? and kind=?", (owner, site, kind)).fetchone(); rows = sorted({**({r[0]: r for r in json.loads(old[0])} if old else {}), **{r[0]: r for r in rows}}.values(), key=lambda r: r[0], reverse=True)[:most]
+            s.db.execute("delete from qy_cites where owner=? and site=? and kind=?", (owner, site, kind)); d = {**d, "day": rows[0][0]}
         s.db.execute("insert or replace into qy_cites values(?,?,?,?,?)", (owner, site, kind, d["day"], json.dumps(rows, ensure_ascii=False)))
         s.db.execute("delete from qy_cites where owner=? and site=? and kind=? and day not in (select day from qy_cites where owner=? and site=? and kind=? order by day desc limit ?)", (owner, site, kind, owner, site, kind, C["kept"])); return site
 

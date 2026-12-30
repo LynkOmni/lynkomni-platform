@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { qyReadTitles } from "../src/queryfile.js";
-import { qyReadCites } from "../src/querycites.js";
+import { qyReadCites, qyReadSeen } from "../src/querycites.js";
 import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
@@ -229,4 +229,13 @@ test("kinds of pages assistants use, read for one question, and a page planned f
   const v = make(), plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), part = (): string => { const h = plain(), i = h.indexOf("Kinds of pages that assistants use"); return h.slice(i, i + 3500); }; v.act("go:answers"); assert.match(part(), /<span>One product<\/span><b>1<\/b><i style="inline-size:100%/, "one of the five was read for a word already"); assert.match(part(), /Not read yet: 4/); assert.doesNotMatch(part().split("</section>")[0]!, /Plan a page that answers/);
   v.act("etread"); const h = part(); assert.match(h, /Not read yet: 2/, "three pages belong to the question"); assert.match(h, /<span>List of products<\/span><b>1<\/b><i style="inline-size:33%/); assert.match(h, /Plan a page that answers this question/);
   v.act("etplan"); const w = plain(); assert.match(w, /<option value="where can i buy rye bread in kigali" selected>/); assert.match(w, /prices · on 3 pages/, "the plan is made from the pages the assistants use");
+});
+test("Google's own file about AI answers: read in any language, the usual report refused by name, pages often shown and seldom clicked", async () => {
+  const S = "amas-bread.example", f = (...l: string[]): string => l.join("\n");
+  assert.deepEqual(qyReadSeen(f("Top pages,Clicks,Impressions,CTR", `https://${S}/rye,24,860,2.79%`, `https://www.${S}/cakes?x=1,3,610,0.49%`, "https://other.example/a,1,10,10%", `https://${S}/odd,9,10,20%`, `https://${S}/more,11,10,110%`), S), { kind: "gpage", day: null, rows: [["/rye", 860, 24], ["/cakes", 610, 3]], out: 3 }, "another website, a rate that does not fit and more clicks than times shown are left out");
+  assert.deepEqual(qyReadSeen(f("Datum;Klicks;Impressionen;CTR", "2026-12-01;1;50;2 %", "2026-12-02;0;45;0 %"), S), { kind: "gday", day: "2026-12-02", rows: [["2026-12-02", 45, 0], ["2026-12-01", 50, 1]], out: 0 }); assert.deepEqual(qyReadSeen(f("人気のページ,クリック数,表示回数,CTR", `https://${S}/,"1,200","24,000",5%`), S), { kind: "gpage", day: null, rows: [["/", 24_000, 1_200]], out: 0 });
+  assert.deepEqual(qyReadSeen(f("Date,Impressions", "2026-11-01,7"), S), { kind: "gday", day: "2026-11-01", rows: [["2026-11-01", 7, null]], out: 0 }, "before December 2026 there were no clicks in it"); assert.equal(qyReadSeen(f("Top pages,Clicks,Impressions,CTR,Position", `https://${S}/rye,24,860,2.79%,4.1`), S), "usual"); assert.equal(qyReadSeen("a,b\n1,2", S), null);
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""), part = (): string => { const h = plain(), i = h.indexOf("Your pages in Google's AI answers"); return h.slice(i, h.indexOf("</section>", i)); }; v.act("go:answers"); const h = part();
+  assert.match(h, /Shown: 2940 · Clicks: 57 \(1\.9%\)/, "28 days by hand: 4 weeks of 90 to 120 = 735 each; clicks 3, 2, 1 nine times and 3"); assert.match(h, /The 28 days before that<\/b><span>Shown: 2296 · Clicks: 42 \(1\.8%\)/); assert.match(h, /<li class="qv-row qv-find"><span class="qv-main"><b>\/cakes<\/b><span>Shown: 610 · Clicks: 3 \(0\.5%\) · [^<]*Often shown, seldom clicked/, "first in the list"); assert.equal((h.match(/seldom clicked/g) ?? []).length, 1);
+  await v.file(new TextEncoder().encode(f("Top pages,Clicks,Impressions,CTR,Position", `https://${w.site}/rye,24,860,2.79%,4.1`)), "seen"); assert.match(v.note!.text, /usual report with places/); await v.file(new TextEncoder().encode(f("Date,Clicks,Impressions,CTR", `${w.today},5,100,5%`)), "seen"); assert.equal(v.note!.ok, true, v.note!.text); assert.equal(w.live.cites(w.site).find((x) => x.kind === "gday")!.rows[0]![1], 100); assert.ok(w.live.cites(w.site).some((x) => x.kind === "search"), "Microsoft's stay as they are");
 });

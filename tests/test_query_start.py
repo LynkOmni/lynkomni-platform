@@ -42,6 +42,12 @@ class Start(unittest.TestCase):
         l = self.b.cites("m", S); self.assertEqual([(x["kind"], x["day"]) for x in l], [("day", "2026-12-03"), ("page", "2026-12-01"), ("search", "2026-12-01"), ("search", "2026-11-01")]); self.assertEqual(l[0]["rows"], [["2026-12-03", 6, None], ["2026-12-02", 5, None], ["2026-12-01", 3, None]], "a newer file of days adds to the older one"); self.assertEqual(l[2]["rows"], [["rye bread", 12, 240]])
         [go(day=f"2026-10-{i:02d}") for i in range(1, 20)]; self.assertEqual(sum(x["kind"] == "search" for x in self.b.cites("m", S)), 13); self.assertEqual([self.go("cites_out", kind="page", day="2026-12-01") for _ in "ab"], ["accepted", "not_found"]); self.q.forget("m"); self.assertEqual(self.b.cites("m", S), [])
 
+    def test_own_pages_in_googles_ai_answers(self):
+        """Times shown and clicks; more clicks than times shown is not a figure. Kept beside Microsoft's, never mixed with them."""
+        go = lambda kind, rows, day="2026-12-01": self.go("cites", kind=kind, day=day, rows=rows); self.assertEqual([go("gpage", [["/rye", 5, 6]]), go("gpage", [["rye", 5, 1]]), go("gday", [["2026-12", 5, 1]]), go("gday", [["2026-12-01", 5, -1]])], ["not_complete"] * 4)
+        self.assertEqual([go("gpage", [["/rye", 50_000, 20_000]]), go("page", [["/rye", 7, None]]), go("gday", [["2026-12-01", 30, 1], ["2026-12-02", 40, None]]), go("gday", [["2026-12-02", 44, 2]])], ["accepted"] * 4)
+        l = {x["kind"]: x for x in self.b.cites("m", S)}; self.assertEqual(l["gday"]["rows"], [["2026-12-02", 44, 2], ["2026-12-01", 30, 1]]); self.assertEqual((l["gpage"]["rows"], l["page"]["rows"]), ([["/rye", 50_000, 20_000]], [["/rye", 7, None]])); self.assertEqual([self.go("cites_out", kind="gpage", day="2026-12-01") for _ in "ab"], ["accepted", "not_found"]); self.assertEqual(len(self.b.cites("m", S)), 2)
+
     def test_a_sellers_own_figures_from_amazon(self):
         row = ["Rye  Bread", 900, 80, 9, 2, 30]; go = lambda day="2026-12-19", rows=(row,), **x: self.go("stall", day=day, rows=[list(r) for r in rows], **x)
         for bad in (dict(day="2027-01-01"), dict(day="x"), dict(rows=[]), dict(rows=[row[:5]]), dict(rows=[["", 1, 1, 1, 1, 1]]), dict(rows=[["a", 1, 1, 1, 3, 2]]), dict(rows=[["a", 1.5, 1, 1, 1, 1]]), dict(rows=[row, ["rye bread", 1, 1, 1, 1, 1]]), dict(rows=[[f"w {i}", 1, 0, 0, 0, 0] for i in range(1001)])): self.assertEqual(go(**bad), "not_complete", str(bad)[:60])

@@ -5,9 +5,10 @@ import { asciiDigits } from "./codefield.js";
 import { qfNumber, qyLines } from "./queryfile.js";
 import { qyFault, qyNorm } from "./querywords.js";
 
-export type QyCiteKind = "search" | "page" | "day";
-/** [search, path or day, how often named, own part of all sources in basis points or null]. */
+export type QyCiteKind = "search" | "page" | "day" | "gpage" | "gday";
+/** [search, path or day, how often named, own part of all sources in basis points or null]; for Google (gpage, gday): [path or day, how often shown, clicks or null]. */
 export type QyCiteRow = [key: string, n: number, share: number | null];
+export const qyCiteDays = (k: string): boolean => k === "day" || k === "gday";
 export interface QyCites { kind: QyCiteKind; day: string; rows: QyCiteRow[] }
 
 const qcDay = (x: string): string | null => { const s = asciiDigits(x.trim()), iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(s), us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s), d = iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : us ? `${us[3]}-${us[1]!.padStart(2, "0")}-${us[2]!.padStart(2, "0")}` : null; return d && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d ? d : null; };
@@ -23,6 +24,17 @@ export function qyReadCites(from: string | string[][], site: string): { kind: Qy
     if (!k || v === null || (days >= 0 && !d)) { out++; continue; } if (d && (!day || d > day)) day = d; const had = rows.get(k); if (had) { had[1] += v; had[2] = null; } else rows.set(k, [k, v, share < 0 ? null : qcPart(l.cells[share] ?? "")]);
   }
   const l = [...rows.values()].sort((a, b) => (kind === "day" ? (a[0] < b[0] ? 1 : -1) : b[1] - a[1] || (a[0] < b[0] ? -1 : 1))), most = kind === "day" ? QUERY_REG.cites.days : QUERY_REG.cites.rows; return { kind, day, rows: l.slice(0, most), out: out + Math.max(0, l.length - most) };
+}
+/** Google's own file (Search Console, report Generative AI) by pages or by days. Its headings follow the reader's language, so the columns are known by what stands in them: an own address or a day, clicks, times shown and their rate in per cent. "usual": the report with places, which counts all of search. */
+export function qyReadSeen(from: string | string[][], site: string): { kind: "gpage" | "gday"; day: string | null; rows: QyCiteRow[]; out: number } | "usual" | null {
+  const lines = qyLines(from); if (!lines) return null; const own = (x: string): string | null => { try { const u = new URL(x); return u.host.replace(/^www\./, "") === site.replace(/^www\./, "") ? u.pathname : null; } catch { return null; } }, num = (x: string | undefined): number | null => qfNumber(asciiDigits((x ?? "").trim()));
+  let kind: "gpage" | "gday" | null = null, day: string | null = null, out = 0; const rows = new Map<string, QyCiteRow>(), said = lines[0]!.cells.some((c) => /impression|\bshown\b/i.test(c)), wide = lines.slice(1, 11).some((l) => l.cells.filter((c) => c.trim()).length > 4); if (wide) return "usual";
+  for (const [i, l] of lines.entries()) {
+    const c = l.cells, raw = (c[0] ?? "").trim(), d = qcDay(raw), p = d ? null : own(raw), k: "gpage" | "gday" | null = d ? "gday" : p ? "gpage" : null, rate = qcPart(c[3] ?? ""), three = num(c[1]) !== null && num(c[2]) !== null && rate !== null; if (!k) { if (i) out++; continue; }
+    const shown = three ? num(c[2]) : said && c.length === 2 ? num(c[1]) : null, clicks = three ? num(c[1]) : null; if (shown === null || (clicks !== null && (clicks > shown || Math.abs(clicks * 10_000 - rate! * shown) > 10 * shown)) || (kind && k !== kind)) { out++; continue; }
+    kind = k; const key = d ?? p!, had = rows.get(key); if (had) { had[1] += shown; had[2] = had[2] === null || clicks === null ? null : had[2] + clicks; } else rows.set(key, [key, shown, clicks]); if (d && (!day || d > day)) day = d;
+  }
+  if (!kind) return null; const l = [...rows.values()].sort((a, b) => (kind === "gday" ? (a[0] < b[0] ? 1 : -1) : b[1] - a[1] || (a[0] < b[0] ? -1 : 1))), most = kind === "gday" ? QUERY_REG.cites.days : QUERY_REG.cites.rows; return { kind, day, rows: l.slice(0, most), out: out + Math.max(0, l.length - most) };
 }
 /** A newer file of days adds to the older ones; the newer number of one day stays. */
 export function qyJoinDays(old: readonly QyCiteRow[], now: readonly QyCiteRow[]): QyCiteRow[] { const m = new Map(old.map((r) => [r[0], r])); for (const r of now) m.set(r[0], r); return [...m.values()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, QUERY_REG.cites.days); }

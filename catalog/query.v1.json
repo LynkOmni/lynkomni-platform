@@ -3992,10 +3992,11 @@
  "alike_build": {"parts_most": 80, "parts_least": 3, "letters": 60, "same_pct": 80, "pages_least": 3, "fault_pct": 80, "shown": 10, "faults": 5, "rule": "Pages are built alike when four fifths of the parts of their frame (boxes, lists, forms with their class names, without numbers) are the same. A fault that stands on four fifths of such a group most likely sits in what they share, so one mend helps all of them. It is a sign, not a proof."},
  "tongue_sets": {"links": 60, "shown": 20, "rule": "Pages that name each other as the same page in another language, each with whether it names all the others that name it. Only pages of the own website that were read are judged."},
  "cites": {
+  "often": 100,
   "rows": 1000,
   "kept": 13,
   "days": 400,
-  "rule": "A website owner's own file from Bing Webmaster Tools, report AI Performance: how often own pages were named as a source in Microsoft's AI answers, by search, by page or by day. Microsoft promises no fixed columns, so they are found by their headings: one that names citations, and one that names queries, pages or days. The figures serve the business alone, are never joined with other figures and never pooled. Being named is no visit, and the searches are a sample."
+  "rule": "A website owner's own file from Bing Webmaster Tools, report AI Performance: how often own pages were named as a source in Microsoft's AI answers, by search, by page or by day. Microsoft promises no fixed columns, so they are found by their headings: one that names citations, and one that names queries, pages or days. Google's own file (Search Console, report Generative AI: gpage and gday, times shown and clicks) is known by what stands in its columns, because its headings follow the reader's language; the usual report with places is refused by name. The figures serve the business alone, are never joined with other figures and never pooled. Being named is no visit, and the searches are a sample."
  },
  "answer_times": {
   "steps": [200, 500, 800, 1500],
