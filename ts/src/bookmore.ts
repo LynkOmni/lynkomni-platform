@@ -19,6 +19,12 @@ export interface MpHost { /** A link that leaves LynkOmni, with its notice (ts/s
 export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "ticket"; id: string } | { do: "home" } | /** Another service, or the way to a place. */ { do: "open"; svc: string } | null;
 /** What was asked for and paid; the ticket itself is in the service's own engine. */
 export interface MpOrder { id: string; svc: string; /** Who sells it, as the payment step names them. */ by: { name: string; handle: string }; title: string; what: string; at: number; total: number; paid: number; back: number; back_done: boolean; until: number; codes: { name: string; code: string }[]; state: "held" | "booked" | "cancelled"; /** The bookings inside one order of several services. */ parts?: { id: string; svc: string; at: number; guests: number; total: number }[] }
+const mpPlain = (s: string): string => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/** The filters of a list with how many each choice leaves: every tick and every choice of a drop-down but its first, which stands for all. */
+export function mpCounted(html: string, left: (id: string, value: string) => number, num: (n: number) => string): string {
+  return html.replace(/<div class="bc-needs">/g, '<div class="bc-needs fv-pickn">').replace(/(<input type="checkbox" data-in="mp:([^"]+)"[^>]*><span>[^<]*<\/span>)<\/label>/g, (_, a: string, id: string) => `${a}<small>${num(left(mpPlain(id), ""))}</small></label>`)
+    .replace(/(<select [^>]*data-in="mp:([^"]+)"[^>]*>)([\s\S]*?)<\/select>/g, (_, top: string, id: string, l: string) => `${top}${l.replace(/<option value="([^"]*)"([^>]*)>([^<]*)<\/option>/g, (all, v: string, more: string, w: string) => (v === "" || v === "0" ? all : `<option value="${v}"${more}>${w} (${num(left(mpPlain(id), mpPlain(v)))})</option>`))}</select>`);
+}
 export abstract class MpPart<S extends { at: string; id: string; why: string; did: string; open: string }> {
   abstract S: S; orders = new Map<string, MpOrder>(); protected n = 0;
   constructor(protected h: MpHost, readonly svcs: readonly string[]) {}

@@ -2,7 +2,7 @@
  *  codes for this phone, a ticket passed on by a link for no more than was paid, and a choice when an event moves. The page asks through ts/src/showcloud.ts and shows only what the cloud
  *  answered. The sample town has its own page (ts/src/bookshow.ts). Words bc_ (web/bookcust), pp_ and bo_ (web/office). */
 import { bkDate } from "./booklive.js";
-import { MpPart } from "./bookmore.js";
+import { mpCounted, MpPart } from "./bookmore.js";
 import type { MpAsked, MpHost, MpOrder } from "./bookmore.js";
 import type { EvSection } from "./eventlive.js";
 import { noticeHtml } from "./errorbox.js";
@@ -69,7 +69,8 @@ export class HousePart extends MpPart<SpState> {
   }
   private sieve(all: readonly { x: ScShop; e: ShEvent }[]): string {
     const f = this.f, svc = this.S.svc, u = this.h.unit(), wide = this.h.wide?.() ?? false, facts = (SHOWS.event.page.facts[svc] as readonly string[]).filter((k) => all.some(({ e }) => e.facts?.includes(k)));
-    return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${f.open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}</button>`}${wide || f.open ? `${this.form(this.pick("f_most", this.t("bc_of_most_each"), String(f.most), [["0", this.t("bc_everything")], ...[10, 20, 40, 60, 100].map((n): [string, string] => [String(n * u), this.money(n * u)])]))}${facts.length ? this.ticks(...facts.map((k) => this.tick(`f_has_${k}`, f.facts.includes(k), this.t(`bc_of_h_${k}`)))) : ""}` : ""}</section>`;
+    const count = (html: string): string => { const keep = structuredClone(this.f); return mpCounted(html, (id, v) => { this.input(id, v, true); const n = all.filter(({ x, e }) => this.fits(x, e)).length; Object.assign(this.f, structuredClone(keep)); return n; }, (n) => this.num(n)); };
+    return `<section class="sl-filt">${wide ? this.h2(this.t("bc_f_filters")) : `<button type="button" class="secondary" aria-expanded="${f.open}" data-act="mp:filt">${this.e(this.t("bc_f_filters"))}</button>`}${wide || f.open ? count(`${this.form(this.pick("f_most", this.t("bc_of_most_each"), String(f.most), [["0", this.t("bc_everything")], ...[10, 20, 40, 60, 100].map((n): [string, string] => [String(n * u), this.money(n * u)])]))}${facts.length ? this.ticks(...facts.map((k) => this.tick(`f_has_${k}`, f.facts.includes(k), this.t(`bc_of_h_${k}`)))) : ""}`) : ""}</section>`;
   }
   private events(): string {
     const S = this.S, C = this.C, top = this.head(this.t(`bc_s_${S.svc}`)), all = [...C.shops.values()].flatMap((x) => [...x.E.events.values()].filter((e) => e.kind === S.svc).map((e) => ({ x, e })));
