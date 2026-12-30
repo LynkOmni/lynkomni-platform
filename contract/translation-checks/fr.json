@@ -80,9 +80,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "fb1786a7e2574c2245d7275a0c28e3baef38c9c005c833abc1d74e914f95798b",
-   "retranslated": 66,
-   "texts": 380
+   "fingerprint": "47dc6f0ddefa26e123057053e0bb1540a06f7f39371b90219a170beab07d6fbb",
+   "retranslated": 0,
+   "texts": 377
   },
   "blog-desk": {
    "checks": [
@@ -276,9 +276,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "0613e34c27af91296c00434cc234b76fc6de0e1a0055f808619ee84c1187f6e1",
-   "retranslated": 1,
-   "texts": 167
+   "fingerprint": "bf8a9bc4f1b58d4b07ccdaac32e8b87258fb03bdd2061b67934a96c47137c9ec",
+   "retranslated": 0,
+   "texts": 164
   },
   "help-center": {
    "checks": [
@@ -304,9 +304,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "e66a00196090b4971ba557355cb6049930937e1b6baf56e41367456c784a5ec2",
-   "retranslated": 28,
-   "texts": 130
+   "fingerprint": "4f6c955df5102458b53be17b156ee1ebf9032a4c48873c7f5bdff4bc072921a0",
+   "retranslated": 0,
+   "texts": 127
   },
   "kitchen-screen": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "ca17748f97890e955c639db3e03ac22010419bafe74897069d3e9546af7f38ef",
-   "retranslated": 7,
-   "texts": 14360
+   "fingerprint": "c7e8f02550724005948147cd5651938c385192f1c22fae109a882e33c8072025",
+   "retranslated": 25,
+   "texts": 14359
   },
   "outlink": {
    "checks": [
@@ -569,8 +569,8 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-29",
-   "fingerprint": "231c7ea8e26ea90949f3abc14a4e693a11de57ec140b1f84245591830add8d76",
+   "date": "2026-12-30",
+   "fingerprint": "473e445eea139d42a658919b8102448d47a6bafb21bf7bdb63842f6cccbe36bd",
    "retranslated": 0,
    "texts": 113
   },
@@ -710,9 +710,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "d7f4c0788d9c6bd51966d4efcdb3d3a902c3a6617cda9fb2a713c4dda9642c30",
-   "retranslated": 22,
-   "texts": 202
+   "fingerprint": "0d7e54319b3787a1c73bd281d829443c2aec500890765b7cbb4137e95636404c",
+   "retranslated": 0,
+   "texts": 201
   },
   "shared": {
    "checks": [
@@ -906,9 +906,9 @@
     "voice"
    ],
    "date": "2026-12-30",
-   "fingerprint": "c4a2750d4e9d6415fc7b3074b3b6039a577984f858240fcc77f285efd0ebba74",
-   "retranslated": 78,
-   "texts": 1304
+   "fingerprint": "9bfef8bb92a26e6660abd68b3ae19b770441c6c064095bfca83692b095f21508",
+   "retranslated": 0,
+   "texts": 1301
   },
   "work": {
    "checks": [

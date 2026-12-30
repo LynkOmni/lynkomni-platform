@@ -8943,7 +8943,7 @@
  "dp_never": "Never",
  "dp_no_keys": "No API keys yet.",
  "dp_roll": "Rotate key",
- "dp_roll_rule": "After you rotate a key, the old one works for 24 more hours.",
+ "dp_roll_rule": "When you replace a key, the old one works for 24 more hours.",
  "dp_make_key": "Create a key",
  "dp_networks": "IP allowlist",
  "dp_networks_rule": "Optional. The key then works only from these IP addresses.",

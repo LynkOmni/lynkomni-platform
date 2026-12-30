@@ -43,7 +43,7 @@ Never put a key in public code or in an app that people install. A key seen in p
 
 It is shown only this once. Copy it and keep it in a safe place.
 
-After you rotate a key, the old one works for 24 more hours.
+When you replace a key, the old one works for 24 more hours.
 
 Optional. The key then works only from these IP addresses.
 

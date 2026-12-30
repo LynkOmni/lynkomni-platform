@@ -69,7 +69,7 @@
  "dc_c_once": "It is shown only this once. Copy it and keep it in a safe place.",
  "dc_c_permissions_rule": "A new permission waits until each business allows it.",
  "dc_c_reads": "Reads only",
- "dc_c_roll_rule": "After you rotate a key, the old one works for 24 more hours.",
+ "dc_c_roll_rule": "When you replace a key, the old one works for 24 more hours.",
  "dc_c_rule_dev_agents": "An outside AI agent works for you alone. It reads what you allow, and each change waits for your yes.",
  "dc_c_rule_dev_apps": "An app asks for permissions, and each business allows them one by one.",
  "dc_c_rule_dev_file": "Keep this app's settings in one file beside your code. You see every step before anything changes.",

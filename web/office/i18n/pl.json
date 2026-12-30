@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "246b4efd5da074cf5603d7d79fae550160e470793a5cb11bf10b705218b03014",
+ "source_sha256": "354938de5bb830baae6f87f14665d0565d4db9f27e176b0482b151d4656a8ce2",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",

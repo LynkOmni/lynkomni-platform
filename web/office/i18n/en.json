@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "246b4efd5da074cf5603d7d79fae550160e470793a5cb11bf10b705218b03014",
+ "source_sha256": "354938de5bb830baae6f87f14665d0565d4db9f27e176b0482b151d4656a8ce2",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -4096,7 +4096,7 @@
   "dp_role_owner": "Owner",
   "dp_role_viewer": "View only",
   "dp_roll": "Rotate key",
-  "dp_roll_rule": "After you rotate a key, the old one works for 24 more hours.",
+  "dp_roll_rule": "When you replace a key, the old one works for 24 more hours.",
   "dp_roll_secret": "New signing secret",
   "dp_rule_change": "Change the same record",
   "dp_rule_dev_connected": "These apps may ask for your data. You decide what each one may do, and you can change it at any time.",

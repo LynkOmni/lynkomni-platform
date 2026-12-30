@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "246b4efd5da074cf5603d7d79fae550160e470793a5cb11bf10b705218b03014",
+ "source_sha256": "354938de5bb830baae6f87f14665d0565d4db9f27e176b0482b151d4656a8ce2",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
