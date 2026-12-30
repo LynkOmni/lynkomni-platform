@@ -2,12 +2,14 @@
 
 | Error | Status | What to do |
 |---|---|---|
+| address_blocked | 403 | This address is blocked. The app's owner can take it off the list. |
 | agent_day | 429 | This agent used all its calls for today. |
 | agent_only | 403 | This key belongs to an AI agent. Use it only at the agents' door. |
 | agent_stopped | 403 | Agents are stopped. |
 | agent_waits | 429 | Too many changes wait for your yes. Answer those first. |
 | app_stopped | 403 | The app is stopped. Its owner can switch it on. |
 | bad_key | 401 | The key is not known. Copy the whole key again. |
+| body_too_big | 413 | The body is too big or nested too deep. Send less in one request. |
 | cap_reached | 402 | Your monthly limit is reached. Raise it or wait for next month. |
 | coming_soon | 503 | Coming to your country soon. |
 | day_used_up | 429 | The calls of today are used up. They start again at midnight UTC. |
@@ -39,5 +41,78 @@
 | wrong_fields | 422 | Some fields are missing, wrong or not known here. Look at the list of fields of this permission. |
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
+
+## How to cause an error in practice
+
+401 no_key
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog"
+```
+
+401 bad_key
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer lk_test_wrong"
+```
+
+403 scope_missing
+
+```json
+curl "https://api.lynkomni.com/v1/hr/staff" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+404 not_found
+
+```json
+curl "https://api.lynkomni.com/v1/pos/catalog/none" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+400 repeat_key_needed
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1500}'
+```
+
+409 repeat_key_changed
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-1" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1500}'
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-1" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":1600}'
+```
+
+422 wrong_fields
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-2" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sample soap","price_minor":"15.00"}'
+```
+
+422 practice_only
+
+```json
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Idempotency-Key: try-3" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"4111 1111 1111 1111","price_minor":1500}'
+```
 
 Read next: https://lynkomni.com/developers/docs/repeat.md https://lynkomni.com/developers/docs/limits.md

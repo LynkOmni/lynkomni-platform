@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Kabul et",
   "mk_add": "Sepete ekle",
@@ -362,6 +362,11 @@
   "mkd_up": "Öncekinden %{n} fazla",
   "mkd_visits": "Ziyaretler: {n}",
   "mkd_wants": "Alıcının isteği: {what}",
-  "mkd_words_few": "Bir kelime ancak {n} ziyaretten sonra görünür."
+  "mkd_words_few": "Bir kelime ancak {n} ziyaretten sonra görünür.",
+  "mk_all": "Tüm mağazalar tek seferde",
+  "mk_all_go": "Tüm mağazalardan sipariş verin",
+  "mk_all_note": "Her mağaza kendi siparişini ve kendi ödemesini alır, yalnızca ondan aldıklarınızı görür.",
+  "mk_all_save": "Birlikte alınca {amount} ({pct}) tasarruf edersiniz.",
+  "mk_all_sent": "Siparişleriniz mağazalara ulaştı."
  }
 }

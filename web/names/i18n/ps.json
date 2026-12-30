@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -58,7 +58,6 @@
   "nm_motion": "ورځنی تعقیب",
   "nm_mpay": "تادیې",
   "nm_now_called": "{old} اوس {name} دی.",
-  "nm_ops": "د دفتر بسته",
   "nm_part_of": "د {name} برخه",
   "nm_pc": "کمپیوټر",
   "nm_pos": "د پلور ځای",
@@ -85,7 +84,6 @@
   "nm_stat": "تحلیل",
   "nm_status": "د خدمت حالت",
   "nm_stock": "ذخیره",
-  "nm_suite": "ټول په یوه کې",
   "nm_support": "مرسته",
   "nm_survey": "سروې",
   "nm_tab": "ټابلېټ",
@@ -93,6 +91,7 @@
   "nm_vcard": "مجازي کارتونه",
   "nm_vote": "رایه ورکول",
   "nm_welcome_start": "له دې ځایه پیل کړئ",
-  "nm_welcome_title": "{name} ته ښه راغلاست"
+  "nm_welcome_title": "{name} ته ښه راغلاست",
+  "nm_saver": "پر څو پلانونو تخفیف"
  }
 }

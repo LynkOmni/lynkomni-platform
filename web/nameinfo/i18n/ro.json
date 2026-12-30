@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Creați și urmați cursuri, cu lecții și certificate.",
   "nma_acc": "Țineți în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Transmite vânzările între dispozitive apropiate când nu e internet.",
   "nma_motion": "Urmăriți livrări, trasee și lucrurile dumneavoastră de zi cu zi.",
   "nma_mpay": "Primiți card, bani mobili și alte plăți prin parteneri autorizați.",
-  "nma_ops": "Contabilitate, facturare, clienți și analiză într-un singur plan.",
   "nma_pos": "Vindeți la casă, pe telefon sau online, chiar și fără internet.",
   "nma_prima": "Încărcați mai întâi bani, apoi cheltuiți-i.",
   "nma_project": "Planificați munca, împărțiți sarcini și urmăriți progresul.",
@@ -65,13 +64,13 @@
   "nma_stat": "Vedeți vânzările, profitul și tendințele într-o singură privire.",
   "nma_status": "Vedeți dacă fiecare serviciu funcționează normal.",
   "nma_stock": "Știți ce aveți, ce se vinde și ce să recomandați.",
-  "nma_suite": "Fiecare serviciu de bază într-un singur plan, la un singur preț.",
   "nma_support": "Primiți ajutor de la LynkOmni sau conduceți un serviciu de asistență pentru clienții dumneavoastră.",
   "nma_survey": "Puneți întrebări și strângeți răspunsuri sincere, online sau offline.",
   "nma_trace": "Urmăriți fiecare comandă, livrare și cerere pas cu pas.",
   "nma_vcard": "Carduri pentru cheltuieli, emise de un partener autorizat.",
   "nma_vote": "Organizați voturi și alegeri sigure pentru orice grup.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ce este {name}?"
+  "nmi_what_q": "Ce este {name}?",
+  "nma_saver": "Economisiți mai mult cu fiecare plan adăugat."
  }
 }

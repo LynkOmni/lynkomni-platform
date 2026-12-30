@@ -21,6 +21,8 @@
   "results": 20,
   "staff_from": 5
  },
+ "narrow_note": "The words after the question mark that make a list shorter. Only what the practice place and the real API both keep to (services/api_routes.py, api_more.py; tests/test_devdocs.py).",
+ "narrow": {"bet:bets.read": ["state"], "exchange:requests.read": ["state"], "invoicing:invoices.read": ["state"], "ops:records.read": ["app", "table", "step"], "pos:orders.read": ["state"], "pos:sales.read": ["from", "to"], "projects:tasks.read": ["project"], "projects:time.read": ["project"], "storefront:deliveries.read": ["state"]},
  "private": "What somebody asked is kept only when the docs had no answer, only as cleaned words without numbers or addresses, and shown to staff only as a total from 5 different days or people up.",
  "guides": [
   {
@@ -50,7 +52,10 @@
     {"kind": "line", "id": "dc_key_2"},
     {"kind": "line", "id": "dc_c_once"},
     {"kind": "line", "id": "dc_c_roll_rule"},
-    {"kind": "line", "id": "dc_c_networks_rule"}
+    {"kind": "line", "id": "dc_c_networks_rule"},
+    {"kind": "line", "id": "dc_c_pass_rule"},
+    {"kind": "json", "id": "pass"},
+    {"kind": "line", "id": "dc_c_did_rule"}
    ],
    "see": [
     "permissions",
@@ -115,9 +120,16 @@
     {"kind": "table", "id": "kits"},
     {"kind": "line", "id": "dc_kit_4"},
     {"kind": "code", "id": "kit"},
+    {"kind": "line", "id": "dc_kit_5"},
+    {"kind": "code", "id": "sample"},
+    {"kind": "line", "id": "dc_kit_6"},
+    {"kind": "line", "id": "dc_kit_8"},
+    {"kind": "code", "id": "editor"},
     {"kind": "line", "id": "dc_kit_2"},
     {"kind": "line", "id": "dc_kit_3"},
-    {"kind": "code", "id": "box"}
+    {"kind": "code", "id": "box"},
+    {"kind": "line", "id": "dc_kit_7"},
+    {"kind": "code", "id": "set"}
    ],
    "see": [
     "keys",
@@ -151,7 +163,9 @@
     {"kind": "line", "id": "dc_not_2"},
     {"kind": "line", "id": "dc_c_hook_stopped"},
     {"kind": "line", "id": "dc_not_3"},
-    {"kind": "line", "id": "dc_c_url_cloud"}
+    {"kind": "line", "id": "dc_c_url_cloud"},
+    {"kind": "line", "id": "dc_c_log_rule"},
+    {"kind": "json", "id": "log"}
    ],
    "see": [
     "events",
@@ -162,6 +176,7 @@
    "id": "limits",
    "lines": [
     {"kind": "line", "id": "dc_lim_1"},
+    {"kind": "line", "id": "dc_lim_2"},
     {"kind": "line", "id": "dc_c_rule_dev_usage"},
     {"kind": "line", "id": "dc_c_no_cap"}
    ],
@@ -231,18 +246,29 @@
     "practice"
    ]
   },
-  {
+  {"id": "own", "lines": [{"kind": "line", "id": "dc_c_own_rule"}, {"kind": "json", "id": "own"}], "see": ["keys", "practice"]}, {
    "id": "website",
    "lines": [
     {"kind": "line", "id": "dc_own_1"},
     {"kind": "json", "id": "window"},
     {"kind": "line", "id": "dc_own_2"},
     {"kind": "json", "id": "tracker"},
-    {"kind": "line", "id": "dc_own_3"}
+    {"kind": "line", "id": "dc_own_3"},
+    {"kind": "json", "id": "rates"}
    ],
    "see": [
     "keys",
     "notices"
+   ]
+  },
+  {
+   "id": "partners",
+   "lines": [
+    {"kind": "line", "id": "dc_pt_1"},
+    {"kind": "partners", "id": "partners"}
+   ],
+   "see": [
+    "practice"
    ]
   },
   {

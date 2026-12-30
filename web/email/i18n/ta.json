@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "உங்கள் கணக்கிலிருந்து ஒரு கடவுச்சாவி நீக்கப்பட்டது",
   "em_payout_change_requested": "உங்கள் பணம் வரும் கணக்கின் மாற்றம் காத்திருக்கிறது",
   "em_please_sign": "ஒரு ஆவணம் உங்கள் கையொப்பத்திற்குக் காத்திருக்கிறது",
+  "em_print_report_ready": "அச்சு அறிக்கை தயார்",
   "em_receipt": "உங்கள் ரசீது",
   "em_recovery_attempts_blocked": "உங்கள் கணக்கில் நுழையும் முயற்சிகளைத் தடுத்தோம்",
   "em_recovery_cancelled": "கணக்கு மீட்பு நிறுத்தப்பட்டது",

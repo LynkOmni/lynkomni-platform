@@ -30,7 +30,8 @@ import type { EnterpriseRegister } from "./enterprise.js";
 import type { CrmRegister } from "./crm.js";
 import { STATS } from "./stats.generated.js";
 import { ACC_PAGES, AccView } from "./accview.js";
-import { chatPictureHtml, setChatPictures } from "./chatview.js";
+import { mask } from "./chat.js";
+import { chatPictureHtml, codeWords, setChatPictures } from "./chatview.js";
 import { CHAT } from "./chat.generated.js";
 import type { IdentityPictures } from "./brand.js";
 import { CRM_PAGES, CrmView } from "./crmview.js";
@@ -50,6 +51,7 @@ import { VR_PAGES, VrView } from "./taxreturnview.js";
 import { DR_PAGES, DrView } from "./dealroomview.js";
 import { EI_PAGES, EiView } from "./einvview.js";
 import { BN_PAGES, BnView } from "./billsinview.js";
+import type { BnCtx } from "./billsinview.js";
 import { EXP_PAGES, ExpView } from "./expview.js";
 import { COM_PAGES, ComView } from "./comview.js";
 import { RV_PAGES, RevView } from "./revview.js";
@@ -103,7 +105,7 @@ import { XD_PAGES, XdView } from "./xcdesk.js";
 import { CO_PAGES, CoView } from "./coview.js";
 import { FC_PAGES, FcView } from "./forecastview.js";
 import { BD_PAGES, BdView } from "./boardview.js";
-import { CF_PAGES, CfView } from "./cashview.js";
+import { CF_PAGES, CfView } from "./cashview.js"; import { cfMoneyNow } from "./cashlive.js";
 import { TS_PAGES, TsView } from "./trsview.js";
 import { tsForecastFrom } from "./trslive.js";
 import { PT_PAGES, PtView } from "./partnerview.js";
@@ -148,6 +150,10 @@ export interface OfficeCtx {
   portfolio?: () => LivePortfolio | null;
   /** LynkHR's people, handed in so controlling reads head count by cost centre (ts/src/coview.ts). */
   workforce?: () => LiveWorkforce | null;
+  /** Reads a photographed bill on the shop's own computer or LynkOmni's server (ts/src/billsinview.ts); a PDF with real text needs neither. */
+  billPhoto?: BnCtx["photo"];
+  /** LynkRian for reading contracts (ts/src/readview.ts), on a page that reaches the shop's own computer or LynkOmni's server. */
+  contractModel?: () => ((p: { system: string; user: string }) => Promise<string>) | null;
   /** What LynkAssist's chat needs from the page (ts/src/riandemo.ts): the reader's language, the ready answers, places to open and a redraw. */
   chat?: Omit<RoCtx, "t" | "icon" | "day" | "picture">;
   /** LynkHR's payroll runs, for LynkAcc's cash forecast. */
@@ -314,7 +320,7 @@ export class OfficeView {
     this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, currency: () => this.acc.books.gl.entity.currency });
     this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.sales.sales.numbers = this.inv.L;                                   // one numbering for every invoice, whichever way it is made
-    this.sales.sales.ledger = this.inv.L;
+    this.sales.sales.ledger = this.inv.L; this.inv.L.onPaid = (no, cash) => this.sales.sales.paidUp(no, cash);
     this.buy = new BuyView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock, company: () => this.acc.cur });                                    // and one list: an order's invoice is chased, planned and paid in LynkInv
     this.gp = new GpView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, now: () => this.acc.cur, companies: () => this.acc.groupCompanies(), books: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b), engine: (id, b) => this.buy.engineOf(id, b) });
     this.mk = new MkView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
@@ -323,8 +329,8 @@ export class OfficeView {
     this.vr = new VrView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, tax: () => this.sales.tax, invoices: () => this.sales.sales.invoices, ...(c.country ? { country: c.country } : {}) });
     this.bf = new BfView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.ei = new EiView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, inv: () => this.inv.L, sampleInvoices: () => this.inv.loadSample(), ...(c.country ? { country: c.country } : {}) });
-    this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive() });
-    this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name) || this.bo.fileIn(key, bytes) || this.prp.fileIn(key, bytes, name));
+    this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive(), ...(c.billPhoto ? { photo: c.billPhoto } : {}) });
+    this.acc.otherFiles = async (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : (await this.bn.fileIn(key, bytes, name)) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name) || this.bo.fileIn(key, bytes) || this.prp.fileIn(key, bytes, name));
     mwCountry(() => c.country?.() ?? "");
     this.outv = new OutsideView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => this.acc.books.gl.entity.currency, books: () => this.acc.books, stock: () => this.sales.stock });
     this.wh = new StockView({ places: this.places, t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
@@ -336,14 +342,14 @@ export class OfficeView {
     this.sd = new SdView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
     this.gv = new GvView({ t: c.t, icon: c.icon, today: c.today, own: () => ({ books: this.acc.books, crm: this.crm.crm, leads: this.pipe.leads, deals: this.pipe.deals, stock: this.sales.stock, service: this.sd.X }), ...(c.country ? { country: c.country } : {}) });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
-    if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => ofLocale(c.lang?.()), redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
+    if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => ofLocale(c.lang?.()), redraw: () => c.redraw?.(), currency: () => this.acc.books.gl.entity.currency, ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
     this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}) });
     this.cw = new CwMoney({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
     this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
     this.fb = new FbView({ places: this.places, t: c.t, icon: c.icon, today: c.today });
-    this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today }); this.ro = c.chat ? new RianDemo({ t: c.t, icon: c.icon, day: c.today, picture: (place) => chatPictureHtml(CHAT, "assistant", place), records: () => this.chatRecords(), ...c.chat }) : null;
-    this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}) });
+    this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today }); this.ro = c.chat ? new RianDemo({ t: c.t, icon: c.icon, day: c.today, picture: (place) => chatPictureHtml(CHAT, "assistant", place), records: () => this.chatRecords(), memory: this.noted, answers: () => this.cc.assistant.A.approved(c.chat!.lang()), ...c.chat }) : null;
+    this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}), ...(c.contractModel ? { model: c.contractModel } : {}) });
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.hf = new HfView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), ...(c.tier ? { tier: c.tier } : {}) });
     this.mq = new MoneyView({ t: c.t, icon: c.icon, today: c.today, lang: () => ofLocale(c.lang?.()), money: (n) => ivMoney(n, this.acc.books.gl.entity.currency), currency: () => this.acc.books.gl.entity.currency, decimals: () => glDecimals(this.acc.books.gl.entity.currency) ?? 2 });
@@ -364,7 +370,7 @@ export class OfficeView {
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
       mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });
     this.ow = new OwView({ t: c.t, icon: c.icon, today: c.today, money: c.money ?? ((n) => String(n)), currency: () => this.acc.books.gl.entity.currency, ...(c.openAct ? { openAct: c.openAct } : {}), ...(c.online ? { online: c.online } : {}) });
-    this.dp = new DpView({ t: c.t, icon: c.icon, today: c.today, money: c.money, currency: () => this.acc.books.gl.entity.currency });
+    this.dp = new DpView({ t: c.t, icon: c.icon, today: c.today, money: c.money, currency: () => this.acc.books.gl.entity.currency, redraw: () => c.redraw?.(), lang: () => ofLocale(c.lang?.()) });
     this.xd = new XdView({ t: c.t, icon: c.icon, today: c.today, currency: () => this.acc.books.gl.entity.currency, ...(c.online ? { online: c.online } : {}) });
     this.co = new CoView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, procure: () => this.buy.proc, ...(c.workforce ? { workforce: c.workforce } : {}) });
     this.fc = new FcView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, base: () => this.acc.books.gl.entity.currency, ...(c.country ? { country: c.country } : {}), commission: () => this.com.X, partners: () => this.pt.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
@@ -382,12 +388,15 @@ export class OfficeView {
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: invoices past their day (LynkInv), sales and costs by day (LynkAcc), stock
-   *  with what each weekday sold (LynkStock), and prices beside what the stock cost. The rest stays a sample, and the page says so. */
+  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: open and paid invoices (LynkInv), bills of suppliers (LynkAcc), sales and costs by day (LynkAcc), stock
+   *  with what each weekday sold (LynkStock), prices beside what the stock cost, and tomorrow's bookings (LynkBooking). The rest stays a sample, and the page says so. */
   private chatRecords(): RkRecords {
     const L = this.inv.L, S = this.sales.stock, today = this.c.today, out: RkRecords = {};
-    if (L.invoices.some((i) => i.issued)) out.invoices = L.queue(today).map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: ivAddDays(today, -q.days), left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null }));
+    if (L.invoices.some((i) => i.issued)) out.invoices = L.openAndPaid().map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: q.due, left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null, ...(q.paid !== null ? { paid: q.paid } : {}) }));
     const B = this.acc.books;
+    const cash = cfMoneyNow(B, today); if (cash.length) out.cash = cash.map((a) => ({ name: a.name ?? this.c.t(`of_acct_${a.code}`), amount: a.amount, currency: a.currency }));
+    const owe = B.openBills(); if (owe.length || B.bills.length) out.bills = owe;
+    if (!out.invoices) { const own = B.openInvoices(); if (own.length) out.invoices = own; }   // LynkAcc used by itself, without LynkInv
     if (B.entries.length) {
       const chart = B.chart(), parent = new Map(B.own.map((o) => [o.code, o.parent])), sales = new Map<string, number>(), costs = new Map<string, number>(), sold = new Set<string>(RIAN_TASKS.week_summary.sales_accounts), from = ivAddDays(today, -14), cur = B.gl.entity.currency;
       for (const e of B.entries) if (e.date >= from && e.date < today && e.kind !== "adj_year_end" && B.inLedger(e)) for (const [code, debit, credit] of e.lines) {
@@ -402,8 +411,19 @@ export class OfficeView {
       const prices = this.sales.sales.prices.filter((p) => p.price > 0), cur = this.acc.books.gl.entity.currency;
       if (prices.length) out.prices = prices.map((p) => { const h = there.get(p.sku); return { id: p.sku, name: S.items.find((i) => i.sku === p.sku)?.name ?? p.sku, currency: cur, price: p.price, cost: h && h.qty > 0 && h.value >= 0 ? Number((2000n * BigInt(h.value) + BigInt(h.qty)) / (2n * BigInt(h.qty))) : null }; });
     }
+    const W = this.c.workforce?.(), who = W?.users.find((u) => u.id === this.c.chat?.me || (this.c.chat?.role?.() ?? "owner") === "owner" && u.role === "owner")?.id ?? (this.c.chat?.me && W?.staff.some((x) => x.id === this.c.chat!.me) ? this.c.chat.me : null);
+    if (W && who && W.awayFor(who, today, today)) out.away = (from, to) => W.awayFor(who, from, to) ?? [];   // LynkHR's own limits: the people this person may see, never why
+    const booked = this.bo.forTomorrow(); if (booked) { out.bookings = booked; out.booked = (from, to) => this.bo.forDays(from, to) ?? []; }
     return out;
   }
+  private kept: string[] = []; private keeping = true;
+  /** What LynkAssist remembers on a page that has no list of its own; never a card number or a code (the rules of catalog/assist-trust.v1.json). */
+  private readonly noted: NonNullable<RoCtx["memory"]> = {
+    lines: () => (this.keeping ? this.kept : []), on: () => this.keeping, turn: (on) => { this.keeping = on; }, forget: (x) => { this.kept = this.kept.filter((l) => l !== x); },
+    keep: (text) => { const line = text.trim(); if (!this.keeping) return "rn_mem_off"; if (!line || this.kept.length >= 200) return "rn_mem_no"; if (mask(CHAT, line, codeWords(this.c.t)).found.length) return "rn_mem_secret"; if (!this.kept.includes(line)) this.kept.unshift(line); return "rn_mem_done"; },
+  };
+  /** The Ask box of the page asks here first: figures that stand in this business's own records. */
+  asked(q: string): { q: string; a: string } | null { return this.ro?.asked(q) ?? null; }
   takeJump(): string | null { const w = this.ow.jump; this.ow.jump = ""; if (w) return w; const g = this.glJump; this.glJump = null; const d = this.dp.jump; this.dp.jump = ""; return g ?? this.tl.takeJump() ?? this.kp.takeJump() ?? this.xd.takeJump() ?? (d || null) ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.dr.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump() ?? this.buy.takeJump() ?? this.sk.takeJump() ?? this.sn.takeJump() ?? this.cu.takeJump() ?? this.gv.takeJump() ?? this.vr.takeJump() ?? this.gp.takeJump() ?? this.mk.takeJump() ?? this.gc.takeJump() ?? this.bf.takeJump() ?? this.cd.takeJump() ?? this.ei.takeJump() ?? this.bn.takeJump() ?? this.wh.takeJump() ?? this.sc.takeJump() ?? this.exp.takeJump() ?? this.com.takeJump() ?? this.rev.takeJump() ?? this.cs.takeJump() ?? this.sd.takeJump() ?? this.fa.takeJump() ?? this.co.takeJump() ?? this.fc.takeJump() ?? this.pt.takeJump() ?? this.bd.takeJump() ?? this.cf.takeJump() ?? this.ts.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);

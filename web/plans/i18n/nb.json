@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Tilgang for regnskapsfører",
   "pf_active_cards": "Aktive kort",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Samtykkeposter",
   "pf_consented_messages": "Meldinger til kunder som har samtykket",
   "pf_consolidation": "Konsolidering",
-  "pf_contains": "Hver kontortjeneste fra",
   "pf_contractors_volunteers": "Konsulenter og frivillige",
   "pf_control_room": "Kontrollrom",
   "pf_control_room_wall": "Vegg i kontrollrommet",

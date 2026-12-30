@@ -7,7 +7,8 @@
  *  the weekly digest only to subscribers who chose it (letterFor, digest) and never sends an empty digest. Feeds, the sitemap
  *  and IndexNow follow every publish. Reading figures are own totals with groups under 5 hidden. Times are whole milliseconds
  *  since 1970; nothing here is a decimal. */
-import { BLOG, BLOG_COMPETITORS, BLOG_RETIRED } from "./blog.generated.js";
+import { blPlain } from "./blogmarks.js";
+import { BLOG, BLOG_RETIRED } from "./blog.generated.js";
 
 const BR = BLOG;
 const BLIM = BR.limits;
@@ -22,6 +23,8 @@ export type BlLetter = (typeof BR.letter.choices)[number];
 export interface BlRes { ok: boolean; why?: string; id?: string; problems?: BlProblem[] }
 export interface BlProblem { check: BlCheck; level: "error" | "warning"; block: number | null; detail: string }
 
+/** Leaders' names, refused in a post and a letter. They are internal, so a public page carries none: the staff's desk (ts/src/blogdesk.ts), where posts are checked, puts them here. */
+export const blRivals: { names: readonly string[] } = { names: [] };
 export type BlBlock =
   | { k: "heading"; level: 2 | 3; text: string }
   | { k: "paragraph"; text: string }
@@ -32,7 +35,9 @@ export type BlBlock =
   | { k: "product"; family: string }
   | { k: "fact"; fact: BlFact; family?: string; tier?: string }
   | { k: "code"; text: string }
-  | { k: "divider" };
+  | { k: "divider" }
+  | { k: "button"; text: string; href: string }
+  | { k: "table"; rows: string[][] };
 
 export interface BlStaff { id: string; name: string; role: BlRole }
 export interface BlApproval { by: string; at: number; version: number }
@@ -43,7 +48,14 @@ export interface BlPost {
   state: BlState; version: number; editor: BlApproval | null; claims: BlApproval | null; scheduledAt: number | null; publishedAt: number | null;
   reviewedAt: number | null; corrections: BlCorrection[]; pending: BlPending | null; featured: boolean; archivedTo: string | null;
   translations: Record<string, "machine" | "edited" | "kept_english">; assisted: { field: string; by: string; at: number }[];
+  /** The words before each change, newest last (at most BL_VERSIONS); the team's own notes, never on the page; and when a draft was deleted. */
+  versions: BlVersion[]; notes: BlNote[]; binned: number | null;
 }
+export interface BlVersion { version: number; by: string; at: number; title: string; description: string; blocks: BlBlock[] }
+export interface BlNote { id: number; by: string; at: number; text: string; done: string | null }
+/** The plan names' word names. */
+export const BL_TIERS: Record<string, string> = { free: "lb_tier_free", plus: "lb_tier_plus", pro: "lb_tier_pro", max: "lb_tier_max" };
+export const BL_VERSIONS = 30, BL_BIN_DAYS = 30;
 export interface BlLog { at: number; by: string; what: string; post: string; ok: boolean }
 export interface BlEvent { type: keyof typeof BR.events; payload: Record<string, string | number> }
 /** Live facts from the registers: billing prices in whole cents, counts from tools/blueprint_numbers.py, product names, plain
@@ -64,12 +76,20 @@ export interface BlSaved { key: string; slug: string; title: string; description
 
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 export const blWords = (s: string): string[] => s.match(WORD) ?? [];
+/** A table typed as lines with | between the columns: every row as wide as the first, empty lines left out. */
+export function blRows(s: string): string[][] { const r = s.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^\||\|$/g, "").split("|").map((c) => c.trim())), w = r[0]?.length ?? 0; return r.map((x) => Array.from({ length: w }, (_, i) => x[i] ?? "")); }
+/** What changed between two versions: the texts that went and the texts that came, in their own order. */
+export function blDiff(a: Pick<BlPost, "title" | "description" | "blocks">, b: Pick<BlPost, "title" | "description" | "blocks">): { gone: string[]; came: string[] } {
+  const x = blTexts(a), y = blTexts(b), left = (p: string[], q: string[]): string[] => { const n = new Map<string, number>(); for (const s of q) n.set(s, (n.get(s) ?? 0) + 1); return p.filter((s) => { const c = n.get(s) ?? 0; if (c) n.set(s, c - 1); return !c && !!s.trim(); }); };
+  return { gone: left(x, y), came: left(y, x) };
+}
 /** Every piece of written text in a post (the title and description too). */
 export function blTexts(p: Pick<BlPost, "title" | "description" | "blocks">): string[] {
   const out = [p.title, p.description];
   for (const b of p.blocks) {
     if (b.k === "list") out.push(...b.items);
     else if (b.k === "image") out.push(b.alt);
+    else if (b.k === "table") out.push(...b.rows.flat());
     else if ("text" in b) out.push(b.text);
   }
   return out;
@@ -77,7 +97,7 @@ export function blTexts(p: Pick<BlPost, "title" | "description" | "blocks">): st
 /** The words of the body only (headings, paragraphs, lists, quotes, callouts), for reading time and length. */
 export function blBodyWords(blocks: BlBlock[]): number {
   let n = 0;
-  for (const b of blocks) if (b.k === "list") n += b.items.reduce((s, i) => s + blWords(i).length, 0); else if (b.k !== "code" && b.k !== "image" && "text" in b) n += blWords(b.text).length;
+  for (const b of blocks) if (b.k === "list") n += b.items.reduce((s, i) => s + blWords(i).length, 0); else if (b.k === "table") n += b.rows.flat().reduce((s, i) => s + blWords(blPlain(i)).length, 0); else if (b.k !== "code" && b.k !== "image" && b.k !== "button" && "text" in b) n += blWords(blPlain(b.text)).length;
   return n;
 }
 /** Minutes to read at the register's words a minute, rounded up, at least 1. */
@@ -135,13 +155,14 @@ export function blChecks(p: BlPost, others: readonly BlPost[], facts: BlogFacts)
     if (b.k === "image") { const n = [...b.alt.trim()].length; if (n < BLIM.alt_min || n > BLIM.alt_max) add("alt_text", i, String(n)); }
     if (b.k === "product" && !facts.name(b.family)) add("unknown_product", i, b.family);
     if (b.k === "fact" && b.fact === "price" && (!b.family || !b.tier || facts.price(b.family, b.tier) === null)) add("unknown_product", i, `${b.family ?? ""}:${b.tier ?? ""}`);
+    if (b.k === "button" && (!b.text.trim() || !b.href.startsWith("/"))) add("inside_links", i, b.href);
     if (b.k === "paragraph" && blWords(b.text).length > 120) add("long_paragraph", i, String(blWords(b.text).length));
   });
-  const texts: [number | null, string][] = [[null, p.title], [null, p.description], ...p.blocks.flatMap((b, i): [number, string][] => b.k === "list" ? b.items.map((x) => [i, x] as [number, string]) : b.k === "image" ? [[i, b.alt]] : b.k !== "code" && "text" in b ? [[i, b.text]] : [])];
+  const texts: [number | null, string][] = [[null, p.title], [null, p.description], ...p.blocks.flatMap((b, i): [number, string][] => b.k === "list" ? b.items.map((x) => [i, x] as [number, string]) : b.k === "image" ? [[i, b.alt]] : b.k === "table" ? b.rows.flat().map((x) => [i, x] as [number, string]) : b.k === "button" ? [[i, `[${b.text}](${b.href})`]] : b.k !== "code" && "text" in b ? [[i, b.text]] : [])];
   for (const [i, t] of texts) {
     for (const w of BR.banned) if (has(t, w)) add("banned_words", i, w);
     if (TYPED.test(t)) add("typed_figures", i, (t.match(TYPED) ?? [""])[0]);
-    for (const c of BLOG_COMPETITORS) if (has(t, c)) add("competitor_names", i, c);
+    for (const c of blRivals.names) if (has(t, c)) add("competitor_names", i, c);
     for (const r of BLOG_RETIRED) if (has(t, r)) add("retired_names", i, r);
     for (const m of t.matchAll(LINK)) if (!facts.isAddress((m[1] ?? "").split(/[?#]/)[0]!)) add("inside_links", i, m[1] ?? "");
   }
@@ -192,7 +213,7 @@ export class LiveBlog {
     const taken = (x: string): boolean => !!this.bySlug(x) || (BR.reserved_slugs as readonly string[]).includes(x);
     if (taken(slug)) { let i = 2; while (taken(`${slug}-${i}`)) i++; slug = `${slug}-${i}`; }
     const p: BlPost = { key: `b${++this.n}`, slug, kind: o.kind, topic: o.topic, title: o.title, description: o.description ?? "", blocks: o.blocks ?? [], writer: by, state: "draft", version: 1,
-      editor: null, claims: null, scheduledAt: null, publishedAt: null, reviewedAt: null, corrections: [], pending: null, featured: false, archivedTo: null, translations: {}, assisted: [] };
+      editor: null, claims: null, scheduledAt: null, publishedAt: null, reviewedAt: null, corrections: [], pending: null, featured: false, archivedTo: null, translations: {}, assisted: [], versions: [], notes: [], binned: null };
     this.posts.push(p); this.note(at, by, "create", p.key, true);
     return { ok: true, id: p.key };
   }
@@ -202,9 +223,31 @@ export class LiveBlog {
     if (!this.can(by, "edits")) return { ok: false, why: "role" };
     if (p.state !== "draft" && p.state !== "changes_asked") return { ok: false, why: p.state === "published" ? "use_correction" : "locked" };
     if (patch.slug !== undefined && (!blSlugOk(patch.slug) || (BR.reserved_slugs as readonly string[]).includes(patch.slug) || this.posts.some((o) => o.key !== key && o.slug === patch.slug))) return { ok: false, why: "slug" };
-    Object.assign(p, patch); p.version++; p.editor = null; p.claims = null;
+    const was = { version: p.version, by, at, title: p.title, description: p.description, blocks: p.blocks }, d = JSON.stringify([was.title, was.description, was.blocks]);
+    Object.assign(p, patch); if (d !== JSON.stringify([p.title, p.description, p.blocks])) this.keep(p, was);
+    p.version++; p.editor = null; p.claims = null;
     this.note(at, by, "edit", key, true);
     return { ok: true };
+  }
+  private keep(p: BlPost, v: BlVersion): void { p.versions.push(JSON.parse(JSON.stringify(v)) as BlVersion); if (p.versions.length > BL_VERSIONS) p.versions.shift(); }
+  /** A new draft with the same words; approvals, notes and versions stay behind. */
+  copy(by: string, at: number, key: string): BlRes { const p = this.get(key); return p ? this.create(by, at, { kind: p.kind, topic: p.topic, title: p.title, description: p.description, blocks: JSON.parse(JSON.stringify(p.blocks)) as BlBlock[] }) : { ok: false, why: "post" }; }
+  /** Deletes a draft that was never published, or brings it back; after BL_BIN_DAYS tick() removes it for good. A published post is archived, never deleted. */
+  bin(by: string, at: number, key: string, back = false): BlRes {
+    const p = this.get(key); if (!p) return { ok: false, why: "post" };
+    if (!this.can(by, "edits") || (this.who(by)?.role === "writer" && p.writer !== by)) return { ok: false, why: "role" };
+    if (p.state !== "draft" && p.state !== "changes_asked") return { ok: false, why: "state" };
+    p.binned = back ? null : at; this.note(at, by, back ? "restore" : "delete", key, true);
+    return { ok: true };
+  }
+  /** A note of the team on a post, and settling it; never shown to a reader and never part of the post. */
+  addNote(by: string, at: number, key: string, text: string): BlRes { const p = this.get(key), s = this.who(by); if (!p) return { ok: false, why: "post" }; if (!s || !(BR.roles[s.role].writes || BR.roles[s.role].approves || BR.roles[s.role].claims || BR.roles[s.role].publishes)) return { ok: false, why: "role" }; if (!text.trim()) return { ok: false, why: "reason" }; p.notes.push({ id: (p.notes.at(-1)?.id ?? 0) + 1, by, at, text: text.trim().slice(0, 500), done: null }); this.note(at, by, "team_note", key, true); return { ok: true }; }
+  settleNote(by: string, at: number, key: string, id: number): BlRes { const n = this.get(key)?.notes.find((x) => x.id === id); if (!n || !this.who(by)) return { ok: false, why: "post" }; n.done = by; this.note(at, by, "team_note_settled", key, true); return { ok: true }; }
+  /** The desk's own list: by words in the title, description or address and by state; planned posts first by their day, then the newest work. Deleted drafts apart. */
+  list(q = "", state: BlState | "" = "", binned = false): BlPost[] {
+    const ws = blWords(q.toLowerCase()), when = (p: BlPost): number => p.state === "scheduled" ? -(p.scheduledAt ?? 0) : p.publishedAt ?? this.log.filter((l) => l.post === p.key).at(-1)?.at ?? 0;
+    return this.posts.filter((p) => (p.binned !== null) === binned && (!state || p.state === state) && ws.every((w) => `${p.title} ${p.description} ${p.slug}`.toLowerCase().includes(w)))
+      .sort((a, b) => Number(b.state === "scheduled") - Number(a.state === "scheduled") || when(b) - when(a));
   }
   checks(key: string): BlProblem[] { const p = this.get(key); return p ? blChecks(p, this.posts, this.facts) : []; }
   /** Sends a post for review: every check must pass first. */
@@ -266,6 +309,7 @@ export class LiveBlog {
   }
   /** Automation blog-publish-scheduled: every approved post whose time has come goes out by itself. */
   tick(at: number): string[] {
+    this.posts = this.posts.filter((p) => p.binned === null || p.binned > at - BL_BIN_DAYS * 86_400_000);
     const due = this.posts.filter((p) => p.state === "scheduled" && p.scheduledAt !== null && p.scheduledAt <= at);
     return due.filter((p) => this.publish("flow", at, p.key).ok).map((p) => p.key);
   }
@@ -286,7 +330,7 @@ export class LiveBlog {
     const p = this.get(key); if (!p?.pending) return { ok: false, why: "nothing" };
     if (!this.can(by, "approves")) return { ok: false, why: "role" };
     if (by === p.pending.by) return { ok: false, why: "same_person" };
-    const c = p.pending; p.title = c.title; p.description = c.description; p.blocks = c.blocks; p.version++; p.pending = null; p.reviewedAt = at;
+    const c = p.pending; this.keep(p, { version: p.version, by, at, title: p.title, description: p.description, blocks: p.blocks }); p.title = c.title; p.description = c.description; p.blocks = c.blocks; p.version++; p.pending = null; p.reviewedAt = at;
     p.corrections.push({ at, by: c.by, approvedBy: by, note: c.note });
     this.note(at, by, "correction_approved", key, true); this.emit("BlogPostCorrected", { post: key, by, at });
     this.indexed.push({ slug: p.slug, at });
@@ -324,14 +368,14 @@ export class LiveBlog {
   search(q: string): BlPost[] {
     const ws = blWords(q.toLowerCase());
     if (!ws.length) return [];
-    return this.published().filter((p) => { const all = blTexts(p).join(" ").toLowerCase(); return ws.every((w) => all.includes(w)); });
+    return this.published().filter((p) => { const all = blTexts(p).map(blPlain).join(" ").toLowerCase(); return ws.every((w) => all.includes(w)); });
   }
 
   // ---- LynkAssist: drafts a person accepts, and answers only from the post -------------------------------------------------
   /** A labelled draft for one part of the post, worked out from the post itself (never invented facts). */
   suggest(key: string, what: BlDraft): string[] {
     const p = this.get(key); if (!p) return [];
-    const paras = p.blocks.filter((b): b is Extract<BlBlock, { k: "paragraph" }> => b.k === "paragraph").map((b) => b.text);
+    const paras = p.blocks.filter((b): b is Extract<BlBlock, { k: "paragraph" }> => b.k === "paragraph").map((b) => blPlain(b.text));
     const sentences = paras.join(" ").split(/(?<=[.!?])\s+/).filter(Boolean);
     const cut = (s: string, max: number): string => { if ([...s].length <= max) return s; const w = s.slice(0, max - 1).replace(/\s+\S*$/, ""); return `${w}…`; };
     const heads = p.blocks.filter((b): b is Extract<BlBlock, { k: "heading" }> => b.k === "heading").map((b) => b.text);
@@ -364,7 +408,7 @@ export class LiveBlog {
       const texts = b.k === "list" ? [b.items.join(" ")] : b.k === "paragraph" || b.k === "callout" || b.k === "quote" ? [b.text] : [];
       for (const t of texts) { const n = new Set(blWords(t.toLowerCase()).filter((w) => q.has(w))).size; if (n > (best?.n ?? 0)) best = { text: t, n }; }
     }
-    return best && best.n >= BLIM.ask_min_overlap ? best.text : null;
+    return best && best.n >= BLIM.ask_min_overlap ? blPlain(best.text) : null;
   }
   private socialDraft(p: BlPost, at: number): void { const t = this.suggest(p.key, "social")[0]; if (t) this.social.push({ post: p.key, text: t, at }); }
 
@@ -375,9 +419,15 @@ export class LiveBlog {
     const p = this.get(key); if (!p) return;
     for (const l of langs) { if (l === BR.translation.source) continue; const s = ok(l) ? "machine" : "kept_english"; p.translations[l] = s; this.emit("BlogPostTranslated", { post: key, lang: l, state: s }); }
   }
-  editTranslation(by: string, at: number, key: string, lang: string): BlRes {
+  /** Words a person corrected: language, then the English text, then the text to show. */
+  words = new Map<string, Map<string, string>>();
+  say(lang: string, text: string): string | null { return this.words.get(lang)?.get(text) ?? null; }
+  /** Older and newer than this post, for reading on. */
+  beside(key: string): { newer: BlPost | null; older: BlPost | null } { const l = this.published(), i = l.findIndex((p) => p.key === key); return i < 0 ? { newer: null, older: null } : { newer: l[i - 1] ?? null, older: l[i + 1] ?? null }; }
+  editTranslation(by: string, at: number, key: string, lang: string, fix?: { text: string; to: string }): BlRes {
     const p = this.get(key); if (!p) return { ok: false, why: "post" };
     if (!this.can(by, "edits")) return { ok: false, why: "role" };
+    if (fix) { if (!fix.to.trim() || !blTexts(p).includes(fix.text)) return { ok: false, why: "reason" }; const m = this.words.get(lang) ?? new Map<string, string>(); m.set(fix.text, fix.to.trim()); this.words.set(lang, m); }
     p.translations[lang] = "edited"; this.note(at, by, `translation:${lang}`, key, true);
     return { ok: true };
   }

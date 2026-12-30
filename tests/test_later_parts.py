@@ -8,7 +8,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
-ACCOUNT = "account-site"        # its later part: learning, wallet, cards, names, picture and ideas
+ACCOUNT = "account-site"        # its later part: learning, wallet, cards, names, picture, ideas and LynkAssist's chat
+KIOSK = "lynk-kiosk"         # its later part: My learning at a learning station
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
 OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, cabOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
@@ -22,7 +23,7 @@ def read(*p):
 
 class LaterParts(unittest.TestCase):
     def test_apps_never_import_the_later_part_as_running_code(self):
-        for app in (*APPS, *CHAT):
+        for app in (*APPS, ACCOUNT):
             src = read("web", "emulators", app, "app.ts")
             for m in LATER:
                 running = re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M)
@@ -59,14 +60,18 @@ class LaterParts(unittest.TestCase):
                 self.assertNotIn(part, first, app); self.assertIn(part, later, app)
 
     def test_the_account_carries_a_persons_own_pages_as_its_later_part(self):
-        src = read("web", "emulators", ACCOUNT, "app.ts"); parts = ("academylearn", "mywallet", "mycards", "mynames", "myown", "myrewards", "ideasview", "brandview")
+        src = read("web", "emulators", ACCOUNT, "app.ts"); parts = ("academylearn", "mywallet", "mycards", "mynames", "myown", "myrewards", "ideasview", "brandview", "riandemo", "rianview")
         for m in parts: self.assertEqual(re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M), [], m)
         scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", "lynkomni-account-site.html"), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
-        for name in ("class LearnView", "class MyWallet", "class MyCards", "class MyNames", "class MyPicture", "class IdeasHost"): self.assertNotIn(name, first); self.assertIn(name, later)
+        for name in ("class LearnView", "class MyWallet", "class MyCards", "class MyNames", "class MyPicture", "class IdeasHost", "class RianView"): self.assertNotIn(name, first); self.assertIn(name, later)
+
+    def test_the_kiosk_brings_learning_only_when_a_learner_comes(self):
+        scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", f"lynkomni-{KIOSK}.html"), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
+        for name in ("class LearnView", "class LiveAcademy"): self.assertNotIn(name, first); self.assertIn(name, later)
 
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
-            if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, *CHAT, ACCOUNT)):
+            if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, *CHAT, ACCOUNT, KIOSK)):
                 self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
 
 

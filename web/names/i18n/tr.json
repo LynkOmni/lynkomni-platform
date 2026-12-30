@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kurslar ve eğitim",
   "nm_acc": "Muhasebe",
@@ -58,7 +58,6 @@
   "nm_motion": "Günlük takip",
   "nm_mpay": "Ödemeler",
   "nm_now_called": "{old} artık {name} oldu.",
-  "nm_ops": "Ofis paketi",
   "nm_part_of": "{name} parçası",
   "nm_pc": "Bilgisayar",
   "nm_pos": "Satış noktası",
@@ -85,7 +84,6 @@
   "nm_stat": "Analiz",
   "nm_status": "Hizmet durumu",
   "nm_stock": "Stok",
-  "nm_suite": "Hepsi bir arada",
   "nm_support": "Yardım",
   "nm_survey": "Anketler",
   "nm_tab": "Tablet",
@@ -93,6 +91,7 @@
   "nm_vcard": "Sanal kartlar",
   "nm_vote": "Oylama",
   "nm_welcome_start": "Buradan başlayın",
-  "nm_welcome_title": "{name} uygulamasına hoş geldiniz"
+  "nm_welcome_title": "{name} uygulamasına hoş geldiniz",
+  "nm_saver": "Birden çok plan indirimi"
  }
 }

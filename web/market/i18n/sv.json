@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Lägg i korgen",
@@ -362,6 +362,11 @@
   "mkd_up": "{n} % mer än förut",
   "mkd_visits": "Besök: {n}",
   "mkd_wants": "Köparen vill ha: {what}",
-  "mkd_words_few": "Ett ord visas först efter {n} besök."
+  "mkd_words_few": "Ett ord visas först efter {n} besök.",
+  "mk_all": "Alla butiker på en gång",
+  "mk_all_go": "Beställ från alla butiker",
+  "mk_all_note": "Varje butik får sin egen beställning och sin egen betalning och ser bara det du köper där.",
+  "mk_all_save": "När du köper tillsammans sparar du {amount} ({pct}).",
+  "mk_all_sent": "Dina beställningar är hos butikerna."
  }
 }

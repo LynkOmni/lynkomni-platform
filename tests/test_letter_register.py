@@ -35,6 +35,12 @@ class LetterRegister(unittest.TestCase):
         self.assertFalse(REG["consent"]["imports"])
         self.assertGreaterEqual(REG["limits"]["min_group"], 5)
 
+    def test_the_choices_page_is_private(self):
+        import json
+        addr = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8")); search = read("catalog", "search.v1.json"); sitemap = read("web", "site", "sitemap.xml")
+        self.assertIn("/blog/newsletter/choices", addr["website_private_paths"]["paths"]); self.assertNotIn("newsletter/choices", search); self.assertNotIn("newsletter/choices", sitemap)
+        self.assertIn("https://lynkomni.com/blog/newsletter", sitemap)
+
     def test_every_word_exists(self):
         for s in REG["subscriber_states"]:
             self.assertIn(f"lb_lt_st_{s}", WORDS)
@@ -48,7 +54,7 @@ class LetterRegister(unittest.TestCase):
     def test_engine_brings_in_only_its_register_and_the_shared_checks(self):
         text = read("ts", "src", "letterlive.ts")
         imports = set(re.findall(r'^import [^;]*? from "\./([a-z0-9.]+)\.js";', text, re.M))
-        self.assertEqual(imports, {"letter.generated", "blog.generated", "bloglive", "sha256"})
+        self.assertEqual(imports, {"letter.generated", "blog.generated", "bloglive", "blogmarks", "sha256"})
 
     def test_desk_draws_letters_only_through_blogview(self):
         app = read("web", "emulators", "blog-desk", "app.ts")

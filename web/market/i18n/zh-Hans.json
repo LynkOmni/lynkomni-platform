@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入购物篮",
@@ -362,6 +362,11 @@
   "mkd_up": "比之前多 {n}%",
   "mkd_visits": "访问次数：{n}",
   "mkd_wants": "买家希望：{what}",
-  "mkd_words_few": "访问达到 {n} 次后才会显示该词。"
+  "mkd_words_few": "访问达到 {n} 次后才会显示该词。",
+  "mk_all": "所有店铺一次完成",
+  "mk_all_go": "向所有店铺下单",
+  "mk_all_note": "每家店铺都有各自的订单和付款，并且只能看到您在该店购买的商品。",
+  "mk_all_save": "一起购买可节省 {amount}（{pct}）。",
+  "mk_all_sent": "您的订单已送达各店铺。"
  }
 }

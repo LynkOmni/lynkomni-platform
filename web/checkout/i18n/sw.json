@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0f351118ad02742e8d7d76231350bcb2d535515be5a3805d20e1b573e93cf190",
+ "source_sha256": "1b338843d8a1d84b760d748cecd09fb551a5a7092f55e9b741a2f2ba81754a20",
  "texts": {
   "ck_a_add_money_or_other_way": "Ongeza pesa au chagua njia nyingine ya kulipa.",
   "ck_a_ask_bank_or_other_way": "Uliza benki yako au mtoa huduma, au chagua njia nyingine ya kulipa.",
@@ -187,6 +187,9 @@
   "ckd_t_start": "Anza jaribio",
   "ckd_t_title": "Jaribu mipangilio miwili",
   "ckd_t_win": "Mpangilio {x} unafanya vizuri zaidi.",
-  "ckd_uses": "Matumizi: {n}"
+  "ckd_uses": "Matumizi: {n}",
+  "ck_c_sv_code": "LynkSaver inapunguza zaidi ya msimbo huu. Kwa hiyo msimbo hautumiki.",
+  "ck_c_sv_next": "Vitu vya kuongeza kufikia ngazi inayofuata: {n}. Inapunguza hadi {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: unaokoa {amount} ({pct})"
  }
 }

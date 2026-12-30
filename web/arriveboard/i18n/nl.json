@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Toevoegen",
   "ab_bay": "Perron",
@@ -26,6 +26,9 @@
   "ab_out": "Vertrek",
   "ab_plan": "Dienstregeling",
   "ab_ramp": "Drempelvrij",
+  "ab_runs": "Hoe het hier loopt",
+  "ab_runs_few": "De cijfers verschijnen vanaf {n} aankomsten.",
+  "ab_runs_stay": "Gemiddeld verblijf hier",
   "ab_say": "{line}, {place}: staat nu op perron {bay}.",
   "ab_stale": "De tijden kunnen veranderd zijn. Dit scherm is niet bijgewerkt.",
   "ab_time": "Tijd",

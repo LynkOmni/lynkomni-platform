@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Multe înregistrări mai trebuie trimise.",
   "ex_fill": "Puteți completa sau alegeți",
   "ex_more": "și încă {n}",
-  "ex_none": "Nu este nimic de apăsat pe acest ecran.",
   "ex_off": "Indisponibil acum: {why}",
   "ex_press": "Puteți apăsa",
   "ex_tap": "Alegeți un rând ca să vedeți unde se află. Nu se apasă nimic.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator"
+  "your_handle_user": "Numele dvs. de utilizator",
+  "ex_empty": "Nu este nimic de apăsat pe acest ecran."
  }
 }

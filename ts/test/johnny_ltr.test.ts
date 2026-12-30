@@ -3,6 +3,7 @@
  *  (r01, r02 and so on) with the time zone of their country in whole minutes. Every expected figure is worked out beside it
  *  (TST-001). LynkLetter is proven on its own: nothing else of LynkOmni is brought in. */
 import { test } from "node:test";
+import "../src/blogdesk.js";
 import assert from "node:assert/strict";
 import { LiveLetter, ltLocal, ltQuietUntil, ltChecks, ltErrors } from "../src/letterlive.js";
 import type { LtList } from "../src/letterlive.js";

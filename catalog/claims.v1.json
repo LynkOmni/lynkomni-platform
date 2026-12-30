@@ -15,7 +15,8 @@
   "web/blog": [
    "lb_chk_",
    "lb_err_",
-   "lb_lt_"
+   "lb_lt_",
+   "lb_binned"
   ],
   "note": "Words with these beginnings are never on a public page: staff on the LynkBlog desk, or a person's own cards inside LynkOmni (web/notice).",
   "web/notice": [
@@ -189,19 +190,6 @@
     {
      "file": "tests/test_claims.py",
      "marker": "def test_every_product_starts_free"
-    }
-   ]
-  },
-  "lowest_price": {
-   "what": "The plan finder compares every way to buy the same services",
-   "where": [
-    {
-     "file": "tests/test_site_automations.py",
-     "marker": "def test_the_plan_finder_runs_from_the_pricing_page"
-    },
-    {
-     "file": "ts/test/planfinder.test.ts",
-     "marker": "the plan finder agrees with the Python reference on every case"
     }
    ]
   },
@@ -701,6 +689,24 @@
      "marker": "def test_ntf35_no_browser_maker_can_read_a_word"
     }
    ]
+  },
+  "barcode_rules": {
+   "what": "The barcode maker takes 32 signs, works out a product number's last figure and refuses a wrong one",
+   "where": [
+    {
+     "file": "ts/test/sitemore.test.ts",
+     "marker": "a product barcode works out its last figure"
+    }
+   ]
+  },
+  "tools_on_device": {
+   "what": "The website's search and free tools have no way to send or keep what a person types or opens",
+   "where": [
+    {
+     "file": "ts/test/sitemore.test.ts",
+     "marker": "the search and the tools never send or keep anything"
+    }
+   ]
   }
  },
  "claims": {
@@ -894,12 +900,6 @@
    "ws_dk_3": [
     "api_limits"
    ],
-   "ws_pf_lead": [
-    "lowest_price"
-   ],
-   "ws_pf_best": [
-    "lowest_price"
-   ],
    "ws_tk_how": [
     "public_id"
    ],
@@ -992,6 +992,30 @@
    ],
    "ws_vt_own_text": [
     "vote_tool_offline"
+   ],
+   "ws_tl_digits_how": [
+    "barcode_rules"
+   ],
+   "ws_tl_gs1": [
+    "barcode_rules"
+   ],
+   "ws_tl_photo_lead": [
+    "tools_on_device"
+   ],
+   "seo_desc_www-tools-picture-resizer": [
+    "tools_on_device"
+   ],
+   "ws_tl_private": [
+    "tools_on_device"
+   ],
+   "ws_sf_lead": [
+    "tools_on_device"
+   ],
+   "ws_po_days": [
+    "tools_on_device"
+   ],
+   "ws_po_none": [
+    "plain_words"
    ]
   },
   "web/plans": {

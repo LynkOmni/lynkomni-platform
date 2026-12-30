@@ -32,7 +32,11 @@ class CheckYes:
         if most is not None and cases.counted.get(k, 0) >= most: raise PermissionError("plan_limit")
         cases.counted[k] = cases.counted.get(k, 0) + 1; plan_told(s.p, m, "cases", cases.counted[k] - 1, cases.counted[k], most, t)
         code = C.format_code(secrets.randbelow(len(C.ALPHABET) ** 12)); s.rows[s._key(code)] = {"merchant": m, "question": question, "country": country, "until": t + Y["minutes"] * 60, "state": "waiting"}
-        return {"code": code, "until": t + Y["minutes"] * 60}
+        return {"code": code, "until": t + Y["minutes"] * 60, "id": s._key(code)[:16]}
+
+    def mine(s, m, now=None):
+        """The questions of one business, for its own system: never who answered."""
+        t = _now(now); return [{"id": k[:16], "question": r["question"], "state": "yes" if r["state"] == "yes" else "waiting" if r["until"] > t else "over"} for k, r in s.rows.items() if r["merchant"] == m]
 
     def _open(s, person, code, t):
         w = [x for x in s.wrong.get(person, ()) if x > t - 3600]

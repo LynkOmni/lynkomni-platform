@@ -2,6 +2,113 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.500.0 (2026-12-30)
+LynkRian: sharing and pictures (LynkRian session).
+- A project is shared with the team by one tick, and a chat as a copy for 30 days, read only by colleagues in the same role or one that sees more.
+- Questions about any picture or a film: made ready on the device, the place it was taken is removed, nothing is kept; a person is never named and a figure from a picture is never shown as checked.
+- Making a picture, always marked as made by AI. Off until its trial has passed; the screens show samples.
+
+## v0.499.0 (2026-12-30)
+LynkHub: a practice copy before joining an app (lane M1).
+- An app is tried on a practice copy of the business for 14 days: nobody is written to and no money moves. The business sees what the app asked for and did.
+- An app with terms of its own is joined only after a yes to them.
+
+## v0.498.0 (2026-12-30)
+The website, every option of its leader (lane M1).
+- A search over every product, page, answer and post, in the reader's language and forgiving a slip of the finger. What is typed is never sent or kept.
+- Four free tools that work on the visitor's own device: Barcode Maker, Picture Resizer, Logo Maker and Shop Policy Maker. Pricing ends with the questions people ask.
+- 492 KB on the first visit. The leaders' names no longer travel in the pages' code.
+- Mended: the search, one idea and a letter's own link had no page of their own on the published website; the host now opens the app for them, marked never to be indexed.
+
+## v0.497.0 (2026-12-30)
+LynkFeedback, every option of its leader (lane M1).
+- Each idea has its own page with its words, dated history and comments; a picture may be added with squares to cover; the plan stands in three columns.
+- For staff: comments to check, who looks after an idea, Worth doing first, votes and ideas from support cases.
+
+## v0.496.0 (2026-12-30)
+LynkEmail has its own logo (brand release 1.18.0).
+- The logo shows in LynkEmail, its menus and its page; nothing else was drawn anew.
+
+## v0.495.0 (2026-12-30)
+LynkRian, whole (LynkRian session; replaces #496, #499 and #514).
+- **Its chat:** answers with headings, lists, tables, quotes and code; pinned, archived and downloaded chats; projects and helpers; how to answer and in which tone; Study help; go on with an answer that stopped; a table as a chart; an answer as Word, PDF, Excel or CSV; a question asked every day or week. 48 of the leader's 61 options are on screen; 8 are still open, among them sharing with a link, pictures and searching the web.
+- **Answers from the business's own records with no AI, offline, in every language:** prices, stock, who owes, who is late, bills, the bank, leave and bookings, each only for the people who may see it.
+- **Checked figures:** a figure that stands nowhere is named; one invoice's figure given to another is noticed; money and days are read as every language and country writes them.
+- **Files, photos and contracts:** Word, Excel and PDF are read on the device; a doubtful figure of a photo is asked of the person; a contract's terms wait for a person's yes.
+- **Safety:** harmful words in 51 languages, and a limit and a switch for the owner in the Control Center.
+- Replies in the pages are samples: no real model runs for anyone yet. LynkRian Crux is not ready for customers. The name stays without a logo or public page until the lawyer clears it.
+
+## v0.494.0 (2026-12-30)
+LynkLetter and LynkBlog, every option of their leaders (lane M1).
+- **LynkLetter:** write from empty, from a post, from the week or like an earlier letter; send on a day and hour; test to chosen people; see who gets it first; preview in every language. The reader chooses lists, how often and the language, pauses or leaves without signing in.
+- **LynkBlog:** marks, links, buttons and tables; earlier versions, notes for the team, a bin for 30 days, corrected translations, older and newer post.
+- Mended: a link in a post was shown as typed, with its brackets.
+
+## v0.493.0 (2026-12-30)
+LynkDriver, more options of its leader (lane M1).
+- My printers, papers that wait and a colleague who may fetch one, limits by team or person, apps that may print, moving in from an old print server.
+- Print a file, print by email, scan or copy, a floor plan, reports by themselves and a code on each printer. Practice printers; the installed apps come in section 14.
+
+## v0.492.0 (2026-12-30)
+LynkAPI, every option of its leader (lane M1).
+- What was checked in a request, blocked addresses, a safety check of live keys, what is left today in every answer, and a limit on the size of a request.
+- A short pass that ends by itself, the request log sent to the developer's own server, and who changed what for one year.
+
+## v0.491.0 (2026-12-30)
+LynkSDK 1.1.0 (lane M1).
+- All seven kits have the same settings, a proxy, tries told and signed test notices; Python also works with asyncio.
+- `lynkdev sample`, `lynkdev run` and `lynkdev notices`, and an extension for code editors that also marks a key written in code. The public stores wait for the owner's accounts.
+
+## v0.490.0 (2026-12-30)
+LynkDoc, every option of its leader (lane M1).
+- Search on every page, the page before and after, why a page did not help, what changed by product and kind, how each error comes about in practice, and `lynkdev docs`.
+
+## v0.489.0 (2026-12-30)
+LynkHub, every option of its leader (lane M1).
+- Finding, comparing and saving apps; an app's pictures, languages, plans, reviews and questions; for its maker pictures checked at once, invitations, a pause, an appeal and figures.
+- Words people searched with show only from 5 searches and are forgotten after 30 days.
+
+## v0.488.0 (2026-12-30)
+LynkDev, every option of its leaders (lane M1).
+- Health of an app, keys with an overlap when replaced, network lists, requests by reason with the fix, every notice and its tries, own alarms, earlier versions of the settings, handing an app over, and the app's own events.
+
+## v0.487.0 (2026-12-30)
+The LynkExchange API, and more permissions that answer (lane M1).
+- Fresh rates, full prices and requests to be paid; a shop shows the rates on its own website; LynkDoc lists the connected partners by country.
+- A business's own website books in LynkBooking; a draft of what to order again; transfers between warehouses and tasks on a deal asked by another tool.
+- Corrected: practice rates of the Rwandan and Central African francs were 100 times too high.
+
+## v0.486.0 (2026-12-30)
+A delivery company's own system (lane M1).
+- It takes and moves its LynkMarket deliveries through LynkAPI, never sees the buyer's name or address, and closes one only with the buyer's code.
+
+## v0.485.0 (2026-12-30)
+Other tools and LynkOmni (lane M1).
+- A software helper shows a signed proof for whom it acts, up to how much and until when; one tap stops it. LynkCheck for developers and its button.
+- LynkAcademy's courses, results and questions in the open formats of other learning systems; an exam never leaves.
+- Gates, cameras, vehicles, parcels, homes and campaigns answer through LynkAPI, for reading. Another tool may ask for a gate pass, a shipment or a repair; the service makes it or says why not.
+
+## v0.484.0 (2026-12-30)
+LynkAPI answers for more services, and how a port runs (lane M1).
+- LynkRewards, LynkEssential, LynkBet, LynkRecover, repairs and free booking times; never a name or a contact.
+- A port, station or stop sees the share that arrived on time, from 5 arrivals on.
+
+## v0.483.0 (2026-12-30)
+Schools, voting and rent on LynkKiosk and LynkDScreen (lane M1).
+- The school's gate and library, a voting booth with a paper receipt that never says how one voted, the signed result sheet, a chamber's vote and results night on a big screen, and rent paid by card.
+- Paper ballots are counted together with the online ones; two people decide what the scanner is not sure of.
+
+## v0.482.0 (2026-12-30)
+LynkAcademy in a room (lane M1).
+- A teacher leads a class on LynkDScreen; many learners use one LynkKiosk after another with a number of their own. Nobody's name or mark shows, and nothing stays after the visit.
+
+## v0.481.0 (2026-12-30)
+LynkSaver, for several plans and for every seller (lane M1).
+- **LynkSuite and LynkOps are gone everywhere;** LynkSaver takes their place: every further plan makes the whole set cheaper, shown as the orbit on the website, on Plans and in the app. /ops and /suite open Pricing.
+- **Plans:** the price of each day is fair when a plan is added, changed, paused or dropped; companies of one owner count together; staff may ask the owner for a plan.
+- **For businesses:** a seller offers its own customers the same kind of discount, with a floor so it never sells below cost, results, a comparison of two discounts and offers with other shops. LynkOmni's share comes on the one monthly bill.
+- Closed for real customers until the lawyer has checked each country; the till and LynkProperty are still to be joined.
+
 ## v0.480.0 (2026-12-29)
 NOTICE part 2: eight more improvements (142 to 149).
 - **Set up this device** (142): one page with short steps for notifications, sounds, installing and privacy, ended by a test that rings. It is on This device in the account, opened from Notifications and after installing; Help says where it is. It never pops up.
@@ -76,7 +183,8 @@ LynkQuery: how each page works, by keys alone and by listening, and its texts re
 LynkRian: a shop's own computers share hard questions and pass a signed model to its other devices; speaking instead of typing where a language passed its trial; a second look at harmful words.
 
 ## v0.472.0 (2026-12-26)
-Own devices, printing and fixed screens (lane M1).
+Own devices, printing, screens and LynkSaver's sum (lane M1).
+- LynkSaver's calculator: one register and one exact sum in the cloud and on the device. The plans themselves come with the next pieces.
 - LynkDriver for whole organisations: private papers wait for their owner, limits, costs, staged updates that go back by themselves; its 20 tasks. Makers' device profiles are checked and signed before a business gets one.
 - Own roles for large organisations, which only ever do less.
 - Fixed screens: what they show, when they rest, map walls, a notice board, Is it real? on a kiosk, sending a file from the phone to the counter.

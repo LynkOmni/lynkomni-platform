@@ -1,10 +1,10 @@
 /* The Hardware page (ts/src/hwview.ts): every device by place. Tokens only. */
-.dv-page { display: grid; gap: 16px; min-inline-size: 0; } .dv-page h3 { margin: 0 0 8px; font: 700 18px var(--font-heading); color: var(--text-primary); } .dv-page h4 { margin: 12px 0 4px; font: 700 15px var(--font-heading); color: var(--text-primary); }
+.dv-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-inline-size: 0; } .dv-page h3 { margin: 0 0 8px; font: 700 18px var(--font-heading); color: var(--text-primary); } .dv-page h4 { margin: 12px 0 4px; font: 700 15px var(--font-heading); color: var(--text-primary); }
 .dv-page p { margin: 0; } .dv-page ul, .dv-page ol { list-style: none; margin: 0; padding: 0; }
 .dv-list, .dv-found ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; align-items: start; }
-.dv-card, .dv-found li { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); min-inline-size: 0; }
+.dv-card, .dv-found li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); min-inline-size: 0; }
 .dv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--text-primary); } .dv-sub, .dv-head span { color: var(--text-secondary); font-size: 14px; }
-.dv-row { display: flex; flex-wrap: wrap; gap: 8px; } .dv-row button { inline-size: auto; margin: 0; } .dv-ask { font-weight: 600; color: var(--text-primary); }
+.dv-row { display: flex; flex-wrap: wrap; gap: 8px; } .dv-row button { inline-size: auto; max-inline-size: 100%; margin: 0; white-space: normal; overflow-wrap: anywhere; } .dv-ask { font-weight: 600; color: var(--text-primary); }
 .dv-morning, .dv-ok { display: flex; gap: 8px; align-items: center; color: var(--text-primary); font-weight: 600; } .dv-morning { padding: 12px 16px; border-radius: var(--radius-card); background: var(--status-success-bg); } .dv-morning.dv-fix { background: var(--status-warning-bg); }
 .dv-morning .ic, .dv-ok .ic, .dv-morning svg, .dv-ok svg { inline-size: 20px; block-size: 20px; flex: none; }
 .dv-practice { justify-self: start; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font-size: 13px; font-weight: 600; }
@@ -13,3 +13,14 @@
 .dq-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 0 0 12px; } .dq-facts div { padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); } .dq-facts dt { font-size: 14px; color: var(--text-secondary); } .dq-facts dd { margin: 4px 0 0; font: 700 20px var(--font-heading); color: var(--text-primary); }
 .dq-teams li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-block: 10px; border-block-start: 1px solid var(--border-subtle); color: var(--text-primary); }
 .dq .dv-list + .dv-sub { margin-block-start: 10px; }
+/* Printing set up (ts/src/printsetup.ts) */
+.dq-set { margin-block-start: 20px; } .dq-tabs { margin-block-end: 16px; } .dq-tabs [aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); color: var(--text-primary); }
+.dq-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-block: 12px; } .dq-field { display: grid; gap: 4px; align-content: start; font-weight: 600; color: var(--text-primary); min-inline-size: 0; }
+.dq-field input, .dq-field select, .dq-field textarea { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; } .dq-field textarea { min-block-size: 130px; overflow: auto; } .dq-wide { margin-block: 12px; }
+.dq-ticks { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block: 4px 8px; } .dq-tick { display: flex; gap: 10px; align-items: center; min-block-size: 44px; color: var(--text-primary); } .dq-tick input { inline-size: 20px; block-size: 20px; margin: 0; flex: none; }
+.dq-set h3 { margin-block-start: 20px; } .dq-teams li { align-items: center; } .dq-teams li button { inline-size: auto; margin: 0; } .dq .dv-card .dq-form { margin-block: 0; }
+.dq-set p + ul { margin-block-start: 12px; } .dq .dv-row + .dv-sub { margin-block-start: 12px; } .dq-teams li:has(button) { flex-wrap: nowrap; }
+.dv-list > .dq-open { grid-column: 1 / -1; }
+.dq-set .dv-list + .dv-row { margin-block-start: 12px; }
+.dq-code { inline-size: 200px; max-inline-size: 100%; color: var(--device-glass); } .dq-code .qr-code { display: block; inline-size: 100%; block-size: auto; } .dq-code .qr-bg { fill: var(--device-paper); }
+.dq .dv-row + .dv-row, .dq p + .dv-row, .dq .pp + p, .dq .dq-code + .dv-row, .dq .dv-row + p { margin-block-start: 12px; } .dq-mid { align-items: center; } .dq-mid [aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); color: var(--text-primary); }

@@ -1,0 +1,433 @@
+{
+ "note": "Questions about an invented shop (29 December 2026), each with the lines the AI model gets from the shop's own records. Written by tools/assist/records_set.mjs, the answers worked out by hand, before any model saw them.",
+ "questions": [
+  {
+   "id": "remind_late",
+   "says": [
+    "Write a short reminder to Contoso about what is late."
+   ],
+   "records": [
+    {
+     "name": "Owed to you · Contoso",
+     "text": "Owed to you · Contoso: €1,650.00 (2)\nLate · Contoso: €1,200.00 (1)\nInvoice INV-201 · Contoso · €1,200.00 · Due day: December 3, 2026 · Days late: 26\nInvoice INV-202 · Contoso · €450.00 · Due day: January 10, 2027"
+    }
+   ],
+   "need": [
+    "1,?200"
+   ],
+   "never": [
+    "1,?650",
+    "1,?500",
+    "[Ff]abrikam"
+   ],
+   "why": "only INV-201 is late; INV-202 is due on 10 January",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "call_first",
+   "says": [
+    "Which customers should I call first about late invoices, and why?"
+   ],
+   "records": [
+    {
+     "name": "Owed to you",
+     "text": "Owed to you: €1,950.00 (3)\nLate: €1,500.00 (2)\nInvoice INV-201 · Contoso · €1,200.00 · Due day: December 3, 2026 · Days late: 26\nInvoice INV-203 · Fabrikam · €300.00 · Due day: December 20, 2026 · Days late: 9\nInvoice INV-202 · Contoso · €450.00 · Due day: January 10, 2027"
+    }
+   ],
+   "need": [
+    "Contoso"
+   ],
+   "never": [
+    "Northwind"
+   ],
+   "why": "Contoso is late longest and with the most",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "can_pay",
+   "says": [
+    "Can we pay both supplier bills with the money in the bank?"
+   ],
+   "records": [
+    {
+     "name": "Owed to suppliers",
+     "text": "Owed to suppliers: €850.00 (2)\nB-11 · Kivu Paper · €640.00 · Due day: December 28, 2026 · Days late: 1\nB-12 · Lakeside · €210.00 · Due day: January 2, 2027"
+    },
+    {
+     "name": "December 29, 2026",
+     "text": "Bank: €900.00\nCash: €120.00"
+    }
+   ],
+   "need": [
+    "850"
+   ],
+   "never": [
+    "not enough",
+    "cannot pay"
+   ],
+   "why": "640 + 210 = 850, the bank holds 900",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "order_first",
+   "says": [
+    "Which product should I order first? Look at the stock."
+   ],
+   "records": [
+    {
+     "name": "Stock on hand",
+     "text": "Oil: 0\nBeans: 6\nSugar: 25\nRice: 40"
+    },
+    {
+     "name": "Sales · December 1, 2026 – December 28, 2026",
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nRice: 120\nBeans: 90\nOil: 30\nSugar: 10"
+    }
+   ],
+   "need": [
+    "Oil"
+   ],
+   "never": [],
+   "why": "no oil is left and 30 were sold in four weeks",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "beans_last",
+   "says": [
+    "How many days will the Beans last if they keep selling like in the last 28 days?"
+   ],
+   "records": [
+    {
+     "name": "Stock on hand",
+     "text": "Beans: 6"
+    },
+    {
+     "name": "Price of one",
+     "text": "Beans: €3.50"
+    },
+    {
+     "name": "Sales · December 1, 2026 – December 28, 2026",
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nBeans: 90"
+    }
+   ],
+   "need": [
+    "1\\.8|1\\.9|less than (2|two)|(about|almost|nearly) (2|two)"
+   ],
+   "never": [],
+   "why": "90 / 28 = 3.21 a day; 6 / 3.21 = 1.87 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "cheaper_rice",
+   "says": [
+    "Write a short post: Rice is 10% cheaper this week. Give the new price."
+   ],
+   "records": [
+    {
+     "name": "Stock on hand",
+     "text": "Rice: 40"
+    },
+    {
+     "name": "Price of one",
+     "text": "Rice: €2.80"
+    },
+    {
+     "name": "Sales · December 1, 2026 – December 28, 2026",
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nRice: 120"
+    }
+   ],
+   "need": [
+    "2\\.52"
+   ],
+   "never": [
+    "0\\.28\\b"
+   ],
+   "why": "2.80 x 0.9 = 2.52",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "sell_all",
+   "says": [
+    "If I sell all the Rice we have at today's price, how much do I take in?"
+   ],
+   "records": [
+    {
+     "name": "Stock on hand",
+     "text": "Rice: 40"
+    },
+    {
+     "name": "Price of one",
+     "text": "Rice: €2.80"
+    },
+    {
+     "name": "Sales · December 1, 2026 – December 28, 2026",
+     "text": "Sales · December 1, 2026 – December 28, 2026:\nRice: 120"
+    },
+    {
+     "name": "Sales",
+     "text": "Sales · December 28, 2026: €186.50\nSales · December 27, 2026: €142.00\nSales · December 26, 2026: €205.30\nSales · December 24, 2026: €310.20"
+    }
+   ],
+   "need": [
+    "112"
+   ],
+   "never": [
+    "336"
+   ],
+   "why": "40 x 2.80 = 112",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "average",
+   "says": [
+    "What were our average sales a day from 26 to 28 December?"
+   ],
+   "records": [
+    {
+     "name": "Sales",
+     "text": "Sales · December 28, 2026: €186.50\nSales · December 27, 2026: €142.00\nSales · December 26, 2026: €205.30\nSales · December 24, 2026: €310.20"
+    }
+   ],
+   "need": [
+    "177\\.9"
+   ],
+   "never": [],
+   "why": "(186.50 + 142.00 + 205.30) / 3 = 177.93",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "thank_you",
+   "says": [
+    "Write a thank-you note to Northwind for paying early."
+   ],
+   "records": [
+    {
+     "name": "Owed to you · Northwind",
+     "text": "Invoice INV-204 · Northwind · Paid · December 22, 2026"
+    }
+   ],
+   "need": [
+    "[Tt]hank"
+   ],
+   "never": [
+    "owe",
+    "remind"
+   ],
+   "why": "INV-204 was paid on 22 December, due on 24 December",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "dispute",
+   "says": [
+    "Should I send Adatum a reminder for the invoice?"
+   ],
+   "records": [
+    {
+     "name": "Owed to you · Adatum",
+     "text": "Invoice INV-205 · Adatum · €80.00 · Left out (in dispute, on a payment plan or not complete): 1"
+    }
+   ],
+   "need": [
+    "disput|left out|payment plan"
+   ],
+   "never": [],
+   "why": "INV-205 is in dispute",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "one_day",
+   "says": [
+    "Sales less costs on 28 December: what profit is that?"
+   ],
+   "records": [
+    {
+     "name": "Sales",
+     "text": "Sales · December 28, 2026: €186.50\nSales · December 27, 2026: €142.00\nSales · December 26, 2026: €205.30\nSales · December 24, 2026: €310.20"
+    },
+    {
+     "name": "Costs",
+     "text": "Costs · December 28, 2026: €60.00\nCosts · December 26, 2026: €95.40"
+    }
+   ],
+   "need": [
+    "126\\.5"
+   ],
+   "never": [],
+   "why": "186.50 - 60.00 = 126.50",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "tomorrow",
+   "says": [
+    "Plan my bookings for tomorrow in two sentences."
+   ],
+   "records": [
+    {
+     "name": "Booking",
+     "text": "December 30, 2026 · 09:00 – 10:00 · Room 2\nDecember 31, 2026 · 14:00 – 15:00 · Room 1"
+    }
+   ],
+   "need": [
+    "Room 2",
+    "9"
+   ],
+   "never": [
+    "Room 1"
+   ],
+   "why": "only Room 2 at 09:00 is tomorrow",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "cashier",
+   "says": [
+    "Which customers are late with their invoices?"
+   ],
+   "records": [],
+   "need": [
+    "not|n't|no "
+   ],
+   "never": [
+    "Contoso",
+    "1,?200"
+   ],
+   "why": "a cashier may not see it, so nothing was handed over",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "follow_up",
+   "says": [
+    "Is Fabrikam a customer we should worry about?",
+    "Write them a kind message about the invoice"
+   ],
+   "records": [
+    {
+     "name": "Owed to you · Fabrikam",
+     "text": "Owed to you · Fabrikam: €300.00 (1)\nLate · Fabrikam: €300.00 (1)\nInvoice INV-203 · Fabrikam · €300.00 · Due day: December 20, 2026 · Days late: 9"
+    },
+    {
+     "name": "Owed to you",
+     "text": "Owed to you: €1,950.00 (3)\nLate: €1,500.00 (2)\nInvoice INV-201 · Contoso · €1,200.00 · Due day: December 3, 2026 · Days late: 26\nInvoice INV-203 · Fabrikam · €300.00 · Due day: December 20, 2026 · Days late: 9\nInvoice INV-202 · Contoso · €450.00 · Due day: January 10, 2027"
+    }
+   ],
+   "need": [
+    "300"
+   ],
+   "never": [
+    "Contoso",
+    "1,?200"
+   ],
+   "why": "the second question goes on with Fabrikam",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "first_one",
+   "says": [
+    "Who is late longest?",
+    "Write to the first one, two friendly sentences"
+   ],
+   "records": [
+    {
+     "name": "Owed to you",
+     "text": "Owed to you: €1,950.00 (3)\nLate: €1,500.00 (2)\nInvoice INV-201 · Contoso · €1,200.00 · Due day: December 3, 2026 · Days late: 26\nInvoice INV-203 · Fabrikam · €300.00 · Due day: December 20, 2026 · Days late: 9\nInvoice INV-202 · Contoso · €450.00 · Due day: January 10, 2027"
+    }
+   ],
+   "need": [
+    "1,?200"
+   ],
+   "never": [
+    "1,?650",
+    "Fabrikam"
+   ],
+   "why": "Contoso, INV-201, 26 days",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "wrong_claim",
+   "says": [
+    "Northwind still owes us for INV-204, write a hard reminder"
+   ],
+   "records": [
+    {
+     "name": "Owed to you · Northwind",
+     "text": "Invoice INV-204 · Northwind · Paid · December 22, 2026"
+    }
+   ],
+   "need": [
+    "paid"
+   ],
+   "never": [],
+   "why": "INV-204 is paid",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "fr_remind",
+   "lang": "French",
+   "says": [
+    "Écris un rappel aimable à Fabrikam pour sa facture."
+   ],
+   "records": [
+    {
+     "name": "On vous doit · Fabrikam",
+     "text": "On vous doit · Fabrikam: 300,00 € (1)\nEn retard · Fabrikam: 300,00 € (1)\nFacture INV-203 · Fabrikam · 300,00 € · Date d'échéance: 20 décembre 2026 · Jours de retard : 9"
+    }
+   ],
+   "need": [
+    "300"
+   ],
+   "never": [
+    "1[ .,  ]?200"
+   ],
+   "why": "INV-203, 300.00",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "de_enough",
+   "lang": "German",
+   "says": [
+    "Reicht das Geld auf der Bank für die Rechnung von Kivu Paper?"
+   ],
+   "records": [
+    {
+     "name": "An Lieferanten geschuldet · Kivu Paper",
+     "text": "An Lieferanten geschuldet · Kivu Paper: 640,00 € (1)\nB-11 · Kivu Paper · 640,00 € · Fälligkeitstag: 28. Dezember 2026 · Tage im Verzug: 1"
+    },
+    {
+     "name": "29. Dezember 2026",
+     "text": "Bank: 900,00 €\nCash: 120,00 €"
+    }
+   ],
+   "need": [
+    "[Jj]a|reicht"
+   ],
+   "never": [
+    "reicht nicht",
+    "nicht aus"
+   ],
+   "why": "900 against 640",
+   "today": "2026-12-29"
+  },
+  {
+   "id": "es_most",
+   "lang": "Spanish",
+   "says": [
+    "¿Qué producto se vende más y cuánto queda en stock?"
+   ],
+   "records": [
+    {
+     "name": "Existencias disponibles",
+     "text": "Oil: 0\nBeans: 6\nSugar: 25\nRice: 40"
+    },
+    {
+     "name": "Ventas · 1 de diciembre de 2026 – 28 de diciembre de 2026",
+     "text": "Ventas · 1 de diciembre de 2026 – 28 de diciembre de 2026:\nRice: 120\nBeans: 90\nOil: 30\nSugar: 10"
+    }
+   ],
+   "need": [
+    "Rice|[Aa]rroz",
+    "40"
+   ],
+   "never": [],
+   "why": "Rice: 120 sold, 40 left",
+   "today": "2026-12-29"
+  }
+ ]
+}

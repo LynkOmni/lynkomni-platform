@@ -97,6 +97,10 @@ export class DeviceKeyboard {
       const n = e.target as HTMLElement;
       if (this.el && !this.el.contains(n) && !inApp(n)) this.hide();
     }, true);
+    // a box that grows while a person types stays whole above the keys
+    document.addEventListener("input", (e) => { if (this.el && e.target === this.target) requestAnimationFrame(() => { if (this.el) this.place(); }); });
+    // a button marked data-kb-done (Send in a chat) ends the typing: the keys go away and leave the room to the answer
+    document.addEventListener("click", (e) => { if (this.el && (e.target as HTMLElement).closest?.("[data-kb-done]")) setTimeout(() => { this.hide(); (document.activeElement as HTMLElement | null)?.blur?.(); }, 0); }, true);
     document.addEventListener("mousedown", (e) => {
       const n = e.target as HTMLElement;
       if (this.el && !this.el.contains(n) && inApp(n) && !n.matches?.(TYPING) && !n.closest?.("label,select")) e.preventDefault();
@@ -169,7 +173,7 @@ export class DeviceKeyboard {
     const f = this.target; if (!f) return;                               // the field being typed in always shows just above the keys
     let box: HTMLElement | null = f.parentElement;                       // scroll whichever part of the screen holds it
     while (box && box !== s && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
-    const sc = box ?? s, cr = sc.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    const sc = box ?? s, cr = sc.getBoundingClientRect(), all = f.closest("[data-kb-whole]")?.getBoundingClientRect(), fr = all && all.height < room * k * 0.6 ? all : f.getBoundingClientRect();   // a part marked data-kb-whole (a box with its Send button under it) shows whole
     const bottom = Math.min(cr.bottom, sr.top + room * k) - 8 * k, top = Math.max(cr.top, sr.top) + 8 * k;
     if (fr.bottom > bottom) sc.scrollTop += (fr.bottom - bottom) / k;
     else if (fr.top < top) sc.scrollTop -= (top - fr.top) / k;
@@ -190,11 +194,11 @@ export class DeviceKeyboard {
   private draw(): void {
     if (!this.el) return;
     const k = this.kind(), t = this.t, lang = this.lang(), own = (K.languages[lang] ?? "latin") !== "latin" || ["ja", "zh-Hans", "zh-Hant"].includes(lang);
-    const keyBtn = (c: string): string => `<button type="button" class="lkb-k" data-kb="${kbEsc(c)}" tabindex="-1">${kbEsc(c)}</button>`;
+    const keyBtn = (c: string): string => `<button type="button" class="lkb-k${/[\u0b80-\u0bff]/.test(c) ? " lkb-broad" : ""}" data-kb="${kbEsc(c)}" tabindex="-1">${kbEsc(c)}</button>`;
     // buttons only: the keys are reached with the arrows and OK, like a real kiosk or TV keyboard
     const s = this.screen(), keysOnly = !!(s && (s.dataset["touch"] === "no" || s.closest('[data-touch="no"]')));
     const pad = k === "number" || k === "phone";
-    const rows = this.rows().map((r) => `<div class="lkb-row">${r.map((c) => (c === "⌫" ? `<button type="button" class="lkb-k lkb-wide" data-kbx="del" aria-label="${kbEsc(t("kb_delete"))}" tabindex="-1">⌫</button>` : keyBtn(c))).join("")}</div>`).join("");
+    const rows = this.rows().map((r) => `<div class="lkb-row${r.length > 10 ? " lkb-many" : ""}${r.length > 11 ? " lkb-most" : ""}">${r.map((c) => (c === "⌫" ? `<button type="button" class="lkb-k lkb-wide" data-kbx="del" aria-label="${kbEsc(t("kb_delete"))}" tabindex="-1">⌫</button>` : keyBtn(c))).join("")}</div>`).join("");
     const orders = !pad && !this.symbols && !this.english && lang === "am" ? `<div class="lkb-row">${K.ethiopic_orders.map((o, i) => `<button type="button" class="lkb-k" data-kbo="${i + 1}" tabindex="-1">${kbEsc(o)}</button>`).join("")}</div>` : "";
     const note = !pad && !this.english && (lang === "ja" || lang.startsWith("zh")) ? `<p class="lkb-note">${kbEsc(t("kb_word_list"))}</p>` : "";
     const bottom = pad

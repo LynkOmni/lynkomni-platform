@@ -7,6 +7,7 @@ import { BOOKINGS } from "./bookings.generated.js";
 import type { DeskCloud } from "./deskcloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
+import type { RtBooking } from "./riantasks.js";
 import { LiveBookingPlus } from "./bookplus.js";
 import type { BpReview } from "./bookplus.js";
 import { noticeHtml } from "./errorbox.js";
@@ -55,6 +56,26 @@ export class BookView {
   private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
   private B!: LiveBooking; private lu!: LayoutUse; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.real(); this.make(); }
+  /** Tomorrow's bookings for LynkAssist's one-tap task: what is booked and which place, never for whom; a class or tour is one line with its number of people. Null while there is none at all. */
+  forTomorrow(): RtBooking[] | null { return this.onDay(null); }
+  /** The same from one day to another (at most 31 days), in order; null while there is no booking at all. */
+  forDays(from: string, to: string): RtBooking[] | null {
+    const out: RtBooking[] = []; if (!this.B.bookings.length) return null;
+    for (let day = from, n = 0; day <= to && n < 31; day = bkDay(day, 1), n++) out.push(...this.onDay(day)!.sort((a, b) => a.start - b.start || a.end - b.end));
+    return out;
+  }
+  private onDay(which: string | null): RtBooking[] | null {
+    const B = this.B, out: RtBooking[] = []; if (!B.bookings.length) return null;
+    for (const p of B.places) { const day = which ?? bkDay(bkDate(this.now, p.zone), 1), from = bkAt(day, 0, p.zone), shared = new Map<string, { row: RtBooking; name: string; guests: number }>();
+      for (const d of B.day(p.id, day, this.who) ?? []) {
+        if (d.from < from || d.state === "held" || d.state === "cancelled" || d.state === "no_show") continue;
+        const b = B.get(d.booking)!, name = B.service(d.service)!.name, row: RtBooking = { id: d.booking, day, start: bkMinute(d.from, p.zone), end: Math.min(1440, bkMinute(d.from, p.zone) + Math.round((d.to - d.from) / 60)), with: [name, d.units.map((u) => B.units.find((x) => x.id === u)?.name ?? "").filter(Boolean).join(", ")].filter(Boolean).join(" \u00b7 "), state: d.state === "asked" ? "booked" : "confirmed", clash: d.clash }, s = b.session ? shared.get(b.session) : undefined;
+        if (s) { s.guests += d.guests; s.row.with = `${s.name} (${s.guests})`; if (d.clash) s.row.clash = true; if (row.state === "booked") s.row.state = "booked"; continue; }
+        if (b.session) { row.with = `${name} (${d.guests})`; shared.set(b.session, { row, name, guests: d.guests }); }
+        out.push(row);
+      } }
+    return out;
+  }
   /** On a real business the clock and the person are never a choice of the page. */
   private real(): void { const d = this.c.desk; if (!d) return; this.now = d.now(); this.who = d.who; this.people = [...d.people]; d.cloud.book.by = d.who; }
   private make(): void {
@@ -142,7 +163,7 @@ export class BookView {
   }
   price(b: Bk): string {
     const q = b.quote, m = (n: number): string => boEsc(this.c.money(n, q.currency));
-    const line = q.lines.map((l) => `<li><span>${boEsc(l.what === "night" ? l.tag : l.what === "offer" ? this.t("bo_last_minute") : l.what === "code" || l.what === "tax" ? l.tag : l.n > 1 && l.what === "guest" ? `${this.t("bo_guests")} × ${l.n}` : this.sName(b.service))}</span><span>${m(l.amount)}</span></li>`).join("");
+    const line = q.lines.map((l) => `<li><span>${boEsc(l.what === "night" ? l.tag : l.what === "saver" ? `LynkSaver ${l.n}` : l.what === "offer" ? this.t("bo_last_minute") : l.what === "code" || l.what === "tax" ? l.tag : l.n > 1 && l.what === "guest" ? `${this.t("bo_guests")} × ${l.n}` : this.sName(b.service))}</span><span>${m(l.amount)}</span></li>`).join("");
     const more: [string, number][] = [["bo_total", q.total], ["bo_paid", this.B.paidIn(b)], ["bo_to_pay", this.due(b)], ...(b.owed_back ? [["ex_cl_owed_back", b.owed_back] as [string, number]] : [])];
     return `<ul class="rows">${line}${more.map(([w, n]) => `<li><span><strong>${boEsc(this.t(w))}</strong></span><span><strong>${m(n)}</strong></span></li>`).join("")}</ul>`;
   }

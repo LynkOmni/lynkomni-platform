@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -58,7 +58,6 @@
   "nm_motion": "일상 추적",
   "nm_mpay": "결제",
   "nm_now_called": "{old}은(는) 이제 {name}입니다.",
-  "nm_ops": "오피스 묶음",
   "nm_part_of": "{name}의 일부",
   "nm_pc": "컴퓨터",
   "nm_pos": "판매 시스템",
@@ -85,7 +84,6 @@
   "nm_stat": "분석",
   "nm_status": "서비스 상태",
   "nm_stock": "재고",
-  "nm_suite": "올인원",
   "nm_support": "도움",
   "nm_survey": "설문조사",
   "nm_tab": "태블릿",
@@ -93,6 +91,7 @@
   "nm_vcard": "가상 카드",
   "nm_vote": "투표",
   "nm_welcome_start": "여기서 시작",
-  "nm_welcome_title": "{name}에 오신 것을 환영합니다"
+  "nm_welcome_title": "{name}에 오신 것을 환영합니다",
+  "nm_saver": "여러 요금제 할인"
  }
 }

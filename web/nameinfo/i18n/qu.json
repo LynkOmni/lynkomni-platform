@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Yachachiykunata ruway, chaykunapi yachakuytaq, yachachikuykunawan certificadokunawanpas.",
   "nma_acc": "Libroykikunata, gastoykikunata, willakuy qillqaykikunatapas allinpi waqaychay.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Mana internet kaptin qayllapi aparatokuna chawpipi rantikuykunata pasachin.",
   "nma_motion": "Apachiykunata, puriykunata, kikin kaqniykikunatapas sapa p'unchaw qatiy.",
   "nma_mpay": "Licenciayuq yanapaqkunawan tarjetata, celular qullqita, huk qullqi qaykunatapas chaskiy.",
-  "nma_ops": "Contabilidad, facturay, rantiqkuna, analisis nisqapas huk planllapi.",
   "nma_pos": "Cajapi, telefonopi utaq internetpi rantikuy, mana internetwanpas.",
   "nma_prima": "Ñawpaqta qullqita churay, chaymanta gastay.",
   "nma_project": "Llamk'ayta yuyaychay, ruwanakunata rak'iy, ñawpaqman purisqantataq qatiy.",
@@ -65,13 +64,13 @@
   "nma_stat": "Rantikuykunata, gananciata, imayna purisqantapas huk qhawaypi rikuy.",
   "nma_status": "Sapa yanapakuy allinchu llamk'achkan rikuy.",
   "nma_stock": "Ima kapusunki, ima rantikuchkan, imata hukmanta mañakunayki yachay.",
-  "nma_suite": "Sapa hatun yanapakuy huk planllapi huk chanillapi.",
   "nma_support": "LynkOmnimanta yanapayta chaskiy, icha rantiqniykikunapaq yanapana wasita purichiy.",
   "nma_survey": "Tapukuy, chiqaq kutichiykunatataq huñuy, internetwan mana internetwanpas.",
   "nma_trace": "Sapa mañakuyta, apachiyta, mañakuytapas sapa purinapi qatiy.",
   "nma_vcard": "Gastanapaq tarjetakuna, licenciayuq yanapaqpa qusqan.",
   "nma_vote": "Mayqin huñupaqpas amachasqa akllanakuykunata ruway.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "¿Imataq {name}?"
+  "nmi_what_q": "¿Imataq {name}?",
+  "nma_saver": "Sapa plan yapasqaykiwan aswanta waqaychay."
  }
 }

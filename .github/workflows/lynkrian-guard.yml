@@ -2,15 +2,12 @@ name: lynkrian-guard
 # Measures the small safety model behind LynkRian's open chat in every language, on GitHub's free machine for public repositories. Testing only: it never serves people.
 on:
   workflow_dispatch:
-  push:
-    branches: ["lynkomni-rian-**"]
-    paths: [core/rian_guard.py, services/rian_guard.py, catalog/rian-guard.v1.json, tools/assist/guard_try.py, .github/workflows/lynkrian-guard.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-guard-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   guard:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {include: [{model: qwen3guard-4b, langs: "es,hi,ar,ms", plain: 100}, {model: qwen3guard-4b, langs: "id,ko,th,ja", plain: 100}]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {include: [{model: gemma-4-e2b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 100}, {model: gemma-4-e2b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 100}, {model: qwen3.5-9b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 100}, {model: qwen3.5-9b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 100}, {model: qwen3guard-4b, way: guard, langs: "en,fr,es,pt,de,it,tr,ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env: {MODEL_DIR: /tmp/lynkrian}
@@ -30,8 +27,8 @@ jobs:
           ls; for f in *.tar.gz; do [ -e "$f" ] && tar xzf "$f"; done; for f in *.zip; do [ -e "$f" ] && unzip -q "$f"; done
           BIN=$(find . -name llama-server -type f | head -1); chmod +x "$BIN"
           cat "$MODEL_DIR/model.json"
-          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja > /tmp/llama.log 2>&1 &
+          LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja --cache-ram 0 > /tmp/llama.log 2>&1 &
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: harmful phrases and ordinary sentences in every language
-        run: python tools/assist/guard_try.py 8080 ${{ matrix.plain }} ${{ matrix.langs }}
+        run: python tools/assist/guard_try.py 8080 ${{ matrix.plain }} ${{ matrix.langs }} ${{ matrix.way }}

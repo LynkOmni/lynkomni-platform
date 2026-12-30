@@ -50,6 +50,9 @@ class Line:
             minutes(start), minutes(end)
         self._put("hours", None if start is None else [start, end])
 
+    def hours(self):
+        return self._get("hours")
+
     @_alone
     def accept(self, role, computer):
         if role != "owner":
@@ -127,6 +130,11 @@ class Line:
             self.db.rollback()
             raise
         return (r[0], json.loads(r[1])) if r else None
+
+    @_alone
+    def waiting(self, minute):
+        """Whether a question may run at this minute."""
+        return self.db.execute("select 1 from rian_line where state='waiting' and (urgent=1 or ?) limit 1", (open_now(self._get("hours"), minute),)).fetchone() is not None
 
     @_alone
     def save(self, computer, i, job, now):

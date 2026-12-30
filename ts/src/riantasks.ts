@@ -14,7 +14,7 @@ const rtText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 /** n / d to the nearest whole number, a half away from zero. */
 function rtHalfAway(n: number, d: number): number { const [a, b] = [BigInt(Math.abs(n)), BigInt(d)], q = Number((2n * a + b) / (2n * b)); return n < 0 && q ? -q : q; }
 
-export interface RtInvoice { id: string; customer: string; due: string; left: number; currency: string; held?: "dispute" | "plan" | null }
+export interface RtInvoice { id: string; customer: string; due: string; left: number; currency: string; held?: "dispute" | "plan" | null; /** The day it was paid in full ("" when no day is known); nothing is left of it then. */ paid?: string }
 export interface RtDraft { customer: string; currency: string; total: number; days: number; invoices: { id: string; due: string; days: number; left: number }[] }
 /** One draft for each customer and currency, the longest overdue first. */
 export function rtChaseLate(invoices: readonly RtInvoice[], today: string): { drafts: RtDraft[]; left_out: Record<string, number> } {
@@ -60,11 +60,12 @@ export function rtWeekSummary(sales: readonly RtAmount[], costs: readonly RtAmou
   return { weeks: [...out.values()].sort((a, b) => rtText(a.currency, b.currency)), left_out };
 }
 
-export interface RtBooking { id: string; day: string; start: number; end: number; with: string; state: "booked" | "confirmed" | "cancelled" }
+export interface RtBooking { id: string; day: string; start: number; end: number; with: string; state: "booked" | "confirmed" | "cancelled"; /** Where the booking service knows it itself: several people may well share one class or one kind of room. */ clash?: boolean }
 /** Tomorrow's bookings in time order, with clashes and what nobody has confirmed. */
 export function rtTomorrowBookings(bookings: readonly RtBooking[], today: string): { rows: { id: string; start: number; end: number; with: string; clash: boolean; to_confirm: boolean }[]; clashes: number } {
   const tomorrow = rtDay(today)! + 1, rows = bookings.filter((b) => rtDay(b.day) === tomorrow && b.state !== "cancelled").sort((a, b) => a.start - b.start || a.end - b.end || rtText(a.id, b.id)), clash = new Set<string>();
-  rows.forEach((a, n) => { for (const b of rows.slice(n + 1)) if (a.with && a.with === b.with && b.start < a.end && a.start < b.end) { clash.add(a.id); clash.add(b.id); } });
+  rows.forEach((a, n) => { for (const b of rows.slice(n + 1)) if (a.clash === undefined && b.clash === undefined && a.with && a.with === b.with && b.start < a.end && a.start < b.end) { clash.add(a.id); clash.add(b.id); } });
+  for (const b of rows) if (b.clash) clash.add(b.id);
   return { rows: rows.map((b) => ({ id: b.id, start: b.start, end: b.end, with: b.with, clash: clash.has(b.id), to_confirm: b.state !== "confirmed" })), clashes: clash.size };
 }
 

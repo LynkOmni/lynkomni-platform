@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "添加",
   "ab_bay": "站台",
@@ -26,6 +26,9 @@
   "ab_out": "出发",
   "ab_plan": "按时刻表",
   "ab_ramp": "无台阶",
+  "ab_runs": "此处运行情况",
+  "ab_runs_few": "到达满 {n} 次后显示数据。",
+  "ab_runs_stay": "在此平均停留时间",
   "ab_say": "{line}，{place}：已到达{bay}站台。",
   "ab_stale": "时间可能已有变化。此屏幕不是最新的。",
   "ab_time": "时间",

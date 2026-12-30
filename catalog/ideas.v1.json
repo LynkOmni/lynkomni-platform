@@ -200,6 +200,42 @@
   "ratings_per_hour_max": 20,
   "never_bought": true
  },
+ "comments": {
+  "rule": "A comment waits until LynkOmni staff have read it; one written by staff shows at once, as LynkOmni. An email address or a phone number is refused and never kept. Who wrote a comment is shown only as a customer.",
+  "refused": [
+   "email",
+   "phone"
+  ],
+  "shown_as": [
+   "a_customer",
+   "LynkOmni"
+  ],
+  "length_max": 1000
+ },
+ "page": {
+  "path": "/feedback/{LOFBK}",
+  "indexed": false,
+  "rule": "One idea on its own page: its words, dated history, comments, following it and its address. Its author changes it while it is under review and deletes it at any time."
+ },
+ "picture": {
+  "rule": "A person may add one picture to an idea. It is drawn again on the device, so its place and camera are gone; every square they tap is covered before it leaves. LynkOmni staff alone see it; it is never on the board or in an event, and it leaves with the idea.",
+  "squares": [
+   6,
+   6
+  ],
+  "max_bytes": 10000000,
+  "seen_by": "lynkomni_staff_only"
+ },
+ "desk_plan": {
+  "rule": "Staff keep beside an idea who looks after it, how much it helps and how much work it is (1 to 5) and their notes; worth doing first is votes times help for each point of work. A vote for a customer who asked in a support case keeps the case number only, one for each case. None of it is ever on the board, in an event or in a download.",
+  "scale": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
  "small_questions": {
   "max_per_month": 1,
   "first_days_quiet": 14,

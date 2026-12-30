@@ -52,13 +52,15 @@ def _one(w, h, grey, width, soft, lang):
     return words
 
 
-def read_photo(w, h, grey, lang):
+def read_photo(w, h, grey, lang, second=None):
     """grey: one whole number from 0 to 255 for each point, row by row. {ok, rows} for the person to check, or {ok: False, why}: "language",
-    "too_big" or "unclear"."""
+    "too_big" or "unclear". second(w, h, grey) -> all a second reader writes, or None (services/rian_eye.py): it looks at the picture as it came."""
     if lang not in installed():
         return {"ok": False, "why": "language"}
     if w < 1 or h < 1 or w * h > MOST_POINTS or len(grey) != w * h:
         return {"ok": False, "why": "too_big"}
     level = P.even(w, h, grey)
     level = P.straight(w, h, level, P.tilt(w, h, level))
-    return P.read(_one(w, h, level, WIDTHS[0], False, lang), _one(w, h, level, WIDTHS[1], True, lang))
+    r = P.read(_one(w, h, level, WIDTHS[0], False, lang), _one(w, h, level, WIDTHS[1], True, lang))
+    said = second(w, h, grey) if second and r["ok"] else None
+    return {**r, "rows": P.with_second(r["rows"], said)} if said else r

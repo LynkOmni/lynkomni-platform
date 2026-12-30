@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Maak en volg cursussen, met lessen en certificaten.",
   "nma_acc": "Houd uw boekhouding, uitgaven en rapporten op orde.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Geeft verkopen door aan apparaten in de buurt als er geen internet is.",
   "nma_motion": "Volg leveringen, ritten en uw eigen spullen van dag tot dag.",
   "nma_mpay": "Ontvang kaart, mobiel geld en andere betalingen via erkende partners.",
-  "nma_ops": "Boekhouding, facturen, klanten en analyses in één abonnement.",
   "nma_pos": "Verkoop aan de toonbank, op een telefoon of online, ook zonder internet.",
   "nma_prima": "Laad eerst geld op en geef het daarna uit.",
   "nma_project": "Plan werk, verdeel taken en volg de voortgang.",
@@ -65,13 +64,13 @@
   "nma_stat": "Zie uw verkoop, winst en trends in één overzicht.",
   "nma_status": "Zie of elke dienst normaal werkt.",
   "nma_stock": "Weet wat u hebt, wat verkoopt en wat u moet bijbestellen.",
-  "nma_suite": "Alle kerndiensten in één abonnement voor één prijs.",
   "nma_support": "Krijg hulp van LynkOmni of run een helpdesk voor uw eigen klanten.",
   "nma_survey": "Stel vragen en verzamel eerlijke antwoorden, online of offline.",
   "nma_trace": "Volg elke bestelling, levering en aanvraag stap voor stap.",
   "nma_vcard": "Kaarten om mee te betalen, uitgegeven door een erkende partner.",
   "nma_vote": "Organiseer veilige stemmingen en verkiezingen voor elke groep.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Wat is {name}?"
+  "nmi_what_q": "Wat is {name}?",
+  "nma_saver": "Bespaar meer met elk abonnement dat u toevoegt."
  }
 }

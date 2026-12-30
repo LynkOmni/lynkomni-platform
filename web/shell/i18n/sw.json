@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Rekodi nyingi bado hazijatumwa.",
   "ex_fill": "Unaweza kujaza au kuchagua",
   "ex_more": "na {n} zaidi",
-  "ex_none": "Hakuna cha kubonyeza kwenye skrini hii.",
   "ex_off": "Haipatikani sasa: {why}",
   "ex_press": "Unaweza kubonyeza",
   "ex_tap": "Chagua mstari kuona kilipo. Hakuna kinachobonyezwa.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji"
+  "your_handle_user": "Jina lako la mtumiaji",
+  "ex_empty": "Hakuna cha kubonyeza kwenye skrini hii."
  }
 }

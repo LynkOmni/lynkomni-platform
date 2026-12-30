@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Create and take courses, with lessons and certificates.",
   "nma_acc": "Keep your books, expenses and reports in order.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Passes sales between nearby devices when there is no internet.",
   "nma_motion": "Follow deliveries, trips and your own things day to day.",
   "nma_mpay": "Take card, mobile money and other payments through licensed partners.",
-  "nma_ops": "Accounting, invoicing, customers and analytics in one plan.",
   "nma_pos": "Sell at the counter, on a phone or online, even without internet.",
   "nma_prima": "Load money first, then spend it.",
   "nma_project": "Plan work, share tasks and follow progress.",
@@ -65,13 +64,13 @@
   "nma_stat": "See your sales, profit and trends in one view.",
   "nma_status": "See whether every service is running normally.",
   "nma_stock": "Know what you have, what is selling and what to reorder.",
-  "nma_suite": "Every core service in one plan at one price.",
   "nma_support": "Get help from LynkOmni, or run a help desk for your own customers.",
   "nma_survey": "Ask questions and collect honest answers, online or offline.",
   "nma_trace": "Follow each order, delivery and request step by step.",
   "nma_vcard": "Cards for spending, issued by a licensed partner.",
   "nma_vote": "Run secure votes and elections for any group.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "What is {name}?"
+  "nmi_what_q": "What is {name}?",
+  "nma_saver": "Save more with every plan you add."
  }
 }

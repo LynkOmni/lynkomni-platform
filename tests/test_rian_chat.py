@@ -113,6 +113,12 @@ class Chat(unittest.TestCase):
         self.assertEqual(m.plan("Read INV-7 for joe@mail.rw", ["inv_read_invoice"]), [{"tool": "inv_read_invoice", "args": {"id": "INV-7"}}, {"tool": "inv_read_invoice", "args": {}}])
         self.assertNotIn("joe@mail.rw", json.dumps(m.model.asked)); self.assertEqual(m.retention, "zero")
 
+    def test_the_model_reads_what_the_record_says_of_the_figure_before_it_agrees(self):
+        c = C.new_chat("c", "u", "2026-12-29"); C.say(c, "Jean still owes us 31,000 RWF, right?", "2026-12-29", True)
+        rec = [{"name": "Today", "text": "invoice INV-104 for Alice 84,000 RWF\ninvoice INV-109 for Jean Mugisha 31,000 RWF, paid"}]
+        said = C.prompt(c, "English", rec)["messages"][-1]["content"].split("Question:")[1]
+        self.assertIn('"invoice INV-109 for Jean Mugisha 31,000 RWF, paid"', said); self.assertNotIn("INV-104", said)
+
 
 if __name__ == "__main__":
     unittest.main()

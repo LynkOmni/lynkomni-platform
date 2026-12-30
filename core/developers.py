@@ -10,6 +10,7 @@ REG = _read("developers.v1.json")
 APIS = {a["id"]: a for a in _read("apis.v1.json")["apis"]}
 EVENTS = {e["type"]: e for e in REG["events"]}
 KEY_FORM = re.compile(r"^lk_(test|live)_[A-Za-z0-9_-]{32,}$")
+PASS_FORM = re.compile(r"^lk_pass_[A-Za-z0-9_-]{32,}$")
 
 
 class ApiError(Exception):
@@ -135,7 +136,7 @@ def clean(value):
     never = REG["logs"]["never"]
     if isinstance(value, dict): return {k: "hidden" if k.lower().replace("-", "_") in never else clean(v) for k, v in value.items()}
     if isinstance(value, list): return [clean(v) for v in value]
-    if isinstance(value, str) and re.search(r"lk_(test|live)_|lkwh_", value): return "hidden"
+    if isinstance(value, str) and re.search(r"lk_(test|live|pass)_|lkwh_", value): return "hidden"
     return value
 
 
@@ -169,3 +170,12 @@ def problems():
     if REG["versions"]["current"] not in [v["id"] for v in REG["versions"]["known"]]: out.append("the current version is not known")
     if sum(REG["webhooks"]["waits_s"]) > REG["webhooks"]["give_up_hours"] * 3600: out.append("the last try is after giving up")
     return out
+
+
+def deeper(v, most):
+    """Whether a body is nested deeper than `most` levels; it stops looking as soon as it is."""
+    level = [v]
+    for _ in range(most):
+        level = [x for y in level if isinstance(y, (dict, list)) for x in (y.values() if isinstance(y, dict) else y)]
+        if not level: return False
+    return any(isinstance(x, (dict, list)) for x in level)

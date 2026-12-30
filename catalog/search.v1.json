@@ -268,6 +268,35 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/blog/newsletter",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-newsletter",
+   "description_key": "seo_desc_www-blog-newsletter",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/newsletter"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/blog/newsletter/{letter}",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-newsletter-letter",
+   "description_key": "seo_desc_www-blog-newsletter-letter",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/newsletter",
+    "/blog/newsletter/{letter}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://lynkomni.com/blog/{post}",
    "kind": "company",
    "title_key": "seo_title_www-blog-post",
@@ -989,22 +1018,6 @@
    "status": "built"
   },
   {
-   "url": "https://lynkomni.com/ops",
-   "kind": "product",
-   "title_key": "seo_title_www-ops",
-   "description_key": "seo_desc_www-ops",
-   "breadcrumb": [
-    "/",
-    "/ops"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkOps",
-   "plain_key": "nm_ops",
-   "old_names": []
-  },
-  {
    "url": "https://lynkomni.com/partners",
    "kind": "company",
    "title_key": "seo_title_www-partners",
@@ -1333,22 +1346,6 @@
    "status": "built",
    "name": "LynkStock",
    "plain_key": "nm_stock",
-   "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/suite",
-   "kind": "product",
-   "title_key": "seo_title_www-suite",
-   "description_key": "seo_desc_www-suite",
-   "breadcrumb": [
-    "/",
-    "/suite"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkSuite",
-   "plain_key": "nm_suite",
    "old_names": []
   },
   {
@@ -1734,6 +1731,34 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/tools/barcode-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-barcode-maker",
+   "description_key": "seo_desc_www-tools-barcode-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/barcode-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/picture-resizer",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-picture-resizer",
+   "description_key": "seo_desc_www-tools-picture-resizer",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/picture-resizer"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/tools/chat-button",
    "kind": "page",
    "title_key": "seo_title_www-tools-chat-button",
@@ -1784,6 +1809,34 @@
     "/",
     "/tools",
     "/tools/margin-calculator"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/logo-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-logo-maker",
+   "description_key": "seo_desc_www-tools-logo-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/logo-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/shop-policy-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-shop-policy-maker",
+   "description_key": "seo_desc_www-tools-shop-policy-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/shop-policy-maker"
    ],
    "langs": "all",
    "build_section": 5,

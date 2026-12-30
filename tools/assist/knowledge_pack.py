@@ -72,7 +72,7 @@ def build(built_on, lang="en"):
         cat = json.load(f)
     products = {p["family"]: p for p in (cat.get("products") or cat)}
     entries = []
-    for fam, (_full, name, tiers, prices, _who, _suite) in billing.FAMILIES.items():
+    for fam, (_full, name, tiers, prices, _who) in billing.FAMILIES.items():
         plans = ", ".join(f"{t.title()} ${p}" for t, p in zip(tiers, prices))
         entries.append({"id": f"price-{fam}", "topic": "price", "q": w["kp_price_q"].format(name=name),
                         "a": w["kp_price_a"].format(name=name, plans=plans), "source": "services/billing.py"})
@@ -126,7 +126,7 @@ def lookup(pack, query):
     """The answers for a question, found by LynkRian Zap (core/rian_zap.py): the one that surely fits, a few to choose from, or none
     rather than a wrong one."""
     by = {e["id"]: e for e in pack["entries"]}
-    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]] + e.get("also", []), "a": e["a"], "source": e["source"]} for e in pack["entries"]]), query)
+    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]] + e.get("also", []), "a": e["a"], "source": e["source"]} for e in pack["entries"]], True), query)
     return [by[i] for i in found["ids"]]
 
 

@@ -116,6 +116,7 @@ class Emulators(unittest.TestCase):
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?lynkomni\.com(/|\$|$)", u)}   # LynkOmni addresses may be shown (address bar, deep links), never loaded
             urls -= OFFICIAL_SOCIAL   # the footer links to LynkOmni's own official accounts (section 26 A); a link, never a load
             urls = {u for u in urls if not u.startswith("https://${QUERY_REG.guests.address}")}   # the guest link of LynkQuery, on LynkOmni's own host (catalog/query.v1.json guests); shown and copied, never loaded
+            urls = {u for u in urls if not u.startswith("http://localhost")}   # a developer's own computer, in the words of LynkDev's command line (ts/src/devcli.ts); never loaded
             urls -= {"https://${s}`"}   # LynkAds reads the site name out of an address a person typed without https:// (ts/src/adsiteview.ts new URL); never loaded
             urls -= {"https://schema.org"}   # the name of the page-data vocabulary search engines read (website, section 5); never loaded
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded
@@ -127,6 +128,10 @@ class Emulators(unittest.TestCase):
             urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?example\.(com|org)(/|$)", u) and u != "https://[^"}
             urls = {u for u in urls if not re.match(r"https://[a-z0-9-]+\.example(/|$)", u)}   # a sample shop's own website and an address in a sample chat, on the reserved .example ending; opened only through the leaving notice, never loaded
             urls = {u for u in urls if not re.match(r"https://[a-z-]+\.example(/|$)", u) and u != "https://your-page"}   # the made-up bakery of LynkQuery's samples, on the ending reserved for examples (RFC 2606); never loaded
+            urls = {u for u in urls if not re.match(r"http://(www\.)?(adlnet\.(org|gov)|imsproject\.org|imsglobal\.org)/(xsd|expapi)/", u)}   # names inside the course, result and question files LynkAcademy writes for other learning systems (ts/src/academystd.ts); never loaded
+            urls = {u for u in urls if not u.startswith("https://${QUERY_REG.guests.address}")}   # a guest report's own LynkOmni address, read from catalog/query.v1.json (ts/src/queryview.ts); never loaded
+            urls -= {"https://${s}`"}   # how LynkAds reads the site name of an address a person typed (ts/src/adsiteview.ts); never loaded
+            urls = {u for u in urls if not re.match(r"http://localhost(:|,|$)", u)}   # the developer's own computer, named in the help of LynkDev's command line (ts/src/devcli.ts); never loaded
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")
             # the only <link> allowed is the favicon, built in as data (brand surface favicon: the emblem for light and for dark)

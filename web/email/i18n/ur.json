@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "31c6988724efc3a3034c05b3ac4f361da049c214aab0a9cc90d33c3aa779c85a",
+ "source_sha256": "fbca68917db4243233a793678943e9edfade6f5c783d2c39841b6fddd1b3c001",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -98,6 +98,7 @@
   "em_passkey_removed": "آپ کے اکاؤنٹ سے پاس کی ہٹائی گئی",
   "em_payout_change_requested": "جس اکاؤنٹ میں آپ کے پیسے آتے ہیں اس کی تبدیلی انتظار میں ہے",
   "em_please_sign": "ایک دستاویز آپ کے دستخط کی منتظر ہے",
+  "em_print_report_ready": "چھپائی کی رپورٹ تیار ہے",
   "em_receipt": "آپ کی رسید",
   "em_recovery_attempts_blocked": "ہم نے آپ کے اکاؤنٹ میں داخل ہونے کی کوششیں روک دیں",
   "em_recovery_cancelled": "اکاؤنٹ کی بحالی روک دی گئی",

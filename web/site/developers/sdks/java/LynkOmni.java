@@ -23,7 +23,7 @@ public final class LynkOmni {
   // <register>
   // Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
   public static final String API_VERSION = "2026-12-23";
-  public static final String KIT_VERSION = "1.0.0";
+  public static final String KIT_VERSION = "1.1.0";
   static final int TRIES = 4;
   static final int FIRST_WAIT_MS = 500;
   static final int LONGEST_WAIT_MS = 8000;
@@ -41,9 +41,9 @@ public final class LynkOmni {
   public final AccountingApi accounting = new AccountingApi();
   public final class InvoicingApi { public final Records invoices = new Records("invoicing", "invoices", "lgm"); public final Records creditNotes = new Records("invoicing", "credit_notes", "m"); }
   public final InvoicingApi invoicing = new InvoicingApi();
-  public final class CrmApi { public final Records contacts = new Records("crm", "contacts", "lgmc"); public final Records partnersRegistrations = new Records("crm", "partners.registrations", "mc"); public final Records partnersUpdates = new Records("crm", "partners.updates", "lg"); public final Records tasks = new Records("crm", "tasks", "mc"); }
+  public final class CrmApi { public final Records contacts = new Records("crm", "contacts", "lgmc"); public final Records partnersRegistrations = new Records("crm", "partners.registrations", "mc"); public final Records partnersUpdates = new Records("crm", "partners.updates", "lg"); public final Records tasks = new Records("crm", "tasks", "lgm"); }
   public final CrmApi crm = new CrmApi();
-  public final class StockApi { public final Records stock = new Records("stock", "stock", "lg"); public final Records holds = new Records("stock", "holds", "lgmc"); public final Records transfers = new Records("stock", "transfers", "mc"); public final Records reorders = new Records("stock", "reorders", "mc"); }
+  public final class StockApi { public final Records stock = new Records("stock", "stock", "lg"); public final Records holds = new Records("stock", "holds", "lgmc"); public final Records transfers = new Records("stock", "transfers", "lgm"); public final Records reorders = new Records("stock", "reorders", "m"); }
   public final StockApi stock = new StockApi();
   public final class RewardsApi { public final Records points = new Records("rewards", "points", "lgmc"); }
   public final RewardsApi rewards = new RewardsApi();
@@ -65,7 +65,7 @@ public final class LynkOmni {
   public final AssistantApi assistant = new AssistantApi();
   public final class CardsApi { public final Records cards = new Records("cards", "cards", "mc"); public final Records limits = new Records("cards", "limits", "mc"); public final Records statements = new Records("cards", "statements", "lg"); }
   public final CardsApi cards = new CardsApi();
-  public final class DeveloperApi { public final Records apps = new Records("developer", "apps", "lgmc"); }
+  public final class DeveloperApi { public final Records apps = new Records("developer", "apps", "lgmc"); public final Records plans = new Records("developer", "plans", "lg"); }
   public final DeveloperApi developer = new DeveloperApi();
   public final class BookingsApi { public final Records availability = new Records("bookings", "availability", "lg"); public final Records bookings = new Records("bookings", "bookings", "mc"); public final Records layouts = new Records("bookings", "layouts", "lg"); }
   public final BookingsApi bookings = new BookingsApi();
@@ -79,7 +79,7 @@ public final class LynkOmni {
   public final MotionAirApi motionAir = new MotionAirApi();
   public final class MapApi { public final Records maps = new Records("map", "maps", "lg"); public final Records places = new Records("map", "places", "lgmc"); public final Records areas = new Records("map", "areas", "lgmc"); }
   public final MapApi map = new MapApi();
-  public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgmc"); public final Records proof = new Records("trace", "proof", "lg"); public final Records passes = new Records("trace", "passes", "lgmc"); }
+  public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgm"); public final Records proof = new Records("trace", "proof", "lg"); public final Records passes = new Records("trace", "passes", "lgmc"); }
   public final TraceApi trace = new TraceApi();
   public final class GuardApi { public final Records assets = new Records("guard", "assets", "lg"); public final Records rules = new Records("guard", "rules", "lg"); }
   public final GuardApi guard = new GuardApi();
@@ -87,11 +87,11 @@ public final class LynkOmni {
   public final SentryApi sentry = new SentryApi();
   public final class CctvApi { public final Records cameras = new Records("cctv", "cameras", "lg"); public final Records clips = new Records("cctv", "clips", "lg"); public final Records alarms = new Records("cctv", "alarms", "lg"); }
   public final CctvApi cctv = new CctvApi();
-  public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
+  public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgm"); }
   public final GateApi gate = new GateApi();
   public final class OpsApi { public final Records apps = new Records("ops", "apps", "lg"); public final Records records = new Records("ops", "records", "lgmc"); }
   public final OpsApi ops = new OpsApi();
-  public final class StorefrontApi { public final Records listings = new Records("storefront", "listings", "lgmc"); public final Records orders = new Records("storefront", "orders", "lg"); public final Records reviews = new Records("storefront", "reviews", "lg"); public final Records returns = new Records("storefront", "returns", "lg"); public final Records problems = new Records("storefront", "problems", "lg"); }
+  public final class StorefrontApi { public final Records listings = new Records("storefront", "listings", "lgmc"); public final Records orders = new Records("storefront", "orders", "lg"); public final Records reviews = new Records("storefront", "reviews", "lg"); public final Records returns = new Records("storefront", "returns", "lg"); public final Records problems = new Records("storefront", "problems", "lg"); public final Records deliveries = new Records("storefront", "deliveries", "lgmc"); }
   public final StorefrontApi storefront = new StorefrontApi();
   public final class TranslationApi { public final Records texts = new Records("translation", "texts", "m"); }
   public final TranslationApi translation = new TranslationApi();
@@ -107,13 +107,13 @@ public final class LynkOmni {
   public final QueueApi queue = new QueueApi();
   public final class SurveyApi { public final Records surveys = new Records("survey", "surveys", "lgm"); public final Records answers = new Records("survey", "answers", "lg"); public final Records results = new Records("survey", "results", "lg"); }
   public final SurveyApi survey = new SurveyApi();
-  public final class ExchangeApi { public final Records rates = new Records("exchange", "rates", "lg"); public final Records quotes = new Records("exchange", "quotes", "mc"); public final Records transfers = new Records("exchange", "transfers", "lgmc"); public final Records recipients = new Records("exchange", "recipients", "lg"); }
+  public final class ExchangeApi { public final Records rates = new Records("exchange", "rates", "lg"); public final Records quotes = new Records("exchange", "quotes", "m"); public final Records requests = new Records("exchange", "requests", "lgmc"); public final Records transfers = new Records("exchange", "transfers", "lgmc"); public final Records recipients = new Records("exchange", "recipients", "lg"); }
   public final ExchangeApi exchange = new ExchangeApi();
   public final class BetApi { public final Records shops = new Records("bet", "shops", "lg"); public final Records bets = new Records("bet", "bets", "lg"); public final Records tickets = new Records("bet", "tickets", "lg"); public final Records payouts = new Records("bet", "payouts", "lg"); public final Records referrals = new Records("bet", "referrals", "lg"); public final Records settlements = new Records("bet", "settlements", "lg"); }
   public final BetApi bet = new BetApi();
   public final class VotingApi { public final Records votes = new Records("voting", "votes", "lgm"); public final Records rolls = new Records("voting", "rolls", "mc"); public final Records results = new Records("voting", "results", "lg"); public final Records proofs = new Records("voting", "proofs", "lg"); }
   public final VotingApi voting = new VotingApi();
-  public final class CheckApi { public final Records checks = new Records("check", "checks", "lgmc"); public final Records codes = new Records("check", "codes", "lgmc"); }
+  public final class CheckApi { public final Records checks = new Records("check", "checks", "lgm"); public final Records codes = new Records("check", "codes", "lgmc"); public final Records helpers = new Records("check", "helpers", "m"); }
   public final CheckApi check = new CheckApi();
   public final class HrApi { public final Records staff = new Records("hr", "staff", "lgm"); public final Records leave = new Records("hr", "leave", "lgm"); }
   public final HrApi hr = new HrApi();
@@ -121,9 +121,9 @@ public final class LynkOmni {
   public final ProjectsApi projects = new ProjectsApi();
   public final class SchoolApi { public final Records classes = new Records("school", "classes", "lg"); public final Records timetable = new Records("school", "timetable", "lg"); public final Records attendance = new Records("school", "attendance", "lg"); public final Records marks = new Records("school", "marks", "lg"); public final Records fees = new Records("school", "fees", "lg"); }
   public final SchoolApi school = new SchoolApi();
-  public final class AcademyApi { public final Records courses = new Records("academy", "courses", "lgmc"); public final Records learners = new Records("academy", "learners", "lg"); public final Records results = new Records("academy", "results", "lg"); }
+  public final class AcademyApi { public final Records courses = new Records("academy", "courses", "lgm"); public final Records learners = new Records("academy", "learners", "lg"); public final Records results = new Records("academy", "results", "lg"); }
   public final AcademyApi academy = new AcademyApi();
-  public final class PropertyApi { public final Records properties = new Records("property", "properties", "lg"); public final Records units = new Records("property", "units", "lg"); public final Records leases = new Records("property", "leases", "lg"); public final Records repairs = new Records("property", "repairs", "lgmc"); }
+  public final class PropertyApi { public final Records properties = new Records("property", "properties", "lg"); public final Records units = new Records("property", "units", "lg"); public final Records leases = new Records("property", "leases", "lg"); public final Records repairs = new Records("property", "repairs", "lgm"); }
   public final PropertyApi property = new PropertyApi();
   public final class JobsApi { public final Records jobs = new Records("jobs", "jobs", "lgmc"); public final Records applications = new Records("jobs", "applications", "lg"); public final Records offers = new Records("jobs", "offers", "mc"); }
   public final JobsApi jobs = new JobsApi();
@@ -139,18 +139,28 @@ public final class LynkOmni {
   }
   /** What the kit needs, all optional: the key comes from LYNKOMNI_KEY when it is not given. */
   public static final class Options {
-    String key = System.getenv("LYNKOMNI_KEY"), base = "https://api.lynkomni.com", business = "", version = API_VERSION; int tries = TRIES; long timeoutMs = TIMEOUT_S * 1000L, firstWaitMs = FIRST_WAIT_MS;
+    String key = System.getenv("LYNKOMNI_KEY"), base = "https://api.lynkomni.com", business = "", version = API_VERSION; int tries = TRIES; long timeoutMs = TIMEOUT_S * 1000L, firstWaitMs = FIRST_WAIT_MS; java.net.URI proxy; Consumer<Tried> watch; String app = ""; HttpClient http;
+    private Options copy() { var c = new Options(); c.key = key; c.base = base; c.business = business; c.version = version; c.tries = tries; c.timeoutMs = timeoutMs; c.firstWaitMs = firstWaitMs; c.proxy = proxy; c.watch = watch; c.app = app; c.http = http; return c; }
+    /** The name and version of your app, such as MyShop/1.2: LynkOmni sees it beside your requests. */ public Options app(String v) { app = v; return this; }
+    /** Your own http client, for your own certificates or tests. It must not follow redirects: a key is never carried to another address. */ public Options http(HttpClient v) { if (v != null && v.followRedirects() != HttpClient.Redirect.NEVER) throw new IllegalArgumentException("Redirect.NEVER"); http = v; return this; }
+    /** The address of a proxy, such as http://proxy.example.com:3128. Java itself sends a proxy's name and word for https only when it is started with -Djdk.http.auth.tunneling.disabledSchemes= */ public Options proxy(String v) { proxy = v == null || v.isEmpty() ? null : java.net.URI.create(v); return this; }
+    /** Told of every try; it never sees the key, and it never breaks a request. */ public Options watch(Consumer<Tried> v) { watch = v; return this; }
     public Options key(String v) { key = v; return this; } public Options base(String v) { base = v.replaceAll("/+$", ""); return this; } public Options business(String v) { business = v; return this; } public Options version(String v) { version = v; return this; }
     public Options tries(int v) { tries = v; return this; } public Options timeoutMs(long v) { timeoutMs = v; return this; } public Options firstWaitMs(long v) { firstWaitMs = v; return this; }
   }
+
+  /** One try of a request: status 0 means there was no connection. */
+  public record Tried(String method, String path, int status, long ms, int attempt, String requestId) {}
 
   private final Options o; private final HttpClient http;
   private final Map<String, String[]> kept = Collections.synchronizedMap(new LinkedHashMap<>() { @Override protected boolean removeEldestEntry(Map.Entry<String, String[]> e) { return size() > KEPT; } });
   public LynkOmni() { this(new Options()); }
   public LynkOmni(Options o) {
     if (o.key == null || o.key.isEmpty()) throw Problem.own("no_key"); this.o = o;
-    http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(o.timeoutMs)).followRedirects(HttpClient.Redirect.NEVER).build();
+    var h = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(o.timeoutMs)).followRedirects(HttpClient.Redirect.NEVER); if (o.proxy != null) h.proxy(java.net.ProxySelector.of(new java.net.InetSocketAddress(o.proxy.getHost(), o.proxy.getPort() < 0 ? 80 : o.proxy.getPort()))); http = o.http != null ? o.http : h.build();
   }
+  /** The same kit with something else for one call or one business: kit.with((x) -> x.timeoutMs(5000)).pos.sales.list(). The first one stays as it was. */
+  public LynkOmni with(java.util.function.UnaryOperator<Options> other) { return new LynkOmni(other.apply(o.copy())); }
   @Override public String toString() { return "LynkOmni(" + o.base + ")"; }
 
   /** The records of one kind, with the ways the API allows. */
@@ -185,19 +195,20 @@ public final class LynkOmni {
   @SuppressWarnings("unchecked") public Map<String, Object> request(String method, String path, Map<String, ?> query, Map<String, ?> fields, String repeatKey) {
     var q = new TreeMap<String, Object>(); if (!o.business.isEmpty()) q.put("business", o.business); q.putAll(query == null ? Map.of() : query); q.values().removeIf(Objects::isNull);
     var at = new StringJoiner("&"); q.forEach((k, v) -> at.add(enc(k) + "=" + enc(String.valueOf(v)))); var url = o.base + path + (q.isEmpty() ? "" : "?" + at); var get = method.equals("GET"); var old = get ? kept.get(url) : null;
-    var b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(o.timeoutMs)).header("Authorization", "Bearer " + o.key).header("LynkOmni-Version", o.version).header("User-Agent", "lynkomni-java/" + KIT_VERSION);
+    var b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(o.timeoutMs)).header("Authorization", "Bearer " + o.key).header("LynkOmni-Version", o.version).header("User-Agent", "lynkomni-java/" + KIT_VERSION + (o.app.isEmpty() ? "" : " " + o.app.replaceAll("[^ -~]", ""))); if (o.proxy != null && o.proxy.getUserInfo() != null) b.header("Proxy-Authorization", "Basic " + Base64.getEncoder().encodeToString(o.proxy.getUserInfo().getBytes(StandardCharsets.UTF_8)));
     if (fields != null) b.header("Content-Type", "application/json"); if (!get) b.header("Idempotency-Key", repeatKey == null ? UUID.randomUUID().toString() : repeatKey); if (old != null) b.header("If-None-Match", old[0]);
     var req = b.method(method, fields == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(write(fields))).build();
     for (int n = 1; ; n++) {
-      Problem problem; String told = "";
+      Problem problem; String told = "", id = ""; int got = 0; long began = System.nanoTime();
       try {
-        var r = http.send(req, HttpResponse.BodyHandlers.ofString()); int status = r.statusCode(); told = r.headers().firstValue("Retry-After").orElse("");
+        var r = http.send(req, HttpResponse.BodyHandlers.ofString()); int status = r.statusCode(); got = status; id = r.headers().firstValue("Request-Id").orElse(""); told = r.headers().firstValue("Retry-After").orElse("");
         if (status == 304 && old != null) return (Map<String, Object>) parse(old[1]);
         Object v = null; try { v = parse(r.body()); } catch (IllegalArgumentException e) { /* said below */ }
         if (status < 300 && v instanceof Map) { var mark = r.headers().firstValue("ETag"); if (get && mark.isPresent()) { kept.remove(url); kept.put(url, new String[] {mark.get(), r.body()}); } return (Map<String, Object>) v; }
         var e = v instanceof Map<?, ?> m && m.get("error") instanceof Map<?, ?> x ? (Map<String, Object>) x : Map.<String, Object>of(); var f = new ArrayList<String>(); if (e.get("fields") instanceof List<?> l) l.forEach((x) -> f.add(String.valueOf(x)));
         problem = status < 300 ? Problem.own("bad_answer") : new Problem(status, String.valueOf(e.getOrDefault("code", "refused")), String.valueOf(e.getOrDefault("message", "The answer was " + status + ".")), String.valueOf(e.getOrDefault("fix", "")), f, String.valueOf(e.getOrDefault("request_id", r.headers().firstValue("Request-Id").orElse(""))));
       } catch (IOException e) { problem = Problem.own("no_connection"); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw Problem.own("no_connection"); }
+      finally { if (o.watch != null) try { o.watch.accept(new Tried(method, path, got, (System.nanoTime() - began) / 1_000_000, n, id)); } catch (RuntimeException e) { /* a watcher never breaks a request */ } }
       boolean again = !NEVER.contains(problem.code) && (problem.status == 0 || RETRY.contains(problem.status) || RETRY_CODES.contains(problem.code)); long wait = told.matches("[0-9]{1,9}") ? Long.parseLong(told) : -1;
       if (!again || n >= o.tries || wait > TOLD_WAIT_S) throw problem;
       try { Thread.sleep(wait >= 0 ? wait * 1000 : (long) (Math.min(LONGEST_WAIT_MS, o.firstWaitMs << (n - 1)) * (0.5 + ThreadLocalRandom.current().nextDouble() / 2))); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw problem; }
@@ -241,6 +252,10 @@ public final class LynkOmni {
       var mac = javax.crypto.Mac.getInstance("HmacSHA256"); mac.init(new javax.crypto.spec.SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256")); mac.update((Long.parseLong(t) + ".").getBytes(StandardCharsets.UTF_8)); var want = HexFormat.of().formatHex(mac.doFinal(body)).getBytes(StandardCharsets.UTF_8);
       for (var p : header.split(",")) if (p.startsWith("v1=") && MessageDigest.isEqual(p.substring(3).getBytes(StandardCharsets.UTF_8), want)) return true; return false;
     } catch (java.security.GeneralSecurityException e) { throw new IllegalStateException(e); }
+  }
+  /** A signature as LynkOmni makes it, for your own tests: send your server a notice with this header. */
+  public static String sign(String secret, byte[] body, long now) {
+    try { var mac = javax.crypto.Mac.getInstance("HmacSHA256"); mac.init(new javax.crypto.spec.SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256")); mac.update((now + ".").getBytes(StandardCharsets.UTF_8)); return "t=" + now + ",v1=" + HexFormat.of().formatHex(mac.doFinal(body)); } catch (java.security.GeneralSecurityException e) { throw new IllegalStateException(e); }
   }
   /** The notice itself, once its signature is right. */
   @SuppressWarnings("unchecked") public static Map<String, Object> notice(String secret, String header, byte[] body, long now) { if (!trusted(secret, header, body, now)) throw Problem.own("bad_notice"); return (Map<String, Object>) parse(new String(body, StandardCharsets.UTF_8)); }

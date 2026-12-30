@@ -29,6 +29,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - [Where LynkOmni Works](https://lynkomni.com/availability)
 - [LynkBet: Betting](https://lynkomni.com/betting)
 - [LynkBlog: News, guides and stories](https://lynkomni.com/blog)
+- [LynkLetter: News by email](https://lynkomni.com/blog/newsletter)
 - [LynkBooking: Travel & ticketing](https://lynkomni.com/booking)
 - [The LynkOmni brand](https://lynkomni.com/brand)
 - [LynkVCard: Virtual cards](https://lynkomni.com/cards)
@@ -92,7 +93,6 @@ Facts to quote: https://lynkomni.com/about/facts
 - [LynkMotion Sea: Everyday tracking](https://lynkomni.com/motion/sea)
 - [LynkOmni names A to Z](https://lynkomni.com/names)
 - [LynkOmni newsroom](https://lynkomni.com/newsroom)
-- [LynkOps: Office bundle](https://lynkomni.com/ops)
 - [Become a LynkOmni partner](https://lynkomni.com/partners)
 - [LynkOmni for accountants](https://lynkomni.com/partners/accountants)
 - [LynkOmni: Getting paid](https://lynkomni.com/payments)
@@ -117,7 +117,6 @@ Facts to quote: https://lynkomni.com/about/facts
 - [LynkOmni for suppliers](https://lynkomni.com/solutions/suppliers)
 - [Start with LynkOmni for free](https://lynkomni.com/start)
 - [LynkStock: Inventory](https://lynkomni.com/stock)
-- [LynkSuite: All-in-one](https://lynkomni.com/suite)
 - [Sell to businesses on LynkOmni](https://lynkomni.com/suppliers)
 - [LynkSupport: help with LynkOmni](https://lynkomni.com/support)
 - [LynkSupport: Help](https://lynkomni.com/support-desk)
@@ -132,12 +131,16 @@ Facts to quote: https://lynkomni.com/about/facts
 - [Receipt: free template](https://lynkomni.com/templates/receipt)
 - [Timesheet: free template](https://lynkomni.com/templates/timesheet)
 - [Free Tools for Your Business](https://lynkomni.com/tools)
+- [Barcode Maker](https://lynkomni.com/tools/barcode-maker)
 - [Buy Button](https://lynkomni.com/tools/buy-button)
 - [Camera Planner](https://lynkomni.com/tools/camera-planner)
 - [Chat Button](https://lynkomni.com/tools/chat-button)
 - [Loan Calculator](https://lynkomni.com/tools/loan-calculator)
+- [Logo Maker](https://lynkomni.com/tools/logo-maker)
 - [Margin Calculator](https://lynkomni.com/tools/margin-calculator)
+- [Picture Resizer](https://lynkomni.com/tools/picture-resizer)
 - [QR Code Maker](https://lynkomni.com/tools/qr-code-maker)
+- [Shop Policy Maker](https://lynkomni.com/tools/shop-policy-maker)
 - [LynkTrace: Order & delivery tracking](https://lynkomni.com/tracking)
 - [LynkOmni security and trust](https://lynkomni.com/trust)
 - [Report a security weakness to LynkOmni](https://lynkomni.com/trust/disclosure)
@@ -196,7 +199,6 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkMesh (Offline relay): Passes sales between nearby devices when there is no internet.
 - LynkMobile (Phone)
 - LynkMotion (Everyday tracking): Follow deliveries, trips and your own things day to day.
-- LynkOps (Office bundle): Accounting, invoicing, customers and analytics in one plan.
 - LynkPC (Computer)
 - LynkPOS (Point of sale): Sell at the counter, on a phone or online, even without internet.
 - LynkPrima (Prepaid card): Load money first, then spend it.
@@ -207,6 +209,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkRewards (Loyalty): Reward loyal customers with points, offers and gift cards.
 - LynkRian (AI brain): The AI inside LynkAssist that answers open questions and checks figures.
 - LynkSafety (Safety & reporting): Report a safety problem and get help quickly.
+- LynkSaver (Discount for several plans): Save more with every plan you add.
 - LynkSchool (School management): Run a school: classes, fees, marks and parents.
 - LynkSDK (Software kits): Ready-made code kits for building apps.
 - LynkSentry (Theft & incident alerts): Get alerts about theft, tampering and incidents.
@@ -214,7 +217,6 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkStat (Analytics): See your sales, profit and trends in one view.
 - LynkStatus (Service status): See whether every service is running normally.
 - LynkStock (Inventory): Know what you have, what is selling and what to reorder.
-- LynkSuite (All-in-one): Every core service in one plan at one price.
 - LynkSupport (Help): Get help from LynkOmni, or run a help desk for your own customers.
 - LynkSurvey (Surveys): Ask questions and collect honest answers, online or offline.
 - LynkTab (Tablet)

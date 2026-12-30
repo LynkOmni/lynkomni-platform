@@ -125,6 +125,8 @@
   "/attendance",
   "/betting",
   "/blog",
+  "/blog/newsletter",
+  "/blog/newsletter/{letter}",
   "/blog/{post}",
   "/blog/topics",
   "/blog/topics/{topic}",
@@ -175,7 +177,6 @@
   "/motion/sea",
   "/names",
   "/newsroom",
-  "/ops",
   "/partners",
   "/partners/accountants",
   "/payments",
@@ -199,7 +200,6 @@
   "/solutions/suppliers",
   "/start",
   "/stock",
-  "/suite",
   "/suppliers",
   "/support",
   "/support-desk",
@@ -227,10 +227,14 @@
   "/{product}/features/{feature}",
   "/tools",
   "/tools/camera-planner",
+  "/tools/barcode-maker",
+  "/tools/picture-resizer",
   "/tools/chat-button",
   "/tools/buy-button",
   "/tools/loan-calculator",
   "/tools/margin-calculator",
+  "/tools/logo-maker",
+  "/tools/shop-policy-maker",
   "/tools/qr-code-maker",
   "/glossary",
   "/glossary/{term}",
@@ -657,7 +661,9 @@
   "/e/business/apps",
   "/e/business/settings/work-apps",
   "/e/business/settings/passes",
-  "/e/gate/desk"
+  "/e/gate/desk",
+  "/business/settings/saver",
+  "/e/business/settings/saver"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -678,7 +684,9 @@
   "/rewards": "/loyalty",
   "/grow": "/marketing",
   "/ai": "/assistant",
-  "/bet": "/betting"
+  "/bet": "/betting",
+  "/ops": "/pricing",
+  "/suite": "/pricing"
  },
  "receipt_check": "https://pay.lynkomni.com/r/{LORCP}",
  "account_paths": [
@@ -936,7 +944,8 @@
    "/business/settings/passes",
    "/search-research",
    "/business/adverts",
-   "/assistant/chat"
+   "/assistant/chat",
+   "/business/settings/saver"
   ],
   "storefront_only": [
    "/e/cctv/monitoring",
@@ -1307,10 +1316,7 @@
    }
   ],
   "plans_not_words": {
-   "families": [
-    "lynkops",
-    "lynksuite"
-   ],
+   "families": [],
    "reason": "A bundle is a tier, never a service of its own: its website page is its plain word and in the app it opens the business's plans."
   },
   "languages": {
@@ -1353,5 +1359,13 @@
     "/.well-known/change-password": "https://account.lynkomni.com/security"
    }
   }
+ },
+ "website_private_paths": {
+  "why": "Pages of the website that open only through a person's own link, or hold what people wrote (one idea on the ideas board), or answer only what one person types (search): never listed, never in the sitemap, never indexed.",
+  "paths": [
+   "/blog/newsletter/choices",
+   "/feedback/{LOFBK}",
+   "/search"
+  ]
  }
 }

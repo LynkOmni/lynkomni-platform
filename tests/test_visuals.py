@@ -46,7 +46,7 @@ class Gate(unittest.TestCase):
     def test_chart_numbers_come_from_the_code(self):
         svg = visuals.svg_text("chart-pricing-ladder")
         for k, v in billing.FAMILIES.items():
-            if k in ("lynkdev", "lynksuite"):
+            if k == "lynkdev":
                 continue
             self.assertIn(" · ".join(f"${v[3][t]:g}" for t in (1, 2, 3)), svg)
         rev = visuals.svg_text("chart-revenue-path")

@@ -4,6 +4,20 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-30 | No picture, film or wish given to LynkRian is kept; a picture nobody looked at is never shown; never a real person, a known character, a logo or an official paper; every made picture says that AI made it. (v0.500.0) | catalog/rian-draw.v1.json, catalog/rian-chat.v1.json picture |
+| 2026-12-30 | A practice copy ends by itself after 14 days, at most 5 at once; the app's maker never learns whose copy it is. (v0.499.0) | catalog/hub.v1.json copy |
+| 2026-12-30 | The website's search and an idea's own page are never offered to search engines; saving a picture the page drew and a letter to an address at lynkomni.com pass without the leaving notice. (v0.498.0) | catalog/addresses.v1.json website_private_paths, ts/src/outlink.ts |
+| 2026-12-30 | Votes and ideas from support keep only the case number; comments are read by a person at LynkOmni before anyone sees them. (v0.497.0) | catalog/ideas.v1.json |
+| 2026-12-30 | Owner, 29 December: every option the leader has is on screen in every LynkOmni service, with an improvement. (v0.488.0 to v0.495.0) | claude/lynkomni-EVERY-OPTION.md, catalog/leaders.v1.json |
+| 2026-12-30 | LynkRian's screens show samples until a real model has passed; a figure is never guessed, and nothing in it records a voice. (v0.495.0) | catalog/rian*.v1.json, core/rian_*.py |
+| 2026-12-30 | The reader's choices page of LynkLetter is private: its address is in no register of search, and it shows no name or address. A deleted draft waits 30 days; a published post is never deleted. (v0.494.0) | catalog/addresses.v1.json website_private_paths, ts/src/letterpage.ts |
+| 2026-12-30 | A limit on printing never stops a sale, a label, pay or health papers; a payslip, a health paper or an ID paper is fetched only by its owner. (v0.493.0) | catalog/driver-fleet.v1.json |
+| 2026-12-30 | LynkExchange's API never places an order, and an old rate is never given. (v0.487.0) | services/api_more.py, sdk/rates |
+| 2026-12-30 | A delivery company's own system sees only its own deliveries, never the buyer's name or address; without the buyer's code nothing is delivered. (v0.486.0) | catalog/delivery-jobs.v1.json |
+| 2026-12-30 | What another tool asks for is made by the service's own rules, once, or refused with the reason; it never opens a gate. An exam and its questions never leave LynkAcademy. (v0.485.0) | services/device_records.py, catalog/academy.v1.json |
+| 2026-12-30 | Whoever gets a paper ballot is crossed off the same roll at once; a result waits while a paper is missing or a check differs. The booth never knows who the voter is. (v0.483.0) | catalog/vote.v1.json paper and station |
+| 2026-12-30 | A class on a screen shows no learner's name or mark, and no hands below 5. (v0.482.0) | catalog/academy.v1.json room and station |
+| 2026-12-30 | Owner, LynkSaver: LynkSuite and LynkOps are removed in the same piece that adds LynkSaver, so there is never a day with both or neither. (v0.481.0) | catalog/saver.v1.json, services/billing.py |
 | 2026-12-29 | Owner: the improvements 142 to 149 (set up this device, permission lost, a line without the page, less data today, old browsers, giving a device away, phones side by side, copy from the top bar) belong to NOTICE; every NOTICE rule holds for them, also no cost to LynkOmni. (v0.480.0) | catalog/notice.v1.json, core/notice_device.py, ts/src/noticedevices.ts |
 | 2026-12-29 | Owner: "Voice recording is not allowed in LynkChat and LynkSupport and across LynkOmni." No voice message, voice note, voicemail or call recording, on any plan or device. It wins over every earlier plan that names one. (v0.479.0) | tests/test_no_voice_recording.py, catalog/permissions.v1.json |
 | 2026-12-29 | Owner, READY TO SEND: "For submissions and all related stuffs, all mandatory conditions must be fulfilled with alerts, warning, errors attention given and what to do." (v0.478.0) | ts/src/sendcheck.ts, tests/test_no_silent_button.py |

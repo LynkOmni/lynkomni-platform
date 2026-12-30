@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "کورسز اور تربیت",
   "nm_acc": "اکاؤنٹنگ",
@@ -58,7 +58,6 @@
   "nm_motion": "روزانہ ٹریکنگ",
   "nm_mpay": "ادائیگیاں",
   "nm_now_called": "{old} اب {name} ہے۔",
-  "nm_ops": "آفس پیکج",
   "nm_part_of": "{name} کا حصہ",
   "nm_pc": "کمپیوٹر",
   "nm_pos": "فروخت کاؤنٹر",
@@ -85,7 +84,6 @@
   "nm_stat": "تجزیہ",
   "nm_status": "سروس کی حالت",
   "nm_stock": "اسٹاک",
-  "nm_suite": "سب ایک میں",
   "nm_support": "مدد",
   "nm_survey": "سروے",
   "nm_tab": "ٹیبلٹ",
@@ -93,6 +91,7 @@
   "nm_vcard": "ورچوئل کارڈ",
   "nm_vote": "ووٹنگ",
   "nm_welcome_start": "یہاں سے شروع کریں",
-  "nm_welcome_title": "{name} میں خوش آمدید"
+  "nm_welcome_title": "{name} میں خوش آمدید",
+  "nm_saver": "کئی پلانز پر رعایت"
  }
 }

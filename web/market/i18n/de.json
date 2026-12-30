@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -362,6 +362,11 @@
   "mk_where": "Wohin",
   "mk_where_add": "Adresse hinzufügen",
   "mk_where_need": "Fügen Sie eine Adresse hinzu, damit das Geschäft liefern kann.",
-  "mk_where_pin": "Diese Adresse hat keinen Ort auf der Karte, daher ist eine Gebühr nach Entfernung nicht bekannt."
+  "mk_where_pin": "Diese Adresse hat keinen Ort auf der Karte, daher ist eine Gebühr nach Entfernung nicht bekannt.",
+  "mk_all": "Alle Geschäfte auf einmal",
+  "mk_all_go": "Bei allen Geschäften bestellen",
+  "mk_all_note": "Jedes Geschäft bekommt seine eigene Bestellung und Zahlung und sieht nur, was Sie bei ihm kaufen.",
+  "mk_all_save": "Zusammen gekauft sparen Sie {amount} ({pct}).",
+  "mk_all_sent": "Ihre Bestellungen sind bei den Geschäften."
  }
 }

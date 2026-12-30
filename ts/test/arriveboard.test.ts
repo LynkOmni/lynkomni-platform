@@ -43,3 +43,15 @@ test("the board escapes what was typed, pages its rows and says the gate aloud",
   const b = new LiveArrivals(); for (let i = 0; i < 7; i++) b.plan({ id: `t${i}`, way: "in", line: `${i}`, place: "<b>", bay: "2", planned: NOW + i * M }); const v = b.view(NOW, "in", "upright"); assert.deepEqual([v.rows.length, v.pages], [4, 2]);
   const h = abBoardHtml(v, "in", { ...L, place: "Stop", now: NOW, flash: false, digits: String, footer: "" }); assert.ok(!h.includes("<b>")); assert.equal(abVoice(v.rows[0]!, L.t), `ab_say ${v.rows[0]!.line} <b> 2`);
 });
+test("how a port runs: only from five arrivals, on time and the time at the berth", () => {
+  const b = new LiveArrivals(), late = [0, 1, 1, 5, -3, 30], stay = [40, 50, 60, 30, 20, null]; late.forEach((x, i) => {
+    const t = `s${i}`, plan = NOW - (10 - i) * 60 * M; b.plan({ id: t, way: "in", line: `F${i}`, place: "Kribi", bay: "1", planned: plan }); if (i === 4) assert.equal(b.runs(NOW), null, "four arrivals show nothing"); if (i === 4) assert.match(abStaffHtml(b, NOW, L), /ab_runs_few 5/);
+    b.take(f("here", { trip: t, at: plan + x * M }), NOW); const s = stay[i]; if (s != null) b.take(f("left", { trip: t, at: plan + (x + s) * M }), NOW);
+  });
+  assert.deepEqual(b.runs(NOW), { n: 6, onTimeBp: 6667, stay: 40 });                       // four of six less than 2 minutes late; (40 + 50 + 60 + 30 + 20) / 5
+  const h = abStaffHtml(b, NOW, L); assert.match(h, /67%/); assert.match(h, /40 min/); assert.ok(!/F\d/.test(h.slice(h.indexOf("ab-runs"))));
+});
+test("a line that runs every day counts each day by itself", () => {
+  const DAY = 1440 * M, b = new LiveArrivals((h, d) => (h === "09:00" ? NOW - 60 * M + d * DAY : null)); b.plan({ id: "d", way: "in", line: "7", place: "Lomé", bay: "", planned: 0, daily: "09:00" });
+  for (let d = 0; d < 5; d++) { const p = NOW - 60 * M - d * DAY; b.take(f("here", { trip: "d", at: p + (d ? 0 : 9) * M }), NOW); b.take(f("left", { trip: "d", at: p + 10 * M }), NOW); } assert.deepEqual(b.runs(NOW), { n: 5, onTimeBp: 8000, stay: 8 });      // stays 1, 10, 10, 10, 10 = 41 / 5
+});

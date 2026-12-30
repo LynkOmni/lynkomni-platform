@@ -56,7 +56,7 @@ class ThePublishedWebsite(unittest.TestCase):
         with open(os.path.join(self.site, name), encoding="utf-8") as f: return f.read()
 
     def test_the_developers_files_are_online_exactly_as_checked(self):
-        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("tracker", "developers/tracker/sha256.txt"), ("signin-button", "developers/signin-button/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
+        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("editor", "developers/editor/sha256.txt"), ("tracker", "developers/tracker/sha256.txt"), ("rates", "developers/rates/sha256.txt"), ("signin-button", "developers/signin-button/sha256.txt"), ("check-button", "developers/check-button/sha256.txt"), ("helper-proof", "developers/helper-proof/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
             for line in self.read(sums).split("\n"):
                 if not line.strip(): continue
                 sha, f = line.split(None, 1)
@@ -119,6 +119,12 @@ class ThePublishedWebsite(unittest.TestCase):
             for h in re.findall(r'<a\b[^>]*\bhref="(/[^"#?]*)', self.read(name)):
                 if (h.strip("/") or "index") + ".html" not in known and h not in moves and not re.match(r"^(/ar)?/[^/]+/features/", h) and not re.match(r"^(/ar)?/(names|blog)(/|$)", h): bad.add((name, h))
         self.assertEqual(sorted(bad), [])
+
+    def test_a_private_page_opens_and_is_never_offered_to_search(self):
+        """Search, one idea and a letter's own link have no file of their own: the host hands them the app, marked noindex."""
+        rules, heads = self.read("_redirects").splitlines(), self.read("_headers")
+        for p in ("/search", "/ar/search", "/feedback/*", "/blog/newsletter/choices"):
+            self.assertIn(f"{p} /_lynk/shell.html 200", rules); self.assertIn(f"{p}\n  X-Robots-Tag: noindex\n", heads)
 
     def test_an_unknown_address_answers_not_found_in_the_design(self):
         ctx = self.b.new_context(java_script_enabled=False); pg = ctx.new_page(); r = pg.goto(self.at + "/nothing-here"); self.assertEqual(r.status, 404)
