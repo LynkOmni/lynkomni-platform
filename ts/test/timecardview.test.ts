@@ -14,6 +14,7 @@ test("ready cards are confirmed together, one with a missing check-out stays out
   const who = d.people[1]!.id, open = p.card(who).recs.find((r) => r.out === null)!; press(`open:${who}`); press("yes"); assert.match(p.html(), /ppl_tc_no_open/);
   press(`change:${open.id}`); d.input("at:c:to", "17:00"); press("save"); press("yes"); press("person"); assert.equal(p.card(who).state, "both"); assert.match(p.html(), /cs_col_before/);
   assert.deepEqual(seen.map((x) => [x[0], Object.keys(x[1]).sort().join(), x[1]["reason"]]), [["AttendanceCorrected", "by,reason,record_id", "missed_check_out"]]);
+  press("back"); assert.equal(p.card(who).state, "both"); press("back"); assert.equal(p.card(who).state, "person"); press("yes");
   const first = p.card(who).recs[0]!.id; press(`cross:${first}`); assert.equal(p.card(who).state, "both"); press(`cross:${first}`); const c = p.card(who); assert.equal(c.state, "changed"); assert.ok(c.diff! < 0); assert.equal(c.recs[0]!.gone, true);
 });
 test("a rule is saved only when it is right, a night shift ends the next day, and staff change nothing", () => {

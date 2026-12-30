@@ -225,6 +225,8 @@ export class AttendDesk {
   doorReset(): void { this.door = AttendDesk.freshDoor(this.door.dir); }
   /** A manager changed, added or crossed out a time on a card: the event says only the record, who and the kind of reason. */
   corrected(rec: string, person: string, why: string): void { this.emit("AttendanceCorrected", { record_id: rec, by: this.me, reason: why === "missed_check_out" || why === "device_clock_wrong" ? why : "other" }); this.log(why === "missed_check_out" ? "corrected_missed_check_out" : "card_changed", person); }
+  /** A manager took the confirmation of a card back. */
+  tookBack(person: string): void { this.log("card_taken_back", person); }
   private flag(rec: Rec, flag: string): void { if (rec.flags.includes(flag)) return; rec.flags.push(flag); this.emit("CheckInFlagged", { record_id: rec.id, flag }); }
   /** "Not me" on the person's own phone: the record is flagged and the manager is told at once. */
   notMe(recId: string): void { const rec = this.recs.find((r) => r.id === recId); if (rec) { this.flag(rec, "not_me"); this.messages = this.messages.filter((m) => m.rec !== recId); } }

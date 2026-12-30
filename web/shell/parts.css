@@ -217,3 +217,6 @@
 @media (prefers-reduced-motion: reduce) { .qphone.called.flash { animation: none; } }
 .qscreen .qs-title:has(.qs-clock) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .qs-clock { font-variant-numeric: var(--font-feature-tabular); } .qs-last { margin: 0; color: var(--text-secondary); font-size: var(--text-14); } .qs-large .qs-num { font-size: min(2.6rem, 12cqi); } .qs-large .qs-counter, .qs-large .qs-waits { font-size: 1.25em; }
 .qu-party { display: grid; gap: 10px; margin-block: 12px; } .qu-party .ph-row > button { min-inline-size: 56px; }
+/* a timecard: half when one side confirmed it, full when both did (the word is always there) */
+.tag.tc-half { background: var(--status-info-bg); color: var(--status-info-text); }
+.tag.tc-full { background: var(--status-success-bg); color: var(--status-success-text); }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2SqWA0F9wFD1ou+QM5RZV0QBFzzyUt07Xa9UdU130ns=' 'sha256-iZwDrkPQcrt+jrNlBPli6KOie8WMUzUhixu5sxZqTfo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WeWfidy+g9a+xWBYPBPAuvnmEEcVGasJ/vkjBhY92O4=' 'sha256-1w5azuDE8mj2A8KJNidVt3Fli3W516n3sFhOp0STNsE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -1862,6 +1862,9 @@ button.lo-copy:is(.lo-copy, #lo-copy-strong):focus-visible { outline: 3px solid 
 @media (prefers-reduced-motion: reduce) { .qphone.called.flash { animation: none; } }
 .qscreen .qs-title:has(.qs-clock) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .qs-clock { font-variant-numeric: var(--font-feature-tabular); } .qs-last { margin: 0; color: var(--text-secondary); font-size: var(--text-14); } .qs-large .qs-num { font-size: min(2.6rem, 12cqi); } .qs-large .qs-counter, .qs-large .qs-waits { font-size: 1.25em; }
 .qu-party { display: grid; gap: 10px; margin-block: 12px; } .qu-party .ph-row > button { min-inline-size: 56px; }
+/* a timecard: half when one side confirmed it, full when both did (the word is always there) */
+.tag.tc-half { background: var(--status-info-bg); color: var(--status-info-text); }
+.tag.tc-full { background: var(--status-success-bg); color: var(--status-success-text); }
 
 /* MASTER UPDATE section 3 on every Business app device: the bell button and its badge, banners on the device screen, the
    staff lock screen, the manager's approval, LynkAssist's queued state and the card screens. Tokens only; logical CSS so
@@ -14927,6 +14930,7 @@ class AttendDesk {
     }
     doorReset() { this.door = AttendDesk.freshDoor(this.door.dir); }
     corrected(rec, person, why) { this.emit("AttendanceCorrected", { record_id: rec, by: this.me, reason: why === "missed_check_out" || why === "device_clock_wrong" ? why : "other" }); this.log(why === "missed_check_out" ? "corrected_missed_check_out" : "card_changed", person); }
+    tookBack(person) { this.log("card_taken_back", person); }
     flag(rec, flag) { if (rec.flags.includes(flag))
         return; rec.flags.push(flag); this.emit("CheckInFlagged", { record_id: rec.id, flag }); }
     notMe(recId) { const rec = this.recs.find((r) => r.id === recId); if (rec) {
@@ -160662,6 +160666,7 @@ function atcSpan(name, today) {
 const TC_DAY = 86_400_000, tcTwo = (n) => String(n).padStart(2, "0");
 const tcClock = (m) => `${tcTwo(Math.floor(m / 60) % 24)}:${tcTwo(m % 60)}`;
 const tcMinutes = (s) => { const m = /^(\d{1,2}):(\d\d)$/.exec(s.trim()); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; };
+const TC_COLOUR = { waiting: "", person: " tc-half", manager: " tc-half", both: " tc-full", changed: " warn" };
 class TimecardPage {
     d;
     h;
@@ -160776,9 +160781,18 @@ class TimecardPage {
         if (w === "yes")
             this.no = this.answer(this.open, true) ?? "";
         else if (w === "back") {
-            const c = this.card(this.open), a = this.answers.get(c.key);
-            if (a)
-                a.manager = null;
+            if (this.crossing !== "back") {
+                this.crossing = "back";
+                this.why = "agreed";
+                this.form = null;
+            }
+            else {
+                const a = this.answers.get(this.card(this.open).key);
+                if (a)
+                    a.manager = null;
+                this.crossing = "";
+                this.d.tookBack(this.open);
+            }
         }
         else if (w === "all") {
             const l = this.shown().map((p) => this.answer(p.id, true));
@@ -160878,13 +160892,13 @@ class TimecardPage {
             return `<tr>${[esc(this.day(n)), c.recs.filter((r) => r.day === n).map(line).join(""), esc(this.hm(L, d.exact)), ...(step ? [esc(this.hm(L, d.step))] : []), ...(meal ? [`${d.meal ? `−${esc(this.hm(L, d.meal))}` : "0"}${d.meal || given ? `<div class="ph-row"><button type="button" class="ghost small" data-act="at:c:meal:${n}"${off}>${esc(t(given ? "ppl_tc_again" : "ppl_tc_give"))}</button></div>` : ""}`] : [])].map((x, i) => cell(heads[i], x)).join("")}</tr>`;
         }).join("");
         const said = this.answers.get(c.key), no = this.no ? noticeHtml(t, { level: "error", text: t(`ppl_tc_no_${this.no}`), how: t(this.no === "open" ? "ppl_at_fix_time" : "fd_check_retry") }) : "";
-        return `<div class="ql" data-item="one_card"><p class="nm">${esc(p.name)} <span class="tag">${esc(t(`ppl_tc_st_${c.state}`))}</span></p>${days.length ? `<div class="of-room"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${esc(t(h))}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>` : `<p class="sub">${esc(t("ppl_tc_empty"))}</p>`}
+        return `<div class="ql" data-item="one_card"><p class="nm">${esc(p.name)} <span class="tag${TC_COLOUR[c.state]}">${esc(t(`ppl_tc_st_${c.state}`))}</span></p>${[["person", said?.person], ["manager", said?.manager]].map(([w, x]) => (x ? `<p class="sub">${esc(t(`ppl_tc_st_${w}`))} · ${esc(this.day(this.local(x.at).day))}, <span dir="ltr">${tcClock(this.local(x.at).min)}</span></p>` : "")).join("")}${days.length ? `<div class="of-room"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${esc(t(h))}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>` : `<p class="sub">${esc(t("ppl_tc_empty"))}</p>`}
       <p><strong>${esc(t("ppl_tc_time"))}: ${esc(this.hm(L, c.counted))}</strong>${c.diff ? ` · ${esc(t("ppl_tc_diff", { time: `${c.diff < 0 ? "−" : "+"}${this.hm(L, Math.abs(c.diff))}` }))}` : ""}</p>${no}
-      <div class="ph-row"><button type="button" class="ghost small" data-act="at:c:add"${off}>${esc(t("ppl_tc_add"))}</button>${said?.manager ? `<button type="button" class="ghost small" data-act="at:c:back"${off}>${esc(t("ppl_tc_back"))}</button>` : ""}${said?.manager?.mark === c.mark ? "" : `<button type="button" class="primary small" data-act="at:c:yes"${off}>${esc(t("ppl_tc_yes"))}</button>`}<button type="button" class="ghost small" data-act="at:c:person">${esc(t("ppl_tc_sandbox_person"))}</button></div>${this.form ? this.formHtml(L) : ""}</div>`;
+      <div class="ph-row"><button type="button" class="ghost small" data-act="at:c:add"${off}>${esc(t("ppl_tc_add"))}</button>${said?.manager ? `<button type="button" class="ghost small" data-act="at:c:back"${off}>${esc(t("ppl_tc_back"))}</button>` : ""}${said?.manager?.mark === c.mark ? "" : `<button type="button" class="primary small" data-act="at:c:yes"${off}>${esc(t("ppl_tc_yes"))}</button>`}<button type="button" class="ghost small" data-act="at:c:person">${esc(t("ppl_tc_sandbox_person"))}</button></div>${this.crossing === "back" ? `<div class="ql">${this.select(L, "tcB", "why", t("acl_f_reason"), ["agreed", "wrong_time", "other"].map((x) => [x, this.whyName(L, x)]), this.why)}<div class="ph-row"><button type="button" class="primary small" data-act="at:c:back"${off}>${esc(t("ppl_tc_back"))}</button><button type="button" class="ghost small" data-act="at:c:close">${esc(t("of_cancel"))}</button></div></div>` : ""}${this.form ? this.formHtml(L) : ""}</div>`;
     }
     html() {
         const L = this.h.look(), t = L.t, off = L.mayManage ? "" : ` disabled data-why="${esc(t("fd_ask_manager"))}"`, s = atcSpan(this.span, this.today()), l = this.shown(), name = { week: "dv_this_week", last_week: "ppl_tc_last_week", two_weeks: "ppl_tc_two_weeks", month: "ppl_qm_span_month", last_month: "dv_last_month" };
-        const heads = ["ppl_people", "ppl_tc_time", "of_col_state"], rows = l.map((p) => { const c = this.card(p.id); return `<tr>${[`${esc(p.name)}<div class="ph-row"><button type="button" class="ghost small" data-act="at:c:open:${p.id}" aria-expanded="${this.open === p.id}">${esc(t(this.open === p.id ? "close" : "ntf_act_open"))}</button></div>`, esc(this.hm(L, c.counted)), `${esc(t(`ppl_tc_st_${c.state}`))}${c.open ? ` <span class="tag warn">${esc(t("ppl_at_no_check_out"))}</span>` : ""}`].map((x, i) => `<td data-label="${esc(t(heads[i]))}">${x}</td>`).join("")}</tr>`; }).join("");
+        const heads = ["ppl_people", "ppl_tc_time", "of_col_state"], rows = l.map((p) => { const c = this.card(p.id); return `<tr>${[`${esc(p.name)}<div class="ph-row"><button type="button" class="ghost small" data-act="at:c:open:${p.id}" aria-expanded="${this.open === p.id}">${esc(t(this.open === p.id ? "close" : "ntf_act_open"))}</button></div>`, esc(this.hm(L, c.counted)), `<span class="tag${TC_COLOUR[c.state]}">${esc(t(`ppl_tc_st_${c.state}`))}</span>${c.open ? ` <span class="tag warn">${esc(t("ppl_at_no_check_out"))}</span>` : ""}`].map((x, i) => `<td data-label="${esc(t(heads[i]))}">${x}</td>`).join("")}</tr>`; }).join("");
         const S = this.set, num = (id, k, label) => `<label class="field" for="${id}"><span>${esc(t(label))}</span><input id="${id}" data-in="at:c:${k}" inputmode="numeric" value="${esc(S[k])}" placeholder="${k === "after" ? 360 : 30}" dir="ltr"${off}></label>`, one = this.open && l.some((p) => p.id === this.open) ? this.one(L, this.open) : "";
         const card = (item, title, body) => `<div class="card ph-card" data-item="${item}" role="group" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${body}</div>`;
         return card("hours_report", t("ppl_tc_title"), `<div class="ph-row" role="group">${ATCR.spans.map((x) => `<button type="button" class="ghost small" data-act="at:c:span:${x}" aria-pressed="${x === this.span}">${esc(t(name[x]))}</button>`).join("")}</div><p class="sub">${esc(this.day(s[0], true))} – ${esc(this.day(s[1], true))} <span class="tag">${esc(t("ppl_qm_sample"))}</span></p>
