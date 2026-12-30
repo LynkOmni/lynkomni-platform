@@ -6947,6 +6947,55 @@
      "lynkomni": "The business's own LynkRewards points for each confirmed payment, only after the tenant's yes, the same whether early or late; when somebody pays is never passed on",
      "built": true,
      "where": "ts/src/homestart.ts, ts/test/homestart.test.ts"
+    },
+    {
+     "id": "prp_change_request",
+     "leader": "A resident asks to change something in the home and follows the answer",
+     "lynkomni": "A yes with what to keep to, or a no that always says why; the answer never changes and stays with the home",
+     "built": true,
+     "where": "ts/src/homedesk.ts, ts/test/homedesk.test.ts"
+    },
+    {
+     "id": "prp_house_papers",
+     "leader": "The office shares papers with everybody in a building",
+     "lynkomni": "A second person reads each paper first; the kind of a file is read from its bytes; seen only by who lives there",
+     "built": true,
+     "where": "ts/src/homedesk.ts, ts/test/homedesk.test.ts"
+    },
+    {
+     "id": "prp_repair_entry",
+     "leader": "A repair request says what the worker should know, such as a pet",
+     "lynkomni": "Seen only on that job and deleted when the job closes",
+     "built": true,
+     "where": "ts/src/propertycare.ts, ts/test/homedesk.test.ts"
+    },
+    {
+     "id": "prp_year_paid",
+     "leader": "A yearly paper of what was paid",
+     "lynkomni": "For the tenant, by what it was paid for, adding up exactly to the confirmed payments",
+     "built": true,
+     "where": "ts/src/tenantlive.ts, ts/test/homedesk.test.ts"
+    },
+    {
+     "id": "prp_owner_contribution",
+     "leader": "Owners are asked for money and pay it online",
+     "lynkomni": "Each owner for their own share, after a second person agreed; it counts only on the provider's answer and the proof of the place's money still holds",
+     "built": true,
+     "where": "ts/src/propertylive.ts, ts/test/homedesk.test.ts"
+    },
+    {
+     "id": "prp_owner_past_months",
+     "leader": "Owners read and save statements of earlier months",
+     "lynkomni": "Any month of the last two years on the phone, printed or saved as PDF, Word, Excel or CSV",
+     "built": true,
+     "where": "web/emulators/property-home/app.ts"
+    },
+    {
+     "id": "prp_association_meeting",
+     "leader": "An association's meetings with their points and notes",
+     "lynkomni": "Which homes were there counts by weight, never who spoke; the notes are read by a second person before the owners see them",
+     "built": true,
+     "where": "ts/src/homedesk.ts, ts/test/homedesk.test.ts"
     }
    ],
    "tasks_target": 20,

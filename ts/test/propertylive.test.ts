@@ -98,7 +98,7 @@ test("each owner's statement adds up, and a payout is never more than is there",
   assert.deepEqual(h.statement(place, "2026-01-01", "2026-01-31").map((r) => [r.costs, r.closing]), [[-15001, 40199], [-10000, 26800]]);
   assert.equal(h.free(place, "ann"), 10199);   // 401.99 less 60 percent of the 500.00 kept in hand
   assert.equal(h.preparePayout("acc", place, "ann", 10200).why, "not_there"); const o = h.preparePayout("acc", place, "ann", 10199).id!; assert.equal(h.free(place, "ann"), 0); h.approvePayout(o, "man"); h.payoutAnswer(o, true); h.payoutAnswer(o, false);
-  assert.deepEqual(h.proof(place), { came_in: 100000, owners: 56800, fees: 8000, costs: 25001, paid_out: 10199, credit: 0, whole: true });
+  assert.deepEqual(h.proof(place), { came_in: 100000, owners: 56800, fees: 8000, costs: 25001, paid_out: 10199, put_in: 0, credit: 0, whole: true });
   h.setShares("man", place, "2026-02-01", [{ owner: "ann", bp: 5000 }, { owner: "ben", bp: 5000 }]); c.day = "2026-02-02"; h.billAll("acc"); h.pay("acc", id, 100000, "cash");
   assert.deepEqual(h.statement(place, "2026-02-01", "2026-02-28").map((r) => [r.owner, r.opening, r.income, r.fee, r.closing]), [["ann", 30000, 50000, -4000, 76000], ["ben", 26800, 50000, -4000, 72800]]);
   assert.equal(h.setShares("man", place, "2026-01-15", [{ owner: "ann", bp: 10000 }]).why, "days"); assert.deepEqual(h.ownerSees("eve"), []);

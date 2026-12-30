@@ -761,5 +761,21 @@
   "before_s": 600,
   "seats": 2,
   "rule": "A viewing may be by video when the business offers that time so. The room opens ten minutes before and closes at the end, for one person and one of the business. Nothing is recorded. The exact address and the smart doors stay closed to somebody who comes by video."
+ },
+ "desk": {
+  "set": [
+   "owner",
+   "manager",
+   "letting"
+  ],
+  "words_most": 400,
+  "open_most": 5,
+  "title_most": 80,
+  "paper_most": 8000,
+  "papers_most": 40,
+  "file_bytes": 5000000,
+  "entry_most": 200,
+  "agenda_most": 20,
+  "rule": "A tenant may ask to change something in the home. The answer is a yes, with what has to be kept to, or a no that says why, and it is kept with the home. The papers of a house, such as its rules and guides, are read by a second person before anybody living there sees them; the kind of a file is read from its bytes. What a tenant writes for whoever comes to repair is seen only on that job and is gone when the job closes. An association's meeting has a list of points; which homes were there counts by weight, and its notes are read by a second person before the owners see them. An owner is asked for money only after a second person agreed, each owner for their own share, and it counts only when the provider confirms it."
  }
 }

@@ -7,7 +7,7 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 const PW = PROPERTY.many.work_link, PW_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", pwNo = (why: string): LetRes => ({ ok: false, why }), pwPrint = (code: string): string => shaHex(sha256(shaUtf8(`work:${code}`)));
 export interface PwLink { id: string; job: string; worker: string; print: string; by: string; until: number; ended: boolean }
-export interface PwPage { place: string; home: string; what: string; kind: LcJob["kind"]; urgent: boolean; photos: readonly string[]; state: LcJob["state"]; visit: { from: number; to: number; yes: boolean } | null; may_enter: boolean; quote: { amount: number; agreed: boolean } | null; done: { note: string; cost: number; bill: string } | null; again: string; currency: string }
+export interface PwPage { place: string; home: string; what: string; kind: LcJob["kind"]; urgent: boolean; photos: readonly string[]; entry: string; state: LcJob["state"]; visit: { from: number; to: number; yes: boolean } | null; may_enter: boolean; quote: { amount: number; agreed: boolean } | null; done: { note: string; cost: number; bill: string } | null; again: string; currency: string }
 
 export class LiveWorkLinks {
   links: PwLink[] = []; bills: Record<string, string> = {}; private n = 0;
@@ -23,7 +23,7 @@ export class LiveWorkLinks {
   private by(code: string): { j: LcJob; l: PwLink } | null { const l = this.links.find((x) => x.print === pwPrint(code)), j = l && this.live(l); return l && j ? { j, l } : null; }
   see(code: string): PwPage | null {
     const x = this.by(code); if (!x) return null; const { j } = x, p = this.care.h.place(j.place)!;
-    return { place: p.name, home: j.unit ? this.care.h.unit(j.unit)!.name : "", what: j.what, kind: j.kind, urgent: j.haste === "urgent", photos: j.photos, state: j.state, visit: j.visit ? { from: j.visit.from, to: j.visit.to, yes: !!j.visit.yes } : null, may_enter: this.care.mayEnter(j.id), quote: j.quote ? { amount: j.quote.amount, agreed: !!j.quote.ok } : null, done: j.done ? { note: j.done.note, cost: j.done.cost, bill: this.bills[j.id] ?? "" } : null, again: j.again.at(-1)?.note ?? "", currency: p.currency };
+    return { place: p.name, home: j.unit ? this.care.h.unit(j.unit)!.name : "", what: j.what, kind: j.kind, urgent: j.haste === "urgent", photos: j.photos, entry: j.entry ?? "", state: j.state, visit: j.visit ? { from: j.visit.from, to: j.visit.to, yes: !!j.visit.yes } : null, may_enter: this.care.mayEnter(j.id), quote: j.quote ? { amount: j.quote.amount, agreed: !!j.quote.ok } : null, done: j.done ? { note: j.done.note, cost: j.done.cost, bill: this.bills[j.id] ?? "" } : null, again: j.again.at(-1)?.note ?? "", currency: p.currency };
   }
   time(code: string, from: number, to: number): LetRes { const x = this.by(code); return x ? this.care.visit(x.j.id, x.l.worker, from, to) : pwNo("ended"); }
   price(code: string, amount: number): LetRes { const x = this.by(code); return x ? this.care.quote(x.j.id, x.l.worker, amount) : pwNo("ended"); }

@@ -14,6 +14,7 @@ import { PropertyRest } from "./propertyrest.js";
 import { HomeLook } from "./homelook.js";
 import type { HsRewards } from "./homestart.js";
 import { HomeStartView } from "./homestartview.js";
+import { HomeDeskView } from "./homedeskview.js";
 import { PropertyExtra } from "./propertyextra.js";
 import { PropertyTrail } from "./propertywork.js";
 import { PropertyManyView } from "./propertymanyview.js";
@@ -46,7 +47,7 @@ const PQ_WAIT: Record<PaWait, string> = { agreements: "of_page_prp_leases", cost
 const PQ_ASK: Record<PaAsk, string> = { rent_late: "prp_q_late", rent_soon: "prp_q_soon", rent_in: "prp_q_in", homes_empty: "prp_q_empty", ending_soon: "prp_q_ending", deposits_back: "prp_q_deposits", repairs_open: "prp_q_repairs", papers_ending: "prp_q_papers" };
 const PQ_FROM: Record<string, string> = { rent: "of_page_prp_rent", agreements: "of_page_prp_leases", deposits: "of_page_prp_deposits", repairs: "of_page_prp_repairs", papers: "of_page_prp_repairs", places: "of_page_prp_places" };
 const PQ_BILLS: Record<string, string> = { rent: "bu_hint_prefix", service: "prp_running_costs", utility: "prp_water_power", parking: "dv_c_parking", other: "acl_bk_other", late: "prp_late_fee", turnover: "prp_rent_on_sales", rebill: "prp_charged_on" };
-export const PQ_WHY: Record<string, string> = { lynkvote: "prp_vote_wait", room_shut: "prp_vd_shut", start_company: "prp_st_why", start_way: "prp_check_what_you_typed", no_points: "prp_pt_none", points_currency: "prp_pt_currency",
+export const PQ_WHY: Record<string, string> = { lynkvote: "prp_vote_wait", file_kind: "prp_dk_file_bad", file_big: "prp_dk_file_bad", room_shut: "prp_vd_shut", start_company: "prp_st_why", start_way: "prp_check_what_you_typed", no_points: "prp_pt_none", points_currency: "prp_pt_currency",
   soon: "dp_x_coming_soon", not_joined: "cs_why_no_billing", a_name: "prp_check_what_you_typed", gap: "prp_t_gap", more_than_late: "prp_more_than_there", no_cover: "prp_cover_rule",
   contact: "prp_q_rule", not_allowed: "sch_why_not_allowed", own_work: "acl_why_own", days: "cm_why_day", amount: "sch_why_amount", name: "crl_why_name", same_name: "prp_name_already_used_here", taken: "prp_those_days_are_already", let: "prp_those_days_are_already",
   owners: "prp_shares_do_not_add", not_100: "prp_shares_do_not_add", tenants: "crl_why_name", not_signed: "ct_waits_sign", nothing_waiting: "iv_none_waiting", already_billed: "cs_why_twice", already: "cs_why_twice",
@@ -58,7 +59,7 @@ export const PQ_WHY: Record<string, string> = { lynkvote: "prp_vote_wait", room_
 
 export class PropertyView {
   who = "mia"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = ""; f: Record<string, string> = {};
-  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; change = new PropertyChange(this); rest: PropertyRest; tell = new PropertyTell(this); many = new PropertyManyView(this); extra = new PropertyExtra(this); start = new HomeStartView(this); trail!: PropertyTrail; look: HomeLook; private n = 0;
+  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; change = new PropertyChange(this); rest: PropertyRest; tell = new PropertyTell(this); many = new PropertyManyView(this); extra = new PropertyExtra(this); start = new HomeStartView(this); desk = new HomeDeskView(this); trail!: PropertyTrail; look: HomeLook; private n = 0;
   constructor(readonly c: PqCtx) { this.H = this.make(); this.K = this.trail.watch(new LiveUpkeep(this.H, () => this.now())); this.S = new LiveSpace(this.H); this.A = new LiveAhead(this.H, () => this.now(), () => this.c.video?.() ?? false); this.more = new PropertyMore(this); this.wide = new PropertyWide(this); this.join = new PropertyJoin(this); this.keys = new PropertyKeys(this, c.lock); this.rest = new PropertyRest(this); this.look = new HomeLook(this); }
   private make(): LiveProperty {
     const H = new LiveProperty([...PQ_STAFF], () => this.day); this.trail = new PropertyTrail(() => this.now(), () => H.staff, (id) => { const l = H.lease(id); return l ? `${H.unit(l.unit)!.name} · ${l.tenants.join(", ")}` : H.unit(id)?.name ?? H.place(id)?.name ?? ""; }); return this.trail.watch(H);
@@ -146,7 +147,7 @@ export class PropertyView {
     const rows = H.units.filter((u) => u.place === this.P.id).map((u) => { const l = H.holding(u.id, d, d).find((x) => x.unit === u.id && H.signedAll(x)), st = H.status(u.id, d); return [this.two(u.name, `${this.unitWord(u.kind)}${u.area ? ` · ${u.area / 100} m²` : ""}`), pqEsc(this.t(PQ_STATUS[st]!)), pqEsc(l ? l.tenants.join(", ") : "–"), pqEsc(l ? this.m(H.rentOn(l, d)) : "–"), st === "empty" ? this.btn(`off:${u.id}`, "prp_take_out_use", "link") : st === "off" ? this.btn(`on:${u.id}`, "prp_use_again", "link") : ""]; });
     const own = H.sharesOn(this.P, d);
     return `${this.top("prp_places")}${this.table(["prp_home_unit", "of_col_state", "prp_tenant", "bu_hint_prefix", "of_col_action"], rows, [3])}${this.section(this.t("prp_add_units"), `${this.grid().html(this.c.t, pqEsc, "of:prp:grid", this.ugWhy)}<div class="acl-acts">${this.btn("units", "acl_save", "primary")}</div>`)}
-      ${this.section(this.t("of_page_prp_owners"), `${this.table(["of_role_owner", "sc_col_share"], own.map((s) => [pqEsc(s.owner), pqEsc(this.c.share(s.bp))]), [1])}${this.form(this.field("nowners", "prp_owners_their_shares", "Ann 50, Ben 50") + this.field("nfrom", "acl_f_from", letMonths(`${d.slice(0, 7)}-01`, 1), "numeric"), this.btn("shares", "prp_change_shares"))}`)}${this.tell.noticeBox()}${this.extra.eventBox()}${this.start.startBox()}${add}${this.join.mapBox()}`;
+      ${this.section(this.t("of_page_prp_owners"), `${this.table(["of_role_owner", "sc_col_share"], own.map((s) => [pqEsc(s.owner), pqEsc(this.c.share(s.bp))]), [1])}${this.form(this.field("nowners", "prp_owners_their_shares", "Ann 50, Ben 50") + this.field("nfrom", "acl_f_from", letMonths(`${d.slice(0, 7)}-01`, 1), "numeric"), this.btn("shares", "prp_change_shares"))}`)}${this.tell.noticeBox()}${this.extra.eventBox()}${this.start.startBox()}${this.desk.wishBox()}${this.desk.paperBox()}${add}${this.join.mapBox()}`;
   }
   /** "Ann 60, Ben 40" read as owners and basis points. */
   private readOwners(s: string): { owner: string; bp: number }[] { return s.split(/[,;،、，\n]/).map((x) => x.trim()).filter(Boolean).map((x) => { const m = /^(.*?)\s+(\d{1,3}(?:[.,]\d{1,2})?)\s*%?$/.exec(x); return m ? { owner: m[1]!.trim(), bp: Math.round(Number(m[2]!.replace(",", ".")) * 100) } : { owner: x, bp: 0 }; }); }
@@ -188,7 +189,7 @@ export class PropertyView {
     const costs = H.costs.filter((x) => x.place === P.id).slice(-10).map((x) => [this.two(x.what, `${this.t(kinds[x.kind]!)} · ${x.day}`), pqEsc(this.m(x.amount)), x.ok ? pqEsc(this.t("of_agreed")) : this.btn(`cok:${x.id}`, "of_do_approve", "link")]);
     const outs = H.payouts.filter((x) => x.place === P.id).map((x) => [pqEsc(x.owner), pqEsc(this.m(x.amount)), x.state === "prepared" ? this.btn(`ook:${x.id}`, "prp_approve_send", "link") : pqEsc(this.t(x.state === "sent" ? "iv_waiting_provider" : x.state === "confirmed" ? "prp_payment_confirmed" : "bu_p_failed"))]);
     return `${this.top("prp_owners")}<div class="acl-form">${this.field("ofrom", "acl_f_from", "2026-11-01", "numeric")}${this.field("oto", "acl_f_to", "2026-11-30", "numeric")}</div>${this.table(["of_role_owner", "cs_col_before", "acl_col_received", "ts_col_fees", "fa_col_costs", "prp_paid_out", "acl_nci_closing", "of_col_action"], st.map((r) => [pqEsc(r.owner), ...[r.opening, r.income, r.fee, r.costs, r.paid, r.closing].map((x) => pqEsc(this.m(x))), H.free(P.id, r.owner) > 0 ? this.btn(`out:${r.owner}`, "prp_prepare", "link", { amount: this.m(H.free(P.id, r.owner)) }) : ""]), [1, 2, 3, 4, 5, 6])}
-      ${H.proof(P.id).whole ? `<p class="note">${pqEsc(this.t("prp_everything_came_in_accounted"))}</p>` : ""}${this.section(this.t("prp_money_owners"), this.table(["of_role_owner", "of_col_amount", "of_col_state"], outs, [1]))}
+      ${H.proof(P.id).whole ? `<p class="note">${pqEsc(this.t("prp_everything_came_in_accounted"))}</p>` : ""}${this.section(this.t("prp_money_owners"), this.table(["of_role_owner", "of_col_amount", "of_col_state"], outs, [1]))}${this.desk.putBox()}
       ${this.section(this.t("fa_col_costs"), `${this.table(["of_col_what", "of_col_amount", "of_col_state"], costs, [1])}${this.form(this.select("ckind", "acl_col_journal_kind", PROPERTY.owners.costs.map((x) => [x, this.t(kinds[x]!)])) + this.field("cwhat", "of_col_what", this.t("prp_new_lock")) + this.field("camount", "of_col_amount", "120.00", "decimal") + this.field("cday", "sc_f_day", d, "numeric"), this.btn("cost", "acl_save"))}${this.change.rebillBox()}`)}`;
   }
 
@@ -208,14 +209,14 @@ export class PropertyView {
     const cur2 = cur === "EUR" ? "USD" : "EUR", two = H.addPlace("mia", { name: "Mill Lane 3", kind: "building", currency: cur2, country: this.c.country() || "XX", owners: [{ owner: "Ann", bp: 10000 }], from: end }).id!, m1 = H.addUnit("mia", { place: two, name: "1", kind: "home", area: 6400 }).id!; H.addUnit("mia", { place: two, name: "2", kind: "home", area: 5800 });
     const ml = H.write("leo", terms({ unit: m1, tenants: ["Lena"], from: end, to: letAdd(end, 60), rent: 80_000, deposit: 0, rise: null })).id!; H.agree(ml, "mia"); H.sign(ml, "Lena", H.hash(H.lease(ml)!)); this.join.reset();
     const L = this.join.L; L.setSpot("mia", place, { lat: -1_286_400, lon: 36_817_200 }); L.setSpot("mia", two, { lat: -1_262_300, lon: 36_803_900 }); L.setHood("mia", place, this.t("prp_hood_eg"));
-    L.advert("leo", { unit: us[3]!, rent: 1200 * unit, from: letAdd(end, 14), words: this.t("prp_garden"), deposit: 1200 * unit }); this.look.reset(); this.extra.sample(place, "Nadia", a); this.start.sample(place);
+    L.advert("leo", { unit: us[3]!, rent: 1200 * unit, from: letAdd(end, 14), words: this.t("prp_garden"), deposit: 1200 * unit }); this.look.reset(); this.extra.sample(place, "Nadia", a); this.start.sample(place); this.desk.sample(place, "Nadia", a);
   }
 
-  fileIn(key: string, bytes: Uint8Array, name = ""): boolean { return this.wide.fileIn(key, bytes, name); }
+  fileIn(key: string, bytes: Uint8Array, name = ""): boolean { return this.desk.fileIn(key, bytes, name) || this.wide.fileIn(key, bytes, name); }
   act(a: string): boolean {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
     this.day ||= this.c.today; const on = this.join.chart.act(a, w); if (on) { this.note = null; if (this.join.chart.chosen) { f["place"] = this.join.chart.chosen; this.open = ""; } return true; }
-    if (this.H.places.length) { if (this.tell.act(rest) || this.extra.act(rest) || this.start.act(rest) || this.many.act(rest) || this.look.act(rest) || this.wide.act(rest) || this.join.act(rest)) return true; if (this.rest.act(rest) || this.more.act(rest) || this.keys.act(rest) || this.change.act(rest)) return true; }
+    if (this.H.places.length) { if (this.tell.act(rest) || this.extra.act(rest) || this.start.act(rest) || this.desk.act(rest) || this.many.act(rest) || this.look.act(rest) || this.wide.act(rest) || this.join.act(rest)) return true; if (this.rest.act(rest) || this.more.act(rest) || this.keys.act(rest) || this.change.act(rest)) return true; }
     if (k === "ask") { this.note = null; this.asked = (f["ask"] ?? "") as PaAsk; return true; }
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null; const bp = (key: string): number => { const s = (f[key] ?? "").trim().replace(",", "."); return /^\d{1,3}(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : s ? NaN : 0; };

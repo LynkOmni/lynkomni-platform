@@ -9,7 +9,7 @@ const LU = PROPERTY.upkeep;
 export type LcKind = (typeof LU.kinds)[number];
 export type LcHaste = keyof typeof LU.hours;
 export interface LcWorker { id: string; name: string; does: LcKind[]; insured_to: string | null; licence_to: string | null }
-export interface LcJob { id: string; place: string; unit: string | null; kind: LcKind; what: string; photos: string[]; by: string; t: number; haste: LcHaste; hastes: { from: LcHaste; to: LcHaste; by: string; reason: string }[]; worker: string | null; visit: { from: number; to: number; yes: string | null } | null; quote: { amount: number; by: string; ok: string | null } | null; done: { by: string; t: number; note: string; photos: string[]; cost: number } | null; state: (typeof LU.states)[number]; again: { t: number; note: string }[]; stars: number | null }
+export interface LcJob { id: string; place: string; unit: string | null; kind: LcKind; what: string; photos: string[]; by: string; t: number; haste: LcHaste; hastes: { from: LcHaste; to: LcHaste; by: string; reason: string }[]; worker: string | null; visit: { from: number; to: number; yes: string | null } | null; quote: { amount: number; by: string; ok: string | null } | null; done: { by: string; t: number; note: string; photos: string[]; cost: number } | null; state: (typeof LU.states)[number]; again: { t: number; note: string }[]; stars: number | null; /** What whoever comes should know, for example a dog; gone when the job closes. */ entry?: string }
 export interface LcPlan { id: string; place: string; unit: string | null; kind: LcKind; what: string; months: number; next: string; law: boolean; jobs: { due: string; job: string }[] }
 export interface LcPaper { id: string; place: string; unit: string | null; what: string; ref: string; ends: string }
 export interface LcItem { room: string; item: string; found: (typeof LU.found)[number]; note: string; photos: string[] }
@@ -31,9 +31,9 @@ export class LiveUpkeep {
 
   // ---- problems ----
   /** A tenant's report from their own home or a shared area. Danger is urgent at once, whatever else was said. */
-  report(by: string, d: { place: string; unit?: string; kind: LcKind; what: string; photos?: string[]; t?: number }): LetRes {
+  report(by: string, d: { place: string; unit?: string; kind: LcKind; what: string; photos?: string[]; t?: number; entry?: string }): LetRes {
     const unit = d.unit ?? null; if (!this.h.place(d.place) || (unit && this.h.unit(unit)?.place !== d.place)) return lcNo("place"); if (!this.staff(by) && !this.lives(by, d.place, unit)) return lcNo("not_allowed"); if (!(LU.kinds as readonly string[]).includes(d.kind) || !d.what.trim()) return lcNo("what");
-    const id = this.id("j"); this.jobs.push({ id, place: d.place, unit, kind: d.kind, what: d.what.trim(), photos: d.photos ?? [], by, t: d.t ?? this.now(), haste: (LU.urgent as readonly string[]).includes(d.kind) ? "urgent" : "normal", hastes: [], worker: null, visit: null, quote: null, done: null, state: "new", again: [], stars: null }); return { ok: true, id };
+    const id = this.id("j"); this.jobs.push({ id, place: d.place, unit, kind: d.kind, what: d.what.trim(), photos: d.photos ?? [], by, t: d.t ?? this.now(), haste: (LU.urgent as readonly string[]).includes(d.kind) ? "urgent" : "normal", hastes: [], worker: null, visit: null, quote: null, done: null, state: "new", again: [], stars: null, ...(d.entry?.trim() ? { entry: d.entry.trim().slice(0, PROPERTY.desk.entry_most) } : {}) }); return { ok: true, id };
   }
   private job(id: string): LcJob | undefined { return this.jobs.find((j) => j.id === id); }
   setHaste(id: string, by: string, to: LcHaste, reason = ""): LetRes { const j = this.job(id); if (!this.staff(by)) return lcNo("not_allowed"); if (!j || j.state === "closed") return lcNo("closed"); if (LC_RANK[to] < LC_RANK[j.haste] && !reason.trim()) return lcNo("reason"); if (to !== j.haste) { j.hastes.push({ from: j.haste, to, by, reason: reason.trim() }); j.haste = to; } return { ok: true }; }
@@ -58,10 +58,10 @@ export class LiveUpkeep {
   /** The person who reported it says it is fixed, or that it is not: then it opens again and keeps its history. */
   fixed(id: string, by: string, yes: boolean, d: { stars?: number; note?: string } = {}): LetRes {
     const j = this.job(id); if (!j || j.state !== "done") return lcNo("nothing_waiting"); if (by !== j.by && !this.lives(by, j.place, j.unit)) return lcNo("not_allowed"); if (d.stars !== undefined && (!lcWhole(d.stars, 1) || d.stars > 5)) return lcNo("amount");
-    if (yes) { j.state = "closed"; j.stars = d.stars ?? null; return { ok: true }; } if (!d.note?.trim()) return lcNo("what"); j.again.push({ t: this.now(), note: d.note.trim() }); j.state = "given"; j.visit = null; j.done = null; return { ok: true };
+    if (yes) { j.state = "closed"; delete j.entry; j.stars = d.stars ?? null; return { ok: true }; } if (!d.note?.trim()) return lcNo("what"); j.again.push({ t: this.now(), note: d.note.trim() }); j.state = "given"; j.visit = null; j.done = null; return { ok: true };
   }
   /** Closes what was done and not answered in the days kept, once the tenant was told. */
-  closeQuiet(told: (job: string) => boolean): string[] { const out: string[] = []; for (const j of this.jobs) if (j.state === "done" && this.now() - j.done!.t >= LU.confirm_days * 86_400 && told(j.id)) { j.state = "closed"; out.push(j.id); } return out; }
+  closeQuiet(told: (job: string) => boolean): string[] { const out: string[] = []; for (const j of this.jobs) if (j.state === "done" && this.now() - j.done!.t >= LU.confirm_days * 86_400 && told(j.id)) { j.state = "closed"; delete j.entry; out.push(j.id); } return out; }
   /** Jobs past their hours, the most urgent and the oldest first. */
   late(t = this.now()): { id: string; haste: LcHaste; over: number }[] { return this.jobs.filter((j) => j.state === "new" || j.state === "given").map((j) => ({ id: j.id, haste: j.haste, over: t - (j.again.at(-1)?.t ?? j.t) - LU.hours[j.haste] * 3600 })).filter((x) => x.over > 0).sort((a, b) => LC_RANK[b.haste] - LC_RANK[a.haste] || b.over - a.over); }
   /** What a done job cost goes to the place's owners, once. */

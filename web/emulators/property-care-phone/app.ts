@@ -63,7 +63,7 @@ function seed(k = ""): void {
   const water = CARE.addMeter("cal", { place, units: [u[0]], kind: "water" }).id!; CARE.addMeter("cal", { place, units: [u[0], u[1]], kind: "power" }); CARE.read(water, "cal", start, 120_000);
   for (const x of u) CARE.addKey("cal", x, unitName(x)); CARE.addKey("cal", u[0], t("cph_roof_key")); CARE.keyOut(CARE.keys[2]!.id, "cal", "Pia"); CDAY = end;
   CARE.startReady("cal", u[2]); CARE.step("cal", u[2], "empty"); if (k === "ready_check") { CARE.step("cal", u[2], "repaired"); CARE.step("cal", u[2], "cleaned"); }
-  const tap = CARE.report("Nadia", { place, unit: u[0], kind: "plumbing", what: t("prp_tap_drips"), t: now() - 7200 }).id!; CARE.report("Tom", { place, kind: "shared_area", what: t("prp_lamp_on_stairs"), t: now() - 3600 });
+  const tap = CARE.report("Nadia", { place, unit: u[0], kind: "plumbing", what: t("prp_tap_drips"), t: now() - 7200, entry: t("prp_dk_entry_eg") }).id!; CARE.report("Tom", { place, kind: "shared_area", what: t("prp_lamp_on_stairs"), t: now() - 3600 });
   if (k !== "calm") CARE.report("Tom", { place, unit: u[1], kind: "flood", what: t("prp_water_under_sink"), t: now() - 600 });
   S.job = tap; if (k === "job_wait" || k === "job_yes" || k === "job_no_yes") { CARE.give(tap, "cal", "cal"); const at = (Math.floor(now() / 86_400) + 1) * 86_400 + 36_000; CARE.visit(tap, "cal", at, at + 7200); if (k === "job_yes") CARE.sayYes(tap, "Nadia"); }
   F["at"] = letAdd(end, 1); F["hour"] = "10"; F["unit"] = u[0]; F["key_to"] = ""; F["check"] = "move_in"; F["found"] = "good";
@@ -110,7 +110,7 @@ function jobView(): string {
   const j = CARE.jobs.find((x) => x.id === S.job); if (!j) return jobsView();
   const v = j.visit, enter = CARE.mayEnter(j.id), mine = j.worker !== null;
   const time = `${field("at", "sc_f_day", letAdd(CDAY, 1))}${field("hour", "prp_hour_0_23", "10")}<button class="${v ? "secondary" : "primary"}" data-act="ask">${esc(t("prp_ask_tenant"))}</button>`;
-  return `${backLink()}<h2 dir="auto">${esc(j.what)}</h2>${note()}<p>${esc(whereOf(j))}</p>${j.again.map((x) => `<p dir="auto">${esc(t("prp_not_fixed", { why: x.note }))}</p>`).join("")}
+  return `${backLink()}<h2 dir="auto">${esc(j.what)}</h2>${note()}<p>${esc(whereOf(j))}</p>${j.entry ? `<p><strong>${esc(t("prp_dk_entry"))}</strong> <span dir="auto">${esc(j.entry)}</span></p>` : ""}${j.again.map((x) => `<p dir="auto">${esc(t("prp_not_fixed", { why: x.note }))}</p>`).join("")}
     ${j.state === "done" ? noticeHtml(t, { level: "success", text: t("prp_done_waiting_tenant") }) : !mine ? `<button class="primary" data-act="take">${esc(t("cph_take"))}</button>` : `
       ${enter ? noticeHtml(t, { level: "success", text: t(j.unit && j.haste !== "urgent" ? "cph_may_enter" : "cph_may_enter_now") }) : noticeHtml(t, { level: "warning", text: t("prp_tenant_has_not_said"), how: v ? `${t("cph_asked_for")} ${C.date(v.from * 1000)}, ${clock(v.from)}` : t("cph_ask_first") })}
       ${enter ? `<section class="mcard">${field("done", "cph_what_done", t("prp_new_tap"))}${field("cost", "prp_what_cost", "80.00")}<button class="primary" data-act="finish">${esc(t("cph_finish"))}</button></section>` : `<section class="mcard">${time}</section>`}`}`;

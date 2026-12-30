@@ -43,7 +43,7 @@ test("it was paid by hand after the tenant was told: it is not taken a second ti
 test("a receipt only for confirmed money; its code gives a stranger the day and the amount and nothing more", () => {
   const { h, T, a } = home(), p = T.pay("Nadia", a, 90000).id!; assert.equal(T.receipt("Nadia", p), null); h.answer(p, true); const r = T.receipt("Nadia", p)!; assert.equal(T.receipt("Tom", p), null); assert.match(r.code, /^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/);
   assert.deepEqual(r.put.map((x) => x.amount), [90000]); assert.deepEqual(T.checkReceipt(r.code.toLowerCase().replace(/-/g, " ")), { real: true, day: "2026-11-01", amount: 90000, currency: "EUR" }); assert.deepEqual(T.checkReceipt("0000-0000-0000"), { real: false }); assert.deepEqual(T.checkReceipt(""), { real: false });
-  assert.deepEqual(T.papers("Nadia").map((x) => x.kind).sort(), ["agreement", "receipt"]);
+  assert.deepEqual(T.papers("Nadia").map((x) => x.kind).sort(), ["agreement", "receipt", "year"]);
 });
 
 test("the list for moving in is read from what happened", () => {

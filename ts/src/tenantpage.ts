@@ -6,9 +6,10 @@ import { CHAT } from "./chat.generated.js";
 import type { ChatRegister, ChatState } from "./chat.js";
 import { HomeTalk } from "./hometalk.js";
 import { copyFieldHtml } from "./copyfield.js";
-import { deliverOutput, OUTPUT_KINDS, outputsHtml } from "./outputs.js";
+import { deliverOutput, OUTPUT_KINDS, outputsHtml, saveFile } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
 import { pictureHtml, uploadHtml } from "./placeholder.js";
+import type { LiveHomeDesk } from "./homedesk.js";
 import type { HsService, LiveHomeStart } from "./homestart.js";
 import { PROPERTY } from "./property.generated.js";
 import { letDays } from "./propertylive.js";
@@ -20,15 +21,16 @@ import type { LiveTenant, TnPaper } from "./tenantlive.js";
 const TNR = PROPERTY.tenant;
 export interface TpHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; f: Record<string, string>;
-  H: () => LiveProperty; care: () => LiveUpkeep; T: () => LiveTenant; g: () => LiveTogether; L?: () => LivePropertyLinks; /** What to set up, and points for rent. */ X?: () => LiveHomeStart; me: () => string; lease: () => LetLease | undefined; online: () => boolean;
+  H: () => LiveProperty; care: () => LiveUpkeep; T: () => LiveTenant; g: () => LiveTogether; L?: () => LivePropertyLinks; /** What to set up, and points for rent. */ X?: () => LiveHomeStart; /** Asking to change the home, and the papers of the house. */ D?: () => LiveHomeDesk; me: () => string; lease: () => LetLease | undefined; online: () => boolean;
   money: (n: number) => string; date: (d: string) => string; when: (s: number) => string; clock: (s: number) => string; share: (bp: number) => string; seconds: (day: string, hour: number) => number; decimals: () => number; doc: () => { lang: string; dir: "ltr" | "rtl" };
   card: (id: string, title: string, body: string) => string; row: (a: string, b: string, more?: string) => string; ul: (rows: string[]) => string; btn: (a: string, word: string, kind?: string, off?: boolean) => string; box: (id: string, label: string, eg: string, more?: string) => string; tag: (x: string) => string;
   said: (r: LetRes, word?: string) => boolean; redraw: () => void;
 }
-export const TP_FIELDS = ["tpay", "tmost", "tday", "tfrom", "tto", "sday", "sfrom", "sto", "icname", "icuntil"] as const;
+export const TP_FIELDS = ["tpay", "tmost", "tday", "tfrom", "tto", "sday", "sfrom", "sto", "icname", "icuntil", "wish", "tentry"] as const;
 export const TP_WHY: Record<string, string> = { more_than_open: "hom_pay_more", pay_waiting: "hom_pay_wait", not_100: "prp_shares_do_not_add", photos: "hom_photo_bad", taken: "prp_those_days_are_already", limit: "prp_more_than_allowed", too_long: "prp_more_than_allowed", already: "cs_why_twice" };
 const TP_SERVICE: Record<HsService, string> = { power: "prp_power", water: "prp_water", gas: "prp_gas", internet: "prp_h_internet" };
-const TP_PAPER: Record<TnPaper["kind"], string> = { agreement: "sc_col_agreement", change: "hom_change", receipt: "of_doc_receipt", written: "prp_look", deposit: "prp_rent_deposit" };
+const TP_PAPER: Record<TnPaper["kind"], string> = { agreement: "sc_col_agreement", change: "hom_change", receipt: "of_doc_receipt", written: "prp_look", deposit: "prp_rent_deposit", year: "prp_dk_year" };
+const TP_BILL: Record<string, string> = { rent: "bu_hint_prefix", service: "prp_running_costs", utility: "prp_water_power", parking: "dv_c_parking", other: "acl_bk_other", late: "prp_late_fee", turnover: "prp_rent_on_sales", rebill: "prp_charged_on" };
 const TP_BEGIN: Record<string, string> = { signed: "hom_s_signed", deposit: "hom_s_deposit", first_rent: "hom_s_first", written: "hom_s_written", keys: "hom_s_keys", meters: "hom_s_meters" };
 const TP_LEAVE: Record<string, string> = { notice: "hom_l_notice", looked: "hom_l_looked", keys: "hom_l_keys", meters: "hom_s_meters", deposit_back: "hom_l_deposit" };
 const TP_FOUND: Record<string, string> = { good: "prp_f_good", worn: "prp_f_worn", damaged: "prp_f_damaged", missing: "prp_f_gone" };
@@ -98,6 +100,7 @@ export class TenantPage {
     const o = this.o, H = o.H(), { lang, dir } = o.doc(), word = this.t(TP_PAPER[p.kind]), base = { title: word, lang, dir, file: `${word} ${p.day}` };
     if (p.kind === "receipt") { const r = o.T().receipt(o.me(), p.id)!; return { ...base, about: [`${r.place} · ${r.home}`, o.date(r.day), r.by, this.t(TP_WAY[r.way]!)], sections: [{ heading: o.money(r.amount), table: { head: [this.t("acl_f_from"), this.t("acl_f_to"), this.t("of_col_amount")], num: [2], rows: r.put.map((x) => { const b = H.bills.find((y) => y.id === x.bill)!; return [o.date(b.from), o.date(b.to), { text: o.money(x.amount), minor: x.amount, decimals: o.decimals() }]; }) }, lines: [`${this.t("sch_code_f")}: ${r.code}`, this.t("hom_receipt_note")] }] }; }
     if (p.kind === "written") { const c = o.care().checks.find((x) => x.id === p.id)!; return { ...base, about: [o.date(c.day), ...(c.signed ? [this.t("sg_ok_signed", { name: c.signed.by })] : [])], sections: [{ heading: word, table: { head: [this.t("prp_room"), this.t("of_col_what"), this.t("of_col_state")], rows: c.items.map((i) => [i.room, i.item, `${this.t(TP_FOUND[i.found]!)}${i.note ? `. ${i.note}` : ""}`]) }, ...(c.signed?.note ? { lines: [c.signed.note] } : {}) }] }; }
+    if (p.kind === "year") { const y = o.T().year(o.me(), p.id, p.at)!, x = H.lease(p.id)!; return { ...base, title: `${word}: ${p.at}`, file: `${word} ${p.at}`, about: [`${H.placeOf(x).name} · ${H.unit(x.unit)!.name}`, x.tenants.join(", ")], sections: [{ heading: `${this.t("of_total")}: ${o.money(y.total)}`, lines: [...y.rows.map((r) => `${this.t(TP_BILL[r.kind]!)}: ${o.money(r.amount)}`), ...(y.ahead ? [`${this.t("prp_paid_ahead")}: ${o.money(y.ahead)}`] : [])] }] }; }
     const l = H.lease(p.id)!, home = `${H.placeOf(l).name} · ${H.unit(l.unit)!.name}`, signed = (x: Record<string, string>): string[] => l.tenants.map((n) => `${n}: ${x[n] ? o.date(x[n]!.slice(0, 10)) : "–"}`);
     if (p.kind === "deposit") { const d = H.deposits.find((x) => x.lease === l.id)!; return { ...base, about: [home, d.ref], sections: [{ heading: o.money(d.amount), lines: [o.date(d.day), ...d.back.map((b) => `${this.t("prp_given_back")}: ${o.date(b.day)}, ${o.money(b.amount)}`), this.t("hom_deposit_safe")] }] }; }
     if (p.kind === "change") { const g = l.pages[p.at]!; return { ...base, about: [home, o.date(g.from)], sections: [{ heading: g.rent !== null ? `${this.t("prp_rent_each_month")}: ${o.money(g.rent)}` : word, lines: [g.words, ...signed(g.signed)] }] }; }
@@ -105,10 +108,21 @@ export class TenantPage {
   }
   papers(): string {
     const o = this.o, list = o.T().papers(o.me()); if (!list.length) return ""; const key = (p: TnPaper): string => `${p.kind}-${p.id}-${p.at}`, one = list.find((p) => key(p) === this.paper);
-    const rows = list.slice(0, 12).map((p) => o.row(this.t(TP_PAPER[p.kind]), `${o.date(p.day)}${p.kind === "receipt" ? ` · ${o.money(o.T().receipt(o.me(), p.id)!.amount)}` : ""}`, o.btn(`tp:paper:${key(p)}`, this.t("gl_open_view"))));
+    const rows = list.slice(0, 12).map((p) => o.row(p.kind === "year" ? `${this.t("prp_dk_year")}: ${p.at}` : this.t(TP_PAPER[p.kind]), `${o.date(p.day)}${p.kind === "receipt" ? ` · ${o.money(o.T().receipt(o.me(), p.id)!.amount)}` : ""}`, o.btn(`tp:paper:${key(p)}`, this.t("gl_open_view"))));
     if (!one) return o.card("papers", this.t("hom_papers"), o.ul(rows));
     const d = this.doc(one); return o.card("papers", this.t("hom_papers"), `<div class="mask" role="status"><p><strong>${o.esc(d.title)}</strong></p>${d.about.map((x) => `<p dir="auto">${o.esc(x)}</p>`).join("")}${d.sections.map((s) => `${s.heading !== d.title ? `<p><strong dir="auto">${o.esc(s.heading)}</strong></p>` : ""}${s.table ? o.ul(s.table.rows.map((r) => { const x = r.map((c) => (typeof c === "string" ? c : c.text)); return one.kind === "receipt" ? o.row(`${x[0]} – ${x[1]}`, "", o.tag(x[2]!)) : o.row(`${x[0]}: ${x[1]}`, x[2]!); })) : ""}${(s.lines ?? []).slice(one.kind === "receipt" ? 1 : 0).map((x) => `<p dir="auto">${o.esc(x)}</p>`).join("")}`).join("")}${one.kind === "receipt" ? copyFieldHtml(o.t, { name: this.t("sch_code_f"), value: o.T().receipt(o.me(), one.id)!.code, ltr: true }) : ""}${outputsHtml(o.t, o.esc, "tp:out")}${o.btn("tp:paper:", this.t("gr_close"))}</div>${o.ul(rows)}`);
   }
+
+  /** Asking before changing something: the answer, with what to keep to, stays with the home. */
+  wishes(l: LetLease): string {
+    const o = this.o, D = o.D?.(); if (!D || o.H().state(l) !== "running") return ""; const list = D.wishesOf(o.me(), l.id);
+    return o.card("wishes", this.t("prp_dk_wishes"), `${this.note("prp_dk_wish_note")}${list.length ? o.ul(list.map((x) => o.row(x.what, x.words || o.date(x.day), x.state === "asked" ? (x.person === o.me() ? o.btn(`tp:wback:${x.id}`, this.t("dv_take_back"), "secondary", !o.online()) : o.tag(this.t("prp_dk_waits"))) : o.tag(this.t(x.state === "yes" ? "prp_dk_yes" : "prp_dk_no"))))) : ""}${o.box("wish", "prp_dk_wish_f", this.t("prp_dk_wish_eg"))}${o.btn("tp:wish", this.t("bd_ask"), "secondary", !o.online())}`);
+  }
+  house(): string {
+    const o = this.o, l = o.D?.().papersFor(o.me()) ?? []; return !l.length ? "" : o.card("house", this.t("prp_dk_house"), l.map((x) => `<article class="mask"><p><strong dir="auto">${o.esc(x.title)}</strong></p>${x.text ? `<p dir="auto">${o.esc(x.text)}</p>` : ""}<p class="note">${o.esc(o.date(x.day))}</p>${x.file ? o.btn(`tp:hfile:${x.id}`, this.t("gl_open_view")) : ""}</article>`).join(""));
+  }
+  /** What whoever comes should know; on this job only. */
+  entry(): string { return `${this.o.box("tentry", "prp_dk_entry", this.t("prp_dk_entry_eg"), ` maxlength="${PROPERTY.desk.entry_most}"`)}${this.note("prp_dk_entry_note")}`; }
 
   // ---- a report ----
   /** Photos chosen for a new report. The sample button stands in for a camera and says so. */
@@ -126,7 +140,7 @@ export class TenantPage {
     const o = this.o, T = o.T(), me = o.me(), l = o.lease(); if (!l) return this.note("hom_none"); const seen = T.noticesFor(me), sp = T.spaces(me, o.g());
     const news = o.card("news", this.t("of_page_dev_notices"), seen.length ? seen.map((x) => `<article class="mask${x.kind === "urgent" ? " tp-now" : ""}"><p><strong dir="auto">${o.esc(x.title)}</strong>${x.kind === "urgent" ? ` ${o.tag(this.t("of_prio_urgent"))}` : ""}</p><p dir="auto">${o.esc(x.text)}</p><p class="note">${o.esc(o.date(x.day))} – ${o.esc(o.date(x.until))}</p>${x.seen ? "" : o.btn(`tp:saw:${x.id}`, this.t("vt_read"))}</article>`).join("") : this.note("hom_nothing"));
     const rooms = !sp.length ? "" : o.card("spaces", this.t("prp_shared_spaces"), `${this.note("hom_space_note")}${sp.map((s) => `<div class="mask"><p><strong dir="auto">${o.esc(s.name)}</strong></p>${this.note("hom_space_most", { n: s.most_hours })}${s.taken.length ? o.ul(s.taken.map((b) => o.row(`${o.when(b.from)} – ${o.clock(b.to)}`, this.t(b.mine ? "hom_space_mine" : "bo_taken"), b.mine ? o.btn(`tp:unbook:${b.mine}`, this.t("of_cancel"), "secondary", !o.online()) : ""))) : ""}${o.f["space"] !== s.id ? o.btn(`tp:pick:${s.id}`, this.t("bo_book"), "secondary", !o.online()) : `${o.box("sday", "sc_f_day", o.H().today(), TNR_NUM)}<div class="tp-two">${o.box("sfrom", "acl_f_from", "9:00", TNR_NUM)}${o.box("sto", "acl_f_to", "12:00", TNR_NUM)}</div>${o.btn(`tp:book:${s.id}`, this.t("bo_book"), "primary", !o.online())}`}</div>`).join("")}`);
-    return news + this.events() + o.card("write", this.t("prp_ht_home"), this.pen("")) + rooms;
+    return news + this.house() + this.events() + o.card("write", this.t("prp_ht_home"), this.pen("")) + rooms;
   }
 
   events(): string {
@@ -163,6 +177,8 @@ export class TenantPage {
     else if (k === "come" && on) { if (o.said(T.come(me, v, x === "0" ? 0 : Number(o.f[`ev_${v}`] || 1)))) this.clear(`ev_${v}`); }
     else if (k === "insure" && on && o.L) o.said(o.L().askCover(me, "things", l.id), "hom_ins_wait"); else if (k === "cover" && on && o.L) o.said(o.L().takeCover(me, v, o.L().print(v)), "hom_ins_wait");
     else if (k === "proof" && on) { if (o.said(T.showProof(me, l.id, o.f["icname"] ?? "", (o.f["icuntil"] ?? "").trim()))) this.clear("icname", "icuntil"); } else if (k === "unproof" && on) o.said(T.dropProof(me, l.id));
+    else if (k === "wish" && on && o.D) { if (o.said(o.D().ask(me, l.id, o.f["wish"] ?? ""), "prp_dk_waits")) this.clear("wish"); } else if (k === "wback" && on && o.D) o.said(o.D().takeBack(me, v));
+    else if (k === "hfile") { const p = o.D?.().papersFor(me).find((z) => z.id === v)?.file; if (p) saveFile(p.name, p.type, p.data); }
     else if (k === "set") o.X?.().tick(me, l, v as HsService); else if ((k === "ptyes" || k === "ptno") && on && o.X) o.said(o.X().join(me, l, k === "ptyes"));
     else if (k === "unbook" && on) o.said(T.unbook(me, o.g(), v));
   }

@@ -4,7 +4,7 @@
  *  counts only on the provider's answer, and nothing here decides about a person. */
 import { PROPERTY } from "./property.generated.js";
 import { letAdd, letDayOk, letDays, letShare } from "./propertylive.js";
-import type { LetLease, LetPay, LetRes, LiveProperty } from "./propertylive.js";
+import type { LetBill, LetLease, LetPay, LetRes, LiveProperty } from "./propertylive.js";
 import type { LiveTogether, LiveUpkeep } from "./propertycare.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
@@ -15,7 +15,7 @@ export interface TnNotice { id: string; place: string; kind: (typeof TNL.notices
 export interface TnEvent { id: string; place: string; title: string; text: string; from: number; to: number; by: string; ok: string | null; coming: Record<string, number> }
 export interface TnProof { person: string; lease: string; insurer: string; until: string; day: string }
 export interface TnReceipt { pay: string; code: string; day: string; amount: number; way: LetPay["way"]; home: string; place: string; by: string; put: { bill: string; amount: number }[] }
-export interface TnPaper { kind: "agreement" | "change" | "receipt" | "written" | "deposit"; id: string; at: number; day: string }
+export interface TnPaper { kind: "agreement" | "change" | "receipt" | "written" | "deposit" | "year"; id: string; at: number; day: string }
 export interface TnTell { what: "soon" | "held"; person: string; lease: string; bill: string; amount: number; day: string }
 const tnNo = (why: string): LetRes => ({ ok: false, why });
 const tnWhole = (n: number, least = 1): boolean => Number.isSafeInteger(n) && n >= least;
@@ -85,8 +85,15 @@ export class LiveTenant {
       out.push({ kind: "agreement", id: l.id, at: 0, day: l.from }); l.pages.forEach((p, i) => { if (l.tenants.every((t) => p.signed[t])) out.push({ kind: "change", id: l.id, at: i, day: p.from }); });
       for (const c of this.care.checks.filter((x) => x.lease === l.id)) out.push({ kind: "written", id: c.id, at: 0, day: c.day }); const d = this.h.deposits.find((x) => x.lease === l.id); if (d) out.push({ kind: "deposit", id: l.id, at: 0, day: d.day });
       for (const p of this.h.pays.filter((x) => x.lease === l.id && x.state === "confirmed")) out.push({ kind: "receipt", id: p.id, at: 0, day: p.day });
+      for (const y of new Set(this.h.pays.filter((x) => x.lease === l.id && x.state === "confirmed").map((x) => x.day.slice(0, 4)))) out.push({ kind: "year", id: l.id, at: Number(y), day: y === this.h.today().slice(0, 4) ? this.h.today() : `${y}-12-31` });
     }
     return out.sort((a, b) => b.day.localeCompare(a.day));
+  }
+
+  /** Everything confirmed on one agreement in one year, by what it was paid for; money not yet put to a bill stands apart. */
+  year(person: string, lease: string, year: number): { rows: { kind: LetBill["kind"]; amount: number }[]; ahead: number; total: number } | null {
+    if (!this.mine(person, lease)) return null; const y = String(year), kinds = new Map<LetBill["kind"], number>(), pays = this.h.pays.filter((p) => p.lease === lease && p.state === "confirmed" && p.day.startsWith(y)), total = pays.reduce((n, p) => n + p.amount, 0); let put = 0;
+    for (const p of pays) for (const x of p.put) { const k = this.h.bills.find((b) => b.id === x.bill)!.kind; kinds.set(k, (kinds.get(k) ?? 0) + x.amount); put += x.amount; } return { rows: [...kinds].filter(([, a]) => a !== 0).map(([kind, amount]) => ({ kind, amount })), ahead: total - put, total };
   }
 
   // ---- moving in and out: read from what really happened ----

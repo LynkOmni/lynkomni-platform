@@ -28,6 +28,8 @@ export interface LetPay { id: string; lease: string; amount: number; way: LetWay
 export interface LetLess { reason: (typeof LR.deposit.reasons)[number]; amount: number; was: string; is: string; by: string; ok: string | null; says: "agree" | "disagree" | null; settled: boolean }
 export interface LetDeposit { lease: string; amount: number; held: (typeof LR.deposit.held)[number]; ref: string; day: string; less: LetLess[]; back: { amount: number; day: string }[] }
 export interface LetCost { id: string; place: string; unit: string | null; kind: (typeof LR.owners.costs)[number]; what: string; amount: number; day: string; by: string; ok: string | null; rebill: string | null }
+/** Money an owner is asked to put in, for example before a big repair. */
+export interface LetPutIn { id: string; place: string; owner: string; amount: number; why: string; due: string; by: string; ok: string | null; state: "prepared" | "asked" | "sent" | "confirmed"; day: string | null }
 export interface LetPayout { id: string; place: string; owner: string; amount: number; by: string; ok: string | null; state: "prepared" | "sent" | "confirmed" | "failed"; day: string | null }
 export interface LetApply { id: string; unit: string; person: string; day: string; gave: Record<string, string>; screening: { state: "asked" | "answered"; answer: string; why: string } | null; state: "open" | "taken" | "refused" | "withdrawn"; reason: string; by: string | null; second: { asked: string; by: string | null } | null }
 
@@ -58,7 +60,7 @@ export type LetLateRule = (country: string) => { max_bp: number } | null;
 
 export class LiveProperty {
   places: LetPlace[] = []; units: LetUnit[] = []; leases: LetLease[] = []; bills: LetBill[] = []; pays: LetPay[] = []; deposits: LetDeposit[] = [];
-  costs: LetCost[] = []; payouts: LetPayout[] = []; asks: Record<string, string[]> = {}; applied: LetApply[] = [];
+  costs: LetCost[] = []; payouts: LetPayout[] = []; putins: LetPutIn[] = []; asks: Record<string, string[]> = {}; applied: LetApply[] = [];
   plans: { id: string; lease: string; from: string; parts: { due: string; amount: number }[]; by: string }[] = [];
   letGo: { bill: string; reason: string; by: string; ok: string | null }[] = [];
   private n = 0;
@@ -312,15 +314,16 @@ export class LiveProperty {
       ...this.costs.filter((c) => c.place === p.id && c.ok && c.day <= to).map((c) => ({ day: c.day, what: "cost" as const, feeOn: 0, amount: -c.amount }))];
   }
   /** Each owner's money in a place from one day to another. The fee is rounded once for each day, so two statements that follow each other always agree. */
-  statement(place: string, from: string, to: string): { owner: string; opening: number; income: number; fee: number; costs: number; paid: number; closing: number }[] {
+  statement(place: string, from: string, to: string): { owner: string; opening: number; income: number; fee: number; costs: number; paid: number; put: number; closing: number }[] {
     const p = this.place(place); if (!p || !letDayOk(from) || !letDayOk(to) || to < from) return [];
-    type Row = { opening: number; income: number; fee: number; costs: number; paid: number }; const rows = new Map<string, Row>(), row = (o: string): Row => { let r = rows.get(o); if (!r) rows.set(o, r = { opening: 0, income: 0, fee: 0, costs: 0, paid: 0 }); return r; };
+    type Row = { opening: number; income: number; fee: number; costs: number; paid: number; put: number }; const rows = new Map<string, Row>(), row = (o: string): Row => { let r = rows.get(o); if (!r) rows.set(o, r = { opening: 0, income: 0, fee: 0, costs: 0, paid: 0, put: 0 }); return r; };
     const groups = new Map<string, { early: boolean; list: readonly LetShare[]; income: number; feeOn: number; costs: number }>();
     for (const m of this.moves(p, to)) { const list = this.sharesOn(p, m.day), early = m.day < from, key = m.day; const g = groups.get(key) ?? { early, list, income: 0, feeOn: 0, costs: 0 }; groups.set(key, g); if (m.what === "income") { g.income += m.amount; g.feeOn += m.feeOn; } else g.costs += m.amount; }
     for (const g of groups.values()) for (const [k, a] of [["income", g.income], ["fee", -letRound(BigInt(g.feeOn) * BigInt(p.fee_bp), 10_000n)], ["costs", g.costs]] as const) for (const s of letShare(a, g.list)) { const r = row(s.owner); if (g.early) r.opening += s.amount; else r[k] += s.amount; }
     for (const x of this.payouts.filter((y) => y.place === place && y.state === "confirmed" && y.day! <= to)) { const r = row(x.owner); if (x.day! < from) r.opening -= x.amount; else r.paid -= x.amount; }
+    for (const x of this.putins.filter((y) => y.place === place && y.state === "confirmed" && y.day! <= to)) { const r = row(x.owner); if (x.day! < from) r.opening += x.amount; else r.put += x.amount; }
     for (const s of this.sharesOn(p, to)) row(s.owner);
-    return [...rows].map(([owner, r]) => ({ owner, ...r, closing: r.opening + r.income + r.fee + r.costs + r.paid }));
+    return [...rows].map(([owner, r]) => ({ owner, ...r, closing: r.opening + r.income + r.fee + r.costs + r.paid + r.put }));
   }
   /** What an owner may be paid today: their money less their share of what is kept in hand and what is already on its way. */
   free(place: string, owner: string): number {
@@ -330,11 +333,18 @@ export class LiveProperty {
   preparePayout(by: string, place: string, owner: string, amount: number): LetRes { if (!this.can(by, LR.owners.set)) return letNo("not_allowed"); if (!letWhole(amount)) return letNo("amount"); if (amount > this.free(place, owner)) return letNo("not_there"); const id = this.next("o"); this.payouts.push({ id, place, owner, amount, by, ok: null, state: "prepared", day: null }); return { ok: true, id }; }
   approvePayout(id: string, by: string): LetRes { const x = this.payouts.find((y) => y.id === id); if (!this.can(by, LR.owners.approve)) return letNo("not_allowed"); if (!x || x.state !== "prepared") return letNo("nothing_waiting"); if (x.by === by) return letNo("own_work"); x.ok = by; x.state = "sent"; return { ok: true }; }
   payoutAnswer(id: string, paid: boolean, day = this.today()): LetRes { const x = this.payouts.find((y) => y.id === id); if (!x || x.state === "prepared") return letNo("nothing_waiting"); if (x.state !== "sent") return { ok: true }; x.state = paid ? "confirmed" : "failed"; x.day = paid ? day : null; return { ok: true }; }
+  /** Asks every owner of today for their own share of an amount; the shares add up exactly. */
+  askOwners(by: string, place: string, amount: number, why: string, due: string): LetRes { const p = this.place(place); if (!this.can(by, LR.owners.set)) return letNo("not_allowed"); if (!p) return letNo("place"); if (!letWhole(amount)) return letNo("amount"); if (!why.trim()) return letNo("what"); if (!letDayOk(due) || due < this.today()) return letNo("days"); for (const s of letShare(amount, this.sharesOn(p, this.today()))) if (s.amount > 0) this.putins.push({ id: this.next("i"), place, owner: s.owner, amount: s.amount, why: why.trim(), due, by, ok: null, state: "prepared", day: null }); return { ok: true }; }
+  approveAsk(id: string, by: string): LetRes { const x = this.putins.find((y) => y.id === id); if (!this.can(by, LR.owners.approve)) return letNo("not_allowed"); if (!x || x.state !== "prepared") return letNo("nothing_waiting"); if (x.by === by) return letNo("own_work"); x.ok = by; x.state = "asked"; return { ok: true }; }
+  dropAsk(id: string, by: string): LetRes { const x = this.putins.find((y) => y.id === id); if (!this.can(by, LR.owners.set)) return letNo("not_allowed"); if (!x || (x.state !== "prepared" && x.state !== "asked")) return letNo("nothing_waiting"); this.putins = this.putins.filter((y) => y !== x); return { ok: true }; }
+  putIn(id: string, owner: string): LetRes { const x = this.putins.find((y) => y.id === id); if (!x || x.owner !== owner || x.state !== "asked") return letNo("nothing_waiting"); x.state = "sent"; return { ok: true }; }
+  /** The provider's answer, written by the cloud alone; a payment that failed may be made again. */
+  putInAnswer(id: string, paid: boolean, day = this.today()): LetRes { const x = this.putins.find((y) => y.id === id); if (!x || x.state === "prepared" || x.state === "asked") return letNo("nothing_waiting"); if (x.state !== "sent") return { ok: true }; x.state = paid ? "confirmed" : "asked"; x.day = paid ? day : null; return { ok: true }; }
   /** The proof that nothing is lost: all that came in is the owners', was a fee, a cost or a payout, or is still a tenant's credit. */
-  proof(place: string, day = this.today()): { came_in: number; owners: number; fees: number; costs: number; paid_out: number; credit: number; whole: boolean } {
-    const p = this.place(place)!, mine = this.leases.filter((l) => this.unit(l.unit)!.place === p.id).map((l) => l.id), st = this.statement(place, "0001-01-01", day), sum = (k: "fee" | "costs" | "paid" | "closing"): number => st.reduce((n, r) => n + r[k], 0);
+  proof(place: string, day = this.today()): { came_in: number; owners: number; fees: number; costs: number; paid_out: number; put_in: number; credit: number; whole: boolean } {
+    const p = this.place(place)!, mine = this.leases.filter((l) => this.unit(l.unit)!.place === p.id).map((l) => l.id), st = this.statement(place, "0001-01-01", day), sum = (k: "fee" | "costs" | "paid" | "put" | "closing"): number => st.reduce((n, r) => n + r[k], 0);
     const came_in = this.pays.filter((y) => mine.includes(y.lease) && y.state === "confirmed" && y.day <= day).reduce((n, y) => n + y.amount, 0), used = this.moves(p, day).filter((m) => m.what === "income").reduce((n, m) => n + m.amount, 0), credit = came_in - used;
-    const out = { came_in, owners: sum("closing"), fees: -sum("fee"), costs: -sum("costs"), paid_out: -sum("paid"), credit }; return { ...out, whole: came_in === out.owners + out.fees + out.costs + out.paid_out + credit };
+    const out = { came_in, owners: sum("closing"), fees: -sum("fee"), costs: -sum("costs"), paid_out: -sum("paid"), put_in: sum("put"), credit }; return { ...out, whole: came_in + out.put_in === out.owners + out.fees + out.costs + out.paid_out + credit };
   }
 
   // ---- applying ----
