@@ -33,7 +33,7 @@ class Show(unittest.TestCase):
 
     def test_the_page_is_the_chosen_parts_and_nothing_else(self):
         code = self.make(); x = self.q.show.page(code, T)
-        self.assertEqual((x["title"], x["site"], x["note"], x["lang"], x["until"], [s["heading"] for s in x["sections"]]), ("Hill Hotel", SITE, "Good month", "en", "2027-03-25", ["Website health", "Your place in search results"]))
+        self.assertEqual((x["title"], x["site"], x["note"], x["lang"], x["until"], [s["heading"] for s in x["sections"]]), ("Hill Hotel", SITE, "Good month", "en", "2027-03-25", ["Website health", "Keyword positions"]))
         self.assertEqual(x["sections"][1]["lines"], ["\u2066rye bread\u2069: No data"]); self.assertNotIn("0788", json.dumps(x)); self.assertEqual(x["look"], {"logo": None, "colour": None})
         self.assertNotIn(code, json.dumps(self.q.db.execute("select * from qy_show").fetchall())); self.assertNotIn(code, json.dumps(self.q.db.execute("select * from qy_log").fetchall()))
 

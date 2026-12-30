@@ -1,4 +1,4 @@
-/** Word ideas from pages that were read, groups with their searches and what is inside them, names in a search, and the first three places. */
+/** Keyword ideas from pages that were read, groups with their searches and what is inside them, names in a search, and the first three places. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { qyGroupsBy, qyHostName, qyIdeasBy, qyNameIn, qyPageIdeas, qyTopThree } from "../src/queryidea.js";

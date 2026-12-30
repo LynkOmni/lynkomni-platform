@@ -52,9 +52,9 @@ test("other shapes: semicolons with 1.300, no heading, two-byte text; pictures, 
   assert.equal(await qyOpenFile(new Uint8Array([0x89, 0x50, 0, 1])), null); assert.equal(qyFindTable("just words"), null); assert.equal(qyFindTable("a,b\nbread,cake"), null); assert.equal(qyFindTable(""), null);
   assert.equal(qyReadTable(qyFindTable("w,n\nbread,10\ncake,1.5")!).out[0]!.why, "number");
 });
-test("the file's figures join the Words page beside LynkOmni's own, once", () => {
+test("the file's figures join the Keywords page beside LynkOmni's own, once", () => {
   const { v, w } = make(), had = w.words.length; v.act("go:setup"); v.f["rows"] = PLANNER; v.act("rows"); assert.match(v.draw(), /qy|bring/); v.act("bring");
-  assert.equal(v.note!.text, "Words brought in: 2. You see them on the Words page."); assert.equal(w.words.length, had + 1);
+  assert.equal(v.note!.text, "Keywords brought in: 2. You see them on the Keywords page."); assert.equal(w.words.length, had + 1);
   const rye = w.words.find((x) => x.word === "rye bread")!.figs; assert.deepEqual(rye.map((f) => [f.source, f.value]), [["lynkomni_searches", 900], ["planner_file", 1100]]);
   v.act("go:words"); assert.ok(v.draw().includes("mandazi kigali")); v.act("go:ranks"); assert.ok(!v.draw().includes("<b>mandazi kigali</b>"));   // not followed, so no place is claimed
 });
@@ -314,7 +314,7 @@ test("after a move, listings, the free check and fixes that go live, on the scre
   assert.equal(w.live.watchMoved("Ama", w.site, [["https://other.example/a", "https://amas-bread.example/"]]).ok, false); assert.equal(w.live.watchMoved("Lina", w.site, [["https://amas-bread.example/a", "https://amas-bread.example/b"]]).ok, false);
   v.act("go:answers"); assert.ok(v.draw().includes("Not found there: \u2066Opening hours\u2069")); v.f["listing"] = "google.com/maps/x"; assert.equal(say("listing"), W["qy_why_engine"]); v.f["listing"] = "https://amas-bread.example/x"; assert.equal(say("listing"), W["qy_why_bad_address"]); v.f["listing"] = "new-map.example/b"; assert.equal(say("listing"), W["qy_said_kept"]); assert.deepEqual(last(), ["listing", { site: w.site, address: "https://new-map.example/b" }]); assert.equal(say("listingout:3"), W["qy_said_out"]); assert.equal(w.live.listings(w.site).length, 3);
   v.act("go:visitors"); let h = v.draw(); for (const x of ["Shown within 5 seconds: too slow", "Answers a tap within 0.15 seconds: good", "&lt;lynk-check label=", "Checked this month: 34"]) assert.ok(h.includes(x), x);
-  v.act("go:approve"); h = v.draw(); assert.ok(h.includes("data-fix") && h.includes("Rivals") === h.includes("Rivals")); const f = [...w.live.fixes.values()].find((x) => x.check === "title")!; assert.equal(say(`yes:${f.id}`), W["qy_said_yes"]); assert.deepEqual(last(), ["fix_move", { site: w.site, page: f.page, check: "title", to: "approved", reason: null }]); assert.ok(v.draw().includes("Page title \u2066/order\u2069 · Approved"));
+  v.act("go:approve"); h = v.draw(); assert.ok(h.includes("data-fix") && h.includes("Rivals") === h.includes("Rivals")); const f = [...w.live.fixes.values()].find((x) => x.check === "title")!; assert.equal(say(`yes:${f.id}`), W["qy_said_yes"]); assert.deepEqual(last(), ["fix_move", { site: w.site, page: f.page, check: "title", to: "approved", reason: null }]); assert.ok(v.draw().includes("Title tag \u2066/order\u2069 · Approved"));
   assert.deepEqual(w.live.draftFix("Ama", { site: w.site, page: f.page, check: "title", before: "a", after: "b" }), { ok: false, why: "already_done" }); assert.deepEqual(w.live.draftFix("Ama", { site: w.site, page: `${f.page}2`, check: "title", before: "a", after: "b".repeat(301) }), { ok: false, why: "too_long" });
 });
 test("LynkAssist writes a title or a description for a finding; it waits for a person, and a client or a viewer cannot ask", () => {
@@ -364,7 +364,7 @@ test("everything to do now stands in one list: what stops visits first, each kin
 });
 test("what was done stands on the page, on Home when picked, in the file and in a report, and not when nothing was done", () => {
   const { v, w } = make(), flat = (h: string): string => h.replace(/[\u2066-\u2069]|<[^>]*>/g, " ").replace(/ +/g, " "), file = (): string => flat(JSON.stringify(v.doc("en", "ltr"))); v.page = "site"; const h = flat(v.draw());
-  for (const x of ["79/100 · A month ago: 61", "Fixed · Pages: 6", "Page title: /bread", "Page written · /rye"]) { assert.ok(h.includes(x), x); assert.ok(file().includes(x), x); }
+  for (const x of ["79/100 · A month ago: 61", "Fixed · Pages: 6", "Title tag: /bread", "Page written · /rye"]) { assert.ok(h.includes(x), x); assert.ok(file().includes(x), x); }
   v.act("go:home"); v.f["hoadd"] = "made"; v.act("homeadd"); assert.ok(flat(v.draw()).includes("Page written · /rye")); v.f["rpadd"] = "made"; v.act("partadd"); v.act("go:report"); assert.ok(file().includes("Page written · /rye"));
   w.made!.health = [79, 79]; v.page = "site"; assert.ok(!flat(v.draw()).includes("A month ago: 61")); w.made = { gone: { all: 9, rows: w.made!.gone.rows }, live: { all: 0, rows: [] }, pages: { all: 0, rows: [] }, health: [null, 79] }; assert.ok(flat(v.draw()).includes("Shown: 3 of 9")); w.made.gone.rows = []; assert.ok(!flat(v.draw()).includes("What was done"));
 });
@@ -411,7 +411,7 @@ test("a person arranges the own Home: order, cards of other pages, back to the u
 });
 test("a business's own checks: added, refused, taken away, told with their figures, and read the way a visitor reads", () => {
   const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_rl_bad"]!.replace("{n}", "3/31"))); assert.ok(v.draw().includes(W["qy_site_new"]!)); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("3/31"));
-  v.page = "home"; v.act("all:qy_nw"); assert.match(v.draw().replace(/[\u2066\u2069]/g, ""), /Your own checks · Kigali · 3\/31/); v.page = "site";
+  v.page = "home"; v.act("all:qy_nw"); assert.match(v.draw().replace(/[\u2066\u2069]/g, ""), /Custom checks · Kigali · 3\/31/); v.page = "site";
   const n = q.rules(w.site).length; v.act("rule"); assert.equal(q.rules(w.site).length, n); v.f["rlwords"] = " Free   delivery "; v.f["rlhow"] = "not_say"; v.f["rlpart"] = "/shop"; v.act("rule"); assert.deepEqual(q.rules(w.site).at(-1), { part: "/shop", how: "not_say", words: "Free delivery", pages: null, broken: null, shown: [] });
   assert.ok(!q.rule("Ama", w.site, "/shop", "not_say", "Free delivery").ok); assert.ok(!q.rule("Ama", w.site, "shop", "say", "x").ok); assert.ok(!q.rule("Lina", w.site, "", "say", "x").ok); v.act(`ruleout:${n}`); assert.equal(q.rules(w.site).length, n); assert.deepEqual(q.changes.slice(-2).map((c) => c.kind), ["rule", "rule_out"]);
   v.f["rlwords"] = "Allergens"; v.f["rlgroup"] = "group:Cakes"; assert.ok(!v.draw().includes('id="qin-rlpart"')); v.act("rule"); assert.equal(q.rules(w.site).at(-1)!.part, "group:Cakes"); assert.equal(v.f["rlgroup"], ""); assert.ok(v.draw().includes(`${W["qy_rl_say"]!} · Cakes`)); assert.ok(!q.rule("Ama", w.site, "group:None", "say", "x").ok); q.dropBunch("Ama", w.site, "Cakes"); assert.ok(!q.rules(w.site).some((x) => x.part === "group:Cakes"));
@@ -420,7 +420,7 @@ test("a business's own checks: added, refused, taken away, told with their figur
   assert.equal(ask("<p>FREE <b>delivery</b></p>", R("say", "free delivery")), "10"); assert.equal(ask("<p>x</p><script>free</script>", R("say", "free")), "11"); assert.equal(ask("<p>x</p><script>free</script>", R("not_code", "FREE")), "11"); assert.equal(ask("<p>x</p>", R("say", "x", "/b")), "00"); assert.equal(ask("<p></p>", R("say", "late"), "<p>late</p>"), "10");
 });
 test("competing pages and words seldom clicked stand on Rankings with their figures, and in the file to take away", () => {
-  const { v, w } = make(); v.page = "ranks"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); for (const x of ["gluten free bread", W["qy_ka"]!, W["qy_kb"]!, "Phone: 21 · Computer: 6.4"]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.match(h, /Place 4.2. Shown: 900. Clicks out of 100: 1.1. Usual for you: 4.8./); assert.match(h.replace(/[\u2066\u2069]/g, ""), /\/order: shown 780, clicked 21/);
+  const { v, w } = make(); v.page = "ranks"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); for (const x of ["gluten free bread", W["qy_ka"]!, W["qy_kb"]!, "Mobile: 21 · Desktop: 6.4"]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.match(h, /Place 4.2. Shown: 900. Clicks out of 100: 1.1. Usual for you: 4.8./); assert.match(h.replace(/[\u2066\u2069]/g, ""), /\/order: shown 780, clicked 21/);
   assert.match(h, /data-qy="asktitle:0"/); v.act("asktitle:0"); assert.ok(w.live.openFix("https://amas-bread.example/rye", "title") || v.note?.ok === false); assert.doesNotMatch(v.draw(), v.note?.ok ? /data-qy="asktitle:0"/ : /undefined/);
   if (w.live.hasTasks) { v.act("clashtask:0"); assert.ok(w.live.tasked("clash|bread kigali")); assert.ok(!v.draw().includes('data-qy="clashtask:0"')); } v.who = "Lina"; assert.doesNotMatch(v.draw(), /data-qy="(asktitle|clashtask)/); v.who = "Ama";
   w.chances = { clash: [], seldom: [], devices: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
@@ -673,7 +673,7 @@ test("cookies of the own pages, each page's part in search, and how much places 
   const p = read("cart=secret1; Max-Age=90000; Path=/\nsid=secret2; Secure; HttpOnly\nold=x; max-age=0\nlang=en; Expires=Thu, 31 Dec 2026 10:00:00 GMT; Secure\nbroken"); assert.deepEqual(p.cookies, [["cart", 2, 0, 0], ["sid", null, 1, 1], ["lang", 2, 1, 0]]); assert.ok(!JSON.stringify(p).includes("secret"), "what is inside is never kept");
   assert.equal(p.facts["cookie_unsafe"], 1, "one of several is enough"); assert.equal(read("a=1; Secure\nb=2; secure").facts["cookie_unsafe"], 0); assert.equal(read("a=secure").facts["cookie_unsafe"], 1, "the word inside the cookie is no protection");
   const { v, w } = make(); const bare = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.page = "site"; const h = bare(); assert.match(h, /cart<\/b><span>Stays, in days: 30 · Also sent without protection · Scripts can read it · /); assert.match(h, /session<\/b><span>Goes when the browser is closed · /); v.page = "ranks"; const r = bare(); assert.match(r, /Part of all times your pages were shown: 44/); assert.match(r, /More than usual<\/b><\/p><p>Places a day, last 7 days: 2\.1\. In the 28 days before: 1\.2\./);
-  delete w.steps!.move; assert.doesNotMatch(v.draw(), /How much your places move/);
+  delete w.steps!.move; assert.doesNotMatch(v.draw(), /Ranking volatility/);
 });
 test("kinds of faults by the health's own weights, and a website that rests", () => {
   const { v, w } = make(), q = w.live, C = { ...w.report.history.at(-1)! };
@@ -688,7 +688,7 @@ test("how far pages get in search, a ready report to begin with, and the page wa
   const { v, w } = make(), q = w.live, bare = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.page = "site"; const h = bare(); for (const x of ["Read by the last check", "Allowed in search", "Shown in search", "Brought visits from search", "Allowed in search, but never shown", "/recipes/oats"]) assert.ok(h.includes(x), x); assert.deepEqual(v["stepBars"]().map((x) => x.text), ["31", "28", "24", "19", "11"]); for (const x of ["Read by search robots", "Not read by search robots", "/jobs", "What takes most from the health"]) assert.ok(h.includes(x), x);
   w.web!.way = { all: 5, open: 4, shown: null, came: null, never: null }; assert.equal(v["stepBars"]().length, 2, "what is not known is left out, never zero");
   v.page = "home"; v.f["rpready"] = "visitors"; v.act("ready"); assert.deepEqual(v["parts"], QUERY_REG.reports.ready.visitors); assert.ok(Object.values(QUERY_REG.reports.ready).flat().every((p) => (QUERY_REG.reports.parts as readonly string[]).includes(p)));
-  v.page = "ranks"; assert.match(bare(), /You want \/cakes, search shows \/order\. Times shown: 640/); v.act("oneword:birthday cake kigali"); let d = bare(); assert.match(d, /The page you want for this word/); assert.match(d, /<option value="\/cakes" selected>/); v.f["ampage"] = "/order"; v.act("aimat"); assert.equal(v.note!.ok, true); assert.equal(q.aims(w.site)["birthday cake kigali"], "/order"); assert.deepEqual(q.changes.at(-1)!.data, { site: w.site, word: "birthday cake kigali", page: "/order" });
+  v.page = "ranks"; assert.match(bare(), /You want \/cakes, search shows \/order\. Times shown: 640/); v.act("oneword:birthday cake kigali"); let d = bare(); assert.match(d, /Target page/); assert.match(d, /<option value="\/cakes" selected>/); v.f["ampage"] = "/order"; v.act("aimat"); assert.equal(v.note!.ok, true); assert.equal(q.aims(w.site)["birthday cake kigali"], "/order"); assert.deepEqual(q.changes.at(-1)!.data, { site: w.site, word: "birthday cake kigali", page: "/order" });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).aims(w.site), q.aims(w.site)); assert.equal(q.aimAt("Ama", w.site, "never followed", "/x").ok, false); v.who = "Lina"; assert.doesNotMatch(bare(), /data-qy="aimat/);
 });
 
@@ -705,7 +705,7 @@ test("how important a page is, words for the start page, and for which pages som
 });
 
 test("how soon a kind of fault is to be fixed is the business's own choice, for the whole website", () => {
-  const { v, w } = make(), q = w.live, S = w.site; v.page = "site"; const i = w.findings.findIndex((f) => f.level === "medium" && f.page.startsWith("http")), f = w.findings[i]!, same = w.findings.filter((x) => x.id === f.id); v.act(`aside:${i}`); assert.ok(v.draw().includes("How soon · On the whole website"));
+  const { v, w } = make(), q = w.live, S = w.site; v.page = "site"; const i = w.findings.findIndex((f) => f.level === "medium" && f.page.startsWith("http")), f = w.findings[i]!, same = w.findings.filter((x) => x.id === f.id); v.act(`aside:${i}`); assert.ok(v.draw().includes("Priority · On the whole website"));
   v.f["sasoon"] = "high"; v.act("soongo"); assert.equal(v.note!.ok, true); assert.ok(same.every((x) => x.level === "high" && x.usual === "medium")); assert.deepEqual(q.soon(S), { [f.id]: "high" }); assert.deepEqual(q.changes.at(-1)!.data, { site: S, id: f.id, level: "high" }); assert.ok(v.draw().includes("Kinds of faults where you chose yourself how soon: 1"));
   assert.deepEqual(LiveQuery.load(q.dump("Ama", S), S, () => 1).soon(S), { [f.id]: "high" }); v.act(`aside:${i}`); v.f["sasoon"] = "medium"; v.act("soongo"); assert.deepEqual(q.soon(S), {}); assert.ok(same.every((x) => x.level === "medium" && x.usual === undefined)); assert.equal(q.setSoon("Keza", S, f.id, "low", "medium").ok, false, "only an owner or a manager"); assert.ok(v.draw().includes("Robots file changed"));
 });
