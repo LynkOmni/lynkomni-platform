@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Pode votar de novo até ao fecho. Só conta o último voto.",
   "vt_against": "Contra",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Pessoas que o apoiam: {n}. A decisão é sua.",
   "vt_me_back": "Retirar o meu nome",
   "vt_me_beside": "O que os votantes veem ao lado do seu nome",
+  "vt_me_e_big": "Este ficheiro é demasiado grande. Use um com menos de 10 MB.",
   "vt_me_e_paper": "Este ficheiro não é um PDF.",
   "vt_me_e_video": "O endereço de um vídeo tem de começar por https://.",
   "vt_me_h_about": "Mais aulas à noite",

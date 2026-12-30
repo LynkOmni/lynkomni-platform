@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Du kan rösta igen tills det stänger. Bara din sista röst räknas.",
   "vt_against": "Emot",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Personer som stöder dig: {n}. Beslutet är ditt.",
   "vt_me_back": "Dra tillbaka mitt namn",
   "vt_me_beside": "Vad de röstande ser bredvid ditt namn",
+  "vt_me_e_big": "Den här filen är för stor. Använd en under 10 MB.",
   "vt_me_e_paper": "Den här filen är inte en PDF.",
   "vt_me_e_video": "Adressen till en video måste börja med https://.",
   "vt_me_h_about": "Fler kvällskurser",

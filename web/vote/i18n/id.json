@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Anda bisa memilih lagi sampai ditutup. Hanya suara terakhir yang dihitung.",
   "vt_against": "Menolak",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Orang yang mendukung Anda: {n}. Keputusan ada pada Anda.",
   "vt_me_back": "Tarik nama saya",
   "vt_me_beside": "Yang dilihat pemilih di samping nama Anda",
+  "vt_me_e_big": "Berkas ini terlalu besar. Gunakan yang di bawah 10 MB.",
   "vt_me_e_paper": "Berkas ini bukan PDF.",
   "vt_me_e_video": "Alamat video harus diawali https://.",
   "vt_me_h_about": "Lebih banyak kelas malam",

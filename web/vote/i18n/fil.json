@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Puwede kang bumoto ulit hanggang magsara. Ang huling boto mo lang ang bibilangin.",
   "vt_against": "Tutol",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Mga sumusuporta sa inyo: {n}. Kayo ang magpapasya.",
   "vt_me_back": "Bawiin ang aking pangalan",
   "vt_me_beside": "Ang makikita ng mga botante sa tabi ng pangalan ninyo",
+  "vt_me_e_big": "Masyadong malaki ang file na ito. Gumamit ng mas maliit sa 10 MB.",
   "vt_me_e_paper": "Hindi PDF ang file na ito.",
   "vt_me_e_video": "Dapat magsimula sa https:// ang address ng video.",
   "vt_me_h_about": "Mas maraming klase sa gabi",

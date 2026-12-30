@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Do zatvaranja možete glasati ponovo. Važi samo poslednji glas.",
   "vt_against": "Protiv",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Ljudi koji Vas podržavaju: {n}. Odluka je Vaša.",
   "vt_me_back": "Povuci moje ime",
   "vt_me_beside": "Šta glasači vide pored Vašeg imena",
+  "vt_me_e_big": "Ova datoteka je prevelika. Koristite datoteku manju od 10 MB.",
   "vt_me_e_paper": "Ova datoteka nije PDF.",
   "vt_me_e_video": "Adresa videa mora početi sa https://.",
   "vt_me_h_about": "Više večernjih kurseva",

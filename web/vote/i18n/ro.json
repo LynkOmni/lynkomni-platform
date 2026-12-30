@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Puteți vota din nou până la închidere. Contează doar ultimul vot.",
   "vt_against": "Împotrivă",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Persoane care vă susțin: {n}. Decizia vă aparține.",
   "vt_me_back": "Retrageți numele meu",
   "vt_me_beside": "Ce văd votanții lângă numele dumneavoastră",
+  "vt_me_e_big": "Acest fișier este prea mare. Folosiți unul sub 10 MB.",
   "vt_me_e_paper": "Acest fișier nu este PDF.",
   "vt_me_e_video": "Adresa unui videoclip trebuie să înceapă cu https://.",
   "vt_me_h_about": "Mai multe cursuri seara",

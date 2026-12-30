@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Può votare di nuovo fino alla chiusura. Conta solo l’ultimo voto.",
   "vt_against": "Contro",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Persone che La sostengono: {n}. La decisione è Sua.",
   "vt_me_back": "Ritira il mio nome",
   "vt_me_beside": "Che cosa vedono i votanti accanto al Suo nome",
+  "vt_me_e_big": "Questo file è troppo grande. Ne usi uno sotto i 10 MB.",
   "vt_me_e_paper": "Questo file non è un PDF.",
   "vt_me_e_video": "L’indirizzo di un video deve iniziare con https://.",
   "vt_me_h_about": "Più corsi serali",

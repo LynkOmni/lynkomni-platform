@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Wisq'akunankama yapamanta votayta atinki. Qhipa votollam yupasqa.",
   "vt_against": "Mana nini",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Yanapasuqniyki runakuna: {n}. Qam kikiykim akllanki.",
   "vt_me_back": "Sutiyta qichuy",
   "vt_me_beside": "Sutiyki waqtapi akllaqkunap rikusqan",
+  "vt_me_e_big": "Kay willañiqiqa ancha hatunmi. 10 MB nisqamanta aswan huchʼuyta llamkʼachiy.",
   "vt_me_e_paper": "Kay willañiqiqa manam PDF-chu.",
   "vt_me_e_video": "Videop tiyananqa https:// nisqawan qallarinan.",
   "vt_me_h_about": "Aswan ch'isi yachaykuna",

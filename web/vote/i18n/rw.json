@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "Ushobora kongera gutora kugeza bifunze. Habarwa gusa itora ryawe rya nyuma.",
   "vt_against": "Ndabirwanya",
@@ -79,6 +79,7 @@
   "vt_me_ask": "Abantu babashyigikiye: {n}. Icyemezo ni icyanyu.",
   "vt_me_back": "Kura izina ryanjye",
   "vt_me_beside": "Ibyo abatora babona iruhande rw’izina ryanyu",
+  "vt_me_e_big": "Iyi dosiye ni nini cyane. Koresha iri munsi ya MB 10.",
   "vt_me_e_paper": "Iyi dosiye si PDF.",
   "vt_me_e_video": "Aderesi ya videwo igomba gutangirwa na https://.",
   "vt_me_h_about": "Amasomo menshi ya nimugoroba",

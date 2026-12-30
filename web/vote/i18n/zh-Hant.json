@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "截止前可以重新投票，只計最後一票。",
   "vt_against": "反對",
@@ -79,6 +79,7 @@
   "vt_me_ask": "支持您的人數：{n}。由您自己決定。",
   "vt_me_back": "撤回我的名字",
   "vt_me_beside": "投票人在您名字旁邊看到的內容",
+  "vt_me_e_big": "此檔案太大。請使用小於 10 MB 的檔案。",
   "vt_me_e_paper": "這個檔案不是 PDF。",
   "vt_me_e_video": "影片網址必須以 https:// 開頭。",
   "vt_me_h_about": "增加晚間課程",

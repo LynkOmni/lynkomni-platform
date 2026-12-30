@@ -174,5 +174,6 @@
  "vt_me_reason": "Reason",
  "vt_fw_take": "Withdraw my support",
  "vt_me_over": "The time to answer is over.",
- "vt_change": "Change"
+ "vt_change": "Change",
+ "vt_me_e_big": "This file is too large. Use one under 10 MB."
 }

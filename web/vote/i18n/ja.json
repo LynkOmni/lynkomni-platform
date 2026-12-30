@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4791af96c2b74baf28c7948f3083f6f129ec65fa2ab0f55167eae9ca7da24b9e",
+ "source_sha256": "2e63b829bbd4da436983440e31a8cbb0b1f3e4b4cc88ad472b76bfc8a8f0625d",
  "texts": {
   "vt_again": "締め切りまで投票し直せます。数えるのは最後の一票だけです。",
   "vt_against": "反対",
@@ -79,6 +79,7 @@
   "vt_me_ask": "あなたを支持する人：{n}。決めるのはあなたです。",
   "vt_me_back": "立候補を取り下げる",
   "vt_me_beside": "投票者があなたの名前の横に見るもの",
+  "vt_me_e_big": "このファイルは大きすぎます。10 MB 未満のファイルを使ってください。",
   "vt_me_e_paper": "このファイルはPDFではありません。",
   "vt_me_e_video": "動画のアドレスは https:// で始まる必要があります。",
   "vt_me_h_about": "夜の教室を増やす",
