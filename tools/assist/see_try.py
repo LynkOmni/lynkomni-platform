@@ -32,7 +32,7 @@ def sign(*lines, bg="#ffffff", fg="#111111"):
 def bars():
     im = Image.new("RGB", (960, 640), "white"); d = ImageDraw.Draw(im); d.text((40, 20), "Sales by month (USD)", fill="black", font=font(40))
     for i, (m, v) in enumerate((("Jan", 200), ("Feb", 350), ("Mar", 120), ("Apr", 410))):
-        x = 100 + i * 210; d.rectangle((x, 560 - v, x + 120, 560), fill="#7C4DFF"); d.text((x + 20, 575), m, fill="black", font=font(36)); d.text((x + 20, 510 - v), str(v), fill="black", font=font(36))
+        x = 100 + i * 210; d.rectangle((x, 560 - v, x + 120, 560), fill="#2277aa"); d.text((x + 20, 575), m, fill="black", font=font(36)); d.text((x + 20, 510 - v), str(v), fill="black", font=font(36))
     return im
 
 
