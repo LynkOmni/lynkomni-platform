@@ -240,7 +240,10 @@ class Events(LiveDesk):
         if not g or g["taker"] or v["stopped"] or s.t >= v["at"]: return no("none")
         return {"ok": True, "zone": s.zone(m), "currency": s.cur(m), "name": s._biz(m)[1], "event": {k: v[k] for k in ("id", "name", "kind", "at", "minutes", "adult")}, "price": g["price"], "tickets": [{k: e.ticket(t)[k] for k in ("section", "seat")} for t in g["tickets"]], "own": e.order(g["order"])["customer"] == who}
     def _split(s, e, m, who, a):
-        i = s._own(e, m, who, a)["id"]; r = e.split(i, who)
+        o = s._own(e, m, who, a); i = o["id"]
+        if s.p.bookings.money.asks(s.PREFIX, m, o["told"]["id"]): return no("lender_asked")
+        r = e.split(i, who)
+        if r["ok"]: s.p.bookings.money.cancelled(s.PREFIX, m, o["told"]["id"], 0, s.t)                 # a cover was for all of it
         if not r["ok"]: return r
         s._done(m, e); return {"ok": True, "codes": {e.order(j)["told"]["id"]: c for j, c in r["codes"].items()}}
     def _take(s, e, m, who, a):

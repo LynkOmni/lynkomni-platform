@@ -2,6 +2,8 @@
  *  ShowDesk: an organiser's desk and doors, on the page's own engine (ts/src/showlive.ts), also without internet (ts/src/actdesk.ts).
  *  ShowRide: a customer's page. It keeps what is on and which places are taken, never by whom. Holding, paying, giving back and passing on are only ever the cloud's answer. */
 import type { BdPhoto } from "./bookphoto.js";
+import { MoneyCloud } from "./moneycloud.js";
+import type { MnCard } from "./moneycloud.js";
 import { FanCloud } from "./fancloud.js";
 import { ActDesk, adKey } from "./actdesk.js";
 import type { ActOnce, AdHost } from "./actdesk.js";
@@ -13,7 +15,7 @@ import { LiveShows, swNo } from "./showlive.js";
 import type { ShDoors, ShEvent, ShGive, ShHouse, ShNewPage, ShOrder, ShPass, ShPlan, ShPlanNew, ShRes, ShSnack, ShTicket, ShWant } from "./showlive.js";
 
 /** The money of one order as the cloud knows it. */
-export interface ScMoney { id: string; way: "online" | "cash"; paid: number; owed: number; due: number }
+export interface ScMoney { id: string; way: "online" | "cash"; paid: number; owed: number; due: number; /** Of what is owed: a gift paid it, and it comes back as a gift. */ gift?: number }
 
 class DeskShows extends LiveShows {
   /** Who stands at this desk now. */ by = "";
@@ -58,8 +60,8 @@ export class FarShows extends LiveShows {
 export interface ScTicket { id: string; section: string; seat: string; price: number; state: ShTicket["state"]; group?: ShTicket["group"] }
 /** What an organiser sells for many visits; `place` is the free place of a season, null when none is left. */
 export type ScPlan = ShPlan & { place: string | null };
-export interface ScPass extends ScMoney, Pick<ShPass, "plan" | "name" | "kind" | "until" | "state" | "price" | "total" | "visits" | "most" | "events" | "seat" | "section" | "ends" | "lost" | "made"> { left: number; back_until: number | null }
-export interface ScOrder extends ScMoney { /** The pass it was taken from. */ pass?: string | null; season?: boolean; /** Friends who pay their own places. */ with?: { id: string; seat: string; price: number; state: ShOrder["state"]; taken: boolean }[]; snacks?: ShSnack[]; handed?: boolean; until: number; state: ShOrder["state"]; total: number; ask: ShOrder["ask"]; made: number; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "stopped">; back_until: number | null; tickets: ScTicket[]; gives: { id: string; tickets: string[]; price: number; taker: boolean }[] }
+export interface ScPass extends ScMoney, MnCard, Pick<ShPass, "plan" | "name" | "kind" | "until" | "state" | "price" | "total" | "visits" | "most" | "events" | "seat" | "section" | "ends" | "lost" | "made"> { left: number; back_until: number | null }
+export interface ScOrder extends ScMoney, MnCard { /** The pass it was taken from. */ pass?: string | null; season?: boolean; /** Friends who pay their own places. */ with?: { id: string; seat: string; price: number; state: ShOrder["state"]; taken: boolean }[]; snacks?: ShSnack[]; handed?: boolean; until: number; state: ShOrder["state"]; total: number; ask: ShOrder["ask"]; made: number; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "stopped">; back_until: number | null; tickets: ScTicket[]; gives: { id: string; tickets: string[]; price: number; taker: boolean }[] }
 export interface ScLink { name: string; zone: string; currency: string; event: Pick<ShEvent, "id" | "name" | "kind" | "at" | "minutes" | "adult">; price: number; tickets: { section: string; seat: string }[]; own: boolean; /** A friend's place is held only until then. */ until?: number }
 /** Where this person stands in the line of an event: before the opening place is 0; `until` is the end of their turn. */
 export interface ScStand { event: string; place: number; until: number | null }
@@ -70,6 +72,9 @@ export class ShowRide {
   constructor(private call: ScCall, private h: { now: () => number; after: () => void; refused: (why: string) => void; key?: () => string }) {}
   private async ask(m: string, op: string, a: Record<string, unknown> = {}, quiet = false): Promise<BdAnswer | null> { try { const r = await this.call(m, op, a); if (r.ok) return r; if (!quiet) this.h.refused(r.why ?? ""); return null; } catch { if (!quiet) this.h.refused("offline"); return null; } }
   async reportPhoto(id: string, reason: string): Promise<boolean> { const r = await this.ask("", "photo_report", { id, reason }); this.h.after(); return !!r; }
+  private at(id: string): (MnCard & { shop: string }) | undefined { return this.orders.get(id) ?? this.passes.get(id); }
+  /** The cover, a lender and gifts beside places or a pass; a gift is asked about at its house. */
+  readonly money: MoneyCloud = new MoneyCloud({ tell: (id, op, a) => this.ask(this.at(id)?.shop ?? id, op, a), go: (id, op, a) => this.step(this.at(id)?.shop ?? "", op, a), card: (id) => this.at(id), stale: () => undefined });
   /** Those on stage whom the person follows. */ readonly fans = new FanCloud((op, a) => this.ask("", op, a), () => this.h.after());
   /** Every organiser with what is on. What was found before stays while nobody answers. */
   async seek(): Promise<void> {

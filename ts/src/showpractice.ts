@@ -7,6 +7,7 @@ import { PracticeFans } from "./fancloud.js";
 import { MoreHub } from "./bookmore.js";
 import type { MpHost } from "./bookmore.js";
 import type { EvSection } from "./eventlive.js";
+import { PracticeMoney } from "./moneypractice.js";
 import { ShowRide } from "./showcloud.js";
 import { ppHall } from "./placeplan.js";
 import { LiveShows } from "./showlive.js";
@@ -14,14 +15,18 @@ import type { ShOrder, ShPass, ShWant } from "./showlive.js";
 import { HousePart } from "./showpage.js";
 import { SHOWS } from "./shows.generated.js";
 
-export interface ZqHost { me: string; by: string; unit: number; now: () => number; online: () => boolean; fails: () => boolean; zone: () => string; currency: () => string; code: () => string; digest: (x: string) => string; after: () => void; refused: (why: string) => void; heard: (op: string, ok: boolean) => void; /** How long a friend takes to open the link and pay. */ friend_ms: number }
+export interface ZqHost { me: string; by: string; unit: number; now: () => number; online: () => boolean; fails: () => boolean; zone: () => string; currency: () => string; code: () => string; digest: (x: string) => string; after: () => void; refused: (why: string) => void; heard: (op: string, ok: boolean) => void; /** How long a friend takes to open the link and pay. */ friend_ms: number; /** An insurer and a lender are signed here, and answer by themselves or when a test says so. */ signed?: "alone" | "asked" }
 interface ZqHouse { business: string; name: string; handle: string; E: LiveShows }
 const ZQ_TURN = SHOWS.event.line.turn_s, ZQ_AHEAD = 3, ZQ_EACH = 15;
 
 export class PracticeShows {
-  readonly C: ShowRide; private houses = new Map<string, ZqHouse>(); private paid_in = new Map<string, { ref: string; amount: number }[]>(); private back_out = new Map<string, number>(); private stands = new Map<string, { t: number; until: number }>();
+  readonly C: ShowRide; private houses = new Map<string, ZqHouse>(); private paid_in = new Map<string, { ref: string; amount: number }[]>(); private back_out = new Map<string, number>(); private stands = new Map<string, { t: number; until: number }>(); private gift_back = new Map<string, number>(); private mon: PracticeMoney;
   constructor(private h: ZqHost) {
-    this.town(); this.C = new ShowRide(async (m, op, a) => { const quiet = ["shelf", "look", "mine", "codes", "link"].includes(op); await new Promise((r) => setTimeout(r, quiet ? 120 : 450)); if (!h.online()) throw new Error("offline"); const r = this.answer(m, op, a); if (!quiet) h.heard(op, r.ok); return structuredClone(r); }, { now: h.now, after: h.after, refused: h.refused });
+    this.mon = new PracticeMoney({ now: h.now, code: h.code, unit: h.unit, signed: !!h.signed, answers: h.signed === "alone", after: (id) => { void this.C.open(this.of(id)!.H.business); },
+      at: (id) => { const { H, o, pass } = this.of(id)!, v = pass ? null : H.E.events.get((o as ShOrder).event)!, from = v ? v.at : (o as ShPass).ends; H.E.sweep(); return { total: o.total, open: this.due(o), from, held: o.state === "held" && o.until > h.now(), free: v && !(o as ShOrder).friend && !(o as ShOrder).pass ? H.E.backUntil(o as ShOrder) ?? 0 : from }; },
+      keep: (id) => { const { o } = this.of(id)!; o.until = Math.max(o.until, h.now() + 900); }, pay: (id, amount, ref) => { this.put(id, amount, ref); },
+      back: (id) => { const n = this.gifted(this.of(id)!.o); if (n) { this.back_out.set(id, (this.back_out.get(id) ?? 0) + n); this.gift_back.set(id, (this.gift_back.get(id) ?? 0) + n); } return n; } });
+    this.town(); this.C = new ShowRide(async (m, op, a) => { const quiet = ["shelf", "look", "mine", "codes", "link", "ways", "cost", "gift_worth"].includes(op); await new Promise((r) => setTimeout(r, quiet ? 120 : 450)); if (!h.online()) throw new Error("offline"); const r = this.answer(m, op, a); if (!quiet) h.heard(op, r.ok); return structuredClone(r); }, { now: h.now, after: h.after, refused: h.refused });
   }
   private house(business: string, name: string, handle: string): LiveShows { const E = new LiveShows([{ id: this.h.by, role: "owner" }], this.h.now, { code: this.h.code, digest: this.h.digest }); this.houses.set(business, { business, name, handle, E }); return E; }
   /** What is on in the sample town. */
@@ -37,9 +42,12 @@ export class PracticeShows {
   // ---- one order or pass, and its money
   private of(id: string): { H: ZqHouse; o: ShOrder | ShPass; pass: boolean } | null { for (const H of this.houses.values()) { const o = H.E.orders.get(id) ?? H.E.passes.get(id); if (o) return { H, o, pass: H.E.passes.has(id) }; } return null; }
   private got(id: string): number { return (this.paid_in.get(id) ?? []).reduce((n, p) => n + p.amount, 0); }
-  private owed(o: ShOrder | ShPass): number { const had = "handed" in o && o.handed ? (o.snacks ?? []).reduce((n, x) => n + x.price * x.n, 0) : 0; return Math.max(0, this.got(o.id) - (o.state === "off" ? had : o.total) - (this.back_out.get(o.id) ?? 0)); }
+  private gifted(o: ShOrder | ShPass): number { return Math.max(0, Math.min(this.owed(o), (this.paid_in.get(o.id) ?? []).filter((p) => p.ref.startsWith("gift:")).reduce((n, p) => n + p.amount, 0) - (this.gift_back.get(o.id) ?? 0))); }
+  /** Money came in: what is paid in full is theirs. */
+  private put(id: string, amount: number, reference: string): boolean { const x = this.of(id)!, l = this.paid_in.get(id) ?? []; if (!l.some((p) => p.ref === reference)) this.paid_in.set(id, [...l, { ref: reference, amount }]); return this.due(x.o) > 0 ? false : (x.pass ? x.H.E.bookPass(id) : x.H.E.book(id)).ok; }
+  private owed(o: ShOrder | ShPass): number { const had = "kept" in o && o.kept ? o.kept : "handed" in o && o.handed ? (o.snacks ?? []).reduce((n, x) => n + x.price * x.n, 0) : 0; return Math.max(0, this.got(o.id) - (o.state === "off" ? had : o.total) - (this.back_out.get(o.id) ?? 0)); }
   private due(o: ShOrder | ShPass): number { return o.state === "off" ? 0 : Math.max(0, o.total - this.got(o.id) + (this.back_out.get(o.id) ?? 0)); }
-  private money(o: ShOrder | ShPass): object { return { id: o.id, way: "online", paid: this.got(o.id) - (this.back_out.get(o.id) ?? 0), owed: this.owed(o), due: this.due(o) }; }
+  private money(o: ShOrder | ShPass): object { return { id: o.id, way: "online", paid: this.got(o.id) - (this.back_out.get(o.id) ?? 0), owed: this.owed(o), due: this.due(o), gift: this.gifted(o), ...this.mon.card(o.id) }; }
   private card(E: LiveShows, o: ShOrder): object {
     const v = E.events.get(o.event)!, beside = [...E.orders.values()].filter((f) => f.with === o.id);
     return { until: o.until, state: o.state, total: o.total, ask: o.ask, made: o.made, pass: o.pass ?? null, season: !!(o.pass && E.passes.get(o.pass)?.events.length), snacks: o.snacks ?? [], handed: !!o.handed, event: { id: v.id, name: v.name, kind: v.kind, at: v.at, minutes: v.minutes, stopped: v.stopped }, back_until: E.backUntil(o), ...this.money(o), with: beside.map((f) => { const t = E.tickets.get(f.tickets[0] ?? o.tickets[0]!)!; return { id: f.id, seat: t.seat || t.section, price: t.price, state: f.state, taken: !f.friend }; }),
@@ -56,6 +64,7 @@ export class PracticeShows {
     const { me } = this.h, now = this.h.now(), no = (why: string): BdAnswer => ({ ok: false, why }), res = (r: { ok: boolean; why?: string }): BdAnswer => (r.ok ? { ...r, ok: true } : no(r.why ?? "state")), on = (E: LiveShows) => [...E.events.values()].filter((v) => !v.stopped && v.at + v.minutes * 60 > now).sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1));
     if (op === "shelf") return { ok: true, rows: [...this.houses.values()].map((x) => ({ business: x.business, name: x.name, handle: x.handle, event: on(x.E).some((v) => v.kind === "event"), cinema: on(x.E).some((v) => v.kind === "cinema"), hall: false })) };
     const H = this.houses.get(m); if (!H) throw new Error("offline"); const E = H.E; E.sweep(); const key = `${me}|${String(a["key"])}`;
+    const mine = a["order"] ? this.of(String(a["order"])) : null, mn = op === "gift_worth" || mine?.o.customer === me ? this.mon.answer(op, a) : null; if (mn) return mn;
     if (op === "look") return { ok: true, now, zone: this.h.zone(), currency: this.h.currency(), snacks: E.house.snacks ?? [], events: on(E).map((v) => ({ ...v, sold: Object.fromEntries(v.sections.map((x) => [x.id, x.phases.map((_, j) => [...E.tickets.values()].filter((t) => t.event === v.id && t.section === x.id && t.phase === j && t.state !== "gone").length)])), taken: E.seats(v.id) })), plans: [...E.plans.values()].filter((p) => E.planOpen(p)).map((p) => ({ ...p, place: p.events.length ? E.seasonSeat(p.id) : "" })) };
     if (op === "mine") return { ok: true, orders: [...E.orders.values()].filter((o) => o.customer === me && !(o.state === "off" && !this.got(o.id))).map((o) => this.card(E, o)), passes: [...E.passes.values()].filter((p) => p.customer === me && (p.state !== "off" || this.owed(p))).map((p) => ({ plan: p.plan, name: p.name, kind: p.kind, until: p.until, state: p.state, price: p.price, total: p.total, visits: p.visits, most: p.most, events: p.events, seat: p.seat, section: p.section, ends: p.ends, lost: p.lost, made: p.made, left: E.leftOn(p.id), back_until: E.passBackUntil(p), ...this.money(p) })), lines: on(E).filter((v) => v.line).map((v) => this.stand(H, v.id)).filter(Boolean) };
     if (op === "join" || op === "leave") { const k = `${m}|${String(a["event"])}`; if (op === "leave") this.stands.delete(k); else if (!this.stands.has(k)) this.stands.set(k, { t: now, until: 0 }); return { ok: true }; }
@@ -64,21 +73,21 @@ export class PracticeShows {
     if (op === "link") { const f = E.friend(String(a["code"])), g = f ? undefined : E.link(String(a["code"])), v = E.events.get(f?.event ?? g?.event ?? ""); if (!v || (!f && (!g || g.taker))) return no("none"); const t = E.tickets.get((f ?? g)!.tickets[0]!)!; return { ok: true, zone: this.h.zone(), currency: this.h.currency(), name: H.name, event: { id: v.id, name: v.name, kind: v.kind, at: v.at, minutes: v.minutes, adult: v.adult }, price: g?.price ?? t.price, tickets: (f ?? g)!.tickets.map((i) => E.tickets.get(i)!).map((x) => ({ section: x.section, seat: x.seat })), own: (f?.customer ?? E.orders.get(g!.order)!.customer) === me, ...(f ? { until: f.until } : {}) }; }
     if (op === "take") return this.begun(E, E.friend(String(a["code"])) ? E.join(String(a["code"]), me, { adult: a["adult"] === true }) : E.take(String(a["code"]), me, { key, adult: a["adult"] === true }));
     if (op === "ungive") return res(E.ungive(String(a["give"]), me)); const o = E.orders.get(String(a["order"])), p = E.passes.get(String(a["order"])), x = o ?? p; if (!x || x.customer !== me) throw new Error("offline");
-    if (op === "pay") { const n = this.due(x); return x.state === "off" ? no("hold_over") : n > 0 ? { ok: true, pay: this.h.code(), amount: n } : no("nothing_due"); }
+    if (op === "pay") { const n = this.due(x); return x.state === "off" ? no("hold_over") : this.mon.card(x.id).loan?.state === "asked" ? no("lender_asked") : n > 0 ? { ok: true, pay: this.h.code(), amount: n + this.mon.due(x.id) } : no("nothing_due"); }
     if (op === "let_go") return res(p ? E.cancelPass(p.id, me) : E.letGo(x.id)); if (op === "pass_back" && p) { const r = res(E.cancelPass(p.id, me)); this.later(p.id); return r; } if (!o) return no("state");
-    if (op === "codes") return res(E.codesOf(o.id)); if (op === "cancel") { const r = res(E.cancel(o.id, me)); this.later(o.id); return r; } if (op === "choose") { const r = res(E.choose(o.id, me, a["what"] === "money" ? "money" : "day")); this.later(o.id); return r; }
+    if (op === "codes") return res(E.codesOf(o.id)); if (op === "cost") { const u = E.backUntil(o), n = this.mon.helps(o.id, o.total); return o.state !== "booked" ? no("state") : u !== null && now <= u ? { ok: true, fee: 0, back: this.got(o.id) - (this.back_out.get(o.id) ?? 0) } : n ? { ok: true, fee: o.total, back: 0, helps: n } : no("too_late"); }
+    if (op === "cancel") { let r = res(E.cancel(o.id, me)), fee = 0; if (r["why"] === "too_late" && a["fee"] === o.total && this.mon.helps(o.id, o.total)) { r = res(E.giveUp(o.id, me)); fee = o.total; } if (r.ok) this.mon.cancelled(o.id, fee); this.later(o.id); return r; } if (op === "choose") { const r = res(E.choose(o.id, me, a["what"] === "money" ? "money" : "day")); this.later(o.id); return r; }
     if (op === "give") { const r = E.give(o.id, me, a["tickets"] as string[], a["price"] as number); return r.ok ? { ok: true, give: r.id, code: r.code } : no(r.why ?? "state"); }
-    if (op === "split") { const r = E.split(o.id, me); if (!r.ok) return no(r.why ?? "state"); Object.entries(r.codes!).forEach(([i, c], n) => setTimeout(() => void this.friend(H, i, c, `friend-${n + 1}`), this.h.friend_ms * (n + 1))); return { ok: true, codes: r.codes }; }
+    if (op === "split") { if (this.mon.card(o.id).loan?.state === "asked") return no("lender_asked"); const r = E.split(o.id, me); if (r.ok) this.mon.cancelled(o.id, 0); if (!r.ok) return no(r.why ?? "state"); Object.entries(r.codes!).forEach(([i, c], n) => setTimeout(() => void this.friend(H, i, c, `friend-${n + 1}`), this.h.friend_ms * (n + 1))); return { ok: true, codes: r.codes }; }
     return no("none");
   }
   private async friend(H: ZqHouse, i: string, code: string, who: string): Promise<void> { const r = H.E.join(code, who, { adult: true }); if (r.ok && !this.h.fails()) await this.paid(i, r.total!, `from-${who}-${i}`, H.business); }
   private later(id: string): void { setTimeout(() => void this.back(id), 6000); }
   // ---- the practice partner's own answers
   async paid(id: string, amount: number, reference: string, shop = ""): Promise<boolean> {
-    if (this.h.fails()) return false; const x = this.of(id); if (!x) return false; const l = this.paid_in.get(id) ?? []; if (!l.some((p) => p.ref === reference)) this.paid_in.set(id, [...l, { ref: reference, amount }]);
-    const ok = this.due(x.o) > 0 ? false : (x.pass ? x.H.E.bookPass(id) : x.H.E.book(id)).ok; if (!ok) this.later(id); await this.C.open(shop || x.H.business); return ok;
+    if (this.h.fails()) return false; const x = this.of(id); if (!x) return false; const ok = this.put(id, amount - this.mon.due(id), reference); if (ok) this.mon.paid(id); if (!ok) this.later(id); await this.C.open(shop || x.H.business); return ok;
   }
-  async back(id: string): Promise<void> { const x = this.of(id); if (!x || this.h.fails()) return; const n = this.owed(x.o); if (!n) return; this.back_out.set(id, (this.back_out.get(id) ?? 0) + n); await this.C.open(x.H.business); }
+  async back(id: string): Promise<void> { const x = this.of(id); if (!x || this.h.fails()) return; this.mon.refunded(id); const n = this.owed(x.o) - this.gifted(x.o); if (n > 0) this.back_out.set(id, (this.back_out.get(id) ?? 0) + n); await this.C.open(x.H.business); }
 }
 /** Opened once the later part has arrived: the practice cloud and the page part that asks it. */
 export function zqOpen(h: ZqHost, page: MpHost, paying: (order: string, amount: number) => void, draw: () => void, more: ConstructorParameters<typeof MoreHub>[0] = []): { Q: PracticeShows; hub: MoreHub; part: HousePart } { const Q = new PracticeShows(h), part = new HousePart({ ...page, live: { C: Q.C, paying: (o, n) => { part.coming(); paying(o, n); }, draw } }); return { Q, part, hub: new MoreHub([part, ...more], page) }; }
