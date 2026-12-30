@@ -14,5 +14,18 @@
  "reason_max": 140,
  "kept_days": 30,
  "paper": {"title_max": 80, "text_max": 8000},
- "documents": ["official", "work", "none"]
+ "documents": ["official", "work", "none"],
+ "kinds_rule": "Kinds of visitor, each with its own paper and its own short questions; the place adds its own kinds. A question may ask a manager to come when it is answered in a certain way: the kiosk never refuses anybody and never says why somebody waits. Ask only what the place needs. Answers live only in the vault, never in an event, and are deleted with the visit. No photo of a visitor, no copy of an ID document and no recording, on no kind and by no setting.",
+ "kinds": {"given": ["guest", "contractor", "interview", "delivery"], "max": 12, "name_max": 40, "questions_max": 10, "question_max": 160, "answer_max": 200, "types": ["text", "yes_no"]},
+ "group_max": 60,
+ "hosts_max": 5,
+ "with_max": 20,
+ "every": [0, 7],
+ "words_max": 200,
+ "host_letters": 3,
+ "pass_start": "LYNK-VISIT:",
+ "badge": {"parts": ["name", "group", "kind", "host", "day", "with", "place"], "always": "name", "first": ["name", "kind", "host", "day"]},
+ "walk_in_rule": "Off until a manager switches it on and names who is told when nobody can be found. A visitor without an invitation types their own name and the name of the person they visit; the kiosk never shows a list of the staff and never says whether the name was found. Every such visitor waits for a manager.",
+ "entry_rule": "A wrong line in the list is corrected with a reason; the old line stays beside it. A visitor who asks is deleted at once, unless they are inside: the name, the answers and the signature are gone, only the number of visitors stays right.",
+ "parcel": {"from_max": 60, "kept_days": 30, "open_max": 500}
 }

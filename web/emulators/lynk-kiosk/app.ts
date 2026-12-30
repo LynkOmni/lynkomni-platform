@@ -24,7 +24,8 @@ import { svKioskView } from "../../../ts/src/surveydesk.js";
 import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
-import { LiveVisits, vpAct, vpInput, vpKioskHtml } from "../../../ts/src/visitorlive.js";
+import { LiveVisits, vpAct, vpInput, vpKioskHtml, vpPassRead, vpSlip } from "../../../ts/src/visitorlive.js";
+import type { VpLook } from "../../../ts/src/visitorlive.js";
 import { ideasQrHtml } from "../../../ts/src/ideasqr.js";
 import { RealHere } from "../../../ts/src/realhere.js";
 import { TrackHere } from "../../../ts/src/trackhere.js";
@@ -86,9 +87,11 @@ PH.currency = () => C.pack().currency;
 PH.q.ownPrinter = true;                                                 // the kiosk prints tickets from its own slot
 /** Visitors invited before the day: one sample visit, with the business's paper to read and sign. */
 const VISIT = new LiveVisits({ now: Date.now, tz: () => C.pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
-  signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { LOG.emit(type, payload, "server"); } });
+  signOut: (id) => PH.att.visitorOut(id), signIn: (v, doc, waits, more) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits, { with: more.with, group: v.group, kind: v.kind, visit: v.id, answers: more.answers }); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { LOG.emit(type, payload, "server"); } });
+const vpLookK = (): VpLook => ({ t, icon: (id) => icon(id), boss: false, names: PH.att.names, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000), place: t("k_place"), camera: () => VCAM.view() });
 function visitSample(): void {
   if (VISIT.visits.length) return; const d = VISIT.today(), h = PH.att.people[1]; if (!h) return;
+  VISIT.set.walk_in = VISIT.set.badge_on = true; VISIT.set.fallback = h.id; const con = VISIT.set.kinds.find((k) => k.id === "contractor"); if (con) con.questions = [{ id: "why", text: t("vp_reason"), type: "text", must: true, alert: "" }, { id: "tools", text: t("ppl_sv_q_tools"), type: "yes_no", must: true, alert: "no" }];
   VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); VISIT.invite({ names: ["Ama Mensah", "Kofi Boateng"], host: h.id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: h.id, boss: true }); if (VISIT.visits[1]) VISIT.checkName(VISIT.visits[1].name, "Sample");
 }
 const clock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
@@ -167,6 +170,8 @@ const bfStaff = (): void => { window.clearTimeout(BF_STAFF); BF_STAFF = window.s
 /** LynkCheck on the kiosk: anyone checks a paper, a ticket or a label, with no account; nobody is let in here and nothing is kept. */
 const CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { void CHECK.read(text); }, () => draw());
 const CHECK = new CkScan({ t, icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw(), camera: () => CAM.view(), signal: (good) => KIT.press(good ? "confirm" : "error") }, undefined, "ck:scan:", false);
+/** A visitor's pass held up to the camera instead of typing the code: only a LynkOmni pass is read, and no picture is kept. */
+const VCAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { VISIT.enter(vpPassRead(text)); draw(); }, () => draw(), "vpVideo");
 /** Track an order at the kiosk: a sample order on its way, from the same engine the customer's own page uses. */
 const SAMPLE = { order: publicId("ORD"), pay: "https://pay.lynkomni.com/r/" + publicId("RCP") };
 function sampleOrder(): View | null {
@@ -252,7 +257,7 @@ function screen(): string {
     const m = PH.att.door.ownLang ? null : PH.att.door.member, tt = m ? SPEAK.t(m.lang) : t, attrs = m ? ` lang="${esc(SPEAK.code(m.lang))}" dir="${SPEAK.dir(m.lang)}"` : "";
     return bar(tt("k_attend"), tt, attrs) + atDoor(PH.att, look(), SPEAK, true);
   }
-  if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: false, names: PH.att.names, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
+  if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, vpLookK());
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
   if (S.mode === "provider") return `${bar(t("k_pay"))}<div class="of-phone">${pvView().html()}</div>`;
@@ -294,13 +299,13 @@ function skSample(k: string): void {
   else if (k === "library-card") V.act("kg:card"); else if (k === "library-back") { V.act("kg:back"); V.input("kg:code", "BK-1002"); V.act("kg:go"); }
   else if (k.startsWith("library-")) { type("card", s.card); if (k === "library-lent") { V.input("kg:code", "BK-1001"); V.act("kg:go"); } if (k === "library-most") { for (let i = 0; i < 6; i++) K.addBook("tia", `BK-20${10 + i}`, `${t("kg_book_1")} ${i + 2}`); for (let i = 0; i < 6; i++) { V.input("kg:code", `BK-20${10 + i}`); V.act("kg:go"); } } }
 }
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "provider") wireFields($("#screen"), pvFields()); if (S.mode !== "check") CAM.off(); if (S.mode !== "visitor" || VISIT.kiosk.step !== "code") VCAM.off(); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"), typing = document.activeElement?.id === "chIn"; DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen(); if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true }); if (S.mode === "chat") { chatToEnd(el); if (typing) { const box = el.querySelector<HTMLInputElement>("#chIn"); box?.focus({ preventScroll: true }); box?.setSelectionRange(box.value.length, box.value.length); } }
   $("#hint").innerHTML = S.mode === "rent" ? rkSide() : S.mode === "booth" || S.mode === "sheet" || S.mode === "paper" ? vbHelper() : S.mode === "gate" || S.mode === "library" ? skOffice() : S.mode === "learn" ? stationTeach() : S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>")  : S.mode === "track" ? `${esc(t("ah_sample"))}: <bdi dir="ltr">${esc(SAMPLE.order)}</bdi>` : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
-  const slip = S.mode === "provider" ? pvView().slip() : S.mode === "bet" ? bfView().slip() : S.mode === "booth" && lateReady() ? vbAll().slip(t) : S.mode === "rent" && lateReady() ? rkAll().slip(rkLook(), new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "long", year: "numeric" }).format(Date.now())) : null;                                  // the code comes out of the slot once the provider has delivered
+  const slip = S.mode === "visitor" ? vpSlip(VISIT, PH.att.people, vpLookK()) : S.mode === "provider" ? pvView().slip() : S.mode === "bet" ? bfView().slip() : S.mode === "booth" && lateReady() ? vbAll().slip(t) : S.mode === "rent" && lateReady() ? rkAll().slip(rkLook(), new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "long", year: "numeric" }).format(Date.now())) : null;                                  // the code comes out of the slot once the provider has delivered
   paper.hidden = !tk && !slip; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : slip ? `<strong>${esc(slip[0]!)}</strong>${slip.slice(1).map((x) => `<div>${esc(x)}</div>`).join("")}` : "";
 }
 function act(a: string): void {
@@ -308,7 +313,8 @@ function act(a: string): void {
   if (a.startsWith("ra:")) { ALOUD.press(a.slice(3), ASK.spoken(), W.htmlLang()); return; } ALOUD.stop(); if (ASK.act(a) || TH.act(a)) { draw(); return; }
   if (RH.act(a)) { draw(); return; }
   if (PL.act(a, t)) { staffDemo(); if (a === "pl:file" && PL.sendTo) phoneSends(); draw(); return; }
-  if (vpAct(a, VISIT, { id: "", boss: false })) { draw(); return; }
+  if (a === "vc:cam") { VCAM.view().toggle(); return; }
+  if (vpAct(a, VISIT)) { draw(); return; }
   if (a.startsWith("at:")) PH.att.act(a, { online: S.online, partner: !S.realUser });
   else if (a.startsWith("qu:")) PH.q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
   else if (a.startsWith("sv:")) PH.s.act(a, { online: S.online, partner: !S.realUser, redraw: draw });
@@ -347,13 +353,14 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "learn", "learn-wrong", "learn-wait", "learn-closed", "learn-in", "learn-lesson", "home-school", "gate", "gate-code", "gate-wrong", "gate-wait", "gate-yes", "gate-no", "gate-late", "gate-closed", "library", "library-card", "library-books", "library-lent", "library-most", "library-back", "home-rent", "rent", "rent-wrong", "rent-due", "rent-reader", "rent-paid", "rent-failed", "rent-closed", "home-vote", "booth", "booth-wrong", "booth-pause", "booth-closed", "booth-ballot", "booth-none", "booth-review", "booth-read", "booth-done", "sheet", "sheet-no", "sheet-signed", "paper", "paper-count", "paper-run", "paper-look", "paper-third", "paper-done", "paper-differs", "paper-check", "paper-number", "paper-read", "paper-wrong", "paper-all", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "visitor-walk", "visitor-questions", "visitor-out", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "provider", "provider-details", "home-bet", "bet", "bet-games", "bet-code", "bet-pause", "near", "learn", "learn-wrong", "learn-wait", "learn-closed", "learn-in", "learn-lesson", "home-school", "gate", "gate-code", "gate-wrong", "gate-wait", "gate-yes", "gate-no", "gate-late", "gate-closed", "library", "library-card", "library-books", "library-lent", "library-most", "library-back", "home-rent", "rent", "rent-wrong", "rent-due", "rent-reader", "rent-paid", "rent-failed", "rent-closed", "home-vote", "booth", "booth-wrong", "booth-pause", "booth-closed", "booth-ballot", "booth-none", "booth-review", "booth-read", "booth-done", "sheet", "sheet-no", "sheet-signed", "paper", "paper-count", "paper-run", "paper-look", "paper-third", "paper-done", "paper-differs", "paper-check", "paper-number", "paper-read", "paper-wrong", "paper-all", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
     if (k.startsWith("visitor")) {
       VISIT.visits = []; VISIT.list = []; act("go:visitor"); const v = VISIT.visits[k === "visitor-waits" ? 1 : 0]; if (k === "visitor" || !v) return;
-      VISIT.enter(k === "visitor-ask" ? "" : v.code); if (k !== "visitor-paper" && k !== "visitor-ask") { VISIT.kiosk.agree = true; VISIT.kiosk.sign = v.name; VISIT.sign(); } if (k === "visitor-welcome" || k === "visitor-waits") VISIT.arrive("official"); draw(); return;
+      if (k === "visitor-walk" || k === "visitor-questions") { act("vp:walk"); if (k === "visitor-questions") { Object.assign(VISIT.kiosk, { name: v.name, host: "Eric", kind: "contractor" }); VISIT.walk(); VISIT.kiosk.agree = true; VISIT.kiosk.sign = v.name; VISIT.sign(); } draw(); return; }
+      VISIT.enter(k === "visitor-ask" ? "" : v.code); if (k !== "visitor-paper" && k !== "visitor-ask") { VISIT.kiosk.agree = true; VISIT.kiosk.sign = v.name; VISIT.sign(); } if (k === "visitor-welcome" || k === "visitor-waits") VISIT.arrive("official"); if (k === "visitor-out") { VISIT.arrive("official"); VISIT.kiosk = LiveVisits.fresh(); VISIT.enter(v.code); } draw(); return;
     } BF_SHOP = /bet/.test(k); SK_ON = /school|^gate|^library/.test(k); SKS = null; SK_PASS = ""; VB_ON = /vote|^booth|^sheet|^paper/.test(k); RK_ON = /rent/.test(k); RKV = RKS = null; RK_CODE = ""; VB?.clear(); VB = null;                          // only a betting shop's own kiosk offers it
     if (k === "home" || k === "home-bet" || k === "home-school" || k === "home-vote" || k === "home-rent") S.mode = "home";
     else if (k.startsWith("rent")) { S.mode = "rent"; whenLate(() => { const V = rkAll(), go = (code: string): void => { V.input("rk:code", code); V.act("rk:go", true); }; if (k === "rent-closed") V.K.close("mia"); else if (k === "rent-wrong") go("11112222"); else if (k !== "rent") { go(RKS!.pass()); if (k !== "rent-due") V.act("rk:pay", true); if (k === "rent-paid" || k === "rent-failed") RKS!.answer(k === "rent-paid"); } draw(); }); return; }

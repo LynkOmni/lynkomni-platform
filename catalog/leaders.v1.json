@@ -4895,6 +4895,13 @@
      "lynkomni": "Named shifts, patterns of one to eight weeks, one day changed for one person, people planned and needed for each hour, leave by day or half day with a warning before it is saved, closed days from the country's holidays, groups with their own managers, and handing over that ends by itself and never gives PINs or devices; a missing check-out waits for the person's own shift",
      "built": true,
      "where": "people/attend_plan.py, core/attend_plan.py, ts/src/attendplan.ts, ts/src/attendplanview.ts (catalog/attend-rules.v1.json plan)"
+    },
+    {
+     "id": "visitors_in_full",
+     "leader": "Kinds of visitor with their own questions and agreements, visits every week, groups, a pass to hold up, a badge, sign-in without an invitation, a searchable log, and deliveries at the desk",
+     "lynkomni": "Kinds with their own questions and paper, an answer that asks for a manager and never refuses, weekly visits, groups, several hosts and people told, a pass with a QR and a calendar file, a badge with only what was chosen, sign-in without an invitation that never shows who works there, people with them counted in the fire list, sign-out with the same code, a list with search, corrections beside the old line, deleting at once when asked, and parcels handed over with a name; no photo, no copy of an ID document, no recording",
+     "built": true,
+     "where": "people/visitors.py, core/visitors.py, ts/src/visitorlive.ts, ts/src/visitdesk.ts (catalog/visitors.v1.json)"
     }
    ],
    "tasks_target": 20,

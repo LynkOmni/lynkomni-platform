@@ -15,7 +15,7 @@ D = lambda n: datetime.fromtimestamp(T0 + n * DAY, tz=timezone.utc).date().isofo
 
 class Shared(unittest.TestCase):
     def test_generated_files_are_fresh(self):
-        self.assertEqual(read("ts/src/visitors.generated.ts"), VV.register()); self.assertEqual(json.loads(read("contract/vectors/visitors.v1.json")), json.loads(json.dumps(VV.cases())))
+        self.assertEqual(read("ts/src/visitors.generated.ts"), VV.register()); self.assertEqual(json.loads(read("contract/vectors/visitors.v1.json")), json.loads(json.dumps({**VV.cases(), "more": VV.more()})))
 
 
 class Visits(unittest.TestCase):
@@ -79,6 +79,51 @@ class Visits(unittest.TestCase):
         for f in (lambda: self.v.cancel("other", a["id"], self.boss), lambda: self.v.expected("other", self.place)):
             with self.assertRaises(KeyError): f()
         with self.assertRaises(PermissionError): self.invite("nobody")
+
+
+class InFull(unittest.TestCase):
+    """EVERY OPTION, piece 3: kinds and questions, coming every week, without an invitation, the list, corrections, deleting and parcels."""
+    setUp0, person, sync, events, setUp, invite, enter, log, come, inside = TA.AttendanceTests.setUp, TA.AttendanceTests.person, TA.AttendanceTests.sync, TA.AttendanceTests.events, Visits.setUp, Visits.invite, Visits.enter, Visits.log, Visits.come, Visits.inside
+    Q = [{"id": "a", "text": "Which company?", "type": "text", "must": True, "alert": ""}, {"id": "b", "text": "Are you well?", "type": "yes_no", "must": True, "alert": "no"}]
+    def put(self, **k):
+        d = self.v.settings(self.m); next(x for x in d["kinds"] if x["id"] == "contractor")["questions"] = self.Q; self.v.set_settings(self.m, self.boss, {**d, **k})
+    def test_a_kind_has_its_questions_and_paper_and_an_answer_asks_for_a_manager(self):
+        from contract.tools.validate_contract import uuid7 as uuid4
+        with self.assertRaises(PermissionError): self.v.set_settings(self.m, self.staff, self.v.settings(self.m))
+        self.put(); self.v.set_paper(self.m, self.boss, "Site rules", "Wear a helmet.", kind="contractor"); self.assertIsNone(self.v.paper(self.m)); at = T0 + 2 * 3600
+        with self.assertRaisesRegex(ValueError, "kind"): self.invite(kind="spy")
+        with self.assertRaisesRegex(ValueError, "answers"): self.invite(kind="contractor", answers={"b": "perhaps"})
+        a = self.invite(kind="contractor", paper=True, answers={"a": "Sun Ltd"}, group="Roof team", tell=[self.staff], hosts=[self.person("C5550001", name="Lea M.", contact="lea@example.org")[0]])[0]; r = self.enter(a["code"], at); self.assertEqual(([q["id"] for q in r["questions"]], r["paper"]["title"]), (["b"], "Site rules")); self.v.sign(self.m, a["id"], "Ama Mensah", r["paper"]["mark"], now=at)
+        with self.assertRaisesRegex(ValueError, "questions"): self.v.arrive(self.m, a["id"], "x", "official", now=at)
+        with self.assertRaisesRegex(ValueError, "people"): self.v.arrive(self.m, a["id"], "x", "official", now=at, people=21, answers={"b": "yes"})
+        x = uuid4(); self.assertTrue(self.v.arrive(self.m, a["id"], x, "official", now=at, people=2, answers={"b": "no", "a": "Moon", "z": "?"})); self.box._emit("VisitorSignedIn", {"visitor_id": x, "place_id": self.place, "host_id": self.host, "id_document": "official"}); self.sync(now=at); self.assertEqual(self.inside(), [])
+        self.a.decide_visitor(self.m, x, "allow", self.boss, now=at); self.assertEqual([v["people"] for v in self.a.inside(self.m, self.place)["visitors"]], [2]); self.assertEqual(self.v.also(x), self.v._get(self.m, a["id"])["hosts"] + [self.staff])
+        row = self.v.entries(self.m, self.boss, self.place)[0]; self.assertEqual((row["name"], row["answers"], row["state"], row["day"]), ("Ama Mensah", {"a": "Sun Ltd", "b": "no"}, "inside", D(0))); self.assertEqual(self.v.entries(self.m, self.staff, self.place)[0]["answers"], {})
+        for w in ("Mensah", "Sun Ltd", "Roof team", "Are you well", a["code"]): self.assertNotIn(w, self.log())
+    def test_every_week_on_the_same_day(self):
+        c = self.invite(last=14, every=7)[0]["code"]; h = lambda d: T0 + 2 * 3600 + d * DAY; self.assertEqual([self.enter(c, h(d))["say"] for d in (0, 1, 7, 13, 14, 15)], ["ok", "other_day", "ok", "other_day", "ok", "ask"])
+    def test_without_an_invitation_a_manager_is_always_asked_and_the_answer_never_tells_who_works_here(self):
+        with self.assertRaises(PermissionError): self.v.walk_in(self.m, self.place, "Tom", "Musa", now=T0)
+        with self.assertRaisesRegex(ValueError, "fallback"): self.put(walk_in=True)
+        self.put(walk_in=True, fallback=self.host); a, b = self.v.walk_in(self.m, self.place, "Tom Okello", "musa", now=T0), self.v.walk_in(self.m, self.place, "Tom Okello", "Zed Nobody", now=T0); self.assertEqual({k for k in a}, {k for k in b}); host = lambda x: self.v._get(self.m, x["visit"])["host"]; self.assertEqual((host(a), host(b)), (self.staff, self.host))
+        self.assertEqual({**a, "visit": 0, "code": 0}, {**b, "visit": 0, "code": 0}); self.assertEqual(self.v.expected(self.m, self.place, now=T0), []); self.assertTrue(self.v.arrive(self.m, a["visit"], "v1", "official", now=T0)); self.assertEqual(self.enter(a["code"], T0), {"say": "inside", "visit": a["visit"]}); self.assertEqual(self.v.leave(self.m, a["visit"]), "v1")
+        self.assertEqual(self.v.forget(T0), 0); self.assertEqual(self.v.forget(T0 + DAY), 1)                             # Tom's second try, never finished, is gone the next day
+    def test_the_list_a_correction_and_deleting_when_asked(self):
+        from contract.tools.validate_contract import uuid7 as uuid4
+        a = self.invite(names=["Ama Mensa"])[0]; at = T0 + 2 * 3600; x = uuid4(); self.come(a, x, "official", at); self.assertEqual(self.v.overdue(self.m, self.place, now=T0 + 4 * 3600), []); self.assertEqual(self.v.overdue(self.m, self.place, now=T0 + 4 * 3600 + 60), [x])    # until 12:00
+        with self.assertRaises(ValueError): self.v.forget_visitor(self.m, self.boss, x)
+        self.box._emit("VisitorSignedOut", {"visitor_id": x}); self.sync(now=at + 1800); e = lambda *k: self.v.entries(self.m, self.boss, self.place, *k); self.assertEqual([len(e("mensa a")), len(e("zz")), len(e("", D(1))), len(e("", D(0), "left"))], [1, 0, 0, 1])
+        with self.assertRaises(PermissionError): self.v.fix(self.m, self.staff, x, {"name": "Ama Mensah", "why": "typed wrong"})
+        with self.assertRaisesRegex(ValueError, "why"): self.v.fix(self.m, self.boss, x, {"name": "Ama Mensah", "why": ""})
+        self.v.fix(self.m, self.boss, x, {"name": "Ama Mensah", "why": "typed wrong"}, now=at + 3600); r = e()[0]; self.assertEqual((r["name"], [w["name"] for w in r["was"]]), ("Ama Mensah", ["Ama Mensa"])); has = lambda: json.dumps(self.p.c.store.db.execute("select value from pii_vault").fetchall()); self.assertIn("Ama Mensa", has())
+        self.v.forget_visitor(self.m, self.boss, x); self.assertNotIn("Ama Mensa", has()); self.assertEqual((e()[0]["name"], e()[0]["was"], len(e())), ("", [], 1)); self.assertEqual(self.enter(a["code"], at)["say"], "ask")
+    def test_a_parcel_is_handed_over_once_with_a_name(self):
+        with self.assertRaises(PermissionError): self.v.parcel(self.m, "nobody", self.place, self.host)
+        i = self.v.parcel(self.m, self.staff, self.place, self.host, "Post office", now=T0); self.assertEqual([(p["from"], p["given"]) for p in self.v.parcels(self.m, self.staff, self.place)], [("Post office", None)])
+        with self.assertRaises(ValueError): self.v.give_parcel(self.m, self.staff, i, " ")
+        self.v.give_parcel(self.m, self.staff, i, "Eric", now=T0 + 60)
+        with self.assertRaises(ValueError): self.v.give_parcel(self.m, self.staff, i, "Musa")
+        self.assertEqual(self.v.parcels(self.m, self.staff, self.place)[0]["to"], "Eric"); self.assertEqual([self.v.forget(T0 + d * DAY) for d in (30, 32)], [0, 1]); self.assertEqual(self.v.parcels(self.m, self.staff, self.place), [])
 
 
 if __name__ == "__main__": unittest.main()

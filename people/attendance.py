@@ -325,7 +325,8 @@ class Attendance:
         elif t == "VisitorSignedIn":
             st = "waiting_for_manager" if (p["id_document"] == "none" or s.p.visits.held(p["visitor_id"])) and not p.get("allowed_by") else "inside"
             s.db.execute("insert or ignore into at_visitors values(?,?,?,?,?,null,null,?,?,?,?,null)", (p["visitor_id"], merchant, dev[0], p["host_id"], p["id_document"], p.get("allowed_by"), int(bool(p.get("with_guardian"))), st, at))
-            if st == "inside": s._tell("attend_visitor_arrived", p["host_id"], eid, n, record=p["visitor_id"], business=merchant)
+            if st == "inside":
+                for w in dict.fromkeys((p["host_id"], *s.p.visits.also(p["visitor_id"]))): s._tell("attend_visitor_arrived", w, eid, n, record=p["visitor_id"], business=merchant)
             else:
                 for mg in s._managers(merchant): s._tell("attend_visitor_decision", mg, eid, n, record=p["visitor_id"], business=merchant, role="manager")
         elif t == "VisitorDecision":
@@ -453,7 +454,8 @@ class Attendance:
         r = s.db.execute("select host, state from at_visitors where visitor_id=? and merchant=?", (visitor_id, merchant)).fetchone()
         if not r or r[1] != "waiting_for_manager": return
         s.db.execute("update at_visitors set state=?, allowed_by=? where visitor_id=?", ("inside" if decision == "allow" else "refused", by if decision == "allow" else None, visitor_id))
-        if decision == "allow": s._tell("attend_visitor_arrived", r[0], eid, now, record=visitor_id, business=merchant)
+        if decision == "allow":
+            for w in dict.fromkeys((r[0], *s.p.visits.also(visitor_id))): s._tell("attend_visitor_arrived", w, eid, now, record=visitor_id, business=merchant)
     def purge_visitors(s, now=None, incidents=()):
         n = _now(now); gone = 0
         for (v,) in s.db.execute("select visitor_id from at_visitors where in_at<? and (id_ref is not null or name_ref is not null)", (n - VISITOR_ID_KEPT_DAYS * DAY,)).fetchall():
@@ -465,7 +467,7 @@ class Attendance:
         q = "select member, place, in_at, means, backup, checker, flags from at_records where merchant=? and out_at is null" + (" and place=?" if place else "")
         staff = [dict(zip(("member_id", "place_id", "in_at", "means", "backup_from", "checker_id", "flags"), r[:6] + (json.loads(r[6]),))) for r in s.db.execute(q, (merchant, place) if place else (merchant,))]
         qv = "select visitor_id, place, host, in_at from at_visitors where merchant=? and state='inside'" + (" and place=?" if place else "")
-        visitors = [dict(zip(("visitor_id", "place_id", "host_id", "in_at"), r)) for r in s.db.execute(qv, (merchant, place) if place else (merchant,))]
+        visitors = [{**dict(zip(("visitor_id", "place_id", "host_id", "in_at"), r)), "people": s.p.visits.people_with(r[0])} for r in s.db.execute(qv, (merchant, place) if place else (merchant,))]
         return {"staff": staff, "visitors": visitors}
 
     # ---- the person's own page, deletion requests and disputes

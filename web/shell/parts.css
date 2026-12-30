@@ -225,3 +225,4 @@
 .ap-cell.ap-on { background: var(--brand-subtle); }
 @container (max-width: 900px) { .ap-week td .ap-cell { inline-size: 100%; } }
 .ap-week .tag { border-radius: var(--radius-small); white-space: normal; }
+.ph-choices.ph-free { display: flex; flex-wrap: wrap; } .ph-choices.ph-free > .ph-choice { flex: 1 1 auto; }

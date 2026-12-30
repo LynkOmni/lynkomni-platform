@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Writes ts/src/visitors.generated.ts from catalog/visitors.v1.json and the shared cases contract/vectors/visitors.v1.json from core/visitors.py."""
 import itertools, json, pathlib, sys
+from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
-from core import visitors as V  # noqa: E402
+from core import calendar_file, visitors as V  # noqa: E402
 
-KEYS = ("code_digits", "early_minutes", "wrong_tries", "pause_seconds", "names_at_once", "name_max", "longest_days", "ahead_days", "list_kept_days", "reason_max", "kept_days", "paper", "documents")
+KEYS = ("code_digits", "early_minutes", "wrong_tries", "pause_seconds", "names_at_once", "name_max", "longest_days", "ahead_days", "list_kept_days", "reason_max", "kept_days", "paper", "documents", "kinds", "group_max", "hosts_max", "with_max", "every", "words_max", "host_letters", "pass_start", "badge", "parcel")
 D = "2027-01-10"
 
 
@@ -27,5 +28,27 @@ def cases():
     return {"today": D, "problems": [[x, V.problems(x, D)] for x in drafts], "rows": rows, "names": [[n, V.plain_name(n), (V.on_list(n, rows, D) or {}).get("name")] for n in names], "doors": doors, "steps": st, "paper": ["Rules", "No photos.\nÇa va.", p["mark"]]}
 
 
+def more():
+    """Kinds, questions, settings, the pass, the host's name, the days of a visit, the calendar file, the search and corrections."""
+    q = lambda i, **k: {"id": i, "text": "Which company?", "type": "text", "must": True, "alert": "", **k}; K = {"id": "guest", "name": "", "manager": False, "questions": []}
+    two = {**K, "id": "contractor", "questions": [q("a"), q("b", text="Do you feel well?", type="yes_no", alert="no"), q("c", must=False)]}
+    kinds = [K, two, {**K, "id": "x1", "name": "  "}, {**K, "id": "x1", "name": "Student"}, {**K, "id": "x1", "name": "n" * 41}, {**K, "questions": [q(str(i)) for i in range(11)]}, {**K, "questions": [q("a", text=" "), q("b", alert="yes"), q("c", type="stars"), q("d", text="\U0001f600" * 160), q("e", text="x" * 161), q("f", type="yes_no", alert="maybe")]}]
+    answers = [[k, a, V.unanswered(k, a), V.asks_manager(k, a)] for k in (None, K, two, {**K, "manager": True}) for a in ({}, {"a": "Sun Ltd", "b": "yes"}, {"a": " ", "b": "no"}, {"a": "Sun", "b": "perhaps"}, {"a": "Sun", "b": "no", "c": "y" * 201})]
+    S = {"walk_in": False, "fallback": "", "welcome": "", "bye": "", "badge": ["name"], "kinds": [K]}; own = lambda n, i: {**K, "id": i, "name": n}
+    sets = [S, {**S, "walk_in": True}, {**S, "walk_in": True, "fallback": "p1"}, {**S, "walk_in": True, "fallback": "gone"}, {**S, "welcome": "w" * 201, "bye": "b" * 201}, {**S, "badge": ["host"]}, {**S, "badge": ["name", "photo"]}, {**S, "kinds": [own("Student", "s1"), own("STUDENT", "s2")]}, {**S, "kinds": [own(f"K{i}", f"k{i}") for i in range(13)]}, {**S, "kinds": [own("", "z")]}]
+    passes = ["LYNK-VISIT:012345", "LYNK-VISIT:12345", "LYNK-VISIT:1234567", "012345", "LYNK-VISIT:12a456", "lynk-visit:012345", "https://example.org/012345", "LYNK-VISIT:٠١٢٣٤٥", ""]
+    P = [{"id": "p1", "name": "Eric Habimana"}, {"id": "p2", "name": "Grace Uwase"}, {"id": "p3", "name": "Grace Mutesi"}, {"id": "p4", "name": "Bo Li"}, {"id": "p5", "name": "José Núñez"}]; typed = ["eric", "Grace", "grace uwase", "Uwase GRACE", "bo", "bo li", "Eri", "", "jose", "Eric Uwase"]
+    base = {"from": D, "until": "2027-01-31", "start": 540, "end": 1020}; vs = [visit(), visit(until="2027-01-13"), visit(until="2027-01-31", every=7), visit(until="2027-01-30", every=7)]
+    days = [[v, d, V.coming(v, d), V.next_day(v, d)] for v in vs for d in ("2027-01-09", D, "2027-01-11", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-01")]
+    spring = {**base, "from": "2027-03-21", "until": "2027-04-04", "every": 7}; hours = [[v, z, V.visit_hours(v, ZoneInfo(z))] for v, z in ((spring, "Europe/Paris"), (base, "Africa/Kigali"), ({**base, "until": D, "end": 1439}, "Asia/Kolkata"))]
+    entry = {"name": "Ama Mensah", "host": "p1", "in": 1000, "out": None}; fixes = [{"why": "typed wrong"}, {"name": "Ama Mensa", "why": "typed wrong"}, {"name": "Ama Mensah", "why": "x"}, {"name": " ", "why": "x"}, {"out": 999, "why": "x"}, {"out": 1000, "why": "x"}, {"out": 5001, "why": "x"}, {"host": "p2", "why": " "}, {"name": "n" * 81, "out": 5001, "why": "r" * 141}]
+    row = {"name": "José Núñez", "day": D, "state": "left"}; ask = [["", "", ""], ["jose", "", ""], ["nun jos", D, "left"], ["ama", "", ""], ["", "2027-01-11", ""], ["", "", "inside"]]
+    drafts = [{"names": ["Ama"], "host": "h", "from": D, "until": D, "start": 540, "end": 1020, **x} for x in ({"every": 7}, {"every": 1}, {"group": "g" * 60}, {"group": "g" * 61}, {"hosts": ["a", "b", "c", "d"]}, {"hosts": ["h", "a", "b", "c", "d"]}, {"hosts": ["a", "b", "c", "d", "e"]}, {"tell": list("abcdef")})]
+    file = [["ref-1", "Visit, Sun; Ltd", *x[1:]] for x in V.visit_hours(spring, ZoneInfo("Europe/Paris"))]
+    return {"kinds": [[k, V.kind_problems(k)] for k in kinds], "answers": answers, "settings": [[x, V.setting_problems(x, [p["id"] for p in P])] for x in sets], "passes": [[x, V.pass_read(x)] for x in passes], "people": P, "typed": [[x, V.find_host(x, P)] for x in typed], "days": days, "hours": hours,
+            "entry": entry, "now": 5000, "fixes": [[c, V.fix_problems(entry, c, 5000)] for c in fixes], "row": row, "ask": [[*a, V.match(row, *a)] for a in ask], "drafts": [[x, V.problems(x, D)] for x in drafts], "calendar": [file, 1_800_000_000, calendar_file.write([{"ref": f"{r}-{i}", "title": t, "from": a, "to": b} for i, (r, t, a, b) in enumerate(file)], 1_800_000_000)],
+            "steps": [[v, k, a, d, V.steps(v, None, d, False, k, a)] for v in (visit(), visit(walk=True)) for k, a in ((None, {}), (two, {}), (two, {"a": "Sun", "b": "yes"}), (two, {"a": "Sun", "b": "no"})) for d in ("", "official", "none")]}
+
+
 if __name__ == "__main__":
-    (ROOT / "ts/src/visitors.generated.ts").write_text(register(), encoding="utf-8"); (ROOT / "contract/vectors/visitors.v1.json").write_text(json.dumps(cases(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print("visit rules and cases written")
+    (ROOT / "ts/src/visitors.generated.ts").write_text(register(), encoding="utf-8"); (ROOT / "contract/vectors/visitors.v1.json").write_text(json.dumps({**cases(), "more": more()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print("visit rules and cases written")

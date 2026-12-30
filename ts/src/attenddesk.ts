@@ -34,7 +34,7 @@ export interface Person { id: string; name: string; /** the display name the per
   agreed: string | null; enrolled: Means[]; confirmed: boolean; sent: string | null; lang: string; wasThisYou: boolean; onLeave: boolean; role: "staff" | "attendee";
   state: "not_yet" | "in" | "out"; means: string; at: number; flags: string[]; backup: string | null; rec: string | null }
 export interface Rec { id: string; person: string; inAt: number; outAt: number | null; means: string; backup: string | null; checker: string | null; flags: string[]; old: { outAt: number | null; reason: string; inAt?: number }[]; /** crossed out: why */ gone?: string }
-interface Visitor { id: string; name: string; host: string; doc: "official" | "work" | "none"; state: "inside" | "waiting_for_manager" | "refused" | "left"; allowedBy: string | null; guardian: boolean }
+export interface Visitor { id: string; name: string; host: string; doc: "official" | "work" | "none"; state: "inside" | "waiting_for_manager" | "refused" | "left"; allowedBy: string | null; guardian: boolean; /** when they came and left */ at?: number; out?: number | null; /** people they brought, counted in the fire list */ with?: number; kind?: string; group?: string; /** the visit they were invited for */ visit?: string; answers?: Record<string, string>; /** what stood here before a correction */ was?: { name: string; host: string; out: number | null; why: string; at: number }[]; gone?: boolean }
 interface Req { id: string; person: string; kind: "delete_my_details" | "dispute"; days: number; reminded: number; closed: string | null }
 interface Draft { name: string; idNumber: string; idDoc: "official" | "work"; set: AttendSet; id: string | null }
 interface DoorState { step: "pin" | "check" | "done"; dir: "in" | "out"; pin: string; pinFails: number; pausedUntil: number; member: Person | null; attempts: ("ok" | "fail")[]; broken: string[]; typed: string; checker: string | null; out: DoorOut | null; note: string; minutes: number; ownLang: boolean }
@@ -75,6 +75,7 @@ export class AttendDesk {
   note = "";
   private lastMinutes = 0;
   /** The timecards of this page (ts/src/timecardview.ts), a later part. */
+  /** the visitors' list in full, once its part is here */ extVisits: { act: (w: string, v: string) => void; input: (k: string, v: string) => boolean } | null = null;
   extCards: { act: (w: string, v: string) => void; input: (k: string, v: string) => boolean } | null = null;
   /** The plan of this page (ts/src/attendplanview.ts), a later part; and the group each person is in. */
   extPlan: { act: (w: string, v: string) => void; input: (k: string, v: string) => boolean; end: (person: string, at: number) => number | null } | null = null;
@@ -258,9 +259,9 @@ export class AttendDesk {
 
   // ---- visitors and the fire list
   /** hold: the visitor waits for a manager although they carry an ID document (ts/src/visitorlive.ts). */
-  visitorIn(hold = false): boolean {
+  visitorIn(hold = false, more: Partial<Visitor> = {}): boolean {
     const v = this.vdraft; if (!v.name.trim() || !this.person(v.host)) { this.note = "ppl_at_visitor_needed"; return false; }
-    const waiting = v.doc === "none" || hold, vis: Visitor = { id: newId(), name: v.name.trim(), host: v.host, doc: v.doc, state: waiting ? "waiting_for_manager" : "inside", allowedBy: null, guardian: v.guardian };
+    const waiting = v.doc === "none" || hold, vis: Visitor = { id: newId(), name: v.name.trim(), host: v.host, doc: v.doc, state: waiting ? "waiting_for_manager" : "inside", allowedBy: null, guardian: v.guardian, at: Date.now(), out: null, ...more };
     this.visitors.unshift(vis); this.note = "";
     this.emit("VisitorSignedIn", { visitor_id: vis.id, place_id: this.placeId, host_id: v.host, id_document: v.doc, ...(v.guardian ? { with_guardian: true } : {}) });
     this.vdraft = { name: "", host: "", doc: "official", guardian: false }; return true;
@@ -271,7 +272,7 @@ export class AttendDesk {
     v.state = decision === "allow" ? "inside" : "refused"; v.allowedBy = decision === "allow" ? this.me : null;
     this.emit("VisitorDecision", { visitor_id: id, decision, by: this.me }); this.log(`visitor_${decision}`);
   }
-  visitorOut(id: string): void { const v = this.visitors.find((x) => x.id === id); if (v?.state === "inside") { v.state = "left"; this.emit("VisitorSignedOut", { visitor_id: id }); } }
+  visitorOut(id: string): void { const v = this.visitors.find((x) => x.id === id); if (v?.state === "inside") { v.state = "left"; v.out = Date.now(); this.emit("VisitorSignedOut", { visitor_id: id }); } }
   openFire(): void { this.fire = { staff: this.people.filter((p) => p.state === "in").map((p) => p.id), visitors: this.visitors.filter((v) => v.state === "inside").map((v) => v.id) }; this.emit("FireListOpened", { place_id: this.placeId, by: this.me }); }
 
   // ---- the person's control: delete my details or a dispute, reminders at 7, 14 and 25 days, deleted by themselves after 30
@@ -309,6 +310,7 @@ export class AttendDesk {
     if (!key.startsWith("at:")) return false;
     const k = key.slice(3);
     if (k.startsWith("p:")) return this.extPlan?.input(k.slice(2), value) ?? false;
+    if (k.startsWith("v:")) return this.extVisits?.input(k.slice(2), value) ?? false;
     if (k.startsWith("c:")) return this.extCards?.input(k.slice(2), value) ?? false;
     if (k === "name" && this.draft) this.draft.name = value.slice(0, 60);
     else if (k === "idnum" && this.draft) this.draft.idNumber = value.replace(/\s/g, "").slice(0, 24);
@@ -322,6 +324,7 @@ export class AttendDesk {
     const [, k = "", v = "", w = ""] = a.split(":");
     switch (k) {
       case "p": this.extPlan?.act(v, a.split(":").slice(3).join(":")); break;
+      case "v": this.extVisits?.act(v, a.split(":").slice(3).join(":")); break;
       case "c": this.extCards?.act(v, a.split(":").slice(3).join(":")); break;
       case "new": this.startDraft(); break;
       case "doc": if (this.draft && !this.draft.id && (v === "official" || v === "work")) this.draft.idDoc = v; break;
@@ -378,7 +381,7 @@ export class AttendDesk {
 }
 
 // ---- drawing ------------------------------------------------------------------------------------------------------------
-export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean; /** the timecards, once their part is here */ cards?: () => string; /** the plan, leave and groups, once their part is here */ plan?: { shifts: () => string; leave: () => string; groups: () => string } }
+export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean; /** the timecards, once their part is here */ cards?: () => string; /** the visitors' list in full, instead of the short one */ visits?: () => string; /** the plan, leave and groups, once their part is here */ plan?: { shifts: () => string; leave: () => string; groups: () => string } }
 const atOn = (on: boolean): string => `aria-pressed="${on}"`;
 const atChip = (s: St, L: AtLook): string => `<span class="chip st-${s}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></span>`;
 const atTag = (text: string, kind = ""): string => `<span class="tag ${kind}">${esc(text)}</span>`;
@@ -472,18 +475,18 @@ export function checkInsView(d: AttendDesk, L: AtLook): string {
 
 /** Visitors and the fire list (app.lynkomni.com/attendance/visitors). No photo is ever taken. */
 export function visitorsView(d: AttendDesk, L: AtLook): string {
-  const v = d.vdraft, name = (id: string): string => d.person(id)?.name ?? d.visitors.find((x) => x.id === id)?.name ?? "";
+  const v = d.vdraft, name = (id: string): string => d.person(id)?.name ?? d.visitors.find((x) => x.id === id)?.name ?? "", brought = (id: string): number => d.visitors.find((x) => x.id === id)?.with ?? 0;
   const list = d.visitors.length ? d.visitors.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span><span class="sub">${esc(L.t("ppl_at_visiting", { name: name(x.host) }))} · ${esc(L.t(`ppl_at_vstate_${x.state}`))}${x.allowedBy ? ` · ${esc(L.t("ppl_at_allowed_by_manager"))}` : ""}</span></span>
       ${x.state === "inside" ? `<button type="button" class="ghost small" data-act="at:vout:${x.id}">${esc(L.t("ppl_at_sign_out"))}</button>` : ""}</div></li>`).join("") : `<li><p class="sub">${esc(L.t("ppl_at_no_visitors"))}</p></li>`;
   const waiting = d.visitors.filter((x) => x.state === "waiting_for_manager");
-  return atCard("visitor_list", L.t("ppl_at_visitors"), `<ul class="list">${list}</ul>`)
+  return (L.visits?.() ?? atCard("visitor_list", L.t("ppl_at_visitors"), `<ul class="list">${list}</ul>`))
     + atCard("sign_in_visitor", L.t("ppl_at_sign_in_visitor"), `<label class="field"><span>${esc(L.t("ppl_at_name"))}</span><input id="atV" data-in="at:vname" value="${esc(v.name)}" autocomplete="off" placeholder="${esc(L.t("hint_name"))}" aria-label="${esc(L.t("ppl_at_name"))}"></label>
       <label class="field"><span>${esc(L.t("ppl_at_host"))}</span><select id="atH" data-in="at:vhost"><option value="">${esc(L.t("ppl_at_host"))}</option>${d.people.map((p) => `<option value="${p.id}"${v.host === p.id ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
-      <div class="ph-choices small">${(["official", "work", "none"] as const).map((x) => `<button type="button" class="ph-choice" data-act="at:vdoc:${x}" ${atOn(v.doc === x)}><strong>${esc(L.t(`ppl_at_doc_${x}`))}</strong></button>`).join("")}</div>
+      <div class="ph-choices small ph-free">${(["official", "work", "none"] as const).map((x) => `<button type="button" class="ph-choice" data-act="at:vdoc:${x}" ${atOn(v.doc === x)}><strong>${esc(L.t(`ppl_at_doc_${x}`))}</strong></button>`).join("")}</div>
       <button type="button" class="ph-toggle" data-act="at:vguard" ${atOn(v.guardian)}><span>${esc(L.t("ppl_at_guardian"))}</span></button>
       <button type="button" class="primary inline" data-act="at:vin">${esc(L.t(v.doc === "none" ? "ppl_at_ask_manager" : "ppl_at_sign_in_visitor"))}</button>${d.note === "ppl_at_visitor_needed" ? atNotice(L, d.note, L.t(d.note)) : ""}<p class="sub">${esc(L.t("ppl_at_visitor_note"))}</p>`)
     + atCard("ask_manager", L.t("ppl_at_ask_manager"), waiting.length ? `<ul class="list">${waiting.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span><span class="sub">${esc(L.t("ppl_at_doc_none"))}</span></span></div><div class="ph-row"><button type="button" class="primary small" data-act="at:vallow:${x.id}" ${atOff(!L.mayManage)}>${esc(L.t("ppl_at_allow"))}</button><button type="button" class="ghost small" data-act="at:vrefuse:${x.id}" ${atOff(!L.mayManage)}>${esc(L.t("ppl_at_refuse"))}</button></div></li>`).join("")}</ul>` : `<p class="sub">${esc(L.t("ppl_at_none_waiting"))}</p>`)
-    + atCard("fire_list", L.t("ppl_at_fire_list"), d.fire ? `<p role="status"><strong>${esc(L.t("ppl_at_fire_count", { n: d.fire.staff.length + d.fire.visitors.length }))}</strong></p><ul class="list">${[...d.fire.staff, ...d.fire.visitors].map((id) => `<li><label class="ph-tick"><input type="checkbox"><span>${esc(name(id))}</span></label></li>`).join("")}</ul><button type="button" class="ghost inline" data-act="at:fireclose">${esc(L.t("close"))}</button>`
+    + atCard("fire_list", L.t("ppl_at_fire_list"), d.fire ? `<p role="status"><strong>${esc(L.t("ppl_at_fire_count", { n: d.fire.staff.length + d.fire.visitors.length + d.fire.visitors.reduce((n, id) => n + brought(id), 0) }))}</strong></p><ul class="list">${[...d.fire.staff, ...d.fire.visitors].map((id) => `<li><label class="ph-tick"><input type="checkbox"><span>${esc(name(id))}${brought(id) ? ` ${esc(L.t("ppl_vk_with_n", { n: brought(id) }))}` : ""}</span></label></li>`).join("")}</ul><button type="button" class="ghost inline" data-act="at:fireclose">${esc(L.t("close"))}</button>`
       : `<button type="button" class="primary inline" data-act="at:fire">${esc(L.t("ppl_at_fire_open"))}</button><p class="sub">${esc(L.t("ppl_at_fire_note"))}</p>`);
 }
 

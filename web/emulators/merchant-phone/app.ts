@@ -131,11 +131,12 @@ import { LiveArrivals, abAct, abNewForm, abStaffHtml, abWall } from "../../../ts
 import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
 import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
 import type { PublicDemo } from "../../../ts/src/marketpublic.js";
-import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitorlive.js";
+import { LiveVisits } from "../../../ts/src/visitorlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 import { QueueRulesPage } from "../../../ts/src/queuerulesview.js";
 import type { QueueManagePage } from "../../../ts/src/queuemanageview.js";
 import type { TimecardPage } from "../../../ts/src/timecardview.js";
+import type { VisitDesk } from "../../../ts/src/visitdesk.js";
 import type { AttendPlanPage } from "../../../ts/src/attendplanview.js";
 import { QueueCounterPage } from "../../../ts/src/queuecounterview.js";
 
@@ -402,7 +403,7 @@ const planLook = (): AtLook => ({ ...atLook(), ...(lateReady() ? { plan: { shift
 const attendPlaceHtml = (): string => { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return ATP.html(); };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, planLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
-  attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitCards() + visitorsView(PH.att, atLook()) },
+  attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => (visitSample(), lateReady() ? visitDesk().html() : (whenLate(() => draw()), "")) + visitorsView(PH.att, lateReady() ? { ...atLook(), visits: () => "" } : atLook()) },
   attendance_checkers: { title: "ppl_checkers", draw: () => checkersView(PH.att, atLook()) }, attendance_shifts: { title: "ppl_at_shifts", draw: () => shiftsView(PH.att, planLook()) },
   attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, planLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
   attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + attendPlaceHtml() + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
@@ -437,11 +438,11 @@ const FULLNESS: OcFull = madeLater<OcFull>((): OcFull => new (late<typeof OcFull
 const ocLook = (): OcLook => ({ t, locale: locale(), dir: SPEAK.dir(S.lang), place: shop(), sample: true });
 function fullCards(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return FULLNESS.html(ocLook()); }
 const visitWho = (): { id: string; boss: boolean } => ({ id: PH.att.me, boss: S.role === "owner" || S.role === "manager" });
-function visitCards(): string {
-  if (!VISIT.visits.length && !VISIT.paper) { VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; } VISIT.pform = { title: t("vp_paper"), text: t("ppl_at_fire_note") }; }
+function visitSample(): void {
   for (const x of PH.att.visitors) if (x.state === "left" || x.state === "refused") VISIT.left(x.id);
-  return vpManageHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: visitWho().boss, day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
+  if (VISIT.visits.length || VISIT.paper) return; VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; }
 }
+let VD_PAGE: VisitDesk | null = null; const visitDesk = (): VisitDesk => { if (!VD_PAGE) { VD_PAGE = new (late<typeof VisitDesk>("VisitDesk"))(PH.att, VISIT, { look: () => atLook(), locale, tz: () => pack().tz, place: shop, dir: () => SPEAK.dir(S.lang), boss: () => visitWho().boss, me: () => visitWho().id }); VD_PAGE.sample(); } return VD_PAGE; };
 /** The business's own news and offers on its calling screen and order board (ts/src/screenshow.ts). */
 const SHOW = new ScreenShow(), showToday = (): string => ssToday(Date.now(), pack().tz), showWho = (): { id: string; role: string } => ({ id: "me", role: S.role }); let SHOW_FORM = ssNewForm(new Date().toISOString().slice(0, 10));
 function showCard(): string {
@@ -2496,7 +2497,6 @@ function act(a: string): void {
   }
   if (a.startsWith("atp:")) { if (lateReady()) ATP.act(a); draw(); return; }
   if (a.startsWith("oc:") && FULLNESS.act(a, ocLook)) { draw(); return; }
-  if (vpAct(a, VISIT, visitWho())) { draw(); return; }
   if (spAct(a, PLAN, PLAN_FORM, planMay())) { draw(); return; }
   if (abAct(a, ARR, Date.now(), newId, ARR_FORM, (h) => abWall(h, 0, pack().tz, Date.now()))) { draw(); return; }
   if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
@@ -2691,7 +2691,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
   if (spInput(k, el.value, PLAN, PLAN_FORM)) return;
   if (k === "ab:line" || k === "ab:place" || k === "ab:bay" || k === "ab:time") { ARR_FORM[k.slice(3) as "line"] = el.value.slice(0, 60); return; }
-  if (ssInput(k, el.value, SHOW_FORM) || vpInput(k, el.value, VISIT) || (k === "oc:room" && FULLNESS.input(k, el.value))) return;
+  if (ssInput(k, el.value, SHOW_FORM) || (k === "oc:room" && FULLNESS.input(k, el.value))) return;
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
   if (k.startsWith("sv:")) { if (el.tagName !== "SELECT" && PH.s.input(k, el.value)) draw(); return; }
   if (k === "emp_filter") { EMP.filter = el.value.slice(0, 40); draw(); return; }

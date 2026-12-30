@@ -5711,5 +5711,2922 @@
   "Rules",
   "No photos.\nÇa va.",
   "45a5783cb4394e785553d8344ae4cbfd36558e7dbdedde1421ebca492aeb316e"
- ]
+ ],
+ "more": {
+  "kinds": [
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": []
+    },
+    []
+   ],
+   [
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    []
+   ],
+   [
+    {
+     "id": "x1",
+     "name": "  ",
+     "manager": false,
+     "questions": []
+    },
+    [
+     "name"
+    ]
+   ],
+   [
+    {
+     "id": "x1",
+     "name": "Student",
+     "manager": false,
+     "questions": []
+    },
+    []
+   ],
+   [
+    {
+     "id": "x1",
+     "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+     "manager": false,
+     "questions": []
+    },
+    [
+     "name"
+    ]
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "0",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "1",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "2",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "3",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "4",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "5",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "6",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "7",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "8",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "9",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "10",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      }
+     ]
+    },
+    [
+     "questions"
+    ]
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": " ",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": "yes"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "stars",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "d",
+       "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "e",
+       "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "f",
+       "text": "Which company?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "maybe"
+      }
+     ]
+    },
+    [
+     "q0",
+     "q1",
+     "q2",
+     "q4",
+     "q5"
+    ]
+   ]
+  ],
+  "answers": [
+   [
+    null,
+    {},
+    [],
+    false
+   ],
+   [
+    null,
+    {
+     "a": "Sun Ltd",
+     "b": "yes"
+    },
+    [],
+    false
+   ],
+   [
+    null,
+    {
+     "a": " ",
+     "b": "no"
+    },
+    [],
+    false
+   ],
+   [
+    null,
+    {
+     "a": "Sun",
+     "b": "perhaps"
+    },
+    [],
+    false
+   ],
+   [
+    null,
+    {
+     "a": "Sun",
+     "b": "no",
+     "c": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    [],
+    false
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": []
+    },
+    {},
+    [],
+    false
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": []
+    },
+    {
+     "a": "Sun Ltd",
+     "b": "yes"
+    },
+    [],
+    false
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": []
+    },
+    {
+     "a": " ",
+     "b": "no"
+    },
+    [],
+    false
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": []
+    },
+    {
+     "a": "Sun",
+     "b": "perhaps"
+    },
+    [],
+    false
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": false,
+     "questions": []
+    },
+    {
+     "a": "Sun",
+     "b": "no",
+     "c": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    [],
+    false
+   ],
+   [
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    [
+     "a",
+     "b"
+    ],
+    false
+   ],
+   [
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun Ltd",
+     "b": "yes"
+    },
+    [],
+    false
+   ],
+   [
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": " ",
+     "b": "no"
+    },
+    [
+     "a"
+    ],
+    true
+   ],
+   [
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "perhaps"
+    },
+    [
+     "b"
+    ],
+    false
+   ],
+   [
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no",
+     "c": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    [
+     "c"
+    ],
+    true
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": true,
+     "questions": []
+    },
+    {},
+    [],
+    true
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": true,
+     "questions": []
+    },
+    {
+     "a": "Sun Ltd",
+     "b": "yes"
+    },
+    [],
+    true
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": true,
+     "questions": []
+    },
+    {
+     "a": " ",
+     "b": "no"
+    },
+    [],
+    true
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": true,
+     "questions": []
+    },
+    {
+     "a": "Sun",
+     "b": "perhaps"
+    },
+    [],
+    true
+   ],
+   [
+    {
+     "id": "guest",
+     "name": "",
+     "manager": true,
+     "questions": []
+    },
+    {
+     "a": "Sun",
+     "b": "no",
+     "c": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    [],
+    true
+   ]
+  ],
+  "settings": [
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    []
+   ],
+   [
+    {
+     "walk_in": true,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "fallback"
+    ]
+   ],
+   [
+    {
+     "walk_in": true,
+     "fallback": "p1",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    []
+   ],
+   [
+    {
+     "walk_in": true,
+     "fallback": "gone",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "fallback"
+    ]
+   ],
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+     "bye": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "welcome",
+     "bye"
+    ]
+   ],
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "host"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "badge"
+    ]
+   ],
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name",
+      "photo"
+     ],
+     "kinds": [
+      {
+       "id": "guest",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "badge"
+    ]
+   ],
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "s1",
+       "name": "Student",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "s2",
+       "name": "STUDENT",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "kinds"
+    ]
+   ],
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "k0",
+       "name": "K0",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k1",
+       "name": "K1",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k2",
+       "name": "K2",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k3",
+       "name": "K3",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k4",
+       "name": "K4",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k5",
+       "name": "K5",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k6",
+       "name": "K6",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k7",
+       "name": "K7",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k8",
+       "name": "K8",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k9",
+       "name": "K9",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k10",
+       "name": "K10",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k11",
+       "name": "K11",
+       "manager": false,
+       "questions": []
+      },
+      {
+       "id": "k12",
+       "name": "K12",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "kinds"
+    ]
+   ],
+   [
+    {
+     "walk_in": false,
+     "fallback": "",
+     "welcome": "",
+     "bye": "",
+     "badge": [
+      "name"
+     ],
+     "kinds": [
+      {
+       "id": "z",
+       "name": "",
+       "manager": false,
+       "questions": []
+      }
+     ]
+    },
+    [
+     "kinds"
+    ]
+   ]
+  ],
+  "passes": [
+   [
+    "LYNK-VISIT:012345",
+    "012345"
+   ],
+   [
+    "LYNK-VISIT:12345",
+    ""
+   ],
+   [
+    "LYNK-VISIT:1234567",
+    ""
+   ],
+   [
+    "012345",
+    ""
+   ],
+   [
+    "LYNK-VISIT:12a456",
+    ""
+   ],
+   [
+    "lynk-visit:012345",
+    ""
+   ],
+   [
+    "https://example.org/012345",
+    ""
+   ],
+   [
+    "LYNK-VISIT:٠١٢٣٤٥",
+    ""
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "people": [
+   {
+    "id": "p1",
+    "name": "Eric Habimana"
+   },
+   {
+    "id": "p2",
+    "name": "Grace Uwase"
+   },
+   {
+    "id": "p3",
+    "name": "Grace Mutesi"
+   },
+   {
+    "id": "p4",
+    "name": "Bo Li"
+   },
+   {
+    "id": "p5",
+    "name": "José Núñez"
+   }
+  ],
+  "typed": [
+   [
+    "eric",
+    "p1"
+   ],
+   [
+    "Grace",
+    ""
+   ],
+   [
+    "grace uwase",
+    "p2"
+   ],
+   [
+    "Uwase GRACE",
+    "p2"
+   ],
+   [
+    "bo",
+    ""
+   ],
+   [
+    "bo li",
+    "p4"
+   ],
+   [
+    "Eri",
+    ""
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "jose",
+    "p5"
+   ],
+   [
+    "Eric Uwase",
+    ""
+   ]
+  ],
+  "days": [
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-09",
+    false,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-10",
+    true,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-11",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-17",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-24",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-31",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-02-01",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-09",
+    false,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-10",
+    true,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-11",
+    true,
+    "2027-01-11"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-17",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-24",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-01-31",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-13",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    "2027-02-01",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-09",
+    false,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-10",
+    true,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-11",
+    false,
+    "2027-01-17"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-17",
+    true,
+    "2027-01-17"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-24",
+    true,
+    "2027-01-24"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-31",
+    true,
+    "2027-01-31"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-02-01",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-09",
+    false,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-10",
+    true,
+    "2027-01-10"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-11",
+    false,
+    "2027-01-17"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-17",
+    true,
+    "2027-01-17"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-24",
+    true,
+    "2027-01-24"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-01-31",
+    false,
+    null
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-30",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "every": 7
+    },
+    "2027-02-01",
+    false,
+    null
+   ]
+  ],
+  "hours": [
+   [
+    {
+     "from": "2027-03-21",
+     "until": "2027-04-04",
+     "start": 540,
+     "end": 1020,
+     "every": 7
+    },
+    "Europe/Paris",
+    [
+     [
+      "2027-03-21",
+      1805616000,
+      1805644800
+     ],
+     [
+      "2027-03-28",
+      1806217200,
+      1806246000
+     ],
+     [
+      "2027-04-04",
+      1806822000,
+      1806850800
+     ]
+    ]
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-31",
+     "start": 540,
+     "end": 1020
+    },
+    "Africa/Kigali",
+    [
+     [
+      "2027-01-10",
+      1799564400,
+      1799593200
+     ],
+     [
+      "2027-01-11",
+      1799650800,
+      1799679600
+     ],
+     [
+      "2027-01-12",
+      1799737200,
+      1799766000
+     ],
+     [
+      "2027-01-13",
+      1799823600,
+      1799852400
+     ],
+     [
+      "2027-01-14",
+      1799910000,
+      1799938800
+     ],
+     [
+      "2027-01-15",
+      1799996400,
+      1800025200
+     ],
+     [
+      "2027-01-16",
+      1800082800,
+      1800111600
+     ],
+     [
+      "2027-01-17",
+      1800169200,
+      1800198000
+     ],
+     [
+      "2027-01-18",
+      1800255600,
+      1800284400
+     ],
+     [
+      "2027-01-19",
+      1800342000,
+      1800370800
+     ],
+     [
+      "2027-01-20",
+      1800428400,
+      1800457200
+     ],
+     [
+      "2027-01-21",
+      1800514800,
+      1800543600
+     ],
+     [
+      "2027-01-22",
+      1800601200,
+      1800630000
+     ],
+     [
+      "2027-01-23",
+      1800687600,
+      1800716400
+     ],
+     [
+      "2027-01-24",
+      1800774000,
+      1800802800
+     ],
+     [
+      "2027-01-25",
+      1800860400,
+      1800889200
+     ],
+     [
+      "2027-01-26",
+      1800946800,
+      1800975600
+     ],
+     [
+      "2027-01-27",
+      1801033200,
+      1801062000
+     ],
+     [
+      "2027-01-28",
+      1801119600,
+      1801148400
+     ],
+     [
+      "2027-01-29",
+      1801206000,
+      1801234800
+     ],
+     [
+      "2027-01-30",
+      1801292400,
+      1801321200
+     ],
+     [
+      "2027-01-31",
+      1801378800,
+      1801407600
+     ]
+    ]
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1439
+    },
+    "Asia/Kolkata",
+    [
+     [
+      "2027-01-10",
+      1799551800,
+      1799605740
+     ]
+    ]
+   ]
+  ],
+  "entry": {
+   "name": "Ama Mensah",
+   "host": "p1",
+   "in": 1000,
+   "out": null
+  },
+  "now": 5000,
+  "fixes": [
+   [
+    {
+     "why": "typed wrong"
+    },
+    [
+     "same"
+    ]
+   ],
+   [
+    {
+     "name": "Ama Mensa",
+     "why": "typed wrong"
+    },
+    []
+   ],
+   [
+    {
+     "name": "Ama Mensah",
+     "why": "x"
+    },
+    [
+     "same"
+    ]
+   ],
+   [
+    {
+     "name": " ",
+     "why": "x"
+    },
+    [
+     "name"
+    ]
+   ],
+   [
+    {
+     "out": 999,
+     "why": "x"
+    },
+    [
+     "out"
+    ]
+   ],
+   [
+    {
+     "out": 1000,
+     "why": "x"
+    },
+    []
+   ],
+   [
+    {
+     "out": 5001,
+     "why": "x"
+    },
+    [
+     "out"
+    ]
+   ],
+   [
+    {
+     "host": "p2",
+     "why": " "
+    },
+    [
+     "why"
+    ]
+   ],
+   [
+    {
+     "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+     "out": 5001,
+     "why": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    },
+    [
+     "name",
+     "out",
+     "why"
+    ]
+   ]
+  ],
+  "row": {
+   "name": "José Núñez",
+   "day": "2027-01-10",
+   "state": "left"
+  },
+  "ask": [
+   [
+    "",
+    "",
+    "",
+    true
+   ],
+   [
+    "jose",
+    "",
+    "",
+    true
+   ],
+   [
+    "nun jos",
+    "2027-01-10",
+    "left",
+    true
+   ],
+   [
+    "ama",
+    "",
+    "",
+    false
+   ],
+   [
+    "",
+    "2027-01-11",
+    "",
+    false
+   ],
+   [
+    "",
+    "",
+    "inside",
+    false
+   ]
+  ],
+  "drafts": [
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "every": 7
+    },
+    []
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "every": 1
+    },
+    [
+     "every"
+    ]
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "group": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    []
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "group": "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    [
+     "group"
+    ]
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "hosts": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    []
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "hosts": [
+      "h",
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    []
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "hosts": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ]
+    },
+    [
+     "hosts"
+    ]
+   ],
+   [
+    {
+     "names": [
+      "Ama"
+     ],
+     "host": "h",
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "tell": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ]
+    },
+    [
+     "hosts"
+    ]
+   ]
+  ],
+  "calendar": [
+   [
+    [
+     "ref-1",
+     "Visit, Sun; Ltd",
+     1805616000,
+     1805644800
+    ],
+    [
+     "ref-1",
+     "Visit, Sun; Ltd",
+     1806217200,
+     1806246000
+    ],
+    [
+     "ref-1",
+     "Visit, Sun; Ltd",
+     1806822000,
+     1806850800
+    ]
+   ],
+   1800000000,
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LynkOmni//Calendar file 1//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:LynkOmni\r\nBEGIN:VEVENT\r\nUID:ref-1-0@lynkomni.com\r\nDTSTAMP:20270115T080000Z\r\nDTSTART:20270321T080000Z\r\nDTEND:20270321T160000Z\r\nSUMMARY:Visit\\, Sun\\; Ltd\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ref-1-1@lynkomni.com\r\nDTSTAMP:20270115T080000Z\r\nDTSTART:20270328T070000Z\r\nDTEND:20270328T150000Z\r\nSUMMARY:Visit\\, Sun\\; Ltd\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ref-1-2@lynkomni.com\r\nDTSTAMP:20270115T080000Z\r\nDTSTART:20270404T070000Z\r\nDTEND:20270404T150000Z\r\nSUMMARY:Visit\\, Sun\\; Ltd\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "steps": [
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    null,
+    {},
+    "",
+    "document"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    null,
+    {},
+    "official",
+    "in"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    null,
+    {},
+    "none",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    "",
+    "questions"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    "official",
+    "questions"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    "none",
+    "questions"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "yes"
+    },
+    "",
+    "document"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "yes"
+    },
+    "official",
+    "in"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "yes"
+    },
+    "none",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no"
+    },
+    "",
+    "document"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no"
+    },
+    "official",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no"
+    },
+    "none",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    null,
+    {},
+    "",
+    "document"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    null,
+    {},
+    "official",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    null,
+    {},
+    "none",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    "",
+    "questions"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    "official",
+    "questions"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {},
+    "none",
+    "questions"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "yes"
+    },
+    "",
+    "document"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "yes"
+    },
+    "official",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "yes"
+    },
+    "none",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no"
+    },
+    "",
+    "document"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no"
+    },
+    "official",
+    "manager"
+   ],
+   [
+    {
+     "from": "2027-01-10",
+     "until": "2027-01-10",
+     "start": 540,
+     "end": 1020,
+     "paper": false,
+     "approved": "m",
+     "refused": false,
+     "cancelled": false,
+     "log": [],
+     "signed": null,
+     "walk": true
+    },
+    {
+     "id": "contractor",
+     "name": "",
+     "manager": false,
+     "questions": [
+      {
+       "id": "a",
+       "text": "Which company?",
+       "type": "text",
+       "must": true,
+       "alert": ""
+      },
+      {
+       "id": "b",
+       "text": "Do you feel well?",
+       "type": "yes_no",
+       "must": true,
+       "alert": "no"
+      },
+      {
+       "id": "c",
+       "text": "Which company?",
+       "type": "text",
+       "must": false,
+       "alert": ""
+      }
+     ]
+    },
+    {
+     "a": "Sun",
+     "b": "no"
+    },
+    "none",
+    "manager"
+   ]
+  ]
+ }
 }
