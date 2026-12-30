@@ -82,6 +82,12 @@ class See(unittest.TestCase):
         self.go("follow", words=["rye bread"]); self.assertEqual([self.go("matter", word="Rye  bread", level="more"), self.go("matter", word="no", level="more"), self.go("matter", word="rye bread", level="high"), self.go("matter", role="viewer", word="rye bread", level="less")], ["accepted", "not_found", "not_complete", "not_allowed"])
         self.assertEqual(self.s.matters("m", S), {"rye bread": "more"}); self.assertEqual(self.go("matter", word="rye bread", level="usual"), "accepted"); self.assertEqual(self.s.matters("m", S), {})
 
+    def test_figures_a_business_wants_to_be_told_about(self):
+        W = lambda **d: self.go("watching", **d); self.assertEqual([W(what="health", way="below", least=70), W(what="health", way="near", least=1), W(what="x", way="below", least=1), W(what="visits", way="above", least=-1), W(what="visits", way="above", least=None), W(role="viewer", what="sites", way="below", least=3)], ["accepted", "not_complete", "not_complete", "not_complete", "not_found", "not_allowed"])
+        got = lambda: self.s.watched("m", S)[0]; self.assertEqual((got()["value"], got()["since"]), (None, None), "no check yet, so nothing is passed")
+        def health(n, t): self.q.db.execute("insert into qy_run(owner, site, began, ended, health) values('m',?,?,?,?)", (S, t, t, n)); self.s.watch_day("m", t); return got()["value"], got()["since"]
+        self.assertEqual(health(80, T), (80, None)); a = health(60, T + 86400); self.assertEqual(a[0], 60); self.assertTrue(a[1]); self.assertEqual(health(50, T + 5 * 86400), (50, a[1]), "told once, by the first day"); self.assertEqual(health(90, T + 6 * 86400), (90, None)); b = health(69, T + 7 * 86400)[1]; self.assertGreater(b, a[1]); self.assertEqual(W(what="health", way="below", least=None), "accepted"); self.assertEqual(self.s.watched("m", S), [])
+
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
         db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))

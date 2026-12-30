@@ -71,8 +71,23 @@ def _one_off(a, b):
     return x[1:] == y[1:] or x[1:] == y or x == y[1:] or (x[1:2] + x[:1] + x[2:] == y and x[:1] != x[1:2])
 
 
+def loose(text, kind):
+    """How many bytes of a style or a script are blanks at the ends of lines, empty lines and notes. Careful: a note in the middle of a line stays, because it can be a part of a text."""
+    size, out, note = len(text.encode("utf-8")), [], False
+    for line in text.splitlines():
+        x = line.strip()
+        if note:
+            if "*/" not in x: continue
+            x, note = x.split("*/", 1)[1].strip(), False
+        while x.startswith("/*") and not x.startswith("/*!"):
+            if "*/" not in x[2:]: note, x = True, ""; break
+            x = x[2:].split("*/", 1)[1].strip()
+        if x and not (kind == "js" and x.startswith("//")): out.append(x)
+    return max(0, size - len("\n".join(out).encode("utf-8")))
+
+
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_frame", "qy_daily")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_phrase", "qy_counts", "qy_frame", "qy_daily")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -92,13 +107,15 @@ class QueryCheck:
         create table if not exists qy_slip(owner text, site text, word text, near text, path text, n integer, primary key(owner, site, word)) without rowid;
         create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, more text, primary key(owner, site));
         create table if not exists qy_rulehit(owner text, site text, rule integer, address text, broken integer, primary key(owner, site, rule, address)) without rowid;
-        create table if not exists qy_file(id integer primary key, owner text, site text, kind text, address text, status integer, bytes integer, seen_at integer, silent integer default 0, n integer default 0, pages text, unique(owner, site, kind, address));
+        create table if not exists qy_file(id integer primary key, owner text, site text, kind text, address text, status integer, bytes integer, seen_at integer, silent integer default 0, n integer default 0, pages text, loose integer, of_bytes integer, unique(owner, site, kind, address));
         create table if not exists qy_copy(owner text, site text, address text, day text, body blob, primary key(owner, site, address)) without rowid;
         create table if not exists qy_uses(owner text, site text, address text, html integer, files text, links text, total integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_cookie(owner text, site text, address text, name text, days integer, safe integer, shut integer, primary key(owner, site, address, name)) without rowid;
         create table if not exists qy_reach(owner text, site text, address text, said text, primary key(owner, site, address, said)) without rowid;
         create table if not exists qy_daily(owner text, site text, path text, at integer, primary key(owner, site, path));
+        create table if not exists qy_phrase(owner text, site text, phrase text, pages integer, n integer, primary key(owner, site, phrase)) without rowid;
+        create table if not exists qy_counts(owner text, site text, path text, at integer, words integer, links integer, taps integer, was text, primary key(owner, site, path)) without rowid;
         create table if not exists qy_soon(owner text, site text, id text, level text, by_who text, at integer, primary key(owner, site, id));
         create table if not exists qy_frame(owner text, site text, what text, value text, at integer, primary key(owner, site, what));
         create table if not exists qy_weight(owner text, site text, path text, asked integer, counted integer, primary key(owner, site, path)) without rowid;
@@ -154,7 +171,7 @@ class QueryCheck:
             try: s._take(x, t)
             except Exception:                                  # one answer nobody foresaw never stops the others; its page counts as not read
                 s.db.execute("rollback to taken"); r = s.running(x["owner"], x["site"])
-                if r and not x["why"].startswith("file:") and not x["why"].startswith("probe:"): s.db.execute("insert into qy_part values(?,?,?,null,0) on conflict do update set page=null", (r[0], x["owner"], x["address"]))
+                if r and x["why"] != "body" and not x["why"].startswith("file:") and not x["why"].startswith("probe:"): s.db.execute("insert into qy_part values(?,?,?,null,0) on conflict do update set page=null", (r[0], x["owner"], x["address"]))
                 s.broke += 1
             s.db.execute("release taken")
         for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%')) and not exists(select 1 from qy_wait w where w.owner=r.owner and w.why='file:'||r.id)").fetchall():
@@ -189,6 +206,13 @@ class QueryCheck:
                 s.db.execute("insert or ignore into qy_file(owner, site, kind, address) values(?,?,?,?)", (owner, site, kind, a)); ids.append(s.db.execute("select id from qy_file where owner=? and site=? and kind=? and address=?", (owner, site, kind, a)).fetchone()[0])
         if uses: s.db.execute("insert into qy_uses values(?,?,?,?,?,?,null)", (owner, site, address, uses["html"], json.dumps(ids), json.dumps(uses.get("links") or [], ensure_ascii=False)))
 
+    def _read_whole(s, owner, address, size, t):
+        """An own style or script whose size changed since it was read is read once, to see how much of it is blanks and notes (catalog "looser")."""
+        L, host = Q.REG["looser"], s.q.host_of(address)
+        r = s.db.execute("select 1 from qy_file where owner=? and address=? and kind in ('js','css') and site=? and coalesce(of_bytes,-1)<>coalesce(?,-1)", (owner, address, host, size)).fetchone()
+        if not r or not size or not L["least"] <= size <= L["most"]: return
+        s.db.execute("update qy_file set of_bytes=? where owner=? and address=?", (size, owner, address)); s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'body',0,?)", (owner, host, address, t))
+
     @staticmethod
     def _bad(kind, status, silent):
         """Another website's page counts as gone only when its server says so, or was silent at two checks in a row: many websites turn robots away."""
@@ -217,7 +241,10 @@ class QueryCheck:
         a = x["answer"]
         if x["why"].startswith("file:"):
             size = a["headers"].get("content-length", ""); size = int(size) if size.isdigit() and a["status"] == 200 else len(a["body"]) if a["status"] == 200 and len(a["body"]) > 1 else None
-            s.db.execute("update qy_file set status=?, bytes=?, seen_at=?, silent=case when ?=0 then silent+1 else 0 end where owner=? and address=?", (a["status"], size, t, a["status"], x["owner"], x["address"])); return
+            s.db.execute("update qy_file set status=?, bytes=?, seen_at=?, silent=case when ?=0 then silent+1 else 0 end where owner=? and address=?", (a["status"], size, t, a["status"], x["owner"], x["address"])); s._read_whole(x["owner"], x["address"], size, t); return
+        if x["why"] == "body":
+            for i, kind in s.db.execute("select id, kind from qy_file where owner=? and address=? and kind in ('js','css')", (x["owner"], x["address"])).fetchall(): s.db.execute("update qy_file set loose=? where id=?", (loose(text_of(a["body"], a["headers"]), kind) if a["status"] == 200 else None, i))
+            s.db.execute("delete from qy_known where owner=? and what='web'", (x["owner"],)); return
         if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
         if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
         if not x["why"].startswith("probe:"): s.q.looked(x["owner"], x["site"], x["address"], a["body"] if a["status"] == 200 and s.q.host_of(a["address"]) == x["site"] else b"")
@@ -429,6 +456,8 @@ class QueryCheck:
         files = {"out": {"all": len(far), "rows": [{"site": h, "n": k, "pages": p} for h, (k, p) in far[:F["shown"]]]}, "gone": {"all": len(gone), "rows": [{"address": a, "status": st, "n": k, "pages": p} for a, st, k, p in gone[:F["shown"]]]}, "heavy": {"all": len(big), "rows": [{"address": a, "kb": -(-b // 1000), "n": k, "pages": json.loads(p or "[]")} for a, b, k, p in big[:F["shown"]]]}}
         every = one("select kind, address, status, bytes, silent, n from qy_file where owner=? and site=? and kind not in ('out','share') and n>0 order by coalesce(bytes,0)*n desc, n desc, address", owner, site)
         files["files"] = {"all": len(every), "rows": [[k, a, None if st is None else int(not s._bad(k, st, q)), None if b is None else -(-b // 1000), n] for k in ("pic", "js", "css") for k2, a, st, b, q, n in [x for x in every if x[0] == k][:F["listed"]] for k in (k2,)]}
+        L = Q.REG["looser"]; free_ = one("select address, loose, bytes, n from qy_file where owner=? and site=? and n>0 and loose>=? and loose*100>=bytes*? order by loose*n desc, address", owner, site, L["least"], L["pct"]); said_ = one("select phrase, pages, n from qy_phrase where owner=? and site=? order by pages desc, n desc, phrase", owner, site)
+        files.update(looser={"all": len(free_), "rows": [[a, -(-x // 1000), -(-b // 1000), n] for a, x, b, n in free_[:L["shown"]]]}, phrases=[list(x) for x in said_], differ=s.differ(owner, site, came))
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
         return {**s.q.alike.report(owner, site), **files, "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
@@ -454,6 +483,50 @@ class QueryCheck:
             near = [k for x in less(w) for k in known.get(x, ()) if k != w and _one_off(w, k)]
             if near: k = max(near, key=lambda k: (on[k], k)); out.append((owner, site, w, k, urllib.parse.urlsplit(where[w]).path or "/", on[k]))
         s.db.execute("delete from qy_slip where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_slip values(?,?,?,?,?,?)", out)
+
+    def _phrases(s, owner, site):
+        """What the own pages say most often: groups of words, by the longest ones that stand as often as their parts (catalog "phrases")."""
+        P, texts = Q.REG["phrases"], []
+        for w, in s.db.execute("select l.words from qy_list l join qy_web w on w.owner=l.owner and w.site=l.site and w.address=l.address where l.owner=? and l.site=? order by length(l.address), l.address limit ?", (owner, site, P["pages"])):
+            texts.append([l for l in ([x.lower() for x in re.findall(r"\w+(?:['\u2019-]\w+)*", part)] for part in re.split(r"[.!?;:|()\u00b7\u2022\u061f\u06d4\u0964\n]+", w)) if len(l) > 1])
+        on = {}
+        for t in texts:
+            for w in {w for l in t for w in l}: on[w] = on.get(w, 0) + 1
+        little = set(P["little"].split()); edge = lambda w: len(w) >= P["letters_least"] and not w.isdigit() and w not in little
+        kept, last = {}, None
+        for k in range(2, P["words_most"] + 1):
+            now = {}
+            for i, t in enumerate(texts):
+                for l in t:
+                    for j in range(len(l) - k + 1):
+                        g = tuple(l[j:j + k])
+                        if last is not None and (g[1:] not in last or g[:-1] not in last): continue
+                        if last is None and (on[g[0]] < P["on_least"] or on[g[1]] < P["on_least"]): continue
+                        x = now.setdefault(g, [0, 0, -1]); x[0] += 1
+                        if x[2] != i: x[1] += 1; x[2] = i
+            last = {g: x for g, x in now.items() if x[1] >= P["on_least"]}
+            if not last: break
+            kept.update(last)
+        part = {p for g, x in kept.items() if edge(g[0]) and edge(g[-1]) for a in range(len(g)) for b in range(a + 2, len(g) + 1) for p in (g[a:b],) if p != g and kept[p][0] == x[0]}
+        many = lambda n: len(texts) >= P["everywhere_from"] and n * 100 >= len(texts) * P["everywhere_pct"]
+        l = sorted((-x[1], -x[0], " ".join(g)) for g, x in kept.items() if edge(g[0]) and edge(g[-1]) and g not in part and not many(x[1]))[:P["shown"]]
+        s.db.execute("delete from qy_phrase where owner=? and site=?", (owner, site)); s.db.executemany("insert into qy_phrase values(?,?,?,?,?)", [(owner, site, g, -a, -b) for a, b, g in l])
+
+    def _count(s, owner, site, t):
+        """Words, own links and taps of every page, beside those of the check before."""
+        old = {p: (w, l, d) for p, w, l, d in s.db.execute("select path, words, links, taps from qy_counts where owner=? and site=?", (owner, site))}; new = {}
+        for p, l, d, kept in s.db.execute("select w.path, w.links, w.taps, r.kept from qy_web w left join qy_print r on r.owner=w.owner and r.site=w.site and r.address=w.address where w.owner=? and w.site=? order by length(w.address) desc", (owner, site)): new[p] = (json.loads(kept).get("words") if kept else None, l, d)
+        s.db.execute("delete from qy_counts where owner=? and site=?", (owner, site)); s.db.executemany("insert into qy_counts values(?,?,?,?,?,?,?,?)", [(owner, site, p, t, *x, json.dumps(old[p]) if p in old else None) for p, x in new.items()])
+
+    def differ(s, owner, site, visits):
+        """Pages that differ clearly from the check before, the most visited first; None before a second check."""
+        D, out, any_ = Q.REG["differ"], [], False
+        for p, w, l, d, was in s.db.execute("select path, words, links, taps, was from qy_counts where owner=? and site=? and was is not null", (owner, site)):
+            any_ = True; a, b, c = json.loads(was)
+            words = [a, w] if a is not None and w is not None and abs(w - a) >= D["words_least"] and abs(w - a) * 100 >= a * D["words_pct"] else None
+            links = [b, l] if abs(l - b) >= D["links_least"] or (l != b and 0 in (l, b)) else None; taps = [c, d] if c is not None and d is not None and c != d else None
+            if words or links or taps: out.append([p, words, links, taps])
+        out.sort(key=lambda x: (-visits.get(x[0], 0), x[0])); return {"all": len(out), "rows": out[:D["shown"]]} if any_ else None
 
     def slips(s, owner, site):
         """Without the words a person called right."""
@@ -543,7 +616,7 @@ class QueryCheck:
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         for y in ("qy_rulehit", "qy_taken"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
         s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))
-        s._frames(owner, site, facts, t); s._slips(owner, site); s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
+        s._frames(owner, site, facts, t); s._slips(owner, site); s._phrases(owner, site); s._count(owner, site, t); s.q.see.pages_seen(owner, site, pages); s.q.site.faces(owner, site, pages)
         if not s.scope(owner, site)["only"] and s.q.left(owner, t) and s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0] < s.db.execute("select most from qy_run where id=?", (run,)).fetchone()[0]:      # cut short by the plan: a page not reached is not gone
             s.db.execute("delete from qy_list where owner=? and site=? and address not in (select address from qy_part where run=?)", (owner, site, run))         # a page nobody finds any more
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in listed or []])

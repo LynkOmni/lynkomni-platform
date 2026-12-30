@@ -22,7 +22,7 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half", "qy_matter")
+    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half", "qy_watched", "qy_matter")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
@@ -30,6 +30,7 @@ class QuerySee:
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
         create table if not exists qy_matter(owner text, site text, word text, level text, primary key(owner, site, word)) without rowid;
+        create table if not exists qy_watched(owner text, site text, what text, way text, least integer, value integer, since text, primary key(owner, site, what, way)) without rowid;
         create table if not exists qy_half(owner text, site text, name text, day text, change text, leave text, answer text, low integer, high integer, primary key(owner, site, name));
         create table if not exists qy_view(owner text, site text, list text, name text, chosen text, primary key(owner, site, list, name)) without rowid;
         create table if not exists qy_view_seen(owner text, site text, list text, name text, day text, was text, keys text, came text, gone text, came_n integer, gone_n integer, primary key(owner, site, list, name)) without rowid;
@@ -132,6 +133,36 @@ class QuerySee:
         if page: s.db.execute("insert or replace into qy_aim values(?,?,?,?)", (owner, site, word, page))
         else: s.db.execute("delete from qy_aim where owner=? and site=? and word=?", (owner, site, word))
         s.q.keep.anew(owner, site); return site
+
+    # ---- figures a business wants to be told about (catalog "watches")
+    def _figure(s, owner, site, what, t):
+        one = lambda sql, *a: s.db.execute(sql, a).fetchone(); day = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - n * Q.DAY))
+        if what == "health": return (one("select health from qy_run where owner=? and site=? and health is not null order by ended desc, id desc limit 1", owner, site) or [None])[0]
+        if what == "faults": return one("select count(*) from qy_found where owner=? and site=? and state='open'", owner, site)[0] if one("select 1 from qy_run where owner=? and site=? and health is not null", owner, site) else None
+        if what == "visits": return one("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and day between ? and ?", owner, site, day(28), day(1))[0] if one("select 1 from qy_visit where owner=? and site=? and day<=?", owner, site, day(28)) else None
+        return (one("select sites from qy_linkline where owner=? and site=? and of='' order by day desc limit 1", owner, site) or [None])[0]
+
+    def _watching(s, owner, d, at, now):
+        site, W, n = s.q.keep._own(owner, d["site"]), Q.REG["watches"], d["least"]
+        if d["what"] not in W["figures"] or d["way"] not in W["ways"]: raise Refused("not_complete")
+        if n is None:
+            if not s.db.execute("delete from qy_watched where owner=? and site=? and what=? and way=?", (owner, site, d["what"], d["way"])).rowcount: raise Refused("not_found")
+            return site
+        if type(n) is not int or not 0 <= n <= W["highest"]: raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_watched where owner=? and site=? and not (what=? and way=?)", (owner, site, d["what"], d["way"])).fetchone()[0] >= W["most"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_watched values(?,?,?,?,?,null,null)", (owner, site, d["what"], d["way"], n)); s._watched(owner, site, now); return site
+
+    def _watched(s, owner, site, t):
+        today = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t))
+        for what, way, n, since in s.db.execute("select what, way, least, since from qy_watched where owner=? and site=?", (owner, site)).fetchall():
+            v = s._figure(owner, site, what, t); over = v is not None and (v < n if way == "below" else v > n)
+            s.db.execute("update qy_watched set value=?, since=? where owner=? and site=? and what=? and way=?", (v, (since or today) if over else since if v is None else None, owner, site, what, way))
+
+    def watch_day(s, owner, t):
+        for site, in s.db.execute("select distinct site from qy_watched where owner=?", (owner,)).fetchall(): s._watched(owner, site, t)
+        s.db.commit()
+
+    def watched(s, owner, site): return [dict(zip(("what", "way", "least", "value", "since"), r)) for r in s.db.execute("select what, way, least, value, since from qy_watched where owner=? and site=? order by what, way", (owner, site))]
 
     def _matter(s, owner, d, at, now):
         """How important a followed word is, by the business's own word; the usual takes it back."""

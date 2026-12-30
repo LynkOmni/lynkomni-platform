@@ -163,6 +163,32 @@ class Check(unittest.TestCase):
         fr = lambda n, st=200: self.c._frames("m", SITE, {"robots_status": 0, "list_ok": n is not None, "list_n": n, "list_status": st}, self.t); [fr(100), fr(110), fr(None, 503), fr(80), fr(None, 404)]
         self.assertEqual(see()[3:], [("list_changed", "110", "80"), ("list_changed", "80", "0")], "100 to 110 is little; no answer says nothing")
 
+    def test_what_the_pages_say_most_often(self):
+        """Sentences are not crossed, little words never stand at an edge, what stands on every page is left out, and only the longest group is named."""
+        body = {"/": "Our shop. Fresh rye bread with seeds. Order here today.", "/a": "Fresh rye bread with seeds is baked. Order here today.", "/b": "We sell Fresh Rye Bread. Honey cake. Order here today.", "/c": "Honey cake with nuts. Order here today.", "/d": "Honey. Cake. Order here today."}
+        run = self.q.db.execute; [run("insert into qy_web(owner, site, address, path, links) values('m',?,?,?,1)", (SITE, AT + p, p)) for p in body]; [self.q._keep_page("m", AT + p, "t", "", w, False, T) for p, w in body.items()]; self.c._phrases("m", SITE)
+        self.assertEqual(run("select phrase, pages, n from qy_phrase order by pages desc, n desc, phrase").fetchall(), [("fresh rye bread", 3, 3), ("fresh rye bread with seeds", 2, 2), ("honey cake", 2, 2)])
+
+    def test_what_differs_from_the_check_before(self):
+        self.run_all(); web = lambda: self.c._web("m", SITE, "2026-01-01"); self.assertIsNone(web()["differ"], "one check has nothing beside it")
+        self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG[:200]); self.w.pages["/"] = html("Fresh bread in Kigali", LONG + '<a href="/cakes">Cakes page</a> <a href="/new">New page</a>'); self.w.pages["/new"] = html("New page", LONG + '<a href="/rye">Rye bread page</a>'); self.t += 8 * 86400; self.run_all()
+        d = {p: x for p, *x in web()["differ"]["rows"]}; self.assertEqual(d["/rye"][2], [1, 2]); a, b = d["/rye"][0]; self.assertGreater(a, 100); self.assertLess(b, 60); self.assertNotIn("/new", d, "nothing stands beside a new page"); self.assertIsNone(d["/rye"][1])
+        self.t += 8 * 86400; self.run_all(); self.assertEqual(web()["differ"], {"all": 0, "rows": []})
+
+    def test_styles_and_scripts_that_could_be_smaller(self):
+        self.assertEqual([C.loose("a{\n  b: c;\n\n  /* a note\n  goes on */\n}\n", "css"), C.loose("/*! keep */\nx();", "js"), C.loose("  // off\nx('// in');", "js"), C.loose("  // stays\nx", "css")], [29, 0, 9, 2])
+        css = ("body {\n" + "          color: red;\n" * 200 + "}\n").encode(); self.w.files = {"/big.css": css, "/own.js": b"x();" * 500}; old = self.w.__class__.__call__
+        def call(a):
+            p = "/" + a.split("/", 3)[3]
+            if a.startswith(AT) and p in self.w.files: self.w.asked.append(a); return {**answer(200, self.w.files[p], headers={"content-type": "text/plain"}), "address": a}
+            return old(self.w, a)
+        self.q.visit = self.q.peek = call; self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG, '<link rel=stylesheet href="/big.css"><script src="/own.js"></script><link rel=stylesheet href="https://other.example/x.css">'); self.run_all(); used = self.q.db.execute("select sum(pages) from qy_used").fetchone()
+        for i in range(10): self.c.step(self.t + 60 * i)
+        got = self.c._web("m", SITE, "2026-01-01")["looser"]; self.assertEqual(got, {"all": 1, "rows": [[AT + "/big.css", 3, 5, 1]]}); self.assertEqual(self.q.db.execute("select sum(pages) from qy_used").fetchone(), used, "costs no page of the plan"); n = self.w.asked.count(AT + "/big.css")
+        self.t += 8 * 86400; self.run_all()
+        for i in range(10): self.c.step(self.t + 60 * i)
+        self.assertEqual(self.w.asked.count(AT + "/big.css"), n + 1, "the same size is not read again, only looked at")
+
     def test_a_sharing_picture_that_is_gone(self):
         """It is looked at like the other files, and never counted into the weight of the page."""
         self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG, '<meta property="og:image" content="/gone-share.jpg">'); self.run_all()

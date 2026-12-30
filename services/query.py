@@ -434,11 +434,11 @@ class QueryCloud:
         for i, owner, site, address, why, tries, pace in rows:
             if (rest := s.rest.at(owner, t)): s.db.execute("update qy_wait set due=? where owner=?", (t + rest["try_again_s"], owner)); continue
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
-            mine = why not in ("outline", "rival", "listing") and not why.startswith(("door:", "once:", "linked:", "file:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
+            mine = why not in ("outline", "rival", "listing") and why != "body" and not why.startswith(("door:", "once:", "linked:", "file:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
             file = why.startswith("file:")                      # a picture, a script or a page of another website: only whether it is there and how big
-            free = probe or file or why == "prove"                      # costs no page, so it goes on when the month's pages are used
+            free = probe or file or why in ("prove", "body")                      # costs no page, so it goes on when the month's pages are used
             if not free and not s.left(owner, t):              # a running check ends with what it has read
-                s.db.execute("delete from qy_wait where owner=? and why='run'", (owner,)); s.db.execute("update qy_wait set due=? where owner=? and why<>'prove' and why not like 'probe:%' and why not like 'file:%'", (t + DAY, owner)); continue
+                s.db.execute("delete from qy_wait where owner=? and why='run'", (owner,)); s.db.execute("update qy_wait set due=? where owner=? and why not in ('prove','body') and why not like 'probe:%' and why not like 'file:%'", (t + DAY, owner)); continue
             try:
                 rob = s._robots(address, t)
                 if rob is None:
@@ -800,7 +800,7 @@ class QueryAutomations:
         l = s.q.write.month(subject, now) + s.q.write.week(subject, now); return {"drafts": l} if l else None
 
     def site_day(s, subject, payload, now=None):
-        s.q.leave.day(subject, now); s.q.check.frames_day(subject, _now(now)); s.q.check.daily_day(subject, _now(now)); n = s.q.site.day(subject, now); l = s.q.site.news(subject)
+        s.q.leave.day(subject, now); s.q.check.frames_day(subject, _now(now)); s.q.check.daily_day(subject, _now(now)); s.q.see.watch_day(subject, _now(now)); n = s.q.site.day(subject, now); l = s.q.site.news(subject)
         for x in l: s._tell(subject, "query_address_lost", x["address"], "query-moved-addresses")
         return {"waiting": n, "lost": l} if n or l else None
 

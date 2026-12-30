@@ -7,6 +7,7 @@ import { qyShareLink } from "../src/querysee.js";
 import { qeAct, qeDevice, qePage, qeSource, qeTyped } from "../src/queryembed.js";
 import { qyWordWorth } from "../src/querysift.js";
 import { qyHalves } from "../src/queryrank.js";
+import { qsWorld } from "../src/querysample.js";
 import { QxIndex, qxNear, qxWords } from "../src/querysearch.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/query.v1.json", import.meta.url), "utf8")) as { pages: [string, string][]; typed: [string, string | null][]; names: [string, string | null][] };
@@ -32,4 +33,8 @@ test("alike pages are shared into two halves with about the same visits", () => 
 });
 test("a word worth 40 is worth 70 when it matters more, and 20 when it matters less", () => {
   const r = { low: 99_999, high: 99_999, hard: { score: 60 } }; assert.deepEqual([qyWordWorth(r), qyWordWorth({ ...r, matter: "more" }), qyWordWorth({ ...r, matter: "less" }), qyWordWorth({ ...r, hard: null, matter: "more" })], [40, 70, 20, null]);
+});
+test("an own limit for a figure is set again, taken away, and told only once it is passed", () => {
+  const w = qsWorld(1798156800); const q = w.live, S = w.site, n = q.watched(S).length; assert.ok(n >= 2); assert.equal(q.watchFigure("Ama", S, "health", "below", 50).ok, true); assert.equal(q.watched(S).length, n); assert.equal(q.watched(S).find((x) => x.what === "health")!.least, 50);
+  assert.equal(q.watchFigure("Ama", S, "health", "beside", 1).ok, false); assert.equal(q.watchFigure("Ama", S, "faults", "above", -1).ok, false); assert.equal(q.watchFigure("Ama", S, "faults", "above", null).ok, false); assert.equal(q.watchFigure("Ama", S, "health", "below", null).ok, true); assert.equal(q.watched(S).length, n - 1);
 });
