@@ -321,7 +321,7 @@ function splitLater(mods) {
   const fromLater = reach([...Object.keys(LATER_ROOTS), "ts/src/calendar.js"].filter((m) => plain.includes(m)));   // the calendar hangs itself in (ts/src/calday.ts calHook), so it hands over no name
   const early = reach(mods.filter((m) => m.includes("=") || !fromLater.has(m)).filter((m) => !m.includes("=")));
   const later = plain.filter((m) => !early.has(m));
-  if (!later.length) return null;                           // a page whose own first screen is one of these parts (the developers' page) has no later part
+  if (!later.some((m) => m in LATER_ROOTS)) return null;                           // a page whose own first screen is one of these parts (the developers' page) has no later part
   return { early: mods.filter((m) => !later.includes(m)), later, hand: Object.entries(LATER_ROOTS).filter(([m]) => later.includes(m)).flatMap(([, n]) => n) };
 }
 /** The first part's names a later part may not read: a `let` the first part may still change would reach it as an old copy. */

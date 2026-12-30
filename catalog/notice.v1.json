@@ -80,6 +80,7 @@
   "centre_card": "a card in the middle on anything wider than a phone",
   "bottom_sheet": "a sheet from the bottom on a phone",
   "small_note": "a short passing line, such as Saved with Undo",
+  "beside": "opens right beside the box it belongs to and stays inside the screen, such as the calendar",
   "full_screen": "the whole screen: SOS and calls only",
   "badge": "a count on the bell or the icon"
  },
@@ -201,6 +202,16 @@
    "asked": true,
    "who": "the person",
    "often": "when opened"
+  },
+  {
+   "id": "calendar",
+   "family": "work",
+   "shape": "beside",
+   "file": "ts/src/calendar.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when a date box is opened",
+   "inline": true
   },
   {
    "id": "kit_sheets",
