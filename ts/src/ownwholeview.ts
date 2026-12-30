@@ -21,6 +21,7 @@ export function obwHtml(L: ObwLook, K: OhhKit, D: OwnHelpDesk, me: string, f: Re
   const who = K.sorted(obwCustomers(D)), pick = f["u_who"] ?? "";
   return `${otcBasics(L, K, D)}<section class="sup-card">${K.pick("ohuDays", "u_days", "ohu_open_days", String(b.open_days), SUPPORT_PLANS.desk.basics.open_days.map((n) => ({ value: String(n), label: obwDays(L, n) })), false)}<div class="ohv-days ohr-wide">${K.toggle("ohv:u:signed", t("ohu_signed_in"), b.signed_in)}</div></section>
     <section class="sup-card">${K.box("ohuWords", "u_words", "ohu_words", f["u_words"] ?? b.words.join("\n"), "Kivu Fresh\nZola", true)}<div class="sup-btns">${K.btn("ohv:u:words", "sow_save", "sup-primary")}</div></section>
+    <section class="sup-card"><p>${esc(t("otj_thanks_rule"))}</p>${K.box("otjThanks", "u_thanks", "otj_thanks", f["u_thanks"] ?? b.thanks.join("\n"), t("otj_thanks_hint"), true)}<div class="sup-btns">${K.btn("ohv:u:thanks", "sow_save", "sup-primary")}</div></section>
     <section class="sup-card">${nets.startsWith("<label") ? "" : `<h2>${esc(t("ohu_nets"))}</h2>`}<p>${esc(t("ohu_nets_rule"))}</p>${nets}</section>
     ${D.may(me, "people") && who.length ? `<section class="sup-card"><h2>${esc(t("ohu_forget"))}</h2><p>${esc(t("ohu_forget_rule"))}</p>${K.pick("ohuWho", "u_who", "oht_customer", pick, who)}${pick && f["u_sure"] ? noticeHtml(t, { level: "warning", text: t("ohu_forget_rule"), fix: { label: t("ohu_forget"), act: "ohv:u:forget" } }) : ""}<div class="sup-btns">${pick && f["u_sure"] ? K.btn("ohv:u:keep", "sul_stay") : K.btn("ohv:u:sure", "ohu_forget", "", pick ? "" : ` disabled data-why="${esc(t("sud_pick"))}"`)}</div></section>` : ""}`;
 }
@@ -28,7 +29,7 @@ export function obwHtml(L: ObwLook, K: OhhKit, D: OwnHelpDesk, me: string, f: Re
 export function obwAct(D: OwnHelpDesk, me: string, f: Record<string, string>, what: string, now: number): { r: OhRes; focus: string; label: string; done: string } | null {
   if (what === "sure") { f["u_sure"] = "1"; return null; } if (what === "keep") { delete f["u_sure"]; return null; }
   if (what === "signed") return { r: D.setBasic(me, "signed_in", !D.basics.signed_in, now), focus: "ohuDays", label: "ohu_open_days", done: "sow_saved" };
-  if (what === "words" || what === "nets") { const r = D.setBasic(me, what, obwLines(f[`u_${what}`] ?? D.basics[what].join("\n")), now); if (r.ok) delete f[`u_${what}`]; return { r, focus: what === "words" ? "ohuWords" : "ohuNets", label: `ohu_${what}`, done: "sow_saved" }; }
+  if (what === "words" || what === "nets" || what === "thanks") { const r = D.setBasic(me, what, obwLines(f[`u_${what}`] ?? D.basics[what].join("\n")), now); if (r.ok) delete f[`u_${what}`]; return { r, focus: what === "words" ? "ohuWords" : what === "thanks" ? "otjThanks" : "ohuNets", label: what === "thanks" ? "otj_thanks" : `ohu_${what}`, done: "sow_saved" }; }
   if (what === "forget") { const r = D.forget(me, f["u_who"] ?? "", now); delete f["u_sure"]; if (r.ok) delete f["u_who"]; return { r, focus: "ohuWho", label: "oht_customer", done: "ohv_removed" }; }
   return null;
 }

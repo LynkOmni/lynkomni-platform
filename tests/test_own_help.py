@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "blocks", "links", "old_tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "blocks", "links", "quicks", "old_tickets"])); json.dumps(x)
 
     def test_a_small_form_inside_a_ticket_ready_forms_earlier_rules_and_going_off_shift_by_itself(self):
         """The form asks two things; the second only after 'Broken'. Its answers come as the customer's own message, and no event carries a word of it."""
