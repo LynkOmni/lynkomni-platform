@@ -7,8 +7,9 @@ declare const process: { env: Record<string, string | undefined> }; const COMPAN
 const LATIN = (b: Uint8Array): string => new TextDecoder("latin1").decode(b), word = (n: number): string => `hq${n}zz`, home_ = (n: number): string => REGIONS[n % 3]!;
 make.message = async (from, to, raw) => ({ from, to, raw }); globalThis.fetch = async () => { throw new Error("no network here"); };
 /** Every company whose words lie in this machine. */
-const inStore = (s: Space): Set<number> => { const out = new Set<number>(); for (const x of s.stores.values()) for (const { name } of x.db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'")) { let rows: Record<string, unknown>[] = []; try { rows = x.db.all(`SELECT * FROM "${name}"`); } catch { continue; } for (const r of rows) for (const y of Object.values(r)) for (const m of (y instanceof Uint8Array ? LATIN(y) : String(y)).matchAll(/hq(\d+)zz/g)) out.add(Number(m[1])); } return out; };
-const inFiles = (b: R2): Set<number> => { const out = new Set<number>(); for (const [k, y] of b.kept) for (const m of `${k} ${LATIN(y)}`.matchAll(/hq(\d+)zz/g)) out.add(Number(m[1])); return out; };
+/** Under our own lock no word of theirs can be found anywhere, so there the names of the machines and files say whose they are. */ const LOCKED = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env["MAIL_HUSH"] === "1";
+const inStore = (s: Space, names = LOCKED): Set<number> => { const out = new Set<number>(); for (const [k, x] of s.stores) if (names) { const m = /^c(\d+)(?=\/|$)/.exec(k); if (m && x.db.all("SELECT 1 FROM sqlite_master WHERE name = 'shape'").length) out.add(Number(m[1])); } else for (const { name } of x.db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'")) { let rows: Record<string, unknown>[] = []; try { rows = x.db.all(`SELECT * FROM "${name}"`); } catch { continue; } for (const r of rows) for (const y of Object.values(r)) for (const m of (y instanceof Uint8Array ? LATIN(y) : String(y)).matchAll(/hq(\d+)zz/g)) out.add(Number(m[1])); } return out; };
+const inFiles = (b: R2): Set<number> => { const out = new Set<number>(); for (const [k, y] of b.kept) for (const m of `${k} ${LATIN(y)}`.matchAll(LOCKED ? /co\/c(\d+)(?=\/)/g : /hq(\d+)zz/g)) out.add(Number(m[1])); return out; };
 test("EML-44: a month of work of 5,000 companies, and nothing of any of them lies outside its own region", async () => {
   const seen = { "": 0, eu: 0, us: 0 } as Record<string, number>; let came = 0, left = 0;
   for (let from = FIRST; from < COMPANIES; from += WAVE) {
@@ -25,7 +26,7 @@ test("EML-44: a month of work of 5,000 companies, and nothing of any of them lie
     }
     ahead += DAY; await x.settle(); assert.equal(sent.length, l.length * 10); for (const n of l) { const f = await x.far("MAILBOX", `c${n}/ama`, "search", word(n), { now: Date.now() }) as { rows: unknown[] }; assert.ok(f.rows.length >= 30, "the search list is there, in its own region"); }
     const spaces = [x.mailbox, x.company, x.outbox, x.shares]; for (const at of REGIONS) { const files = at === "eu" ? x.eu : at === "us" ? x.us : x.r2, here = new Set([...spaces.flatMap((s) => [...inStore(at ? s.other.get(at) ?? new Set() as never : s)]), ...inFiles(files)]), want = l.filter((n) => home_(n) === at); assert.deepEqual([...here].sort((a, b) => a - b), want, `in ${at || "the first region"}`); seen[at]! += want.length; }
-    for (const s of [x.registry, x.mover, x.signin, x.closer]) for (const y of [s, ...s.other.values()]) assert.equal(inStore(y).size, 0, "what all regions share knows no word of an email");
+    for (const s of [x.registry, x.mover, x.signin, x.closer]) for (const y of [s, ...s.other.values()]) assert.equal(inStore(y, false).size, 0, "what all regions share knows no word of an email");
   }
   const all = COMPANIES - FIRST; assert.equal(came, all * 30); assert.equal(left, all * 10); assert.equal(seen[""]! + seen["eu"]! + seen["us"]!, all); console.log(`# ${all} companies, ${came} came, ${left} left, regions ${JSON.stringify(seen)}`);
 });
