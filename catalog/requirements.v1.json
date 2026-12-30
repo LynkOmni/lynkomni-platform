@@ -12950,6 +12950,84 @@
    "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
+   "id": "VOT-36",
+   "title": "One ballot for the whole meeting",
+   "does": "Three questions, five members, one receipt each: a chair in order (Chidi with 3 of 5), a fee above two thirds (3 of 4) and up to two works (Roof 4).",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-37",
+   "title": "A changed page asks for more than is allowed",
+   "does": "Four forged ballots, with three ticks, with none, with swapped answers and with one answer missing: all 4 refused, the honest one counts.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-38",
+   "title": "Shares, not heads",
+   "does": "1,000 shares of 510, 250 and 240 on a motion that needs more than half: 490 yes is refused, 510 yes passes.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-39",
+   "title": "Money for the village",
+   "does": "10,000 to spend on four projects: two at 9 points take 8,000, the third does not fit, the fourth makes it 10,000 with nothing left.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-40",
+   "title": "Strong wishes cost their square",
+   "does": "Nine points each: 2, 2 and 1 is allowed, 3 and 1 is stopped before it is locked, and a forged 27 is not counted and is told.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-41",
+   "title": "Nobody above half",
+   "does": "3, 3 and 1 of 7 votes: nobody is elected, the first two go to a second vote, which ends 4 to 3.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_ballot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
    "id": "ACA-01",
    "title": "Safety training for 3,000 workers on 40 sites",
    "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",

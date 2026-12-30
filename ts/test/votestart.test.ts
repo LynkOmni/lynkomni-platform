@@ -47,3 +47,7 @@ test("every way of counting on the list can be set up, voted and counted, and po
   // three people give 12 points: 8 and 4. Ama 8+8+8 = 24, Bola 4+4+4 = 12; 500 + 300 = 800 is all the money
   const E = new LiveElections(seededRng("money")), v = E.votes.get(run(E, S({ method: "budget", points: 12, costs: { Ama: 500, Bola: 300, Chidi: 400 }, budget_total: 800 }), [[8, 4, 0], [8, 4, 0], [8, 4, 0]]))!; assert.deepEqual([v.result!.totals, v.result!.funded, v.result!.left], [{ Ama: 24, Bola: 12, Chidi: 0 }, ["Ama", "Bola"], 0]);
 });
+test("a ballot that spends more wishes than allowed is not counted, and the organiser is told how many", () => {
+  // 3 + 3 + 3 votes cost 27 of 9 points; Ama 2 + 3 = 5 stays
+  const E = new LiveElections(seededRng("wish")), v = E.votes.get(run(E, S({ method: "quadratic" }), [[2, 2, 1], [3, 0, 0], [3, 3, 3]]))!; assert.deepEqual([v.result!.winners, v.result!.refused], [["Ama"], 1]);
+});

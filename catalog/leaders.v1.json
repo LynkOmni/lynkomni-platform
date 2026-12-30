@@ -5279,7 +5279,9 @@
     "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1bshK",
     "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1bshI",
     "https://www.capterra.com/p/159426/Simply-Voting/",
-    "https://www.idea.int/sites/default/files/2025-11/online-voting-current-and-future-practices.pdf"
+    "https://www.idea.int/sites/default/files/2025-11/online-voting-current-and-future-practices.pdf",
+    "https://www.simplyvoting.com/features/",
+    "https://electionbuddy.com/features/"
    ],
    "gaps": [
     {
@@ -5386,6 +5388,62 @@
      "lynkomni": "Not yet: Certification, an outside cryptographers' review and a public attack test come first; this edge waits for real elections and is never claimed before",
      "built": false,
      "build_in": "14"
+    },
+    {
+     "id": "several_questions",
+     "leader": "Several questions on one ballot, from one to a number of choices, with words, pictures, papers and videos beside them",
+     "lynkomni": "Each question is locked, proven and counted by itself under one receipt; the ballot's own proof holds every voter to the number of choices; every name takes the same room, and the organiser is told when one has less than the others",
+     "built": true,
+     "where": "core/vote_ballot.py, ts/src/voteballot.ts, voteaskview.ts, voteview.ts"
+    },
+    {
+     "id": "every_way_on_screen",
+     "leader": "Some ways of counting on screen",
+     "lynkomni": "All 23 ways of counting can be set up on screen, each explained in one plain sentence; shares count on a motion, and a second vote is set up in one press",
+     "built": true,
+     "where": "ts/src/voteorg.ts, voteorgview.ts"
+    },
+    {
+     "id": "quick_start",
+     "leader": "An older vote is copied, voters come from a file",
+     "lynkomni": "Ready examples, a copy that never takes voters, trustees or results, voters from a file whose columns are found by themselves or from an older vote, and the ballot shown as a voter sees it",
+     "built": true,
+     "where": "ts/src/votestart.ts, voteorgview.ts"
+    },
+    {
+     "id": "results_as_files",
+     "leader": "Results as a file and a printed receipt",
+     "lynkomni": "Results, votes and voters as print, PDF, Word, Excel or CSV; the receipt is printed without the choice",
+     "built": true,
+     "where": "ts/src/officeview.ts, voteview.ts vtReceiptPage"
+    },
+    {
+     "id": "put_forward",
+     "leader": "Voters put people forward, who accept and add words and a photo",
+     "lynkomni": "The rules are drawn up in the options table; each person says yes themselves before they are listed",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "running_a_vote",
+     "leader": "Own words and days for messages, messages to some, voters added or corrected, a question for some voters, observers, results published or taken back, an old vote put away",
+     "lynkomni": "Reminders, closing later with two people and the log are built; the rest is the options table's piece 3",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "written_names",
+     "leader": "A name that is not listed and a comment with the ballot",
+     "lynkomni": "Written answers are mixed before they are read, so nobody is known by the writing",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "rooms_and_meetings",
+     "leader": "Voting on a shared device in a room, on paper, and during a video meeting",
+     "lynkomni": "The code sheet and the basic phone already work without an own device",
+     "built": false,
+     "build_in": "7"
     }
    ],
    "tasks_target": 20,
@@ -5424,7 +5482,13 @@
     "VOT-32",
     "VOT-33",
     "VOT-34",
-    "VOT-35"
+    "VOT-35",
+    "VOT-36",
+    "VOT-37",
+    "VOT-38",
+    "VOT-39",
+    "VOT-40",
+    "VOT-41"
    ],
    "status": "compared",
    "compared": "2026-12-22"
