@@ -65,7 +65,7 @@ import { DeviceShell, screenArticles } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
 import { Reservations } from "../../../ts/src/reservations.js";
 import type { practiceShop } from "../../../ts/src/hwlive.js";
-import type { practicePrinting, printingAct, printingHtml } from "../../../ts/src/printview.js";
+import type { practicePrinting, printingAct, printingFile, printingHtml, printingInput, printingOpened } from "../../../ts/src/printview.js";
 import type { dvState, hardwareAct, hardwarePageHtml } from "../../../ts/src/hwview.js";
 import { driverFallback, driverState, needsInstall } from "../../../ts/src/drivers.js";
 import { DRIVERS } from "../../../ts/src/drivers.generated.js";
@@ -118,6 +118,7 @@ import type { OfficeView } from "../../../ts/src/officeview.js";
 import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import type { rpEntry } from "../../../ts/src/rianplans.js";
 import type { MeshDemo } from "../../../ts/src/meshdemo.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
@@ -797,6 +798,12 @@ const LA = {
 const laLook = (): LaLook => ({ t, icon: (id, cls) => icon(id, cls), money: (m) => money(m) });
 const laDecimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const laMinor = (major: number): number => Math.round(major * 10 ** laDecimals());
+/** Keeps a line for LynkAssist, from its page or from the chat, and gives the word that says what happened. */
+function laKeep(text: string): "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no" {
+  const line = text.trim(), r = remember(TRUST, CHAT, { kind: "remember_that", scope: "business", text: line, ctx_scope: "business", memory_on: LA.memoryOn, count: LA.memory.length, code_words: codeWords(t) });
+  if (line && r.keep) { if (!LA.memory.some((m) => m.text === line)) LA.memory.unshift({ id: newId(), text: line, scope: "business", role_min: S.role === "owner" ? "owner" : "cashier" }); return "rn_mem_done"; }
+  return r.why === "never_secrets" ? "rn_mem_secret" : r.why === "memory_off" ? "rn_mem_off" : "rn_mem_no";
+}
 const laRoleOff = (area: string): boolean => LA.off.has(`${S.role}:${area}`);
 /** Who may answer a request: a big change by the owner or a manager who is not the person asking; the rest by the owner only. */
 const laMayAnswer = (r: { kind?: string; role: Role }): boolean => (r.kind === "round" ? (S.role === "owner" || S.role === "manager") && S.role !== r.role : owner());
@@ -889,9 +896,7 @@ function laAct(rest: string): void {
     case "fine": LA.fine.add(a); LA.shown += 1; draw(); return;
     case "pace": LA.pace = ["less", "normal", "more"].includes(a) ? a : "normal"; draw(); return;   // each person sets their own pace
     case "remember": {
-      const r = remember(TRUST, CHAT, { kind: "remember_that", scope: "business", text: LA.draft.trim(), ctx_scope: "business", memory_on: LA.memoryOn, count: LA.memory.length, code_words: codeWords(t) });
-      if (LA.draft.trim() && r.keep) { LA.memory.unshift({ id: newId(), text: LA.draft.trim(), scope: "business", role_min: S.role === "owner" ? "owner" : "cashier" }); LA.draft = ""; toast(t("at_remembered")); }
-      else toast(t(r.why === "never_secrets" ? "at_never_secrets" : r.why === "memory_off" ? "at_memory_off" : "at_not_kept"));
+      const said = laKeep(LA.draft); if (said === "rn_mem_done") LA.draft = ""; toast(t(said));
       return;
     }
     case "forget": LA.memory = LA.memory.filter((m) => m.id !== a); toast(t("at_forgotten")); return;
@@ -933,6 +938,7 @@ const DSH = new DeviceShell({
   locale: () => ({ language: PACKS[S.lang]?.native ?? S.lang, region: pack().sample ? t("sample_country") : pack().name, currency: pack().currency, english: S.lang === "en" }),
   run: (a) => { if (a === "pictures") { if (DSH.pictures) S.toggles.add("low_literacy"); else S.toggles.delete("low_literacy"); return; } S.screen = "app"; act(a); }, redraw: () => draw(),
   lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang), packMade: () => packDay(locale()),
+  more: (q) => { if (!lateReady()) return []; const own = OV.asked(q); return own ? [{ id: "records", topic: "price", ...own, source: "records" }] : late<typeof rpEntry>("rpEntry")(q, knowledgeFor(PACKS, S.lang), t, locale()); },
   crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/e/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
     const reg = DATA.screens.find((x) => bare(x) === p) ?? DATA.screens.find((x) => bare(x).startsWith(`${p}/`)); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); if (reg?.id === "work_apps") return t("pm_wa_title"); if (reg?.id === "suggestions") return t("cx_title"); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
 }, { firstRun: false });
@@ -1408,7 +1414,7 @@ const HOLDS = new Reservations((type, payload) => { emit(type, payload, "server"
 /** LynkDriver on this device (testing control in the panel: up to date, not installed, update due, update overdue). */
 const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_printer", "barcode_scanner", "cash_drawer"] };
 /** All hardware of the business (DRIVER UPDATE D26), on practice hardware here. */
-const HWL = madeLater(() => late<typeof practiceShop>("practiceShop")(nowS)), HWS = madeLater(() => late<typeof dvState>("dvState")()), PRT = madeLater(() => late<typeof practicePrinting>("practicePrinting")(nowS, "me"));   // the Hardware page's practice shop and printing: made when that page opens, never before the first screen
+const HWL = madeLater(() => late<typeof practiceShop>("practiceShop")(nowS)), HWS = madeLater(() => late<typeof dvState>("dvState")()), PRT = madeLater(() => { const A = late<typeof practicePrinting>("practicePrinting")(nowS, "me"); late<typeof printingOpened>("printingOpened")(A, location.search); return A; });   // the Hardware page's practice shop and printing: made when that page opens, never before the first screen
 const hwPart = (draw1: () => string): string => { if (lateReady()) return draw1(); whenLate(() => draw()); return skeletonHtml("list", t("loading")); };
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
@@ -1807,15 +1813,16 @@ let SX_MADE: SaverTool | null = null;
 function sxt(): SaverTool {
   const cur = pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
   const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
-  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => { const group = id === "soap" ? "home" : id === "water" ? "drinks" : "food"; return { id, name, price, cost, group, groupName: t(`cat_${group}`) }; }), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-09-20", t("sx_name_hint"), t("sx_rd_pair"));
   OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");
   OV.sales.sales.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkstock.orders");          // the same rules price a client's subscriptions in LynkInv
+  SX_MADE.branches = [{ id: "one", name: t("ppl_sv_place_a") }, { id: "two", name: t("ppl_sv_place_b") }];
   SX_MADE.shops = [{ id: "lake", name: "Lake Bakery" }, { id: "hill", name: "Hill Tailors" }];
   return SX_MADE;
 }
 const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money, locale: locale(), today: "2026-11-25", may: S.role === "owner" || S.role === "manager", label: (f) => forFamily(f) ?? nameById(f) ?? f, esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary inline", ghost: "ghost inline" });
 function saverToolPhone(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("list", t("loading")); } return sxt().page(sxLook()); }
-const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: (c) => formatMoney(c, "USD", locale()), locale: locale(), online: online(), still: S.toggles.has("lite_mode"), may: S.role === "owner", today: "2026-11-25", label: (f) => forFamily(f) ?? f, tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(forFamily(f) ?? f); return id ? icon(id) : ""; }, esc, btn: "primary inline", ghost: "ghost inline" });
+const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: (c) => formatMoney(c, "USD", locale()), locale: locale(), online: online(), still: S.toggles.has("lite_mode"), may: S.role === "owner", me: "me.k", today: "2026-11-25", label: (f) => forFamily(f) ?? f, tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(forFamily(f) ?? f); return id ? icon(id) : ""; }, esc, btn: "primary inline", ghost: "ghost inline" });
 function plpAct(a: string): boolean {
   if (!lateReady() || !/^(ob|pl):/.test(a)) return false; const p = plp(), r = p.act(a, plpLook()); if (!r) return false;
   if (r === "page") { S.tab = "business"; S.view = "setting"; S.hub = "settings"; S.setting = "plans_billing"; }
@@ -1843,7 +1850,7 @@ function shvPlans(): string {
 const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", till_office: "lynkpos", card_office: "lynkvcard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", property: "lynkproperty", exchange: "lynkexchange", own_apps: "own_apps", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards", buy_many: "lynkessential", betting: "lynkbet" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ logo: () => (BS.logo?.src ? pictureHtml(BS.logo.src, shop(), "1 / 1") : ""), phoneField: (id, label) => phoneField(id, label, WY_TYPED[id] ?? ""), langs: () => Object.entries(PACKS).map(([code, p]) => ({ code, name: p.native, dir: p.dir })), say: (l, k, v = {}) => (PACKS[l]?.texts[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m)), sold: broughtSale, lang: () => S.lang, out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(),
-  chat: { number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang, country: () => S.country, online: () => online(), redraw: () => rnDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => knowledgeFor(PACKS, S.lang), currency: () => pack().currency, locale: () => locale(), trade: () => (S.btype === "restaurant" ? "food" : S.btype === "no_till" ? "services" : "shop") }, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
+  chat: { number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang, country: () => S.country, online: () => online(), redraw: () => rnDraw(), run: (a) => act(a), ready: () => knowledgeFor(PACKS, S.lang), currency: () => pack().currency, locale: () => locale(), role: () => S.role, memory: { lines: () => (LA.memoryOn ? LA.memory.filter((m) => m.scope === "business" && (m.role_min !== "owner" || owner())).map((m) => m.text) : []), keep: (text) => laKeep(text), forget: (x) => { LA.memory = LA.memory.filter((m) => m.text !== x); }, on: () => LA.memoryOn, turn: (on) => { LA.memoryOn = on; } }, trade: () => (S.btype === "restaurant" ? "food" : S.btype === "no_till" ? "services" : "shop") }, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
 let OFP = "";                                       // the office page open inside its hub
 const ofPages = (svc: OfficeService): readonly { id: string; slot: string }[] => OFFICE_PAGES[svc].filter((p) => p.id !== "ag_chat");   // the chat has its own screen on a phone (assistantChat)
 const ofCurrent = (svc: OfficeService): string => (ofPages(svc).some((p) => p.id === OFP) ? OFP : ofPages(svc)[0]!.id);
@@ -1904,7 +1911,7 @@ function hubBody(id: string): string {
     case "team": extra = `<label class="switch"><span>${esc(t("staff_profit"))}</span><input type="checkbox" data-in="perm" ${S.perms.staffSeeProfit ? "checked" : ""} ${canChangeSettings(S.role) ? "" : 'disabled data-why="owner_only"'}></label>
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
       <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
-    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hwPart(() => late<typeof hardwarePageHtml>("hardwarePageHtml")(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) }) + late<typeof printingHtml>("printingHtml")(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", money, team: (x) => t(`dv_p_${x}`) }))}`; extra += nearBox(); break;
+    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hwPart(() => late<typeof hardwarePageHtml>("hardwarePageHtml")(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) }) + late<typeof printingHtml>("printingHtml")(PRT, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x), me: "me", day: (x) => dateOnly(x * 1000), money, decimals: mdDecimals(), team: (x) => t(`dv_p_${x}`) }))}`; extra += nearBox(); break;
     case "plans_billing": extra = shvPlans() + `<p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
@@ -2431,7 +2438,7 @@ function act(a: string): void {
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
   if (TABLES.act(a)) { if (S.tab === "tables") { const x = TABLES.said(); if (x) { toast(x); return; } } draw(); return; }
   if (PART.act(a)) { if (PART.goesOn()) S.view = "pay"; else if (["main", "basket"].includes(S.view) && !S.cart.lines().length) S.view = "main"; const x = PART.said(); if (x) toast(x); else draw(); return; }   // the shared selling part
-  if (/^(dv|dq):/.test(a) && lateReady() && (late<typeof hardwareAct>("hardwareAct")(HWL, HWS, a, S.role) || late<typeof printingAct>("printingAct")(PRT, a, "me", S.role))) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
+  if (/^(dv|dq):/.test(a) && lateReady() && (late<typeof hardwareAct>("hardwareAct")(HWL, HWS, a, S.role) || late<typeof printingAct>("printingAct")(PRT, a, "me", S.role, { t, decimals: mdDecimals() }))) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
   if (lateReady() && a.startsWith("sx:") && sxt().act(a, sxLook())) { draw(); document.querySelector<HTMLElement>(`#app [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return; }
   if (plpAct(a)) return;                                          // LynkSaver: the orbit and the Plans page
   if (a.startsWith("adp:") && a !== "adp:support" && lateReady() && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
@@ -2643,6 +2650,7 @@ function rnDraw(): void { const id = (document.activeElement as HTMLElement | nu
 function keepOf(id: string): void { if (!id) return; const el = document.getElementById(id) as HTMLInputElement | null; if (el) { const n = el.value.length; el.focus(); try { el.setSelectionRange(n, n); } catch { /* not a text field */ } } }
 function onInput(el: HTMLInputElement): void {
   const k = el.dataset["in"] ?? "", digits = (n: number): string => asciiDigits(el.value).replace(/[^0-9]/g, "").slice(0, n);
+  if (k.startsWith("dq:")) { if (el.tagName !== "SELECT" && lateReady()) late<typeof printingInput>("printingInput")(PRT, k, el.value); return; }
   if (k.startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input(k.slice(3), el.value); return; }
   if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
@@ -2657,7 +2665,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value) && c.type === "search") { const at = c.selectionStart; draw(); const n = document.getElementById(c.id) as HTMLInputElement | null; n?.focus(); n?.setSelectionRange(at, at); } return; }
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
@@ -2697,6 +2705,7 @@ function m3Change(k: string, el: HTMLInputElement & HTMLSelectElement): void {
 function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "";
   if ((el.dataset["act"] ?? "").startsWith("ps:")) { psAct((el.dataset["act"] ?? "").slice(3)); return; }
+  if (k.startsWith("dq:")) { if (lateReady() && late<typeof printingInput>("printingInput")(PRT, k, el.value)) draw(); return; }
   if (k.startsWith("ps:")) { if (PD.input(k.slice(3), el.value)) draw(); return; }
   if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
@@ -2704,12 +2713,13 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
+  if ((el.dataset["file"] ?? "").startsWith("dq:")) { const x = (el as HTMLInputElement).files?.[0]; if (x && lateReady()) late<typeof printingFile>("printingFile")(PRT, el.dataset["file"] ?? "", x, draw); return; }
   if ((el.dataset["file"] ?? "").startsWith("adp:")) { late<typeof studioFile>("studioFile")(el as HTMLInputElement, adp().desk, () => draw()); return; }
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"] === "of:cc:file") { void OV.cc.take(f).then(() => draw()); return; } if (f && inp.dataset["file"] === "of:ac:std") { void f.arrayBuffer().then((b) => OV.ac.file("of:ac:std", f.name, new Uint8Array(b))).then(() => draw()); return; } if (f && inp.dataset["file"]!.startsWith("of:hb:")) { OV.dp.hb.file(inp.dataset["file"]!, f, f.name, draw); return; } if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
   if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value)) draw(); return; }
   if (k.startsWith("adp:")) { if (el.tagName === "SELECT" && adp().input(k, el.value) === "redraw") draw(); return; }
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
   if (k.startsWith("of:")) { if (el.tagName === "SELECT" && lateReady() && OV.input(k, el.value)) draw(); return; }

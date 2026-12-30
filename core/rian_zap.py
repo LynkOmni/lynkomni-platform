@@ -14,12 +14,15 @@ Z = ZAP["match"]
 _UNSPACED = ((0x0E00, 0x0EFF), (0x1000, 0x109F), (0x1780, 0x17FF), (0x3040, 0x30FF), (0x3400, 0x9FFF))
 
 
+_MIXED = re.compile(r"(?<=[A-Za-z0-9])(?=[\u0370-\u0482\u048a-\u058f\u05d0-\u05ea\u0620-\u064a\u0671-\u06d3\u0900-\u1cff\uac00-\ud7af])|(?<=[\u0370-\u0482\u048a-\u058f\u05d0-\u05ea\u0620-\u064a\u0671-\u06d3\u0900-\u1cff\uac00-\ud7af])(?=[A-Za-z])")   # LynkPOS에서, በLynkPOS: a name with an ending or a small word of another script glued to it
+
+
 # ---- finding the answer ----
 def words(text):
     """The words of a text in any script, in small letters; a run written without spaces gives its pairs of letters. A name or a number
     glued to such a run (LynkStat多少钱) is a word of its own."""
     out, held, glued = [], "", False
-    for c in list(text) + [" "]:
+    for c in list(_MIXED.sub(" ", text)) + [" "]:
         kind = unicodedata.category(c)[0]
         here = any(a <= ord(c) <= b for a, b in _UNSPACED)
         if held and (kind not in "LMN" or kind != "M" and here != glued):
@@ -31,6 +34,11 @@ def words(text):
     return out
 
 
+def _syllable(c):
+    """A letter of Korean or Ethiopic (Amharic) writing: it holds a consonant and its vowel."""
+    return "\uac00" <= c <= "\ud7a3" or "\u1200" <= c <= "\u135f"
+
+
 def _marks(text):
     """Every word, and its pieces of three letters so that another ending of the word still counts: {mark: how much}."""
     out = {}
@@ -39,12 +47,16 @@ def _marks(text):
         edge = "^" + w + "$"
         for i in range(len(edge) - 2):
             out.setdefault(edge[i:i + 3], 1)
+        if any(_syllable(c) for c in w):                                     # a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+            bare = "".join(chr(ord(c) & ~7) if 0x1200 <= ord(c) <= 0x135f else c for c in edge)
+            for i in range(len(bare) - 1):
+                out.setdefault("~" + bare[i:i + 2], 1)
     return out
 
 
-def index(entries):
+def index(entries, read=False):
     """Makes entries ready to search: [{"id", "qs": [ways to ask], "a", "source"}]. a is None for a question whose answer needs signing in:
-    Zap knows it, never answers it with the nearest open one, and says where it stands."""
+    Zap knows it, never answers it with the nearest open one, and says where it stands. read: the words of the answers help to find the choices too."""
     rows, seen = [], {}
     for n, e in enumerate(entries):
         for q in e["qs"]:
@@ -52,7 +64,11 @@ def index(entries):
             rows.append((n, m, _names(q), q))
             for k in m:
                 seen[k] = seen.get(k, 0) + 1
-    return {"entries": entries, "rows": rows, "seen": seen, "size": len(rows)}
+    told, known = [_marks(e["a"] or "") for e in entries] if read else None, {}
+    for m in told or ():
+        for k in m:
+            known[k] = known.get(k, 0) + 1
+    return {"entries": entries, "rows": rows, "seen": seen, "size": len(rows), "told": told, "known": known}
 
 
 def _names(text):
@@ -104,6 +120,7 @@ def match(ix, question, plain=None):
     whole = sum(weight(k, c) for k, c in asked.items())
     names = _names(question)
     usual = common(ix)
+    brand = ix["told"] is not None and not any(w.startswith("lynk") for w in words(question))
     best = {}
     for n, marks, own, ready in ix["rows"]:
         both = sum(weight(k, c) for k, c in asked.items() if k in marks)
@@ -111,25 +128,54 @@ def match(ix, question, plain=None):
         score = (2 * (10000 * both // whole) + 10000 * both // its) // 3
         if own != names or score >= Z["sure"] and not _telling(question, ready, plain) or Z["sure"] <= score < Z["sure_missing"] and _missing(question, ready, usual):
             score = min(score, Z["sure"] - 1)                               # another product's name, another number, or a telling word that does not match: never sure
+        if brand and score < Z["sure"] and "lynkomni" in words(ready) and len(set(words(ready))) <= Z["brand_words"] and _missing(question, ready, usual):
+            continue                                                         # "Tell me a joke" is no "Tell me about LynkOmni"
         if score > best.get(n, 0):
             best[n] = score
     order = sorted(best, key=lambda n: (-best[n], n))
-    if not order or best[order[0]] < Z["close"]:
-        return none
-    top = best[order[0]]
     said = ix["entries"]
-    rival = next((best[n] for n in order[1:] if said[n]["a"] != said[order[0]]["a"]), 0)
-    if top >= Z["sure"] and (top - rival >= Z["lead"] or top == 10000 > rival):   # the very same question is sure
-        return {"kind": "sure", "ids": [said[order[0]]["id"]], "score": top}
+    if order and best[order[0]] >= Z["sure"]:
+        top = best[order[0]]
+        rival = next((best[n] for n in order[1:] if said[n]["a"] != said[order[0]]["a"]), 0)
+        if top - rival >= Z["lead"] or top == 10000 > rival:                 # the very same question is sure
+            return {"kind": "sure", "ids": [said[order[0]]["id"]], "score": top}
+    offer, least = best, Z["close"]
+    if ix["told"] is not None:                                               # which answers speak of what was asked
+        tells = {k: c * (len(said) // ix["known"].get(k, 1)).bit_length() for k, c in asked.items()}
+        every, least = sum(tells.values()), Z["close_read_syllables" if any(_syllable(c) or "\u3040" <= c <= "\u30ff" or "\u3400" <= c <= "\u9fff" for c in question) else "close_read"]
+        offer = {n: v + (10000 * sum(t for k, t in tells.items() if k in ix["told"][n]) // every) * Z["answer_share"] // 100 for n, v in best.items()}
+        order = sorted(offer, key=lambda n: (-offer[n], n))
+    if not order or offer[order[0]] < least:
+        return none
     ids, answers = [], []
     for n in order:
-        if best[n] >= Z["close"] and said[n]["a"] not in answers and len(ids) < Z["options_max"]:
+        if offer[n] >= least and said[n]["a"] not in answers and len(ids) < Z["options_max"]:
             ids.append(said[n]["id"])
             answers.append(said[n]["a"])
-    return {"kind": "close", "ids": ids, "score": top}
+    return {"kind": "close", "ids": ids, "score": best[order[0]]}
 
 
-def ask(question, own, business, pack, now):
+def meant(ix, question, near):
+    """The ready questions nearest in meaning, for a question Zap itself found nothing for. near: [(id, which way of asking, how near in hundredths
+    of a percent)] from the small free model on the shop's own computer (services/rian_meaning.py). Only ever a choice to pick from, never an answer."""
+    names, best = _names(question), {}
+    entries = {e["id"]: (n, e) for n, e in enumerate(ix["entries"])}
+    for who, way, score in near:
+        if who not in entries or type(score) is not int or type(way) is not int or not 0 <= way < len(entries[who][1]["qs"]):
+            continue
+        n, e = entries[who]
+        if score >= Z["meaning"] and _names(e["qs"][way]) == names:          # another product's name is never the same question
+            best[n] = max(best.get(n, 0), score)
+    ids, answers = [], []
+    for n in sorted(best, key=lambda n: (-best[n], n)):
+        e = ix["entries"][n]
+        if e["a"] not in answers and len(ids) < Z["options_max"]:
+            ids.append(e["id"])
+            answers.append(e["a"])
+    return ids
+
+
+def ask(question, own, business, pack, now, near=()):
     """The whole of Zap for one question. own, business and pack are index()ed lists; now: {"ai", "online", "tasks"} say what works at this
     moment. {"kind", "from", "q", "a", "source", "options", "next"}: q is the ready question it answered, always shown above the answer; next is
     never empty."""
@@ -141,7 +187,9 @@ def ask(question, own, business, pack, now):
             return {"kind": "sure" if e["a"] is not None else "sign_in", "from": where, "id": e["id"], "q": e["qs"][0], "a": e["a"], "source": e["source"], "options": [], "next": steps(False, now)}
         if m["kind"] == "close" and m["score"] >= Z["close_with_ai" if now.get("ai") else "close"] and (found is None or m["score"] > found[2]["score"]):
             found = (where, ix, m)
-    options = [] if found is None else [{"id": e["id"], "q": e["qs"][0], "from": found[0]} for i in found[2]["ids"] for e in found[1]["entries"] if e["id"] == i]
+    if found is None:                                                        # the meaning finder only fills the place Zap leaves empty
+        found = ("pack", pack, {"ids": meant(pack, question, near)})
+    options = [{"id": e["id"], "q": e["qs"][0], "from": found[0]} for i in found[2]["ids"] for e in found[1]["entries"] if e["id"] == i]
     return {"kind": "close" if options else "none", "from": None, "id": None, "q": None, "a": None, "source": None, "options": options, "next": steps(bool(options), now)}
 
 

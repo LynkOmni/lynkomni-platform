@@ -4,7 +4,7 @@ import base64, hashlib, hmac, json, os, secrets, time
 
 SECRET = os.environ.get("LYNK_CAP_SECRET", "dev-only-change-me")
 WINDOW = 30
-KINDS = {"ticket_entry", "pay_link", "receipt_verify", "shop_door", "newsletter_confirm", "newsletter_unsubscribe"}
+KINDS = {"ticket_entry", "pay_link", "receipt_verify", "shop_door", "newsletter_confirm", "newsletter_unsubscribe", "newsletter_choices"}
 
 def _sig(body): return hmac.new(SECRET.encode(), body.encode(), hashlib.sha256).hexdigest()[:32]
 

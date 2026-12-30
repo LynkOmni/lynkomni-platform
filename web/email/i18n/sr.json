@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "Са вашег налога је уклоњен приступни кључ",
   "em_payout_change_requested": "Чека промена рачуна на који стиже ваш новац",
   "em_please_sign": "Документ чека ваш потпис",
+  "em_print_report_ready": "Извештај о штампању је спреман",
   "em_receipt": "Ваша потврда о куповини",
   "em_recovery_attempts_blocked": "Блокирали смо покушаје уласка у ваш налог",
   "em_recovery_cancelled": "Опоравак налога је заустављен",

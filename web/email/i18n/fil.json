@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "May inalis na passkey sa iyong account",
   "em_payout_change_requested": "Naghihintay ang pagbabago sa account na tumatanggap ng pera mo",
   "em_please_sign": "Naghihintay ng lagda mo ang isang dokumento",
+  "em_print_report_ready": "Handa na ang ulat ng pag-print",
   "em_receipt": "Ang iyong resibo",
   "em_recovery_attempts_blocked": "Hinarangan namin ang mga pagtatangkang pumasok sa iyong account",
   "em_recovery_cancelled": "Itinigil ang pagbawi ng account",

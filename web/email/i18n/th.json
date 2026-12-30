@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "บัญชีของคุณจะถูกปิด",
   "em_account_created": "บัญชี LynkOmni ของคุณพร้อมแล้ว",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "นำพาสคีย์ออกจากบัญชีของคุณแล้ว",
   "em_payout_change_requested": "การเปลี่ยนบัญชีที่รับเงินของคุณกำลังรออยู่",
   "em_please_sign": "เอกสารรอลายเซ็นของคุณ",
+  "em_print_report_ready": "รายงานการพิมพ์พร้อมแล้ว",
   "em_receipt": "ใบเสร็จของคุณ",
   "em_recovery_attempts_blocked": "เราบล็อกความพยายามเข้าบัญชีของคุณ",
   "em_recovery_cancelled": "การกู้คืนบัญชีถูกหยุดแล้ว",

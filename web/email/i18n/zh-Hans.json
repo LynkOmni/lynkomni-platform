@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "您的账户将被关闭",
   "em_account_created": "您的 LynkOmni 账户已就绪",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "您的账户移除了一个通行密钥",
   "em_payout_change_requested": "您的收款账户更改正在等待",
   "em_please_sign": "有文件等待您签名",
+  "em_print_report_ready": "打印报告已准备好",
   "em_receipt": "您的收据",
   "em_recovery_attempts_blocked": "我们阻止了进入您账户的尝试",
   "em_recovery_cancelled": "账户找回已停止",

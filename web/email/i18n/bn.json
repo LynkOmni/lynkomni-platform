@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "আপনার অ্যাকাউন্ট থেকে একটি পাসকি সরানো হয়েছে",
   "em_payout_change_requested": "যে অ্যাকাউন্টে আপনার টাকা আসে তা বদলের অনুরোধ অপেক্ষায় আছে",
   "em_please_sign": "একটি নথি আপনার স্বাক্ষরের অপেক্ষায় আছে",
+  "em_print_report_ready": "ছাপার প্রতিবেদন তৈরি",
   "em_receipt": "আপনার রসিদ",
   "em_recovery_attempts_blocked": "আমরা আপনার অ্যাকাউন্টে ঢোকার চেষ্টা আটকেছি",
   "em_recovery_cancelled": "অ্যাকাউন্ট পুনরুদ্ধার থামানো হয়েছে",

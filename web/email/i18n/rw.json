@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "Konti yawe izafungwa",
   "em_account_created": "Konti yawe ya LynkOmni iriteguye",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "Urufunguzo rwo kwinjira rwakuwe kuri konti yawe",
   "em_payout_change_requested": "Guhindura konti amafaranga yawe ajyaho birategereje",
   "em_please_sign": "Inyandiko itegereje umukono wawe",
+  "em_print_report_ready": "Raporo y'icapa irateguye",
   "em_receipt": "Inyemezabuguzi yawe",
   "em_recovery_attempts_blocked": "Twahagaritse abageragezaga kwinjira muri konti yawe",
   "em_recovery_cancelled": "Kugarura konti byahagaritswe",

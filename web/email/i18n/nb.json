@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "En tilgangsnøkkel ble fjernet fra kontoen din",
   "em_payout_change_requested": "En endring av kontoen pengene dine går til, venter",
   "em_please_sign": "Et dokument venter på signaturen din",
+  "em_print_report_ready": "Utskriftsrapporten er klar",
   "em_receipt": "Kvitteringen din",
   "em_recovery_attempts_blocked": "Vi stoppet forsøk på å komme inn på kontoen din",
   "em_recovery_cancelled": "Gjenopprettingen av kontoen ble stoppet",

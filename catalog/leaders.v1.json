@@ -1662,7 +1662,9 @@
     "https://www.salesforce.com/blog/llm-data-masking/",
     "https://www.salesforce.com/blog/?p=112783",
     "https://www.salesforce.com/blog/?p=139033",
-    "https://dev.to/latentbreach/the-ai-attack-surface-salesforce-doesnt-want-you-to-think-about-3l47"
+    "https://dev.to/latentbreach/the-ai-attack-surface-salesforce-doesnt-want-you-to-think-about-3l47",
+    "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
    ],
    "gaps": [
     {
@@ -1762,6 +1764,65 @@
      "lynkomni": "Runs started from the Business app, the browser, a chat, a voice call or email, each allowing only its own kinds of tools; a chat never sends to many, a call reads, drafts and asks, email only reads and drafts, and every confirmation is given in the app or the browser",
      "built": true,
      "where": "catalog/agents.v1.json channels; agentlive.ts decide, confirm, approvePlan (v0.216.0)"
+    },
+    {
+     "id": "chat_answers",
+     "leader": "ChatGPT: answers with headings, lists, tables, code; edit in a canvas; charts",
+     "lynkomni": "Drawn without loading any picture or page; a text is changed in place with every earlier version kept; a chart is made only from the checked figures of the answer itself",
+     "built": true,
+     "where": "ts/src/rianrich.ts; ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_list",
+     "leader": "ChatGPT: pin, archive, search, delete and export chats; branch in a new chat; temporary chats",
+     "lynkomni": "The same, and a deleted chat is gone from every place at once, a download is ready at once, and a chat that was not kept can be kept after all",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_own",
+     "leader": "ChatGPT: custom instructions, memory, projects, own GPTs, a library of files",
+     "lynkomni": "How to answer, what is remembered (each line can be changed), projects and helpers with files; the person's words change how an answer sounds, never what is checked, and a card number is never kept",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_help",
+     "leader": "ChatGPT: quote a part, continue generating, suggested follow-ups, feedback, keyboard shortcuts",
+     "lynkomni": "A part is asked about, an answer goes on and counts once, every suggested question has a ready answer that costs nothing, and a reason for not helpful mends something at once with no name kept",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_tasks",
+     "leader": "ChatGPT: scheduled tasks",
+     "lynkomni": "A question is asked every day or week on the device itself; one from the records is worked out the moment it is opened, so it is never old. With LynkOmni closed it waits until it is opened (the online account changes that)",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_share",
+     "leader": "ChatGPT: share a chat or a project with a link",
+     "lynkomni": "Needs the online account",
+     "built": false,
+     "where": "",
+     "build_in": "14"
+    },
+    {
+     "id": "chat_pictures",
+     "leader": "ChatGPT: ask about any picture, make a picture",
+     "lynkomni": "A photo of a paper is read on the business's own computer; other pictures wait for a model that sees and is free to use",
+     "built": false,
+     "where": "",
+     "build_in": "14"
+    },
+    {
+     "id": "chat_web",
+     "leader": "ChatGPT: search the web with sources, long research",
+     "lynkomni": "Waits for the owner's word: it needs a search service, and LynkRian was to use no provider",
+     "built": false,
+     "where": "",
+     "build_in": "14"
     }
    ],
    "tasks_target": 20,
@@ -1788,7 +1849,7 @@
     "AST-19",
     "AST-20"
    ],
-   "status": "passed",
+   "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
    "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes",
@@ -8812,6 +8873,41 @@
      "lynkomni": "Every reader is asked once a year whether they still want it and leaves the list when they do not answer within 30 days",
      "built": true,
      "where": "ts/src/letterlive.ts reconfirmDue, stillWant, lapse (v0.217.0)"
+    },
+    {
+     "id": "write_own",
+     "leader": "Letters are written in a builder from empty, from a design or from a copy",
+     "lynkomni": "An empty letter, a letter from any post, the week's posts in one, or a copy of an earlier letter, all from the same live parts; a copy never brings its approval along",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "schedule_day",
+     "leader": "A letter is scheduled for a day and hour and can be stopped",
+     "lynkomni": "A day and hour up to 90 days ahead, taken back with its approval kept, each reader still only in their own morning",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "preview_language",
+     "leader": "Preview on a phone and a computer",
+     "lynkomni": "Preview on a phone, a computer and as plain text, in every language, saying which language stays in English",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "reach_before",
+     "leader": "The number of recipients is shown before sending",
+     "lynkomni": "Before sending: how many get it at once, how many in their morning, and how many not this time by their own choice; small numbers hidden",
+     "built": true,
+     "where": "ts/src/letterdesk.ts; tests ts/test/lettermore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "reader_pages",
+     "leader": "Sign-up form, archive page and preference centre on the leader's own address",
+     "lynkomni": "One page to join with lists and how often, past letters in the reader's language with today's facts, and a choices page behind the private link in every letter, with no name or address on it",
+     "built": true,
+     "where": "ts/src/letterpage.ts; services/newsletter.py choices, choose; tests/test_newsletter.py (EVERY OPTION, December 2026)"
     }
    ],
    "tasks_target": 20,
@@ -8928,6 +9024,41 @@
      "lynkomni": "The Saved posts screen in the LynkOmni app: saved posts open offline with their facts as saved; online again a corrected post is fetched afresh and a moved one says where it went; kept only on the device",
      "built": true,
      "where": "ts/src/savedposts.ts SavedShelf, spListHtml, spReadHtml; account.lynkomni.com/saved"
+    },
+    {
+     "id": "marks_parts",
+     "leader": "Bold, italic, links, buttons and tables in the editor",
+     "lynkomni": "Bold, italic, a button and a table that turns into cards on a phone; every link and button is chosen from our own pages, so none is broken",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "preview_all",
+     "leader": "Preview on a phone and a computer",
+     "lynkomni": "Preview before publishing on a phone and a computer, in every language",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "versions_notes",
+     "leader": "Revisions that can be compared and restored; notes through add-ons",
+     "lynkomni": "Each change keeps the words before it, shows what went and what came, and goes back; a published post only by a correction a second person approves; the team's notes never reach the page",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "bin",
+     "leader": "Bin for 30 days",
+     "lynkomni": "A deleted draft waits 30 days; a published post is never deleted, its address leads on to a page the team chooses",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
+    },
+    {
+     "id": "translation_fix",
+     "leader": "Languages through an add-on",
+     "lynkomni": "The team corrects any sentence in any language, and readers see it at once",
+     "built": true,
+     "where": "ts/src/blogedit.ts, ts/src/bloglive.ts; tests ts/test/blogmore.test.ts (EVERY OPTION, December 2026)"
     }
    ],
    "tasks_target": 20,
@@ -9678,6 +9809,90 @@
      "lynkomni": "45 kinds of hardware with a stand-in for each, by hand or by file when all fails",
      "built": true,
      "where": "catalog/drivers.v1.json"
+    },
+    {
+     "id": "limits_for_people",
+     "leader": "Quotas for users and groups, by pages or price, for a period",
+     "lynkomni": "For a person or a team, in pages or money, by month, quarter or year, and for one paper; what is left is shown; a sale, a label, pay and health never stop",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "my_printers",
+     "leader": "A portal where people install printers and set a default",
+     "lynkomni": "Printers come by themselves by place, team or person; anyone adds, takes off and chooses their first one; a dead first choice never stops a paper",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "printer_details",
+     "leader": "Names, notes, colour, both sides and page prices for each printer",
+     "lynkomni": "The same on one page, with exact prices of 100 pages for each way of printing",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "fetched_by_colleague",
+     "leader": "Release for somebody else",
+     "lynkomni": "One colleague the owner names, for one paper, with their own PIN; never pay, health or ID papers",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "setup_on_screen",
+     "leader": "Import, deployment and an audit log in the console",
+     "lynkomni": "Moving in from a list, a site like another, the apps that may print and what was changed, all on the phone too",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "file_from_browser",
+     "leader": "Web printing of a file",
+     "lynkomni": "A PDF or a picture, judged by its bytes, with copies, colour, both sides and the printer; it can wait until the person is there, and nothing is kept",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
+    },
+    {
+     "id": "print_by_email",
+     "leader": "Printing by email, also for guests",
+     "lynkomni": "The paper always waits for its owner; a guest prints for 1, 7 or 30 days and the permission ends by itself; an unknown sender is only counted",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts, services/print_mail.py, tests/test_print_mail.py"
+    },
+    {
+     "id": "print_elsewhere",
+     "leader": "Off-network printing to another site",
+     "lynkomni": "Any site is chosen while printing, and the paper waits there for its owner",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
+    },
+    {
+     "id": "code_on_printer",
+     "leader": "A code on the printer",
+     "lynkomni": "The code holds a random mark, never a name or an address, and opens the printer on any phone",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
+    },
+    {
+     "id": "floor_plan",
+     "leader": "Floor maps with the printers",
+     "lynkomni": "LynkLayout's own drawing with a picture of the floor under it; pressing a printer prints there or adds it",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
+    },
+    {
+     "id": "reports_by_themselves",
+     "leader": "Scheduled print reports",
+     "lynkomni": "A link every week or month, never the figures, only to people who may see them, and nothing for a time without printing",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
+    },
+    {
+     "id": "scans",
+     "leader": "Copy and scan tracking, scanning to email and storage",
+     "lynkomni": "Scans go only to the person, by email or into LynkFiles; copies count against the limits; only the number of pages is kept",
+     "built": true,
+     "where": "ts/src/printmore.ts, ts/src/printways.ts, ts/test/printmore.test.ts"
     },
     {
      "id": "installed_app",

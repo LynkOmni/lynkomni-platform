@@ -21,5 +21,15 @@ class T(unittest.TestCase):
         t = self.n.unsubscribe_token("e@f.co", now=1002); self.assertEqual(self.n.unsubscribe(t, now=2000)["status"], "unsubscribed"); self.assertEqual(self.n.state("e@f.co"), "unsubscribed")
         self.assertEqual(self.n.unsubscribe(t, now=3000)["status"], "unsubscribed")                                                   # the link keeps working
         self.n.delete("e@f.co"); self.assertIsNone(self.n.state("e@f.co"))
+    def test_the_reader_chooses_pauses_and_leaves_without_signing_in(self):
+        n = self.n; r = n.subscribe("Joy@f.co", "en", "KE", {"company"}, True, now=1000); n.confirm(r["mail"]["confirm_token"], now=1001); c = n.choices_token("joy@f.co", now=1002)
+        self.assertEqual(n.choices(c, now=1003), {"state": "confirmed", "language": "en", "topics": ["company"], "often": "every_issue", "paused_until": None}); self.assertNotIn("joy", str(n.choices(c, now=1003)))
+        x = n.choose(c, topics={"developer", "blog"}, often="monthly", language="fr", pause_days=30, now=2000); self.assertEqual((x["topics"], x["often"], x["language"], x["paused_until"]), (["blog", "developer"], "monthly", "fr", 2000 + 30 * 86400))
+        self.assertFalse(n.may_send("joy@f.co", "blog", now=3000)); self.assertTrue(n.may_send("joy@f.co", "blog", now=2000 + 30 * 86400)); self.assertIsNone(n.choose(c, pause_days=0, now=3000)["paused_until"]); self.assertTrue(n.may_send("joy@f.co", "blog", now=3000)); self.assertFalse(n.may_send("joy@f.co", "company", now=3000))
+        for bad in ({"topics": set()}, {"topics": {"spam"}}, {"often": "daily"}, {"pause_days": 7}):
+            with self.assertRaises(ValueError): n.choose(c, now=3000, **bad)
+        with self.assertRaises(PermissionError): n.choices("made up", now=3000)
+        n.unsubscribe(n.unsubscribe_token("joy@f.co", now=3000), now=3001)
+        with self.assertRaises(ValueError): n.choose(c, often="weekly", now=3002)
 if __name__ == "__main__":
     unittest.main()

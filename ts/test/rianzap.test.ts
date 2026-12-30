@@ -1,7 +1,7 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import * as Z from "../src/rianzap.js"; import * as F from "../src/rianfind.js"; import type { RzEntry, RzIndex } from "../src/rianfind.js"; import type { RzOwn, RzStore, RzTask } from "../src/rianzap.js"; const R = { ...Z, ...F };
 const V = JSON.parse(readFileSync(fileURLToPath(new URL("../../../contract/vectors/rian-zap.v1.json", import.meta.url)), "utf8"));
-const ix: Record<string, RzIndex> = Object.fromEntries(Object.entries(V.packs as Record<string, RzEntry[]>).map(([l, e]) => [l, R.rzIndex(e)]));
+const ix: Record<string, RzIndex> = Object.fromEntries(Object.entries(V.packs as Record<string, RzEntry[]>).map(([l, e]) => [l, R.rzIndex(e, true)]));
 test("every language finds the same answers as the Python reference", () => {
   for (const [t, want] of V.words) assert.deepEqual(R.rzWords(t), want, t);
   for (const [lang, q, want] of V.matches) assert.deepEqual(R.rzMatch(ix[lang]!, q), want, `${lang} ${q}`);
@@ -13,6 +13,7 @@ test("own answers, the shop's records and the pack, in that order", () => {
   assert.deepEqual(s, V.own.steps); assert.deepEqual(book, V.own.book);
   const own = R.rzIndex(R.rzOwnEntries(book)), shop = R.rzIndex(V.shop);
   for (const [q, now, want] of V.asks) assert.deepEqual(R.rzAsk(q, own, shop, ix["en"]!, now), want, q);
+  for (const [q, near, ids, want] of V.meant) { assert.deepEqual(R.rzMeant(ix["en"]!, q, near), ids, q); assert.deepEqual(R.rzAsk(q, own, shop, ix["en"]!, { ai: true, online: true, tasks: true }, near), want, q); }
 });
 test("what is kept, forms and tasks", () => {
   for (const [q, want] of V.missed) assert.equal(R.rzMissed(ix["en"]!, q), want);

@@ -1,12 +1,12 @@
 """LynkRian Zap: ready answers, honest about how sure they are, in every finished language."""
-import os, subprocess, sys, unittest
+import json, os, subprocess, sys, unittest
 
 from core import rian_zap as Z
 from tools import rian_zap_vectors as V
 from tools.assist import knowledge_pack as K
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EN = Z.index(V.pack("en"))
+EN = Z.index(V.pack("en"), True)
 NOW = {"ai": True, "online": True, "tasks": True}
 
 
@@ -20,7 +20,7 @@ class Zap(unittest.TestCase):
 
     def test_every_ready_question_finds_its_own_answer_in_every_language(self):
         for lang in K.LANGS:
-            ix = Z.index(V.pack(lang))
+            ix = Z.index(V.pack(lang), True)
             says = {e["id"]: e["a"] for e in ix["entries"]}
             sure = 0
             for e in ix["entries"]:
@@ -34,10 +34,11 @@ class Zap(unittest.TestCase):
         from tools.assist import knowledge_pack as K
         pack = K.build("2026-12-25", "en")
         for q, not_sure in (("is my money safe", "help-where_money"), ("why was my payment stopped", "help-ad_stopped"), ("how do i rent a car safely", "help-rent_home")):
-            self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]]), q)["kind"], "sure", (q, not_sure))
+            self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]], True), q)["kind"], "sure", (q, not_sure))
 
     def test_open_chat_is_not_held_up_by_a_weak_match(self):
-        self.assertEqual([Z.ask("tell me a story", Z.index([]), Z.index([]), EN, {"ai": x})["kind"] for x in (True, False)], ["none", "close"])
+        self.assertEqual([Z.ask("how do i grill fish safely", Z.index([]), Z.index([]), EN, {"ai": x})["kind"] for x in (True, False)], ["none", "close"])
+        self.assertEqual("none", Z.ask("tell me a story", Z.index([]), Z.index([]), EN, {"ai": False})["kind"])   # not even "Tell me about LynkOmni" is near
 
     def test_other_words_for_the_same_question(self):
         for q, want in {"how do i reach a real person": "help-reach_person", "i can't sign in": "help-cant_sign_in", "what is my password": "help-cant_sign_in", "talk to a human": "help-reach_person", "how to spot fake jobs": "help-fake_job", "how much does LynkPOS cost": "price-lynkpos", "how to free space on phone": "help-free_space", "is this email from lynkomni real": "help-fake_email"}.items():
@@ -92,6 +93,15 @@ class Zap(unittest.TestCase):
     def test_a_form_never_guesses(self):
         f = Z.form("invoice", {"customer": "Kivu Paper", "item": "chairs", "quantity": "2", "price": "95"}, "Invoice Kivu Paper for 20 desks at 95.5 each", {})
         self.assertEqual((sorted(f["fields"]), f["ask"]), (["customer"], "item"))
+
+    def test_questions_no_answer_covers_are_never_answered_and_seldom_offered_something(self):
+        with open(os.path.join(ROOT, "tools", "assist", "find_other.v1.json"), encoding="utf-8") as f:
+            other = json.load(f)
+        for lang, asked in other.items():
+            if lang != "note":
+                ix = Z.index(V.pack(lang), True); kinds = [Z.match(ix, q)["kind"] for q in asked]
+                self.assertEqual((20, 0), (len(asked), kinds.count("sure")), lang); self.assertLessEqual(kinds.count("close"), 5, lang)
+        self.assertEqual("none", Z.match(Z.index(V.pack("en"), True), "Tell me a joke")["kind"]); self.assertEqual("sure", Z.match(Z.index(V.pack("en"), True), "Tell me about LynkOmni")["kind"])
 
 
 if __name__ == "__main__":

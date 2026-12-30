@@ -1221,5 +1221,9 @@
  "ws_ck_ad_places": "The places you saved for your ads",
  "ws_ck_layouts_waiting": "Layouts you made, kept on this device until the cloud has them",
  "ws_ck_layout_films": "That you have seen the short films about layouts",
- "ws_ck_desk_waiting": "Bookings made at your desk, kept on this device until the cloud has them"
+ "ws_ck_desk_waiting": "Bookings made at your desk, kept on this device until the cloud has them",
+ "seo_title_www-blog-newsletter": "LynkLetter: News by email",
+ "seo_desc_www-blog-newsletter": "News from LynkOmni by email. You choose what you get and how often, and you leave with one tap.",
+ "seo_title_www-blog-newsletter-letter": "LynkLetter: One letter",
+ "seo_desc_www-blog-newsletter-letter": "A past letter from LynkLetter, just as its readers got it by email, with its links and live facts."
 }

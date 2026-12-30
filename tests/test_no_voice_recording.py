@@ -8,7 +8,6 @@ SAYS = re.compile(r"\bvoice[- ]?(?:message|note|mail)s?\b|\brecord(?:s|ing)? (?:
 TAKES = re.compile(r"\bMediaRecorder\b")
 NEVER = re.compile(r"\b(?:no|never|not|without)\b[^.]{0,60}(?:voice|record)", re.I)
 LEFT = {
-    "LynkRian": {"ts/src/rianspeech.ts"},
     "NOTICE": {"ts/src/soundview.ts"},
 }
 

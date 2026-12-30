@@ -8,6 +8,21 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-digest.v1.json"), encoding="utf-8") as _f:
     DIGEST = json.load(_f)
 
+_DAYS = {w: i for i, words in enumerate(DIGEST["day_words"]) for w in words}
+_DAY = re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w) else r"(?!\w)") for w in sorted(_DAYS, key=lambda w: (-len(w), w))))
+
+
+def named(text):
+    """The days of the week (0 to 6) and the months (7 to 18) a text names, in any finished language."""
+    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in text)
+    months = [m for m in rian._MONTH.finditer(low) if not (m.group() in rian.D["month_capital"] and text[m.start()].islower())]
+    return {_DAYS[m.group()] for m in _DAY.finditer(low)}, {7 + rian._MONTHS[m.group()] for m in months}
+
+
+def strange_day(own, said):
+    """Whether what is said names a day or a month its own text does not: Monday is never Sunday. Only where both name one LynkOmni knows."""
+    return any(a and b and not b <= a for a, b in zip(named(own), named(said)))
+
 
 def start(pages, lang_name, lang="en"):
     """pages: the text of each page, or of each part where a file has no pages. Passages that try to give orders are left out."""
@@ -80,12 +95,12 @@ def _checked(job, part, x):
     if p is None:
         return None
     stands = rian.numbers_in(p["text"], job["decimal"])
-    if any(v not in stands for v in rian.numbers_in(point, job["decimal"])):
+    if any(v not in stands for v in rian.numbers_in(point, job["decimal"])) or rian.strange(point, p["text"], job["decimal"]):
         return None
     whole = rian._SPACES.sub(" ", p["text"])
     at = rian._plain_marks(whole).index(rian._plain_marks(q))
     figures = rian.numbers_in(point, job["decimal"])
-    if not job["own"] or other_language(point, job["code"]) or any(v not in figures for v in rian.numbers_in(q, job["decimal"])):
+    if not job["own"] or other_language(point, job["code"]) or any(v not in figures for v in rian.numbers_in(q, job["decimal"])) or rian.strange(q, point, job["decimal"]) or strange_day(p["text"], point):
         point = ""                                                           # 12 months said as "two years" holds no wrong figure, only a missing one: the document speaks for itself
     return {"point": point, "page": p["page"], "quote": whole[at:at + len(q)], "passage": p["n"]}
 
@@ -103,7 +118,7 @@ def _unsaid(job, p, quotes):
         for s in rian_chat.sentences(line, True)[0]:
             s = rian._SPACES.sub(" ", s).strip()
             close = re.search("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]", s)
-            if rian.numbers_in(s, job["decimal"]) and (close or len(s.split(" ")) >= DIGEST["unsaid_words_min"]) and not any(q in s or s.strip(" .,;:!?\u3002\u061f\u0964") in q for q in quotes):
+            if (rian.numbers_in(s, job["decimal"]) or rian.unsure(s, job["decimal"])) and (close or len(s.split(" ")) >= DIGEST["unsaid_words_min"]) and not any(q in s or s.strip(" .,;:!?\u3002\u061f\u0964") in q for q in quotes):
                 out.append({"page": p["page"], "text": s})
     return out
 

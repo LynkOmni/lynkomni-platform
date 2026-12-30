@@ -180,7 +180,9 @@
   "product",
   "fact",
   "code",
-  "divider"
+  "divider",
+  "button",
+  "table"
  ],
  "facts": [
   "price",
@@ -210,6 +212,7 @@
   "ask_min_overlap": 2
  },
  "reserved_slugs": [
+  "newsletter",
   "topics",
   "feed",
   "new"

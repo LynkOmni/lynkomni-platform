@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "aa8de880140c62912387a369a2044ecece2d72b1fd321ae68d64147aa470b2ca",
+ "source_sha256": "cc9b2049ed5b2a44f2dbe20d42cd181801a967d65ea62135c204c97279db097f",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
@@ -99,6 +99,7 @@
   "em_passkey_removed": "הוסר מפתח גישה מהחשבון שלך",
   "em_payout_change_requested": "שינוי בחשבון שאליו מגיע הכסף שלך ממתין",
   "em_please_sign": "מסמך ממתין לחתימתך",
+  "em_print_report_ready": "דוח ההדפסות מוכן",
   "em_receipt": "הקבלה שלך",
   "em_recovery_attempts_blocked": "חסמנו ניסיונות להיכנס לחשבון שלך",
   "em_recovery_cancelled": "שחזור החשבון נעצר",
