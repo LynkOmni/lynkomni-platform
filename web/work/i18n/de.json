@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Massenversand",
   "agr_bulk": "An viele senden",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Diese Person hat noch keinen letzten Tag.",
   "lr_why_no_team": "Das kann nur jemand, der Personen führt.",
   "lr_why_longer": "Geben Sie ganze Jahre und eine Anzahl Tage ein.",
-  "wk_page_hr_things": "Gerät"
+  "wk_page_hr_things": "Gerät",
+  "lr_before": "Vor dem ersten Tag",
+  "lr_before_rule": "Nur was für Gehalt und Sicherheit nötig ist. Sie können es jetzt schon ausfüllen.",
+  "lr_calendar": "Kalenderdatei",
+  "lr_calendar_rule": "Eine Datei mit Ihren eigenen genehmigten Tagen, nie eine Adresse, die andere öffnen könnten.",
+  "lr_exit": "Fragen, bevor Sie gehen",
+  "lr_exit_choose": "Fragen an Personen, die gehen",
+  "lr_exit_none": "Zuerst eine anonyme Umfrage in LynkSurvey erstellen und starten.",
+  "lr_exit_ok": "Danke. Ihre Antwort wurde ohne Ihren Namen gesendet.",
+  "lr_exit_rule": "Antworten gehen ohne Namen an LynkSurvey. Nur Summen ab 5 Antworten werden gezeigt.",
+  "lr_hours_off": "Einige Stunden frei",
+  "lr_hours_rule": "Je 4 Stunden zusammen kosten einen halben Tag Ihres Guthabens.",
+  "lr_notice_rule": "Sie wählen Ihren letzten Tag. Die Personalabteilung oder der Inhaber muss ihn bestätigen.",
+  "lr_payslip": "Gehaltsabrechnung",
+  "lr_sign": "Unterschreiben",
+  "lr_why_exit": "Nur wer geht, kann antworten, und nur einmal.",
+  "lr_why_hours": "Wählen Sie einen Arbeitstag und weniger als 4 Stunden.",
+  "lr_why_hours_kind": "Diese Art von Urlaub hat kein Guthaben. Beantragen Sie ganze oder halbe Tage."
  }
 }

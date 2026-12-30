@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Wysyłki zbiorcze",
   "agr_bulk": "Wyślij do wielu",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Ta osoba nie ma jeszcze ostatniego dnia.",
   "lr_why_no_team": "Może to zrobić tylko ktoś, kto kieruje ludźmi.",
   "lr_why_longer": "Wpisz pełne lata i liczbę dni.",
-  "wk_page_hr_things": "Sprzęt"
+  "wk_page_hr_things": "Sprzęt",
+  "lr_before": "Przed pierwszym dniem",
+  "lr_before_rule": "Tylko to, co potrzebne do płacy i bezpieczeństwa. Możesz to wypełnić już teraz.",
+  "lr_calendar": "Plik kalendarza",
+  "lr_calendar_rule": "Plik z Twoimi zatwierdzonymi dniami, nigdy adres, który mogliby otworzyć inni.",
+  "lr_exit": "Pytania przed odejściem",
+  "lr_exit_choose": "Pytania do osób, które odchodzą",
+  "lr_exit_none": "Najpierw utwórz anonimową ankietę w LynkSurvey i uruchom ją.",
+  "lr_exit_ok": "Dziękujemy. Twoja odpowiedź została wysłana bez nazwiska.",
+  "lr_exit_rule": "Odpowiedzi trafiają do LynkSurvey bez nazwiska. Pokazujemy tylko sumy od 5 odpowiedzi.",
+  "lr_hours_off": "Kilka godzin wolnego",
+  "lr_hours_rule": "Każde 4 godziny razem zabierają pół dnia z Twojego salda.",
+  "lr_notice_rule": "Wybierasz swój ostatni dzień. Kadry lub właściciel muszą go potwierdzić.",
+  "lr_payslip": "Pasek wypłaty",
+  "lr_sign": "Podpisz",
+  "lr_why_exit": "Odpowiedzieć może tylko osoba, która odchodzi, i tylko raz.",
+  "lr_why_hours": "Wybierz dzień roboczy i mniej niż 4 godziny.",
+  "lr_why_hours_kind": "Ten rodzaj urlopu nie ma salda. Poproś o całe dni lub połówki dni."
  }
 }

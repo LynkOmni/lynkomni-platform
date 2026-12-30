@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Mga maramihang padala",
   "agr_bulk": "Ipadala sa marami",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Wala pang huling araw ang taong ito.",
   "lr_why_no_team": "Ang namumuno lang sa mga tao ang makakagawa nito.",
   "lr_why_longer": "Mag-type ng buong taon at bilang ng araw.",
-  "wk_page_hr_things": "Kagamitan"
+  "wk_page_hr_things": "Kagamitan",
+  "lr_before": "Bago ang unang araw",
+  "lr_before_rule": "Ang kailangan lang para sa sahod at kaligtasan. Mapupunan na ninyo ito ngayon.",
+  "lr_calendar": "File ng kalendaryo",
+  "lr_calendar_rule": "File ng sarili ninyong mga aprubadong araw, hindi kailanman address na mabubuksan ng iba.",
+  "lr_exit": "Mga tanong bago kayo umalis",
+  "lr_exit_choose": "Mga tanong para sa mga aalis",
+  "lr_exit_none": "Gumawa muna ng survey na walang pangalan sa LynkSurvey at simulan ito.",
+  "lr_exit_ok": "Salamat. Naipadala ang sagot ninyo nang walang pangalan.",
+  "lr_exit_rule": "Napupunta sa LynkSurvey ang mga sagot nang walang pangalan. Mga kabuuan lang mula 5 sagot ang ipinapakita.",
+  "lr_hours_off": "Ilang oras na leave",
+  "lr_hours_rule": "Bawat kabuuang 4 na oras ay bawas na kalahating araw sa balanse ninyo.",
+  "lr_notice_rule": "Kayo ang pipili ng huling araw. Dapat itong kumpirmahin ng HR o ng may-ari.",
+  "lr_payslip": "Payslip",
+  "lr_sign": "Pumirma",
+  "lr_why_exit": "Ang aalis lang ang makakasagot, at isang beses lang.",
+  "lr_why_hours": "Pumili ng araw ng trabaho at mas mababa sa 4 na oras.",
+  "lr_why_hours_kind": "Walang balanse ang ganitong leave. Humingi ng buo o kalahating araw."
  }
 }

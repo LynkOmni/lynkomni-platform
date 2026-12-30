@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Zilizotumwa kwa wengi",
   "agr_bulk": "Tuma kwa wengi",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Mtu huyu bado hana siku ya mwisho.",
   "lr_why_no_team": "Mtu anayeongoza watu tu ndiye anayeweza kufanya hivi.",
   "lr_why_longer": "Andika miaka kamili na idadi ya siku.",
-  "wk_page_hr_things": "Kifaa"
+  "wk_page_hr_things": "Kifaa",
+  "lr_before": "Kabla ya siku ya kwanza",
+  "lr_before_rule": "Kinachohitajika kwa mshahara na usalama tu. Unaweza kukijaza sasa.",
+  "lr_calendar": "Faili ya kalenda",
+  "lr_calendar_rule": "Faili ya siku zako mwenyewe zilizoidhinishwa, kamwe si anwani ambayo wengine wangeweza kuifungua.",
+  "lr_exit": "Maswali kabla ya kuondoka",
+  "lr_exit_choose": "Maswali kwa wanaoondoka",
+  "lr_exit_none": "Kwanza tengeneza dodoso lisilo na majina katika LynkSurvey na ulianzishe.",
+  "lr_exit_ok": "Asante. Jibu lako limetumwa bila jina lako.",
+  "lr_exit_rule": "Majibu huenda LynkSurvey bila jina. Jumla tu kuanzia majibu 5 huonyeshwa.",
+  "lr_hours_off": "Saa chache za likizo",
+  "lr_hours_rule": "Kila saa 4 kwa jumla huondoa nusu siku kwenye salio lako.",
+  "lr_notice_rule": "Unachagua siku yako ya mwisho. Idara ya watumishi au mmiliki lazima aithibitishe.",
+  "lr_payslip": "Hati ya mshahara",
+  "lr_sign": "Saini",
+  "lr_why_exit": "Anayeondoka tu ndiye anayeweza kujibu, na mara moja tu.",
+  "lr_why_hours": "Chagua siku ya kazi na chini ya saa 4.",
+  "lr_why_hours_kind": "Aina hii ya likizo haina salio. Omba siku nzima au nusu siku."
  }
 }

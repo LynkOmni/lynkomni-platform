@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Invii multipli",
   "agr_bulk": "Invia a molti",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Questa persona non ha ancora un ultimo giorno.",
   "lr_why_no_team": "Può farlo solo chi guida altre persone.",
   "lr_why_longer": "Scriva anni interi e un numero di giorni.",
-  "wk_page_hr_things": "Attrezzatura"
+  "wk_page_hr_things": "Attrezzatura",
+  "lr_before": "Prima del primo giorno",
+  "lr_before_rule": "Solo ciò che serve per lo stipendio e la sicurezza. Può compilarlo già ora.",
+  "lr_calendar": "File di calendario",
+  "lr_calendar_rule": "Un file con i Suoi giorni approvati, mai un indirizzo che altri possano aprire.",
+  "lr_exit": "Domande prima di andare via",
+  "lr_exit_choose": "Domande a chi va via",
+  "lr_exit_none": "Crei prima un sondaggio anonimo in LynkSurvey e lo avvii.",
+  "lr_exit_ok": "Grazie. La Sua risposta è stata inviata senza il Suo nome.",
+  "lr_exit_rule": "Le risposte vanno a LynkSurvey senza nome. Si mostrano solo i totali da 5 risposte in su.",
+  "lr_hours_off": "Alcune ore libere",
+  "lr_hours_rule": "Ogni 4 ore insieme tolgono mezza giornata dal Suo saldo.",
+  "lr_notice_rule": "Lei sceglie il Suo ultimo giorno. Le Risorse umane o il titolare devono confermarlo.",
+  "lr_payslip": "Busta paga",
+  "lr_sign": "Firma",
+  "lr_why_exit": "Può rispondere solo chi va via, e una volta sola.",
+  "lr_why_hours": "Scelga un giorno lavorativo e meno di 4 ore.",
+  "lr_why_hours_kind": "Questo tipo di congedo non ha un saldo. Chieda giorni interi o mezze giornate."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "일괄 전송 기록",
   "agr_bulk": "여러 사람에게 보내기",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "이 사람의 마지막 날이 아직 없습니다.",
   "lr_why_no_team": "사람을 이끄는 사람만 할 수 있습니다.",
   "lr_why_longer": "정수로 된 연수와 일수를 입력하세요.",
-  "wk_page_hr_things": "장비"
+  "wk_page_hr_things": "장비",
+  "lr_before": "첫날 전에",
+  "lr_before_rule": "급여와 안전에 필요한 것만 묻습니다. 지금 바로 입력할 수 있습니다.",
+  "lr_calendar": "달력 파일",
+  "lr_calendar_rule": "승인된 본인의 날짜만 담은 파일이며, 다른 사람이 열 수 있는 주소가 아닙니다.",
+  "lr_exit": "떠나기 전 질문",
+  "lr_exit_choose": "떠나는 사람에게 묻는 질문",
+  "lr_exit_none": "먼저 LynkSurvey에서 익명 설문을 만들고 시작하세요.",
+  "lr_exit_ok": "감사합니다. 답이 이름 없이 전송되었습니다.",
+  "lr_exit_rule": "답은 이름 없이 LynkSurvey로 갑니다. 5개 이상일 때 합계만 보입니다.",
+  "lr_hours_off": "몇 시간 휴가",
+  "lr_hours_rule": "합쳐서 4시간마다 잔여 휴가에서 반나절이 빠집니다.",
+  "lr_notice_rule": "마지막 날은 본인이 고릅니다. 인사팀이나 소유자가 확인해야 합니다.",
+  "lr_payslip": "급여 명세서",
+  "lr_sign": "서명",
+  "lr_why_exit": "떠나는 사람만 한 번 답할 수 있습니다.",
+  "lr_why_hours": "근무일과 4시간 미만의 시간을 고르세요.",
+  "lr_why_hours_kind": "이 휴가에는 잔여가 없습니다. 하루나 반나절로 신청하세요."
  }
 }

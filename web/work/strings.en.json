@@ -1694,5 +1694,22 @@
  "lr_why_no_last_day": "This person has no last day yet.",
  "lr_why_no_team": "Only somebody who leads people can do this.",
  "lr_why_longer": "Type whole years and a number of days.",
- "wk_page_hr_things": "Equipment"
+ "wk_page_hr_things": "Equipment",
+ "lr_before": "Before the first day",
+ "lr_before_rule": "Only what is needed for pay and safety. You can fill it in now.",
+ "lr_calendar": "Calendar file",
+ "lr_calendar_rule": "A file with your own approved days, never an address that others could open.",
+ "lr_exit": "Questions before you leave",
+ "lr_exit_choose": "Questions for people who leave",
+ "lr_exit_none": "First make an anonymous survey in LynkSurvey and start it.",
+ "lr_exit_ok": "Thank you. Your answer was sent without your name.",
+ "lr_exit_rule": "Answers go to LynkSurvey without a name. Only totals from 5 answers are shown.",
+ "lr_hours_off": "Some hours off",
+ "lr_hours_rule": "Every 4 hours together take half a day from your balance.",
+ "lr_notice_rule": "You choose your last day. HR or the owner must confirm it.",
+ "lr_payslip": "Payslip",
+ "lr_sign": "Sign",
+ "lr_why_exit": "Only somebody who is leaving can answer, and only once.",
+ "lr_why_hours": "Choose a working day and less than 4 hours.",
+ "lr_why_hours_kind": "This kind of leave has no balance. Ask for whole or half days."
 }

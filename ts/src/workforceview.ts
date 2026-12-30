@@ -9,6 +9,7 @@ import type { PlaceBook } from "./placebook.js";
 import { WorkMap } from "./workmap.js";
 import { LiveWorkforce } from "./workforcelive.js";
 import type { Accrual, ChangeKind, Placed, UnitKind, WfRes } from "./workforcelive.js";
+import { hrTimes } from "./hrpage.js";
 import { WORKFORCE } from "./workforce.generated.js";
 import { HR } from "./hr.generated.js";
 import { noticeHtml } from "./errorbox.js";
@@ -183,7 +184,7 @@ export class WorkforceView {
       const clash = q.state === "asked" ? E.clashes(q.id) : [], a: string[] = [];
       if (q.state === "asked") a.push(E.mayDecideLeave(q.id, this.who) ? this.btn(`lvyes:${q.id}`, "wf_approve", "primary") + this.btn(`lvno:${q.id}`, "wf_decline", "link") : `<span class="of-why">${wfEsc(this.t(q.person === this.who ? "wf_why_own" : "wf_why_approver"))}</span>`);
       if ((q.state === "asked" || q.state === "approved") && this.day < q.from && (q.person === this.who || E.mayDecideLeave(q.id, this.who))) a.push(this.btn(`lvcancel:${q.id}`, "wf_cancel_leave", "link"));
-      return [wfEsc(E.person(q.person)?.name ?? ""), wfEsc(this.t(`wk_leave_${q.kind}`)), `<span dir="ltr">${wfEsc(q.from)} → ${wfEsc(q.to)}</span>`, wfEsc(String(q.half)), wfEsc(this.t(`wf_lv_${q.state}`)) + (clash.length ? `<br><span class="of-why">${wfEsc(this.t("wk_clash", { days: clash.join(", ") }))}</span>` : ""), this.acts(a)];
+      return [wfEsc(E.person(q.person)?.name ?? ""), wfEsc(this.t(`wk_leave_${q.kind}`)), `<span dir="ltr">${wfEsc(q.from)} → ${wfEsc(q.to)}</span>`, wfEsc(hrTimes(q) || String(q.half)), wfEsc(this.t(`wf_lv_${q.state}`)) + (clash.length ? `<br><span class="of-why">${wfEsc(this.t("wk_clash", { days: clash.join(", ") }))}</span>` : ""), this.acts(a)];
     });
     const kinds = WFHK.leave.kinds.map((k) => [k, this.t(`wk_leave_${k}`)] as [string, string]), yes: [string, string][] = [["no", this.t("wf_no")], ["yes", this.t("wf_yes")]];
     const ask = this.section("wf_ask_leave", `<div class="acl-form">${this.select("wfLvPerson", "lp", "wf_f_name", this.personOpts())}${this.select("wfLvKind", "lk", "wf_f_leave_kind", kinds)}${this.field("wfLvFrom", "lfrom", "wf_f_from", "of_hint_date")}${this.field("wfLvTo", "lto", "wf_f_to", "of_hint_date")}

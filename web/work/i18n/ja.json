@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "一括送信の履歴",
   "agr_bulk": "多くの人に送信",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "この人の最終日はまだありません。",
   "lr_why_no_team": "人を率いる立場の人だけができます。",
   "lr_why_longer": "整数の年数と日数を入力してください。",
-  "wk_page_hr_things": "設備"
+  "wk_page_hr_things": "設備",
+  "lr_before": "初日の前に",
+  "lr_before_rule": "給与と安全に必要なものだけです。今から入力できます。",
+  "lr_calendar": "カレンダーファイル",
+  "lr_calendar_rule": "あなた自身の承認済みの日だけのファイルです。他の人が開けるアドレスではありません。",
+  "lr_exit": "退社前の質問",
+  "lr_exit_choose": "退社する人への質問",
+  "lr_exit_none": "先にLynkSurveyで匿名アンケートを作成して開始してください。",
+  "lr_exit_ok": "ありがとうございます。回答は名前なしで送信されました。",
+  "lr_exit_rule": "回答は名前なしでLynkSurveyに届きます。5件以上の合計だけが表示されます。",
+  "lr_hours_off": "数時間の休暇",
+  "lr_hours_rule": "合計4時間ごとに残高から半日が引かれます。",
+  "lr_notice_rule": "最終日はあなたが選びます。人事またはオーナーの確認が必要です。",
+  "lr_payslip": "給与明細",
+  "lr_sign": "署名する",
+  "lr_why_exit": "退社する人だけが一度だけ答えられます。",
+  "lr_why_hours": "勤務日と4時間未満の時間を選んでください。",
+  "lr_why_hours_kind": "この休暇には残高がありません。全日または半日で申請してください。"
  }
 }

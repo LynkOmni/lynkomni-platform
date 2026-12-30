@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Các lần gửi hàng loạt",
   "agr_bulk": "Gửi cho nhiều người",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Người này chưa có ngày cuối cùng.",
   "lr_why_no_team": "Chỉ người dẫn dắt người khác mới làm được việc này.",
   "lr_why_longer": "Nhập số năm tròn và số ngày.",
-  "wk_page_hr_things": "Thiết bị"
+  "wk_page_hr_things": "Thiết bị",
+  "lr_before": "Trước ngày đầu tiên",
+  "lr_before_rule": "Chỉ những gì cần cho tiền lương và an toàn. Bạn có thể điền ngay bây giờ.",
+  "lr_calendar": "Tệp lịch",
+  "lr_calendar_rule": "Tệp chứa các ngày đã được duyệt của riêng bạn, không bao giờ là địa chỉ người khác có thể mở.",
+  "lr_exit": "Câu hỏi trước khi bạn rời đi",
+  "lr_exit_choose": "Câu hỏi cho người rời đi",
+  "lr_exit_none": "Trước tiên hãy tạo một khảo sát ẩn danh trong LynkSurvey và bắt đầu nó.",
+  "lr_exit_ok": "Cảm ơn. Câu trả lời đã được gửi không kèm tên bạn.",
+  "lr_exit_rule": "Câu trả lời đến LynkSurvey không có tên. Chỉ hiện tổng số từ 5 câu trả lời.",
+  "lr_hours_off": "Nghỉ vài giờ",
+  "lr_hours_rule": "Cứ tổng cộng 4 giờ sẽ trừ nửa ngày trong số dư của bạn.",
+  "lr_notice_rule": "Bạn chọn ngày cuối của mình. Nhân sự hoặc chủ sở hữu phải xác nhận.",
+  "lr_payslip": "Phiếu lương",
+  "lr_sign": "Ký",
+  "lr_why_exit": "Chỉ người sắp rời đi mới trả lời được, và chỉ một lần.",
+  "lr_why_hours": "Chọn một ngày làm việc và ít hơn 4 giờ.",
+  "lr_why_hours_kind": "Loại nghỉ này không có số dư. Hãy xin nghỉ cả ngày hoặc nửa ngày."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Hantaran pukal",
   "agr_bulk": "Hantar kepada ramai",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Orang ini belum ada hari terakhir.",
   "lr_why_no_team": "Hanya orang yang mengetuai orang lain boleh melakukan ini.",
   "lr_why_longer": "Taip tahun penuh dan bilangan hari.",
-  "wk_page_hr_things": "Peralatan"
+  "wk_page_hr_things": "Peralatan",
+  "lr_before": "Sebelum hari pertama",
+  "lr_before_rule": "Hanya yang diperlukan untuk gaji dan keselamatan. Anda boleh mengisinya sekarang.",
+  "lr_calendar": "Fail kalendar",
+  "lr_calendar_rule": "Fail dengan hari anda yang diluluskan, tidak pernah alamat yang boleh dibuka orang lain.",
+  "lr_exit": "Soalan sebelum anda berhenti",
+  "lr_exit_choose": "Soalan untuk mereka yang berhenti",
+  "lr_exit_none": "Buat dahulu tinjauan tanpa nama di LynkSurvey dan mulakannya.",
+  "lr_exit_ok": "Terima kasih. Jawapan anda dihantar tanpa nama.",
+  "lr_exit_rule": "Jawapan pergi ke LynkSurvey tanpa nama. Hanya jumlah dari 5 jawapan dipaparkan.",
+  "lr_hours_off": "Beberapa jam cuti",
+  "lr_hours_rule": "Setiap 4 jam bersama mengambil setengah hari daripada baki anda.",
+  "lr_notice_rule": "Anda memilih hari terakhir. HR atau pemilik mesti mengesahkannya.",
+  "lr_payslip": "Slip gaji",
+  "lr_sign": "Tandatangan",
+  "lr_why_exit": "Hanya orang yang akan berhenti boleh menjawab, dan sekali sahaja.",
+  "lr_why_hours": "Pilih hari bekerja dan kurang daripada 4 jam.",
+  "lr_why_hours_kind": "Jenis cuti ini tiada baki. Mohon hari penuh atau setengah hari."
  }
 }

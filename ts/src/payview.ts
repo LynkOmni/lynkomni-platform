@@ -13,15 +13,19 @@ import type { LiveBooks } from "./acclive.js";
 import { HR } from "./hr.generated.js";
 import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
+import { deliverOutput, OUTPUT_KINDS, outputsHtml } from "./outputs.js";
+import type { DocCell, OutputKind } from "./outputs.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
+/** The decimals of a currency; a code nobody knows keeps two. */
+const curDigits = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 /** An amount in the business's own currency as everywhere else, or in another one with its code and that currency's decimals. */
 export function moneyIn(own: (minor: number) => string, n: number, cur: string, ownCur: string): string {
   if (!cur || cur === ownCur) return own(n);
-  let d = 2; try { d = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { /* a code nobody knows keeps two */ }
+  const d = curDigits(cur);
   const per = 10 ** d, a = Math.abs(n), f = String(a % per).padStart(d, "0"); return `${n < 0 ? "-" : ""}${cur} ${Math.floor(a / per)}${d ? `.${f}` : ""}`;
 }
 export interface PayCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; wf: WorkforceView; books?: () => LiveBooks }
@@ -221,20 +225,27 @@ export class PayView {
   }
   private runDetail(r: PayRun): string {
     const cur = r.currency, m = (n: number): string => this.m(n, cur);
-    const slips = r.slips.map((s) => [pyEsc(s.name), m(s.gross), m(s.employeeTax), m(s.employeeSocial), m(s.net), m(s.employerSocial), pyEsc(s.cc || "—")]);
+    const open = r.slips.find((s) => this.open === `slip:${r.id}:${s.person}`), slips = r.slips.map((s) => [`${pyEsc(s.name)}<br>${this.btn(`slipopen:${r.id}:${s.person}`, open === s ? "wf_hide" : "lr_payslip", "link")}`, m(s.gross), m(s.employeeTax), m(s.employeeSocial), m(s.net), m(s.employerSocial), pyEsc(s.cc || "—")]);
     const held = r.held.map((p) => { const done = this.P.leaving[p] ?? []; return [pyEsc(this.name(p)), this.acts((PY_HR.checklists["leaving"] ?? []).filter((i) => i.must && !done.includes(i.id)).map((i) => this.btn(`leave:${p}:${i.id}`, `wk_step_${i.id}`, "link")))]; });
     const { lines, dims } = this.P.journalLines(r);
     const jl = lines.map(([a, d, c], i) => { const dim = dims[i] ?? {}; return [pyEsc(a), pyEsc([dim["cost_centre"], dim["project"]].filter(Boolean).join(" · ") || "—"), d ? m(d) : "", c ? m(c) : ""]; });
     return this.section("py_run_detail", `<p>${pyEsc(this.t("py_totals", { gross: this.money(r.total.gross, cur), tax: this.money(r.total.tax, cur), social: this.money(r.total.social, cur), net: this.money(r.total.net, cur) }))}</p>
       ${r.held.length ? `<h3>${pyEsc(this.t("py_held"))}</h3><p class="note">${pyEsc(this.t("wk_checklist_rule"))}</p>${this.table(["wf_f_name", "of_col_action"], held)}` : ""}
-      ${this.table(["wf_f_name", "py_col_gross", "py_col_tax", "py_col_social", "py_col_net", "py_col_employer", "wf_f_cost_centre"], slips, [1, 2, 3, 4, 5])}
+      ${this.table(["wf_f_name", "py_col_gross", "py_col_tax", "py_col_social", "py_col_net", "py_col_employer", "wf_f_cost_centre"], slips, [1, 2, 3, 4, 5])}${open ? this.slipHtml(r, open) : ""}
       <h3>${pyEsc(this.t("py_journal"))}</h3><p class="note">${pyEsc(this.t("py_journal_rule"))}</p>${this.table(["py_col_account", "py_col_where", "py_col_debit", "py_col_credit"], jl, [2, 3])}`, r.engine?.sample ? "py_engine_sample" : undefined);
   }
   private slipHtml(r: PayRun, s: Payslip): string {
     const m = (n: number): string => this.m(n, r.currency);
     const rows = s.lines.map((l) => [pyEsc(this.t(`py_k_${l.kind}`)), m(l.amount)]);
     rows.push([pyEsc(this.t("py_col_tax")), m(-s.employeeTax)], [pyEsc(this.t("py_col_social")), m(-s.employeeSocial)], [`<strong>${pyEsc(this.t("py_col_net"))}</strong>`, `<strong>${m(s.net)}</strong>`]);
-    return `<h3>${pyEsc(this.t("py_payslip_for", { period: r.period }))}${r.engine?.sample ? ` · ${pyEsc(this.t("py_sample_run"))}` : ""}</h3>${this.table(["py_col_line", "py_col_amount"], rows, [1])}`;
+    return `<h3>${pyEsc(this.t("py_payslip_for", { period: r.period }))}${r.engine?.sample ? ` · ${pyEsc(this.t("py_sample_run"))}` : ""}</h3>${this.table(["py_col_line", "py_col_amount"], rows, [1])}${outputsHtml((k) => this.t(k), pyEsc, `wk:py:slip:${r.id}:${s.person}`)}`;
+  }
+  /** A payslip as paper: the same lines, for the person it belongs to and whoever may see it. */
+  private slipOut(run: string, person: string, kind: string): void {
+    const r = this.P.run(run), s = this.P.payslip(run, person, this.who); if (!r || !s || !(OUTPUT_KINDS as readonly string[]).includes(kind)) return;
+    const el = document.documentElement, dec = curDigits(r.currency), cell = (n: number): DocCell => ({ text: this.money(n, r.currency), minor: n, decimals: dec }), title = this.t("py_payslip_for", { period: r.period });
+    const rows: DocCell[][] = [...s.lines.map((l) => [this.t(`py_k_${l.kind}`), cell(l.amount)]), [this.t("py_col_tax"), cell(-s.employeeTax)], [this.t("py_col_social"), cell(-s.employeeSocial)], [this.t("py_col_net"), cell(s.net)]];
+    deliverOutput({ title, about: [s.name, ...(r.engine?.sample ? [this.t("py_sample_run")] : [])], sections: [{ heading: s.name, table: { head: [this.t("py_col_line"), this.t("py_col_amount")], rows, num: [1] } }], lang: el.lang || "en", dir: el.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${s.name}` }, kind as OutputKind);
   }
   /** People who left after being paid too much: shown to whoever runs payroll, never taken from anyone by itself. */
   private owedBackHtml(): string {
@@ -317,6 +328,8 @@ export class PayView {
     else if (k === "tsno") this.open = `tsno:${v}`;
     else if (k === "dotsno") { if (this.said(P.decideTimesheet(v, false, who, f["tswhy"] ?? ""), "wf_ok_saved")) { this.open = ""; f["tswhy"] = ""; } }
     else if (k === "calc") { const r = P.calculate((f["per"] ?? "").trim(), who); if (this.said(r, "py_ok_calculated", { n: r.value ?? 0 })) { this.run = r.id!; f["per"] = ""; } }
+    else if (k === "slipopen") { const o = `slip:${v}:${a.split(":")[4] ?? ""}`; this.open = this.open === o ? "" : o; }
+    else if (k === "slip") this.slipOut(v, a.split(":")[4] ?? "", a.split(":")[5] ?? "");
     else if (k === "runopen") this.run = this.run === v ? "" : v;
     else if (k === "approve") this.said(P.approveRun(v, who), "wf_ok_saved");
     else if (k === "post") { const b = this.c.books?.(); this.said(b ? P.post(v, b, who) : { ok: false, why: "py_no_books" }, "py_ok_posted"); }

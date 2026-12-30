@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Kiriman massal",
   "agr_bulk": "Kirim ke banyak orang",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Orang ini belum punya hari terakhir.",
   "lr_why_no_team": "Hanya orang yang memimpin orang lain yang bisa melakukan ini.",
   "lr_why_longer": "Ketik tahun penuh dan jumlah hari.",
-  "wk_page_hr_things": "Peralatan"
+  "wk_page_hr_things": "Peralatan",
+  "lr_before": "Sebelum hari pertama",
+  "lr_before_rule": "Hanya yang diperlukan untuk gaji dan keselamatan. Anda bisa mengisinya sekarang.",
+  "lr_calendar": "Berkas kalender",
+  "lr_calendar_rule": "Berkas berisi hari Anda yang disetujui, tidak pernah alamat yang bisa dibuka orang lain.",
+  "lr_exit": "Pertanyaan sebelum Anda keluar",
+  "lr_exit_choose": "Pertanyaan untuk yang keluar",
+  "lr_exit_none": "Buat dulu survei anonim di LynkSurvey dan mulai.",
+  "lr_exit_ok": "Terima kasih. Jawaban Anda terkirim tanpa nama.",
+  "lr_exit_rule": "Jawaban masuk ke LynkSurvey tanpa nama. Hanya total mulai 5 jawaban yang tampil.",
+  "lr_hours_off": "Beberapa jam cuti",
+  "lr_hours_rule": "Setiap total 4 jam mengambil setengah hari dari saldo Anda.",
+  "lr_notice_rule": "Anda memilih hari terakhir. SDM atau pemilik harus mengonfirmasinya.",
+  "lr_payslip": "Slip gaji",
+  "lr_sign": "Tanda tangani",
+  "lr_why_exit": "Hanya orang yang akan keluar bisa menjawab, dan hanya sekali.",
+  "lr_why_hours": "Pilih hari kerja dan kurang dari 4 jam.",
+  "lr_why_hours_kind": "Jenis cuti ini tidak punya saldo. Ajukan hari penuh atau setengah hari."
  }
 }

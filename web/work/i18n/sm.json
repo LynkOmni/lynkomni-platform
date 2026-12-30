@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Auina atu i le toatele ua uma",
   "agr_bulk": "Auina atu i le toatele",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "E leʻi iai se aso mulimuli o lenei tagata.",
   "lr_why_no_team": "E naʻo se tagata e taʻitaʻia tagata e mafai ona faia lenei mea.",
   "lr_why_longer": "Tusi tausaga atoa ma le aofaʻi o aso.",
-  "wk_page_hr_things": "Meafaigaluega"
+  "wk_page_hr_things": "Meafaigaluega",
+  "lr_before": "Aʻo leʻi oʻo i le aso muamua",
+  "lr_before_rule": "Na o mea e manaʻomia mo le totogi ma le saogalemu. E mafai ona e faʻatumu nei.",
+  "lr_calendar": "Faila kalena",
+  "lr_calendar_rule": "O se faila o ou lava aso ua faʻamaonia, ae lē o se tuatusi e mafai ona tatala e isi.",
+  "lr_exit": "Fesili aʻo e leʻi alu",
+  "lr_exit_choose": "Fesili mo i latou e ō ese",
+  "lr_exit_none": "Fai muamua se suʻesuʻega e leai ni igoa i le LynkSurvey ma amata.",
+  "lr_exit_ok": "Faʻafetai. Ua lafo lau tali e aunoa ma lou igoa.",
+  "lr_exit_rule": "E alu tali i le LynkSurvey e aunoa ma se igoa. Na o aofaʻi mai le 5 tali e faʻaalia.",
+  "lr_hours_off": "Nisi itula malolo",
+  "lr_hours_rule": "O itula uma e 4 faʻatasi e toʻese ai le afa aso mai lau paleni.",
+  "lr_notice_rule": "E te filifilia lou aso mulimuli. E tatau ona faʻamaonia e le HR po o le pule sili.",
+  "lr_payslip": "Pepa totogi",
+  "lr_sign": "Saini",
+  "lr_why_exit": "E naʻo le tagata e alu ese e mafai ona tali, ma e tasi lava le taimi.",
+  "lr_why_hours": "Filifili se aso faigaluega ma ia itiiti ifo i le 4 itula.",
+  "lr_why_hours_kind": "E leai se paleni o lenei ituaiga malologa. Talosaga mo aso atoa po o afa aso."
  }
 }

@@ -5,6 +5,8 @@
 import { WORKFORCE } from "./workforce.generated.js";
 import type { LiveWorkforce, Placed, WfRes } from "./workforcelive.js";
 import { hrDay, hrIso } from "./hr.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
+import type { LiveSign } from "./signlive.js";
 import { displayNameProblem, displayNameTidy } from "./waysin.js";
 
 const HDK = WORKFORCE.desk;
@@ -12,7 +14,7 @@ export type LetterKind = keyof typeof HDK.letters;
 export interface HdHelp { id: string; title: string; words: string; by: string; day: string }
 export interface HdQuestion { id: string; by: string; country: string; words: string; day: string; answer: string; answeredBy: string; answered: string }
 export interface HdNews { id: string; title: string; words: string; from: string; until: string; unit: string; countries: readonly string[]; by: string }
-export interface HdLetter { id: string; kind: LetterKind; person: string; day: string; by: string; state: "asked" | "made" | "refused"; text: string; reason: string }
+export interface HdLetter { id: string; kind: LetterKind; person: string; day: string; by: string; state: "asked" | "made" | "refused"; text: string; reason: string; /** LynkFiles' signing request */ sign?: string; sender?: string }
 export interface HdThing { id: string; name: string; number: string; person: string; given: string; by: string; got: boolean; end: "" | (typeof HDK.thing_ends)[number]; ended: string; note: string }
 export interface HdHome { id: string; person: string; from: string; to: string; state: "asked" | "approved" | "declined" | "cancelled"; by: string; reason: string }
 export interface HdPlanLine { id: string; person: string; day: string; words: string; by: string }
@@ -22,6 +24,16 @@ export interface HdVault { put: (value: string) => string; get: (ref: string) =>
 /** The facts only pay knows, already written for a reader; "" when there is none. */
 export type HdPay = (person: string, viewer: string) => string;
 
+/** LynkSurvey's door (ts/src/feedview.ts exitDoor): its live anonymous surveys and places, the questions, and an answer that carries nobody. */
+export interface HdExitDoor { surveys: () => [string, string][]; places: () => [string, string][]; questions: (survey: string, lang: string) => { intro: string; score: string; comment: string; min: number; max: number } | null; answer: (survey: string, place: string, lang: string, score: number, comment: string) => { ok: boolean } }
+/** One entry of a calendar file: whole days, or a part of one day in the hours of the place. */
+export interface HdDate { ref: string; title: string; from: string; to: string; start?: number; minutes?: number }
+/** A calendar file in the open standard, the same as the cloud writes (core/calendar_file.py); several days are one entry. */
+export function hdCalendar(items: readonly HdDate[], made: number): string {
+  const z = new Date(made * 1000).toISOString().slice(0, 19).replace(/[-:]/g, "") + "Z", txt = (v: string): string => v.replace(/([\\;,])/g, "\\$1").replace(/\r\n|\r|\n/g, "\\n"), day = (d: string): string => d.replace(/-/g, ""), at = (d: string, m: number): string => `${day(d)}T${String(Math.floor(m / 60)).padStart(2, "0")}${String(m % 60).padStart(2, "0")}00`;
+  const fold = (l: string): string => { const out: string[] = []; let now = "", n = 0; for (const c of l) { const b = new TextEncoder().encode(c).length; if (n + b > (out.length ? 74 : 75)) { out.push(now); now = ""; n = 0; } now += c; n += b; } return [...out, now].join("\r\n "); };
+  return [...["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LynkOmni//Calendar file 1//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:LynkOmni", ...items.flatMap((x) => ["BEGIN:VEVENT", `UID:${txt(x.ref)}@lynkomni.com`, `DTSTAMP:${z}`, ...(x.minutes ? [`DTSTART:${at(x.from, x.start!)}`, `DTEND:${at(x.from, x.start! + x.minutes)}`] : [`DTSTART;VALUE=DATE:${day(x.from)}`, `DTEND;VALUE=DATE:${day(hrIso(hrDay(x.to) + 1))}`]), `SUMMARY:${txt(x.title)}`, ...(x.minutes ? [] : ["TRANSP:TRANSPARENT"]), "END:VEVENT"]), "END:VCALENDAR"].map(fold), ""].join("\r\n");
+}
 const hdOk: WfRes = { ok: true }, hdNo = (why: string): WfRes => ({ ok: false, why });
 const hdDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && hrIso(hrDay(d)) === d;
 const hdFold = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
@@ -130,6 +142,31 @@ export class LiveHrDesk {
   refuseLetter(id: string, by: string, reason: string): WfRes { const l = this.letters.find((x) => x.id === id); if (!l || l.state !== "asked") return hdNo("wf_why_state"); if (!this.cares(by, l.person)) return hdNo("wf_why_role"); if (!reason.trim()) return hdNo("wf_why_reason"); l.state = "refused"; l.reason = reason.trim(); l.by = by; return hdOk; }
   /** A person sees their own (a contract too: it is theirs to read), HR and the owner those of the people they look after. */
   lettersFor(viewer: string): HdLetter[] { return this.letters.filter((l) => l.person === viewer || this.cares(viewer, l.person)).slice().reverse(); }
+
+  letterHash(l: HdLetter): string { return shaHex(sha256(shaUtf8(JSON.stringify([l.id, l.kind, l.person, l.day, l.text])))); }
+  /** The names a signing request carries: the person first, then whoever sends it; two people of one name are told apart by their staff number. */
+  private signNames(l: HdLetter, sender: string): [string, string] { const a = this.legal(l.person); return [a, a.toLocaleLowerCase() === sender.toLocaleLowerCase() ? `${sender} (2)` : sender]; }
+  sendToSign(id: string, by: string, sender: string, S: LiveSign): WfRes {
+    const l = this.letters.find((x) => x.id === id); if (!l || l.state !== "made" || l.kind !== "contract") return hdNo("wf_why_state"); if (!this.cares(by, l.person)) return hdNo("wf_why_role"); const old = l.sign ? S.req(l.sign) : undefined; if (old && (S.open(old) || S.state(old) === "completed")) return hdNo("wf_why_twice");
+    const r = S.request({ doc: l.id, version: 1, hash: this.letterHash(l), signers: this.signNames(l, sender), level: "simple", by: sender }); if (!r.ok) return hdNo(r.why!); l.sign = r.id!; l.sender = by; return hdOk;
+  }
+  /** Which signature a viewer may give now: "" when it is not their turn. */
+  signsAs(l: HdLetter, viewer: string, S: LiveSign): string { const r = l.sign ? S.req(l.sign) : undefined; if (!r) return ""; const next = S.next(r)[0] ?? ""; return next && ((next === r.signers[0] && viewer === l.person) || (next === r.signers[1] && viewer === l.sender)) ? next : ""; }
+  /** Signed on the letter as it was read; when both have signed, the step "Contract signed" is done. */
+  signLetter(id: string, by: string, S: LiveSign): WfRes {
+    const l = this.letters.find((x) => x.id === id), who = l ? this.signsAs(l, by, S) : ""; if (!l || !who) return hdNo("sg_why_not_yours"); const h = this.letterHash(l); S.see(l.sign!, who, h); const r = S.sign(l.sign!, who, h); if (!r.ok) return hdNo(r.why!);
+    if (S.complete(l.sign!, h) && l.sender) this.w.joiningStep(l.person, "contract_signed", l.sender); return hdOk;
+  }
+
+  // ---- questions to people who leave --------------------------------------------------------------------------------------------
+  exit: { survey: string; place: string } | null = null;
+  setExit(survey: string, place: string, by: string): WfRes { if (!this.boss(by)) return hdNo("wf_why_role"); if (!survey || !place) return hdNo("lr_why_empty"); this.exit = { survey, place }; return hdOk; }
+  /** Somebody whose last day is entered and who has not answered yet. */
+  mayExit(person: string, done: readonly string[]): boolean { return this.on(person) && !!this.w.leftOn(person) && !done.includes("exit_interview"); }
+  answerExit(o: { lang: string; score: number; comment: string }, by: string, door: HdExitDoor, done: readonly string[], mark: (person: string) => void): WfRes { if (!this.exit || !this.mayExit(by, done)) return hdNo("lr_why_exit"); const r = door.answer(this.exit.survey, this.exit.place, o.lang, o.score, o.comment); if (!r.ok) return hdNo("wf_why_state"); mark(by); return hdOk; }
+
+  /** A person's own coming days as calendar entries: approved leave and days at home, in the words handed in. */
+  dates(person: string, leave: string, home: string): HdDate[] { const t = this.w.today(); return [...this.w.leave.filter((q) => q.person === person && q.state === "approved" && q.to >= t).map((q) => ({ ref: q.id, title: leave, from: q.from, to: q.to, ...(q.minutes ? { start: q.start!, minutes: q.minutes } : {}) })), ...this.home.filter((h) => h.person === person && h.state === "approved" && h.to >= t).map((h) => ({ ref: h.id, title: home, from: h.from, to: h.to }))].sort((a, b) => (a.from < b.from ? -1 : 1)); }
 
   // ---- things given to people --------------------------------------------------------------------------------------------------
   give(o: { name: string; number: string; person: string; day: string }, by: string): WfRes {

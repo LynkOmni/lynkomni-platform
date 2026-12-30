@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Masseutsendinger",
   "agr_bulk": "Send til mange",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Denne personen har ingen siste dag ennå.",
   "lr_why_no_team": "Bare noen som leder folk, kan gjøre dette.",
   "lr_why_longer": "Skriv hele år og et antall dager.",
-  "wk_page_hr_things": "Utstyr"
+  "wk_page_hr_things": "Utstyr",
+  "lr_before": "Før den første dagen",
+  "lr_before_rule": "Bare det som trengs for lønn og sikkerhet. Du kan fylle det ut nå.",
+  "lr_calendar": "Kalenderfil",
+  "lr_calendar_rule": "En fil med dine egne godkjente dager, aldri en adresse andre kan åpne.",
+  "lr_exit": "Spørsmål før du slutter",
+  "lr_exit_choose": "Spørsmål til dem som slutter",
+  "lr_exit_none": "Lag først en anonym undersøkelse i LynkSurvey og start den.",
+  "lr_exit_ok": "Takk. Svaret ditt ble sendt uten navnet ditt.",
+  "lr_exit_rule": "Svarene går til LynkSurvey uten navn. Bare summer fra 5 svar vises.",
+  "lr_hours_off": "Noen timer fri",
+  "lr_hours_rule": "Til sammen 4 timer tar en halv dag fra saldoen din.",
+  "lr_notice_rule": "Du velger din siste dag. HR eller eieren må bekrefte den.",
+  "lr_payslip": "Lønnsslipp",
+  "lr_sign": "Signer",
+  "lr_why_exit": "Bare den som slutter, kan svare, og bare én gang.",
+  "lr_why_hours": "Velg en arbeidsdag og mindre enn 4 timer.",
+  "lr_why_hours_kind": "Denne typen fravær har ingen saldo. Søk om hele eller halve dager."
  }
 }

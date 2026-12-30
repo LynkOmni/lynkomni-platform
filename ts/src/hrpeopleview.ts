@@ -8,7 +8,7 @@ import type { WfRes } from "./workforcelive.js";
 import { WORKFORCE } from "./workforce.generated.js";
 import { HR } from "./hr.generated.js";
 import { moneyIn } from "./payview.js";
-import { hrEsc, HrPage } from "./hrpage.js";
+import { hrEsc, HrPage, hrTimes } from "./hrpage.js";
 
 export const HR_PEOPLE_PAGES = ["hr_people", "hr_record", "hr_leave", "hr_joining", "hr_cases", "hr_expiry"] as const;
 const HPR = WORKFORCE.people, HPH = HR as unknown as { leave: { kinds: string[] }; workers: string[]; expiry: { kinds: string[] } };
@@ -28,7 +28,7 @@ export class HrPeopleView extends HrPage {
   }
 
   private unitOpts(): [string, string][] { return [["", this.t("lr_all_units")], ...this.E.units.map((u) => [u.id, u.name] as [string, string])]; }
-  private mine(): [string, string][] { return this.P.directory(this.who).filter((p) => this.P.eyes(this.who, p.id)).map((p) => [p.id, p.name] as [string, string]); }
+  private mine(): [string, string][] { return this.P.coming(this.who) ? [[this.who, this.name(this.who)]] : this.P.directory(this.who).filter((p) => this.P.eyes(this.who, p.id)).map((p) => [p.id, p.name] as [string, string]); }
   private cared(): [string, string][] { return this.P.directory(this.who).filter((p) => ["owner", "hr"].includes(this.P.eyes(this.who, p.id))).map((p) => [p.id, p.name] as [string, string]); }
 
   draw(page: string): string {
@@ -55,7 +55,7 @@ export class HrPeopleView extends HrPage {
   private record(): string {
     const P = this.P, E = this.E, opts = this.mine(), all = P.fixesFor(this.who);
     if (!opts.length) return this.none();
-    const id = this.shownPerson(), e = E.person(id)!, at = E.placed(id), see = P.fields(this.who, id), self = id === this.who, pay = this.c.pay().payOn(id, this.c.today);
+    const id = this.shownPerson(), e = E.person(id)!, at = E.placed(id) ?? E.placed(id, e.joined), see = P.fields(this.who, id), self = id === this.who, pay = this.c.pay().payOn(id, this.c.today);
     const vals: [string, string][] = [["role", E.position(at?.position ?? "")?.title ?? ""], ["worker_kind", this.t(`wk_worker_${e.kind}`)], ["start_date", e.joined], ["branch", E.unit(at?.unit ?? "")?.name ?? ""], ["manager", at?.manager ? this.name(at.manager) : "—"], ["salary", pay ? moneyIn(this.c.money, pay.yearly, pay.currency, this.c.wf.currency()) : "—"]];
     const legal = this.c.legal?.(this.who, id) ?? "", rows = vals.filter(([k]) => see.includes(k)).map(([k, v]) => [hrEsc(this.t(`wk_field_${k}`)), k === "start_date" ? this.day(v) : hrEsc(v)]);
     if (legal) rows.unshift([hrEsc(this.t("bu_f_legal_name")), hrEsc(legal)]);
@@ -72,6 +72,7 @@ export class HrPeopleView extends HrPage {
     const fieldOpts = HPR.fields.map((k) => [k, this.t(k === "name_ref" ? "wf_f_name" : `wk_field_${k}`)] as [string, string]);
     return `<div class="acl-form"><label class="of-field" for="lrPerson"><span>${hrEsc(this.t("wf_f_name"))}</span><select id="lrPerson" data-in="wk:lr:person">${opts.map(([a, b]) => `<option value="${hrEsc(a)}"${a === id ? " selected" : ""}>${hrEsc(b)}</option>`).join("")}</select></label></div>
       ${told.length ? this.section("of_messages", `<ul class="rows">${told.map((x) => `<li><span>${hrEsc(this.t(x.word))}</span>${this.day(x.day)}</li>`).join("")}</ul>`) : ""}
+      ${self && P.coming(id) ? this.section("lr_before", `<ul class="rows">${([["lr_contact", !!P.contact(id, id)], ["lr_bank", !!P.bank(id, id) || P.bankWaiting(id, id).length > 0], ["lr_id", !!P.idNumber(id, id)]] as [string, boolean][]).map(([k, ok]) => `<li><span>${hrEsc(this.t(k))}</span><span>${hrEsc(this.t(ok ? "of_done" : "lr_empty"))}</span></li>`).join("")}</ul>`, "lr_before_rule") : ""}
       <h2>${hrEsc(e.name)}</h2>${this.table(["wk_col_field", "wk_col_value"], rows)}<p class="note">${hrEsc(this.t(see.includes("salary") ? "wk_record_pay_seen" : "wk_record_pay_hidden"))}</p>${this.reasonBox()}
       ${queue.length ? this.section("lr_bank_queue", this.table(["wf_f_name", "lr_bank", "wf_f_day", "of_col_action"], queue), "lr_bank_queue_rule") : ""}${contact}${num}${bank}
       ${self ? this.section("wk_ask_correction", `<div class="acl-form">${this.select("lrFxField", "fxfield", "wk_col_field", fieldOpts)}${this.field("lrFxWords", "fxwords", "lr_fix_words", "lr_hint_fix")}</div>${this.bar([this.btn("fix", "wf_send_request", "primary")])}`) : ""}
@@ -89,7 +90,7 @@ export class HrPeopleView extends HrPage {
   private leave(): string {
     const E = this.E, units = this.unitOpts(), from = /^\d{4}-\d{2}-\d{2}$/.test(this.f["from"] ?? "") ? this.f["from"]! : this.c.today; this.f["from"] ??= this.c.today;
     const rows = this.P.away(this.who, from, this.val("aunit", units)).map((d) => [`${this.day(d.day)} ${hrEsc(this.t(`wf_day_${["sun", "mon", "tue", "wed", "thu", "fri", "sat"][new Date(`${d.day}T00:00:00Z`).getUTCDay()]!}`))}`, d.names.map((n) => hrEsc(n.name) + (n.half ? ` (${hrEsc(this.t("lr_half_day"))})` : "")).join(", ") + (d.many ? `<br>${this.why("lr_many")}` : "")]);
-    const wait = E.leave.filter((q) => q.state === "asked" && E.mayDecideLeave(q.id, this.who)).map((q) => { const clash = E.clashes(q.id); return [hrEsc(this.name(q.person)), hrEsc(this.t(`wk_leave_${q.kind}`)), `<span dir="ltr">${hrEsc(q.from)} → ${hrEsc(q.to)}</span>`, hrEsc(this.t("wk_half_days", { n: q.half })) + (clash.length ? `<br><span class="of-why">${hrEsc(this.t("wk_clash", { days: clash.join(", ") }))}</span>` : ""), this.acts([this.btn(`lvyes:${q.id}`, "wf_approve", "primary"), this.btn(`ask:lvno:${q.id}`, "wf_decline", "link")])]; });
+    const wait = E.leave.filter((q) => q.state === "asked" && E.mayDecideLeave(q.id, this.who)).map((q) => { const clash = E.clashes(q.id); return [hrEsc(this.name(q.person)), hrEsc(this.t(`wk_leave_${q.kind}`)), `<span dir="ltr">${hrEsc(q.from)} → ${hrEsc(q.to)}</span>`, hrEsc(hrTimes(q) || this.t("wk_half_days", { n: q.half })) + (clash.length ? `<br><span class="of-why">${hrEsc(this.t("wk_clash", { days: clash.join(", ") }))}</span>` : ""), this.acts([this.btn(`lvyes:${q.id}`, "wf_approve", "primary"), this.btn(`ask:lvno:${q.id}`, "wf_decline", "link")])]; });
     return `${this.section("lr_waiting", wait.length ? this.table(["wf_f_name", "wf_f_leave_kind", "wf_col_dates", "wf_col_half_days", "of_col_action"], wait) : this.none())}${this.reasonBox()}
       ${this.balanceHtml()}
       ${this.section("lr_away", `<div class="acl-form">${this.field("lrAwayFrom", "from", "wf_f_day", "of_hint_date", { type: "date" })}${this.select("lrAwayUnit", "aunit", "wf_f_unit", units)}</div>${this.bar([this.btn("find", "sc_show")])}${rows.length ? this.table(["wf_f_day", "lr_away"], rows) : this.none("lr_nobody_away")}`)}`;

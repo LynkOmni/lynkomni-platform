@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Massutskick",
   "agr_bulk": "Skicka till många",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Personen har ingen sista dag än.",
   "lr_why_no_team": "Bara någon som leder personer kan göra detta.",
   "lr_why_longer": "Skriv hela år och ett antal dagar.",
-  "wk_page_hr_things": "Utrustning"
+  "wk_page_hr_things": "Utrustning",
+  "lr_before": "Före första dagen",
+  "lr_before_rule": "Bara det som behövs för lön och säkerhet. Du kan fylla i det redan nu.",
+  "lr_calendar": "Kalenderfil",
+  "lr_calendar_rule": "En fil med dina egna godkända dagar, aldrig en adress som andra kan öppna.",
+  "lr_exit": "Frågor innan du slutar",
+  "lr_exit_choose": "Frågor till dem som slutar",
+  "lr_exit_none": "Skapa först en anonym enkät i LynkSurvey och starta den.",
+  "lr_exit_ok": "Tack. Ditt svar skickades utan ditt namn.",
+  "lr_exit_rule": "Svaren går till LynkSurvey utan namn. Bara summor från 5 svar visas.",
+  "lr_hours_off": "Några timmar ledigt",
+  "lr_hours_rule": "Totalt 4 timmar tar en halv dag från ditt saldo.",
+  "lr_notice_rule": "Du väljer din sista dag. HR eller ägaren måste bekräfta den.",
+  "lr_payslip": "Lönebesked",
+  "lr_sign": "Skriv under",
+  "lr_why_exit": "Bara den som slutar kan svara, och bara en gång.",
+  "lr_why_hours": "Välj en arbetsdag och mindre än 4 timmar.",
+  "lr_why_hours_kind": "Den här ledigheten har inget saldo. Ansök om hela eller halva dagar."
  }
 }

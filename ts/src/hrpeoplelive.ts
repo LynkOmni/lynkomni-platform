@@ -50,6 +50,8 @@ export class LivePeople {
     return r === "owner" || (r === "hr" && this.w.covers(by, (this.w.placed(person) ?? this.w.lastPlace(person))?.country ?? ""));
   }
   onStaff(id: string): boolean { return !!this.w.placed(id); }
+  /** Hired, but the first day is still to come. */
+  coming(id: string): boolean { const e = this.w.person(id); return !!e && e.joined > this.w.today() && !!this.w.placed(id, e.joined); }
 
   // ---- directory ---------------------------------------------------------------------------------------------------------------
   /** Everybody on staff, for everybody on staff: name, job, unit, manager and country only. */
@@ -97,7 +99,7 @@ export class LivePeople {
   bank(viewer: string, person: string): PlBank | null { return this.sees(viewer, person, "bank_ref") ? this.banks.find((b) => b.person === person && b.state === "in_use") ?? null : null; }
   bankWaiting(viewer: string, person?: string): PlBank[] { return this.banks.filter((b) => b.state === "waiting" && (!person || b.person === person) && this.sees(viewer, b.person, "bank_ref")); }
   askBank(person: string, account: string, by: string): WfRes {
-    if (!this.onStaff(person)) return hlNo("wf_why_not_on_staff"); if (by !== person) return hlNo("lr_why_self");
+    if (!this.onStaff(person) && !this.coming(person)) return hlNo("wf_why_not_on_staff"); if (by !== person) return hlNo("lr_why_self");
     const v = account.replace(/[\s-]/g, "").toUpperCase(); if (!/^[A-Z0-9]{6,34}$/.test(v)) return hlNo("lr_why_number");
     if (/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v) && !hlIban(v)) return hlNo("lr_why_iban");
     for (const b of this.banks) if (b.person === person && b.state === "waiting") { b.state = "refused"; b.reason = "replaced"; this.vault.drop(b.ref); }
@@ -225,7 +227,7 @@ export class LivePeople {
     const out: PlAway[] = [], own = this.w.placed(viewer, from)?.unit; if (!hlDay(from)) return out;
     for (let i = 0; i < days; i++) {
       const day = hrIso(hrDay(from) + i), all = [...this.w.placedOn(day).values()].filter((p) => (p.unit === own || this.w.inScope(viewer, p.id, day)) && (!unit || this.under(p.unit, unit)));
-      const names = all.flatMap((p) => { const pol = this.w.policyFor(p.id, day); if (p.away) return [{ id: p.id, name: p.name, half: false }]; if (pol && !this.w.workingDays(pol, day, day)) return []; const q = this.w.leave.find((x) => x.person === p.id && x.state === "approved" && x.from <= day && day <= x.to); return q ? [{ id: p.id, name: p.name, half: !this.w.awayOn(p.id, day) }] : []; });
+      const names = all.flatMap((p) => { const pol = this.w.policyFor(p.id, day); if (p.away) return [{ id: p.id, name: p.name, half: false }]; if (pol && !this.w.workingDays(pol, day, day)) return []; const q = this.w.leave.find((x) => x.person === p.id && x.state === "approved" && x.from <= day && day <= x.to); return q && !q.minutes ? [{ id: p.id, name: p.name, half: !this.w.awayOn(p.id, day) }] : []; });
       if (names.length) out.push({ day, names, many: names.length * 10000 > HLH.leave.max_away_share_bp * all.length });
     }
     return out;

@@ -5865,6 +5865,13 @@
      "lynkomni": "Every request of every page in one list, answered with the same checks; a colleague who answers for a manager between two days, never for pay; questions to HR answered from what everybody may read first and deleted after 180 days; news whose reading is only a total; letters filled from the record that name what is missing; things confirmed by the person; days at home without a place; counts hidden for groups under 5, also by subtraction; leave that grows with service",
      "built": true,
      "where": "ts/src/hrdesklive.ts, ts/src/hrdeskview.ts, ts/src/workforcelive.ts (ts/test/hrdesk.test.ts)"
+    },
+    {
+     "id": "first_and_last_day",
+     "leader": "Details before the first day, contracts signed electronically, notice given by the person, exit interviews, leave by the hour, a calendar feed, payslips as PDF (Workday, BambooHR)",
+     "lynkomni": "The new person fills in contact, bank account and identity number before the first day; a contract is signed through LynkFiles on the fingerprint of its exact text, the person first; notice counts only once HR or the owner approves it; exit questions are an anonymous LynkSurvey survey that never learns who answered; hours off add up to half days, the rest in the person's favour; a calendar file instead of an address; the payslip as paper for the person, HR and the owner",
+     "built": true,
+     "where": "ts/src/hrdesklive.ts, ts/src/hrdeskview.ts, ts/src/workforcelive.ts, ts/src/feedview.ts exitDoor, ts/src/payview.ts (ts/test/hrdesk4.test.ts)"
     }
    ],
    "tasks_target": 20,

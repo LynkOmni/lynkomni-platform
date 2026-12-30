@@ -9,6 +9,9 @@ import { noticeHtml } from "./errorbox.js";
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface HrPageCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; wf: WorkforceView; pay: () => LivePay; phone?: () => AdLeadPhone | undefined; country?: () => string; /** things a person still has (ts/src/hrdesklive.ts) */ out?: (person: string) => number; legal?: (viewer: string, person: string) => string }
 export const hrEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Minutes of a day as a clock time, and hours off in a request's own words. */
+export const hrClock = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+export const hrTimes = (q: { start?: number; minutes?: number }): string => q.minutes ? `${hrClock(q.start!)}–${hrClock(q.start! + q.minutes)}` : "";
 export abstract class HrPage {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; open = ""; private noteAt = ""; private as = "";
   protected abstract readonly ns: string;
@@ -28,7 +31,7 @@ export abstract class HrPage {
   protected top(page: string, rule: string): string {
     this.fresh(page);
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
-    const opts = [...this.E.users.map((u) => u.id), ...this.E.staff.filter((e) => this.E.placed(e.id)).slice(0, 12).map((e) => e.id)];
+    const today = this.c.today, opts = [...this.E.users.map((u) => u.id), ...this.E.staff.filter((e) => e.joined > today && this.E.placed(e.id, e.joined)).slice(0, 4).map((e) => e.id), ...this.E.staff.filter((e) => this.E.placed(e.id)).slice(0, 12).map((e) => e.id)];
     return `<h1>${hrEsc(this.t(`wk_page_${page}`))}</h1>${this.c.wf.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${hrEsc(this.t("wf_sample_on"))}</span></p>` : ""}
       <div class="acl-form"><label class="of-field" for="${this.ns}Who"><span>${hrEsc(this.t("wf_working_as"))}</span><select id="${this.ns}Who" data-in="wk:wf:who">${opts.map((id) => `<option value="${hrEsc(id)}"${id === this.who ? " selected" : ""}>${hrEsc(this.name(id))}</option>`).join("")}</select></label></div>${n}<p class="note">${hrEsc(this.t(rule))}</p>`;
   }
@@ -37,7 +40,9 @@ export abstract class HrPage {
     return `<label class="of-field" for="${id}"><span>${hrEsc(this.t(label))}</span><input id="${id}" data-in="wk:${this.ns}:f:${key}"${o.type ? ` type="${o.type}"` : ` inputmode="${o.mode ?? "text"}"`} autocomplete="off"${o.secret || o.quiet ? " data-sensitive" : ""} value="${hrEsc(this.f[key] ?? "")}"${o.secret ? "" : ` placeholder="${hrEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"`}></label>`;
   }
   /** Longer typing. What nobody may find again on a shared device (a concern) is quiet: it is never kept as a draft. */
-  protected area(id: string, key: string, label: string, hint: string, quiet = false): string { return `<label class="of-field" for="${id}"><span>${hrEsc(this.t(label))}</span><textarea id="${id}" class="of-note" rows="3" maxlength="2000"${quiet ? " data-sensitive" : ` data-draft="${id}"`} data-in="wk:${this.ns}:f:${key}" placeholder="${hrEsc(this.t("of_grid_eg", { x: this.t(hint) }))}">${hrEsc(this.f[key] ?? "")}</textarea></label>`; }
+  protected area(id: string, key: string, label: string, hint: string, quiet = false): string { return this.areaOf(id, key, this.t(label), hint, quiet); }
+  /** The same box under words somebody wrote themselves (a survey's own question). */
+  protected areaOf(id: string, key: string, words: string, hint: string, quiet = false): string { return `<label class="of-field" for="${id}"><span>${hrEsc(words)}</span><textarea id="${id}" class="of-note" rows="3" maxlength="2000"${quiet ? " data-sensitive" : ` data-draft="${id}"`} data-in="wk:${this.ns}:f:${key}" placeholder="${hrEsc(this.t("of_grid_eg", { x: this.t(hint) }))}">${hrEsc(this.f[key] ?? "")}</textarea></label>`; }
   protected val(key: string, opts: readonly [string, string][]): string { const v = this.f[key]; return v !== undefined && opts.some(([a]) => a === v) ? v : opts[0]?.[0] ?? ""; }
   protected select(id: string, key: string, label: string, opts: readonly [string, string][]): string {
     const v = this.val(key, opts); return `<label class="of-field" for="${id}"><span>${hrEsc(this.t(label))}</span><select id="${id}" data-in="wk:${this.ns}:f:${key}">${opts.map(([a, b]) => `<option value="${hrEsc(a)}"${a === v ? " selected" : ""}>${hrEsc(b)}</option>`).join("")}</select></label>`;

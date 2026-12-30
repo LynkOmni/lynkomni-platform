@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Tömeges küldések",
   "agr_bulk": "Küldés sokaknak",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Ennek a személynek még nincs utolsó napja.",
   "lr_why_no_team": "Ezt csak az teheti meg, aki másokat vezet.",
   "lr_why_longer": "Írjon be egész éveket és egy napszámot.",
-  "wk_page_hr_things": "Eszköz"
+  "wk_page_hr_things": "Eszköz",
+  "lr_before": "Az első nap előtt",
+  "lr_before_rule": "Csak ami a fizetéshez és a biztonsághoz kell. Már most kitöltheti.",
+  "lr_calendar": "Naptárfájl",
+  "lr_calendar_rule": "Fájl a saját jóváhagyott napjaival, soha nem olyan cím, amelyet mások megnyithatnak.",
+  "lr_exit": "Kérdések távozás előtt",
+  "lr_exit_choose": "Kérdések a távozóknak",
+  "lr_exit_none": "Előbb készítsen névtelen felmérést a LynkSurvey szolgáltatásban, és indítsa el.",
+  "lr_exit_ok": "Köszönjük. A válaszát a neve nélkül küldtük el.",
+  "lr_exit_rule": "A válaszok név nélkül kerülnek a LynkSurvey szolgáltatásba. Csak 5 választól mutatunk összesítést.",
+  "lr_hours_off": "Néhány óra szabad",
+  "lr_hours_rule": "Összesen minden 4 óra fél napot von le az egyenlegéből.",
+  "lr_notice_rule": "Ön választja ki az utolsó napját. A HR vagy a tulajdonos erősíti meg.",
+  "lr_payslip": "Bérjegyzék",
+  "lr_sign": "Aláírás",
+  "lr_why_exit": "Csak az válaszolhat, aki távozik, és csak egyszer.",
+  "lr_why_hours": "Válasszon munkanapot és 4 óránál kevesebbet.",
+  "lr_why_hours_kind": "Ennek a szabadságnak nincs egyenlege. Kérjen egész vagy fél napokat."
  }
 }

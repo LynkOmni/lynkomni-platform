@@ -417,6 +417,8 @@ export class LivePay {
     }
     return { byProject, weeks };
   }
+  /** The exit questions were answered (ts/src/hrdesklive.ts): only that, never when or what. */
+  exitAnswered(person: string): void { const l = (this.leaving[person] ??= []); if (!l.includes("exit_interview")) l.push("exit_interview"); }
   leavingStep(person: string, step: string, by: string): PayRes {
     if (!this.w.person(person)) return { ok: false, why: "wf_why_person" };
     if (!(PYH.checklists["leaving"] ?? []).some((i) => i.id === step)) return { ok: false, why: "wf_why_step" };

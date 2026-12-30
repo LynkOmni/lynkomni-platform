@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Skupna slanja",
   "agr_bulk": "Pošalji mnogima",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Ova osoba još nema posljednji dan.",
   "lr_why_no_team": "To može samo netko tko vodi ljude.",
   "lr_why_longer": "Upišite cijele godine i broj dana.",
-  "wk_page_hr_things": "Oprema"
+  "wk_page_hr_things": "Oprema",
+  "lr_before": "Prije prvog dana",
+  "lr_before_rule": "Samo ono što treba za plaću i sigurnost. Možete ispuniti već sada.",
+  "lr_calendar": "Datoteka kalendara",
+  "lr_calendar_rule": "Datoteka s vašim odobrenim danima, nikad adresa koju bi drugi mogli otvoriti.",
+  "lr_exit": "Pitanja prije odlaska",
+  "lr_exit_choose": "Pitanja za one koji odlaze",
+  "lr_exit_none": "Prvo izradite anonimnu anketu u LynkSurvey i pokrenite je.",
+  "lr_exit_ok": "Hvala. Vaš odgovor poslan je bez vašeg imena.",
+  "lr_exit_rule": "Odgovori idu u LynkSurvey bez imena. Prikazuju se samo zbrojevi od 5 odgovora.",
+  "lr_hours_off": "Nekoliko slobodnih sati",
+  "lr_hours_rule": "Svaka 4 sata zajedno uzimaju pola dana s vašeg stanja.",
+  "lr_notice_rule": "Vi birate svoj posljednji dan. HR ili vlasnik mora ga potvrditi.",
+  "lr_payslip": "Platna lista",
+  "lr_sign": "Potpiši",
+  "lr_why_exit": "Može odgovoriti samo onaj tko odlazi, i samo jednom.",
+  "lr_why_hours": "Odaberite radni dan i manje od 4 sata.",
+  "lr_why_hours_kind": "Ova vrsta odsustva nema stanje. Zatražite cijele dane ili pola dana."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Envios em massa",
   "agr_bulk": "Enviar a muitos",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Esta pessoa ainda não tem último dia.",
   "lr_why_no_team": "Só quem chefia pessoas pode fazer isto.",
   "lr_why_longer": "Escreva anos inteiros e um número de dias.",
-  "wk_page_hr_things": "Equipamento"
+  "wk_page_hr_things": "Equipamento",
+  "lr_before": "Antes do primeiro dia",
+  "lr_before_rule": "Só o necessário para o salário e a segurança. Já pode preencher.",
+  "lr_calendar": "Ficheiro de calendário",
+  "lr_calendar_rule": "Um ficheiro com os seus próprios dias aprovados, nunca um endereço que outros pudessem abrir.",
+  "lr_exit": "Perguntas antes de sair",
+  "lr_exit_choose": "Perguntas a quem sai",
+  "lr_exit_none": "Crie primeiro um inquérito anónimo no LynkSurvey e inicie-o.",
+  "lr_exit_ok": "Obrigado. A sua resposta foi enviada sem o seu nome.",
+  "lr_exit_rule": "As respostas vão para o LynkSurvey sem nome. Só se mostram totais a partir de 5 respostas.",
+  "lr_hours_off": "Algumas horas livres",
+  "lr_hours_rule": "Cada 4 horas juntas tiram meio dia do seu saldo.",
+  "lr_notice_rule": "Escolhe o seu último dia. Os RH ou o proprietário têm de o confirmar.",
+  "lr_payslip": "Recibo de vencimento",
+  "lr_sign": "Assinar",
+  "lr_why_exit": "Só quem está a sair pode responder, e uma única vez.",
+  "lr_why_hours": "Escolha um dia útil e menos de 4 horas.",
+  "lr_why_hours_kind": "Este tipo de ausência não tem saldo. Peça dias inteiros ou meios dias."
  }
 }

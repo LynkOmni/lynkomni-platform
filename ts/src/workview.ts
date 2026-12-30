@@ -26,6 +26,8 @@ import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { PayView, PAY_PAGES } from "./payview.js";
 import { TalentView, TALENT_PAGES } from "./talentview.js";
 import { HrPeopleView, HR_PEOPLE_PAGES } from "./hrpeopleview.js";
+import { LiveSign } from "./signlive.js";
+import type { HdExitDoor } from "./hrdesklive.js";
 import { HrDeskView, HR_DESK_PAGES } from "./hrdeskview.js";
 import { HrGrowthView, HR_GROWTH_PAGES } from "./hrgrowthview.js";
 import type { AdLeadPhone } from "./adleadview.js";
@@ -55,6 +57,8 @@ export interface WorkCtx {
   contracts?: () => string;
   /** The Contracts page's own book and sample, so LynkFiles' review, search, templates and bulk send work on the same contracts. */
   contractBook?: () => AgBook | null;
+  /** LynkSurvey's live anonymous surveys, for the questions to people who leave (ts/src/feedview.ts exitDoor). */
+  exitSurvey?: () => HdExitDoor | null;
   /** LynkAcc's expense pages as doors (hr_expenses, pj_expenses), drawn by ts/src/expview.ts on the same expense engine. */
   expenses?: (page: string) => string;
   /** LynkCRM's commission page as LynkHR's door (hr_commission), drawn by ts/src/comview.ts on the same commission engine. */
@@ -103,6 +107,8 @@ export class WorkView {
   readonly grow: HrGrowthView;
   /** LynkHR's desk: what waits for me, news and questions, letters, equipment, numbers, and its parts on three other pages. */
   readonly desk: HrDeskView;
+  /** LynkFiles' signing engine when no contract book is handed in. */
+  private readonly ownSign = new LiveSign(() => this.c.today);
   /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
   readonly port: PortView;
   /** LynkProj's demand, scenarios, sprints in the plan and the risk forecast (section 6), on the same portfolio engine. */
@@ -115,7 +121,7 @@ export class WorkView {
     this.talent = new TalentView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P });
     this.people = new HrPeopleView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, phone: () => c.phone, ...(c.country ? { country: c.country } : {}), out: (p) => this.desk.desk.out(p), legal: (v, p) => this.desk.desk.legalName(v, p) });
     this.grow = new HrGrowthView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, phone: () => c.phone, ...(c.country ? { country: c.country } : {}) });
-    this.desk = new HrDeskView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, people: () => this.people, grow: () => this.grow, handbook: (who) => { const h = this.talent.L.handbookOn(); return h && !h.acks[who] ? { title: h.title, from: h.from } : null; }, lang: () => ({ lang: document.documentElement.lang || "en", dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr" }) });
+    this.desk = new HrDeskView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P, people: () => this.people, grow: () => this.grow, sign: () => c.contractBook?.()?.k.signer ?? this.ownSign, exit: () => c.exitSurvey?.() ?? null, paid: { done: (p) => this.pay.P.leaving[p] ?? [], exit: (p) => this.pay.P.exitAnswered(p) }, handbook: (who) => { const h = this.talent.L.handbookOn(); return h && !h.acks[who] ? { title: h.title, from: h.from } : null; }, lang: () => ({ lang: document.documentElement.lang || "en", dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr" }) });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}), ...(c.places ? { places: c.places } : {}) });
     this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
     this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });

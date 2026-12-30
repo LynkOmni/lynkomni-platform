@@ -35,7 +35,7 @@ export interface StandIn { id: string; from: string; to: string; start: string; 
 /** An organisation's leave rules for a country. `since` is the calendar year they start in (the year they were set, when not given):
  *  a change never touches the years before it. */
 export interface Policy { id: string; country: string; since?: number; week: string[]; holidays: string[]; kinds: Record<string, LeaveKindRule> }
-export interface LeaveReq { id: string; person: string; kind: string; from: string; to: string; half: number; halfStart?: boolean; halfEnd?: boolean; by: string; state: "asked" | "approved" | "declined" | "cancelled"; decidedBy: string | null; reason: string }
+export interface LeaveReq { id: string; person: string; kind: string; from: string; to: string; half: number; halfStart?: boolean; halfEnd?: boolean; /** Hours off on one day: from when, for how many minutes. */ start?: number; minutes?: number; by: string; state: "asked" | "approved" | "declined" | "cancelled"; decidedBy: string | null; reason: string }
 export interface Balance { carried: number; earned: number; taken: number; asked: number; available: number }
 export interface Requisition { id: string; position: string; by: string; reason: string; state: (typeof WFR.recruiting.requisition_states)[number]; approvedBy: string | null }
 export interface Applicant { id: string; req: string; name: string; source: string; stage: Stage; end: "rejected" | "withdrawn" | null; why: string; endDay: string | null; interviewers: string[]; conflicts: string[]; scores: Record<string, number[]>; purged: boolean }
@@ -144,11 +144,11 @@ export class LiveWorkforce {
     return { ok: true, id };
   }
   change(c: { person: string; kind: ChangeKind; day: string; reason?: string; data?: ChangeData }, by: string): WfRes { return this.enter(c, by, false); }
-  private enter(c: { person: string; kind: ChangeKind; day: string; reason?: string; data?: ChangeData }, by: string, correcting: boolean): WfRes {
+  private enter(c: { person: string; kind: ChangeKind; day: string; reason?: string; data?: ChangeData }, by: string, correcting: boolean, notice = false): WfRes {
     const p = this.person(c.person); if (!p) return { ok: false, why: "wf_why_person" };
-    if (!(WFR.changes.may_enter as readonly string[]).includes(this.role(by))) return { ok: false, why: "wf_why_role" };
+    if (!notice && !(WFR.changes.may_enter as readonly string[]).includes(this.role(by))) return { ok: false, why: "wf_why_role" };
     const where = c.kind === "hire" ? c.data?.country : (this.placed(p.id, c.day) ?? this.placed(p.id) ?? this.lastPlace(p.id))?.country;
-    if (!this.covers(by, where ?? "")) return { ok: false, why: "wf_why_scope" };
+    if (!notice && !this.covers(by, where ?? "")) return { ok: false, why: "wf_why_scope" };
     if (!wfDayOk(c.day)) return { ok: false, why: "wf_why_day" };
     const reason = (c.reason ?? "").trim();
     if (WFR.changes.back_dated_needs_reason && c.day < this.today() && !reason) return { ok: false, why: "wf_why_reason" };
@@ -171,6 +171,15 @@ export class LiveWorkforce {
     this.changes.push(ch); this.byPerson.set(p.id, [...(this.byPerson.get(p.id) ?? []), ch].sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.seq - b.seq)));
     this.touch(); return { ok: true, id };
   }
+  /** Notice given by the person themself: their last day, which counts only once HR or the owner approves it. */
+  giveNotice(day: string, by: string): WfRes {
+    if (!this.placed(by) || day < this.today()) return { ok: false, why: this.placed(by) ? "wf_why_day" : "wf_why_not_on_staff" };
+    if (this.history(by).some((c) => c.kind === "end" && (c.state === "waiting" || (c.state === "in_force" && c.day >= this.today())))) return { ok: false, why: "wf_why_twice" };
+    return this.enter({ person: by, kind: "end", day }, by, false, true);
+  }
+  noticeOf(person: string): Change | undefined { return this.history(person).find((c) => c.kind === "end" && c.state === "waiting"); }
+  /** Taken back while nobody has answered: it never counted. */
+  dropNotice(by: string): WfRes { const c = this.noticeOf(by); if (!c || c.by !== by) return { ok: false, why: "wf_why_state" }; this.changes = this.changes.filter((x) => x !== c); this.byPerson.set(by, this.history(by).filter((x) => x !== c)); this.touch(); return { ok: true }; }
   decideChange(id: string, yes: boolean, by: string, reason = ""): WfRes {
     const c = this.changes.find((x) => x.id === id); if (!c || c.state !== "waiting") return { ok: false, why: "wf_why_state" };
     if (c.by === by || c.person === by) return { ok: false, why: "wf_why_own" };
@@ -221,7 +230,7 @@ export class LiveWorkforce {
   }
   /** Is somebody away for the whole of a day: on a leave of absence, or on approved leave that covers all of it? */
   awayOn(person: string, day: string): boolean {
-    return !!this.placed(person, day)?.away || this.leave.some((q) => q.person === person && q.state === "approved" && q.from <= day && day <= q.to && !(q.halfStart && day === q.from) && !(q.halfEnd && day === q.to));
+    return !!this.placed(person, day)?.away || this.leave.some((q) => q.person === person && q.state === "approved" && q.from <= day && day <= q.to && !q.minutes && !(q.halfStart && day === q.from) && !(q.halfEnd && day === q.to));
   }
   /** Everyone on staff on a day, with their manager: the one named by a manager change, else the holder of the position theirs reports to. */
   placedOn(day: string): Map<string, Placed> {
@@ -341,10 +350,14 @@ export class LiveWorkforce {
     const upTo = (d: string): number => { if (d >= q.to) return q.half; if (d < q.from || !pol) return 0; return Math.min(q.half, this.workingDays(pol, q.from, d) * 2 - (q.halfStart && this.workingDays(pol, q.from, q.from) ? 1 : 0)); };
     return Math.max(0, upTo(to) - (from > q.from ? upTo(fromDayNumber(dayNumber(from) - 1)) : 0));
   }
+  /** Minutes of hours off in a year, by the states of their requests. */
+  hoursOff(person: string, kind: string, year: number, states: readonly string[] = ["approved"]): number { return this.leave.filter((q) => q.person === person && q.kind === kind && !!q.minutes && q.from.startsWith(`${year}-`) && states.includes(q.state)).reduce((a, q) => a + q.minutes!, 0); }
+  /** The half days those hours make: only full ones count, and what is asked counts on top of what is approved. */
+  private fromHours(person: string, kind: string, year: number, states: readonly string[]): number { const h = WFR.desk.half_day_minutes, ok = Math.floor(this.hoursOff(person, kind, year) / h), all = Math.floor(this.hoursOff(person, kind, year, ["approved", "asked"]) / h); return states.includes("approved") ? (states.includes("asked") ? all : ok) : all - ok; }
   private used(person: string, kind: string, year: number, states: readonly string[]): number {
     // leave after somebody's last day is never taken, and leave paid out with their final pay is used up
     const left = this.leftOn(person), out = states.includes("approved") ? this.paidOut.filter((x) => x.person === person && x.kind === kind && x.year === year).reduce((a, x) => a + x.half, 0) : 0;
-    return out + this.leave.filter((q) => q.person === person && q.kind === kind && q.from.startsWith(`${year}-`) && states.includes(q.state)).reduce((a, q) => a + (left && q.to > left ? this.halfIn(q, q.from, left) : q.half), 0);
+    return out + this.leave.filter((q) => q.person === person && q.kind === kind && q.from.startsWith(`${year}-`) && states.includes(q.state)).reduce((a, q) => a + (left && q.to > left ? this.halfIn(q, q.from, left) : q.half), 0) + this.fromHours(person, kind, year, states);
   }
   /** Carried into a year: the opening balance when one was set, else last year's remainder up to the cap (zero in the year they join). */
   carried(person: string, kind: string, year: number): number {
@@ -383,6 +396,17 @@ export class LiveWorkforce {
     const id = this.next("LV");
     this.leave.push({ id, person: e.id, kind: q.kind, from: q.from, to: q.to, half, ...(q.halfStart ? { halfStart: true } : {}), ...(q.halfEnd && q.to !== q.from ? { halfEnd: true } : {}), by, state: "asked", decidedBy: null, reason: "" }); return { ok: true, id, value: half };
   }
+  requestHours(q: { person: string; kind: string; day: string; start: number; end: number }, by: string): WfRes {
+    const e = this.person(q.person); if (!e) return { ok: false, why: "wf_why_person" }; if (by !== e.id && !this.boss(by)) return { ok: false, why: "wf_why_own_only" };
+    if (!wfDayOk(q.day)) return { ok: false, why: "wf_why_day" }; if (!this.placed(e.id, q.day)) return { ok: false, why: "wf_why_not_on_staff" };
+    const pol = this.policyFor(e.id, q.day), r = this.ruleFor(pol, q.kind), minutes = q.end - q.start; if (!pol || !r) return { ok: false, why: "wf_why_no_policy" }; if (r.perYear === null) return { ok: false, why: "lr_why_hours_kind" };
+    if (!Number.isInteger(q.start) || !Number.isInteger(q.end) || q.start < 0 || q.end > 1440 || minutes <= 0 || minutes >= WFR.desk.half_day_minutes || !this.workingDays(pol, q.day, q.day)) return { ok: false, why: "lr_why_hours" };
+    if (r.waitingMonths && q.day < wfAddMonths(e.joined, r.waitingMonths)) return { ok: false, why: "wf_why_waiting" };
+    if (this.leave.some((x) => x.person === e.id && (x.state === "asked" || x.state === "approved") && x.from <= q.day && q.day <= x.to && (!x.minutes || (x.start! < q.end && q.start < x.start! + x.minutes)))) return { ok: false, why: "wf_why_overlap" };
+    const y = +q.day.slice(0, 4), h = WFR.desk.half_day_minutes, now = this.hoursOff(e.id, q.kind, y, ["approved", "asked"]), more = Math.floor((now + minutes) / h) - Math.floor(now / h), b = this.balance(e.id, q.kind, q.day > this.today() ? q.day : this.today());
+    if (b.available < more + ((now + minutes) % h ? 1 : 0)) return { ok: false, why: "wf_why_balance", value: b.available };
+    const id = this.next("LV"); this.leave.push({ id, person: e.id, kind: q.kind, from: q.day, to: q.day, half: 0, start: q.start, minutes, by, state: "asked", decidedBy: null, reason: "" }); return { ok: true, id };
+  }
   /** Who may decide a request: never the person; their manager or anyone above them on the first day, HR in scope, or the owner. */
   mayDecideLeave(id: string, by: string): boolean {
     const q = this.leave.find((x) => x.id === id); if (!q || by === q.person) return false;
@@ -404,11 +428,11 @@ export class LiveWorkforce {
   }
   /** Days when a request would leave more than the team's share away (shown, never refused): the team is the manager's direct reports. */
   clashes(id: string): string[] {
-    const q = this.leave.find((x) => x.id === id); if (!q) return [];
+    const q = this.leave.find((x) => x.id === id); if (!q || q.minutes) return [];
     const p = this.placed(q.person, q.from); if (!p?.manager) return [];
     const team = this.directReports(p.manager, q.from).map((x) => x.id), out: string[] = [];
     for (let d = dayNumber(q.from); d <= dayNumber(q.to); d++) {
-      const s = fromDayNumber(d), away = this.leave.filter((x) => x.id !== q.id && x.state === "approved" && team.includes(x.person) && x.from <= s && s <= x.to).length;
+      const s = fromDayNumber(d), away = this.leave.filter((x) => x.id !== q.id && !x.minutes && x.state === "approved" && team.includes(x.person) && x.from <= s && s <= x.to).length;
       if ((away + 1) * 10000 > WFH.leave.max_away_share_bp * team.length) out.push(s);
     }
     return out;

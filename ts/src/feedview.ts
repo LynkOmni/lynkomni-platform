@@ -77,6 +77,13 @@ export class FbView {
     }
     return this.E;
   }
+  /** LynkHR's door for people who leave (ts/src/hrdesklive.ts): only live anonymous surveys, and answers that carry nobody. */
+  exitDoor(): { surveys: () => [string, string][]; places: () => [string, string][]; questions: (survey: string, lang: string) => { intro: string; score: string; comment: string; min: number; max: number } | null; answer: (survey: string, place: string, lang: string, score: number, comment: string) => { ok: boolean } } {
+    const open = (id: string): FbSurvey | undefined => { const s = this.X.survey(id); return s && s.anonymous && s.state === "live" ? s : undefined; };
+    return { surveys: () => this.X.surveys.filter((s) => open(s.id)).map((s) => [s.id, s.name]), places: () => this.X.units.filter((u) => u.kind === "branch").map((u) => [u.id, this.place(u.id)]),
+      questions: (id, lang) => { const s = open(id); if (!s) return null; const q = s.texts[this.X.langFor(s, lang)] ?? {}, m = FDV.metrics[s.metric] as { min: number; max: number }; return { intro: q.intro ?? "", score: q.score ?? "", comment: q.comment ?? "", min: m.min, max: m.max }; },
+      answer: (id, place, lang, score, comment) => open(id) ? this.X.answer({ survey: id, unit: place, lang }, { score, comment }, this.day) : { ok: false } };
+  }
   title(page: string): string { return this.t(`of_page_${page}`); }
   reset(): void { this.note = null; }
 

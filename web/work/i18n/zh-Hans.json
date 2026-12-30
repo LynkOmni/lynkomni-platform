@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "批量发送记录",
   "agr_bulk": "发送给多人",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "此人还没有最后工作日。",
   "lr_why_no_team": "只有带领他人的人才能这样做。",
   "lr_why_longer": "请输入整数年数和天数。",
-  "wk_page_hr_things": "设备"
+  "wk_page_hr_things": "设备",
+  "lr_before": "第一天之前",
+  "lr_before_rule": "只填写薪酬和安全所需的内容。您现在就可以填写。",
+  "lr_calendar": "日历文件",
+  "lr_calendar_rule": "只含您本人已获批准日期的文件，绝不是他人可以打开的地址。",
+  "lr_exit": "离职前的问题",
+  "lr_exit_choose": "给离职者的问题",
+  "lr_exit_none": "请先在 LynkSurvey 中创建一份匿名调查并启动。",
+  "lr_exit_ok": "谢谢。您的回答已在不含姓名的情况下发送。",
+  "lr_exit_rule": "回答会不带姓名地进入 LynkSurvey。只显示 5 份以上回答的汇总。",
+  "lr_hours_off": "几小时的休假",
+  "lr_hours_rule": "累计每 4 小时会从您的余额中扣除半天。",
+  "lr_notice_rule": "最后一天由您选择。人事部门或所有者必须确认。",
+  "lr_payslip": "工资单",
+  "lr_sign": "签字",
+  "lr_why_exit": "只有即将离职的人可以回答，且只能一次。",
+  "lr_why_hours": "请选择工作日，且少于 4 小时。",
+  "lr_why_hours_kind": "这类休假没有余额。请申请整天或半天。"
  }
 }

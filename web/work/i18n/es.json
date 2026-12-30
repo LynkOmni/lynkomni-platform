@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Envíos masivos",
   "agr_bulk": "Enviar a muchos",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Esta persona aún no tiene último día.",
   "lr_why_no_team": "Solo puede hacerlo quien dirige a otras personas.",
   "lr_why_longer": "Escriba años enteros y un número de días.",
-  "wk_page_hr_things": "Equipo"
+  "wk_page_hr_things": "Equipo",
+  "lr_before": "Antes del primer día",
+  "lr_before_rule": "Solo lo necesario para el sueldo y la seguridad. Puede rellenarlo ya.",
+  "lr_calendar": "Archivo de calendario",
+  "lr_calendar_rule": "Un archivo con sus propios días aprobados, nunca una dirección que otros puedan abrir.",
+  "lr_exit": "Preguntas antes de irse",
+  "lr_exit_choose": "Preguntas a quienes se van",
+  "lr_exit_none": "Cree primero una encuesta anónima en LynkSurvey e iníciela.",
+  "lr_exit_ok": "Gracias. Su respuesta se envió sin su nombre.",
+  "lr_exit_rule": "Las respuestas van a LynkSurvey sin nombre. Solo se muestran totales a partir de 5 respuestas.",
+  "lr_hours_off": "Algunas horas libres",
+  "lr_hours_rule": "Cada 4 horas juntas descuentan medio día de su saldo.",
+  "lr_notice_rule": "Usted elige su último día. Recursos Humanos o el propietario debe confirmarlo.",
+  "lr_payslip": "Nómina",
+  "lr_sign": "Firmar",
+  "lr_why_exit": "Solo puede responder quien se va, y solo una vez.",
+  "lr_why_hours": "Elija un día laborable y menos de 4 horas.",
+  "lr_why_hours_kind": "Este tipo de permiso no tiene saldo. Pida días enteros o medios días."
  }
 }

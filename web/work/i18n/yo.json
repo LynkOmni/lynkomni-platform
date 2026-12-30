@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Àwọn ìfiránṣẹ́ sí ọ̀pọ̀",
   "agr_bulk": "Fi ránṣẹ́ sí ọ̀pọ̀",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Ẹni yìí kò tíì ní ọjọ́ ìkẹyìn.",
   "lr_why_no_team": "Ẹni tó ń darí ènìyàn nìkan ló lè ṣe èyí.",
   "lr_why_longer": "Ẹ tẹ odidi ọdún àti iye ọjọ́.",
-  "wk_page_hr_things": "Ohun èlò"
+  "wk_page_hr_things": "Ohun èlò",
+  "lr_before": "Ṣáájú ọjọ́ àkọ́kọ́",
+  "lr_before_rule": "Ohun tó ṣe pàtàkì fún owó iṣẹ́ àti ààbò nìkan. Ẹ lè kún un báyìí.",
+  "lr_calendar": "Fáìlì kàlẹ́ńdà",
+  "lr_calendar_rule": "Fáìlì àwọn ọjọ́ yín tí a fọwọ́ sí, kì í ṣe àdírẹ́sì tí àwọn míràn lè ṣí.",
+  "lr_exit": "Ìbéèrè kí ẹ tó lọ",
+  "lr_exit_choose": "Ìbéèrè fún àwọn tó ń lọ",
+  "lr_exit_none": "Ẹ kọ́kọ́ ṣe ìwádìí aláìlórúkọ nínú LynkSurvey, kí ẹ sì bẹ̀rẹ̀ rẹ̀.",
+  "lr_exit_ok": "Ẹ ṣeun. A ti fi ìdáhùn yín ránṣẹ́ láìsí orúkọ yín.",
+  "lr_exit_rule": "Àwọn ìdáhùn ń lọ sí LynkSurvey láìsí orúkọ. Àpapọ̀ láti ìdáhùn 5 nìkan ni a ń fihàn.",
+  "lr_hours_off": "Ìsinmi wákàtí díẹ̀",
+  "lr_hours_rule": "Wákàtí 4 kọ̀ọ̀kan lápapọ̀ ń yọ ààbọ̀ ọjọ́ kúrò nínú èyí tó ṣẹ́ kù fún yín.",
+  "lr_notice_rule": "Ẹ̀yin lẹ ń yan ọjọ́ ìkẹyìn yín. HR tàbí olóhun gbọ́dọ̀ fìdí rẹ̀ múlẹ̀.",
+  "lr_payslip": "Ìwé owó iṣẹ́",
+  "lr_sign": "Fọwọ́ sí i",
+  "lr_why_exit": "Ẹni tó ń lọ nìkan ló lè dáhùn, lẹ́ẹ̀kan ṣoṣo.",
+  "lr_why_hours": "Ẹ yan ọjọ́ iṣẹ́ àti wákàtí tí kò tó 4.",
+  "lr_why_hours_kind": "Irú ìsinmi yìí kò ní iye tó ṣẹ́ kù. Ẹ béèrè odidi ọjọ́ tàbí ààbọ̀ ọjọ́."
  }
 }

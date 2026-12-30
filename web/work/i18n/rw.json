@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "7b81fe77f832400187ae99299ec070987d81beff454ccd7feb8e8d54eb8ab469",
+ "source_sha256": "25250b1a377b0a425ac8a8946fe4466e68f5e16648486adb59451b43650278ff",
  "texts": {
   "agr_batches": "Ibyoherejwe kuri benshi",
   "agr_bulk": "Ohereza kuri benshi",
@@ -1701,6 +1701,23 @@
   "lr_why_no_last_day": "Uyu muntu nta munsi wa nyuma arabona.",
   "lr_why_no_team": "Ibi byakorwa gusa n'uyobora abantu.",
   "lr_why_longer": "Andika imyaka yuzuye n'umubare w'iminsi.",
-  "wk_page_hr_things": "Igikoresho"
+  "wk_page_hr_things": "Igikoresho",
+  "lr_before": "Mbere y'umunsi wa mbere",
+  "lr_before_rule": "Ibikenewe gusa ku mushahara no ku mutekano. Ushobora kubyuzuza ubu.",
+  "lr_calendar": "Dosiye ya kalendari",
+  "lr_calendar_rule": "Dosiye irimo iminsi yawe yemejwe, si aderesi abandi bafungura.",
+  "lr_exit": "Ibibazo mbere yo kugenda",
+  "lr_exit_choose": "Ibibazo ku bagenda",
+  "lr_exit_none": "Banza ukore isuzuma ridafite amazina muri LynkSurvey uritangize.",
+  "lr_exit_ok": "Murakoze. Igisubizo cyawe cyoherejwe nta zina ryawe.",
+  "lr_exit_rule": "Ibisubizo bijya muri LynkSurvey nta zina. Hagaragara igiteranyo gusa guhera ku bisubizo 5.",
+  "lr_hours_off": "Amasaha make y'ikiruhuko",
+  "lr_hours_rule": "Buri masaha 4 hamwe akuraho igice cy'umunsi ku yo usigaranye.",
+  "lr_notice_rule": "Ni wowe uhitamo umunsi wawe wa nyuma. Abashinzwe abakozi cyangwa nyiri ikigo bagomba kuwemeza.",
+  "lr_payslip": "Urupapuro rw'umushahara",
+  "lr_sign": "Sinya",
+  "lr_why_exit": "Ugenda gusa ni we ushobora gusubiza, rimwe gusa.",
+  "lr_why_hours": "Hitamo umunsi w'akazi n'amasaha ari munsi ya 4.",
+  "lr_why_hours_kind": "Ubu bwoko bw'ikiruhuko nta busigaye bugira. Saba iminsi yuzuye cyangwa igice."
  }
 }
