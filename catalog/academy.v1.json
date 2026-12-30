@@ -17,7 +17,7 @@
   "moves": {"draft": ["review", "archived"], "review": ["draft", "published"], "published": ["archived"], "archived": []},
   "lesson_kinds": ["text", "video", "audio", "slides", "quiz", "assignment", "exam", "live", "talk", "code"],
   "needs_words": ["video", "audio", "slides"],
-  "checks": ["title", "lessons", "empty", "words", "question", "bank_small", "points_differ", "pass", "language", "path_circle", "talk", "code"],
+  "checks": ["title", "lessons", "empty", "words", "question", "bank_small", "points_differ", "pass", "language", "path_circle", "talk", "code", "claims"],
   "releases": ["all", "in_order", "on_day", "after_days"],
   "short_minutes": 5,
   "most_lessons": 200
@@ -49,6 +49,7 @@
  "figures": {"question_least": 20, "too_hard_bp": 2000, "top_share_bp": 2700, "ahead_days": 90},
  "certificate": {"states": ["valid", "expiring", "expired", "withdrawn"], "shows": ["state", "course", "organisation", "day", "until"], "rule": "The check page shows the course, who issued it and whether it still counts, never the person's mark or contact. Withdrawing needs two people and a reason."},
  "player": {"speeds_bp": [5000, 7500, 10000, 12500, 15000, 17500, 20000], "skip_seconds": 10, "sizes": ["full", "light", "sound", "words"], "keys": {" ": "play", "k": "play", "ArrowLeft": "back", "ArrowRight": "on", "c": "words", "f": "large", "m": "sound", "n": "note"}, "rule": "Nothing plays by itself and nothing makes a sound until the person asks. The words are always there, in time with the film, and can be searched and pressed. The size of a film is said before it is taken, and words only costs next to nothing. A keyboard key works only while the player itself is chosen."},
+ "about": {"text": 400, "line": 120, "words": 300, "section": 60, "paper_lines": 200, "cue": 200, "cue_least_seconds": 2, "letters_a_second": 14, "rule": "What a course says about itself is written by the people who make it and is checked for promises nobody can keep, before it is sent and before it is sold. A change needs a draft, so somebody else always looks."},
  "work_files": {"types": ["pdf", "png", "jpeg", "webp", "csv"], "most_bytes": 20000000, "rule": "The kind of a file is told from what is inside it, never from its name. Programs and packed files are refused."},
  "news": {"letters": 500, "most_days": 7, "most": 3, "rule": "One way, from the people who teach the course to the people who learn it: at most three in seven days, so it never becomes noise."},
  "study": {"times": ["07:00", "12:00", "17:00", "20:00"], "rule": "Only on the days the person chose, and never on a day they have already learned something. No counting of days in a row, nothing to lose and no guilt."},

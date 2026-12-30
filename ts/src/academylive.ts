@@ -6,7 +6,7 @@
  *  the video partner are doors handed in, never brought in as running code. Days are ISO dates, moments are whole milliseconds.
  *  Every refusal is a word the screen explains; nothing here decides about a person by itself. */
 import { ACADEMY_RULES, ACADEMY_PLANS } from "./academy.generated.js";
-import { acMark, acSitMinutes, acOpens, acPaper, acPickProblem, acPrint, acTidy, acUntil } from "./academy.js";
+import { acMark, acNumber, acSitMinutes, acOpens, acPaper, acPickProblem, acPrint, acTidy, acUntil } from "./academy.js";
 import type { AcAnswer, AcMark, AcPick, AcQuestion, AcRelease, AcTurn } from "./academy.js";
 import type { AcCodeTest } from "./academycode.js";
 import { dayNumber, fromDayNumber } from "./books.js";
@@ -29,11 +29,13 @@ export interface AcNews { id: string; course: string; by: string; text: string; 
 export interface AcLesson {
   id: string; title: string; kind: AcLessonKind; minutes: number; release: AcRelease; text: Record<string, string>; simple?: Record<string, string>;
   picks?: AcPick[]; pass?: number; attempts?: number; limit?: number; supervised?: boolean; talk?: AcTurn[]; code?: AcCodeTest[]; points?: number; preview?: boolean;
-  /** a film, a sound or slides with their words (ts/src/acplay.ts) */ media?: AcMedia; /** papers to keep */ papers?: AcPaperToKeep[];
+  /** a film, a sound or slides with their words (ts/src/acplay.ts) */ media?: AcMedia; /** papers to keep */ papers?: AcPaperToKeep[]; /** the part of the course it belongs to */ section?: string;
 }
+/** What a course says about itself, and its first and last words. */
+export interface AcAbout { text: string; topic: string; level: string; learn: string[]; needs: string[]; who: string[]; teacher: string; welcome: string; bye: string; picture: string }
 export interface AcCourse {
   id: string; title: string; by: string; teachers: string[]; langs: string[]; state: AcCourseState; lessons: AcLesson[]; bank: AcQuestion[]; versions: AcVersion[]; note: string;
-  months: number | null; skill: string | null; groups: string[]; open: boolean; sent: string | null; children: boolean;
+  months: number | null; skill: string | null; groups: string[]; open: boolean; sent: string | null; children: boolean; about?: AcAbout;
 }
 export interface AcVersion { n: number; day: string; by: string; print: string; lessons: readonly AcLesson[]; retake: string | null }
 export interface AcTry { id: string; lesson: string; paper: { ids: string[]; options: Record<string, number[]> }; bank: readonly AcQuestion[]; answers: Record<string, AcAnswer>; by: Record<string, number>; start: number; ends: number | null; sent: number | null; mark: AcMark | null; day: string; flags: { why: string; note: string; settled: "stands" | "sit_again" | null; by: string | null }[]; place: string | null; watcher: string | null; late: string[]; void: boolean; marker: string | null; second: { asked: string; by: string | null; was: number } | null }
@@ -121,10 +123,23 @@ export class LiveAcademy {
   moveLesson(by: string, id: string, lesson: string, to: number): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const i = c.lessons.findIndex((y) => y.id === lesson); if (i < 0) return acNo("lesson"); const [l] = c.lessons.splice(i, 1); c.lessons.splice(Math.max(0, Math.min(to, c.lessons.length)), 0, l!); return acYes(lesson); }
   dropLesson(by: string, id: string, lesson: string): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const n = c.lessons.length; c.lessons = c.lessons.filter((x) => x.id !== lesson); return c.lessons.length < n ? acYes(lesson) : acNo("lesson"); }
   addQuestion(by: string, id: string, x: Omit<AcQuestion, "id"> & { id?: string }): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const q = { ...acClone(x), id: x.id ?? `${id}.q${c.bank.length + 1}` }; if (c.bank.some((y) => y.id === q.id)) return acNo("same"); if (!acQuestionOk(q)) return acNo("question"); c.bank.push(q); return acYes(q.id); }
+  /** What the course says about itself; the title, the months it counts and who may open it too. Lines that are too long are refused, never cut. */
+  describe(by: string, id: string, x: Partial<AcAbout>, more: { title?: string; months?: number | null; open?: boolean } = {}): AcRes {
+    const c = this.draft(by, id), A = AL.about; if (typeof c === "string") return acNo(c); const long = (v: string | undefined, n: number): boolean => [...(v ?? "")].length > n;
+    if (long(x.text, A.text) || long(x.teacher, A.words) || long(x.welcome, A.words) || long(x.bye, A.words) || [...(x.learn ?? []), ...(x.needs ?? []), ...(x.who ?? [])].some((v) => long(v, A.line)) || (x.learn ?? []).length > AL.shop.learn_most || (x.needs ?? []).length > AL.shop.needs_most || (x.who ?? []).length > AL.shop.who_most) return acNo("long");
+    if (more.title !== undefined) { if (!more.title.trim()) return acNo("title"); c.title = more.title.trim(); } if (more.months !== undefined) c.months = more.months; if (more.open !== undefined) c.open = more.open;
+    c.about = { ...acAbout(c), ...acClone(x) }; return acYes(id);
+  }
+  /** Another language of the course: its lessons then need words in it too. The last one stays. */
+  setLangs(by: string, id: string, langs: readonly string[]): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const l = [...new Set(langs)]; if (!l.length) return acNo("language"); c.langs = l; return acYes(id); }
+  /** More time in exams and tests for one person, in hundredths of the time; only those who approve know it. */
+  setExtra(by: string, person: string, extra: number): AcRes { const p = this.people.get(person); if (!p || p.left) return acNo("to"); if (!this.may(by, "approves")) return acNo("role"); if (!Number.isInteger(extra) || extra < 0 || extra > AL.exam.extra_time_most) return acNo("points"); p.extra = extra; return acYes(person); }
+  addPlace(by: string, name: string): AcRes { const n = name.trim(); if (!this.may(by, "approves")) return acNo("role"); if (!n) return acNo("empty"); if (this.places.some((p) => p.name === n)) return acNo("same"); const id = this.id("place"); this.places.push({ id, name: n }); return acYes(id); }
   setTeachers(by: string, id: string, who: readonly string[]): AcRes { const c = this.course(id); if (!c) return acNo("course"); if (!this.may(by, "approves")) return acNo("role"); if (who.some((w) => !this.may(w, "marks"))) return acNo("teacher"); c.teachers = [...who]; return acYes(id); }
   /** Everything still missing before a course may be looked at, all at once. */
   problems(id: string): AcProblem[] {
     const c = this.course(id), out: AcProblem[] = []; if (!c) return [{ why: "lessons" }];
+    if (c.about && acClaims([c.title, ...Object.values(c.about).flat()].join(" "))) out.push({ why: "claims" });
     if (!c.title.trim()) out.push({ why: "title" }); if (!c.lessons.length) out.push({ why: "lessons" });
     for (const q of c.bank) if (!q.retired && !acQuestionOk(q)) out.push({ why: "question", question: q.id });
     for (const l of c.lessons) {
@@ -462,3 +477,18 @@ export function acQuestionOk(q: AcQuestion): boolean {
 }
 /** Why a file cannot be handed in, or nothing. The kind comes from what is inside the file. */
 export function acFileProblem(f: AcWorkFile): string | null { return f.bytes > AL.work_files.most_bytes ? "file_big" : (AL.work_files.types as readonly string[]).includes(f.kind) ? null : "file_kind"; }
+export const acAbout = (c: AcCourse): AcAbout => c.about ?? { text: "", topic: "", level: "", learn: [], needs: [], who: [], teacher: "", welcome: "", bye: "", picture: "" };
+/** Whether words promise something nobody can promise. */
+export const acClaims = (text: string): boolean => { const t = acTidy(text); return AL.market.claims_refused.some((x) => t.includes(acTidy(x))); };
+/** Words in time, typed one on each line: "0:12 Rub your hands". A line without its time gets one worked out from how long the line before takes to say.
+ *  Times never go back; what cannot be read is given back by its line number. */
+export function acCues(text: string): { cues: AcCue[]; seconds: number; bad: number[] } {
+  const cues: AcCue[] = [], bad: number[] = [], A = AL.about, takes = (s: string): number => Math.max(A.cue_least_seconds, Math.ceil([...s].length / A.letters_a_second)); let at = 0;
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim(); if (!line) return; const m = /^(\p{Nd}{1,3})[:٫.](\p{Nd}{2})[\s\-–—]+(.+)$/u.exec(line), num = (d: string): number => Number(acNumber(d)?.[0] ?? -1n), say = (m ? m[3]! : line).trim();
+    const t = m ? num(m[1]!) * 60 + num(m[2]!) : at, last = cues[cues.length - 1]; if ((m && num(m[2]!) > 59) || (last && t <= last.at) || [...say].length > A.cue) { bad.push(i + 1); return; } cues.push({ at: t, text: say }); at = t + takes(say);
+  });
+  return { cues, seconds: at, bad };
+}
+/** The same words as lines to change, each with its time. */
+export const acCueLines = (cues: readonly AcCue[], timed = true): string => cues.map((c) => (timed ? `${Math.floor(c.at / 60)}:${String(c.at % 60).padStart(2, "0")} ${c.text}` : c.text)).join("\n");
