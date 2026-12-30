@@ -14,7 +14,7 @@ import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 import { pfRead } from "./picturefile.js";
 import type { PfRead } from "./picturefile.js";
-import { pictureHtml } from "./placeholder.js";
+import { pictureHtml, uploadHtml } from "./placeholder.js";
 
 type CmT = (k: string, v?: Record<string, string | number>) => string;
 const cmkEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), CMK_RULES = ACADEMY_RULES;
@@ -22,7 +22,7 @@ export interface CmLook { t: CmT; icon: (id: string) => string; lang: () => stri
 
 export class CourseMaker {
   /** The lesson that is being changed, and the course as a learner sees it. */
-  lesson = ""; look: LearnView | null = null; private f: Record<string, string> = {}; private of = ""; private pic: PfRead | null = null;
+  lesson = ""; look: LearnView | null = null; private f: Record<string, string> = {}; private of = ""; private pic: PfRead | null = null; private reading = "";
   constructor(private readonly c: CmLook) { cmListen(this); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private get code(): string { const l = this.c.lang(); return /^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en"; }
@@ -41,7 +41,7 @@ export class CourseMaker {
   // ---- the course itself ------------------------------------------------------------------------------------------------------------
   about(c: AcCourse): string {
     this.open(c); const a = acAbout(c), say = this.c.say, j = (l: readonly string[]): string => l.map((x) => say(x)).join("\n"), topics: [string, string][] = CMK_RULES.shop.topics.map((x) => [x, this.t(`cs_t_${x}`)]);
-    const shown = this.pic?.problems.length ? pictureProblemsHtml(this.c.t, this.pic.problems, "of:ac:cm:pic", "cmPic") : a.picture ? `<div class="cm-pic">${pictureHtml(a.picture, say(c.title), "1 / 1")}</div>` : "";
+    const shown = this.reading ? uploadHtml(this.reading, 50, "queued", this.c.t) : this.pic?.problems.length ? pictureProblemsHtml(this.c.t, this.pic.problems, "of:ac:cm:pic", "cmPic") : a.picture ? `<div class="cm-pic">${pictureHtml(a.picture, say(c.title), "1 / 1")}</div>` : "";
     const X = this.c.X(), teach = [...X.people.values()].filter((p) => !p.left && CMK_RULES.roles[p.role].marks);
     return `${this.part("cm_about", `<div class="acl-form">${this.field("title", "ac_f_title", say(c.title), "ac_eg_title")}${this.field("months", "ac_f_months", c.months === null ? "" : String(c.months), "12", ' inputmode="numeric"')}${this.yes("openall", "ac_f_open", c.open)}${this.select("topic", "cm_topic", [["", "—"], ...topics], a.topic)}${this.select("level", "cs_level", [["", "—"], ...CMK_RULES.shop.levels.map((x): [string, string] => [x, this.t(`cs_l_${x}`)])], a.level, "steps")}</div>
       ${this.area("text", "cm_short", say(a.text), "ac_eg_about", 3)}${this.area("learn", "cs_learn", j(a.learn), "ac_eg_lesson", 3)}${this.area("needs", "cs_needs", j(a.needs), "ac_eg_title", 2)}${this.area("for", "cs_who", j(a.who), "ac_eg_job", 2)}<p class="note">${cmkEsc(this.t("cm_lines_rule"))}</p>
@@ -111,7 +111,7 @@ export class CourseMaker {
   }
   /** Answers whether the page has to be drawn again: a choice that shows another box does. */
   input(k: string, v: string): boolean { this.f[k] = v; return k === "rel"; }
-  took(f: File): void { const X = this.c.X(), c = X.course(this.of); if (!c) return; pfRead("product_photo", f, f.name, [], (r) => { this.pic = r; if (!r.problems.length) { X.describe(this.c.who(), c.id, { picture: r.src }); this.pic = null; } this.c.redraw(); }); }
+  took(f: File): void { const X = this.c.X(), c = X.course(this.of); if (!c) return; this.reading = f.name; this.c.redraw(); pfRead("product_photo", f, f.name, [], (r) => { this.reading = ""; this.pic = r; if (!r.problems.length) { X.describe(this.c.who(), c.id, { picture: r.src }); this.pic = null; } this.c.redraw(); }); }
 }
 /** The languages a course may be taught in: the most used first languages and working languages of the world, named in the reader's own. */
 const CM_LANGS = ["am", "ar", "bn", "de", "el", "en", "es", "fa", "fil", "fr", "ha", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ro", "ru", "rw", "sv", "sw", "ta", "th", "tr", "uk", "ur", "vi", "yo", "zh-Hans", "zu"] as const;

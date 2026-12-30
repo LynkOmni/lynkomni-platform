@@ -31,7 +31,7 @@ test("ACA-23: a present opens once, for one person, and a lost code is replaced"
   const answers: ((paid: boolean) => void)[] = [], s = csSample(DAY, "USD", unit), V = new CourseShopView(s.L, s.all, "ana", look(answers)), f = s.ids.fire;
   V.go({ at: "buy", id: f }); V.act("cs:kind:gift"); V.act(`cs:topay:${f}`); assert.match(V.html(), /\[review USD 1200/); V.act("pay:send"); assert.match(V.html(), /\[waiting/); assert.doesNotMatch(V.html(), /cs-big/, "no code before the partner says paid");
   answers[0]!(true); const code = />([A-Z0-9-]{9})</.exec(V.html())![1]!; V.act("pay:close"); const order = s.L.orders[0]!; assert.equal(JSON.stringify(order).includes(code.replace("-", "")), false, "the order keeps only its print");
-  V.act(`cs:newcode:${order.id}`); const fresh = />([A-Z0-9-]{9})</.exec(V.html())![1]!; const B = new CourseShopView(s.L, s.all, "ben", look([])); B.gift = fresh.toLowerCase(); B.act("cs:usecode"); assert.match(B.html(), /cs_opened/);
+  V.act(`cs:newcode:${order.id}`); const fresh = />([A-Z0-9-]{9})</.exec(V.html())![1]!; const B = new CourseShopView(s.L, s.all, "ben", look([])); B.gift = fresh.toLowerCase(); B.act("cs:usecode"); assert.match(B.html(), /cs_open_now/);
   const C = new CourseShopView(s.L, s.all, "cy", look([])); C.gift = fresh; C.act("cs:usecode"); assert.match(C.html(), /cs_e_used/); assert.equal(s.L.back(order.id, DAY), 0, "an opened present is no longer the buyer's to give back");
 });
 

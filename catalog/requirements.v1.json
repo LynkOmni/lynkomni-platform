@@ -13704,6 +13704,110 @@
    "report": "ts/test/johnny_making.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
   },
   {
+   "id": "ACA-41",
+   "title": "A path of courses put together on screen",
+   "does": "Two steps, the second a choice of two; without a name nothing is made; who may not build takes nothing away.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-42",
+   "title": "A wrong right answer, put right after the test",
+   "does": "Every paper that had the question is marked again and nobody loses a mark; what is no number changes nothing; a teacher may not do it; a question can be left out.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-43",
+   "title": "One person's record on one page",
+   "does": "12 months from 1 February 2026 is 1 February 2027; a colleague never sees it and both tries are written down.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-44",
+   "title": "Training done somewhere else",
+   "does": "Late until somebody who did not ask agrees; then it counts 12 months from 30 June 2026, to 30 June 2027; the day before the yes nobody knew.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-45",
+   "title": "What an organisation asks of its learners",
+   "does": "No reason, no question; five at most; the learner reads the reason; taking a question away deletes its answers.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-46",
+   "title": "Certificates in the business's own look",
+   "does": "State, day and code are the same before and after; 120 letters for the line at most.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-47",
+   "title": "Questions after a course",
+   "does": "An address outside LynkOmni is refused; only who finished is asked; the published course does not change.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-48",
+   "title": "Asking for training done elsewhere to count",
+   "does": "The learner asks from their own page and sees it wait; the person who runs training agrees on screen; a course without an end counts for ever.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_office.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
    "id": "OPS-01",
    "title": "One sale, four services, one figure",
    "does": "Three deals, two won and billed, one part paid, read in LynkCRM, LynkInv, LynkAcc and LynkStat",

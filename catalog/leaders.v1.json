@@ -6221,9 +6221,9 @@
     {
      "id": "learning_office",
      "leader": "Paths built on screen, a learner's record on one page, training done somewhere else, the look of the certificate",
-     "lynkomni": "Not yet: piece 4 of LynkAcademy's options",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Paths of courses made on screen, with a choice in a step; a wrong right answer put right and every paper marked again, nobody losing a pass; one person's whole record on one page, which the person can take away and which never shows a mark to others; training done elsewhere with its paper, counted once somebody else agrees; up to five own questions about learners, each with its reason; certificates in the business's own look; a LynkSurvey after a course",
+     "built": true,
+     "where": "ts/src/academyorg.ts, ts/src/academylive.ts record, addElsewhere, addField, setLook, catalog/academy.v1.json look, own_fields, elsewhere"
     }
    ],
    "tasks_target": 20,
@@ -6267,7 +6267,15 @@
     "ACA-37",
     "ACA-38",
     "ACA-39",
-    "ACA-40"
+    "ACA-40",
+    "ACA-41",
+    "ACA-42",
+    "ACA-43",
+    "ACA-44",
+    "ACA-45",
+    "ACA-46",
+    "ACA-47",
+    "ACA-48"
    ],
    "status": "compared",
    "compared": "2026-12-22"
