@@ -13,6 +13,13 @@ import type { ShAbout } from "./chatgroup.js";
 import { scam } from "./chattrust.js";
 import type { TrVerdict } from "./chattrust.js";
 import { CW_PLANS, ChatUse, checkLook, readable } from "./chatlook.js";
+import { bizAdd, bizMinutes } from "./bizcal.js";
+import { CHAT } from "./chat.generated.js";
+import { copyFieldHtml } from "./copyfield.js";
+import { GC_SIGN, GuestChat } from "./guestchat.js";
+import { IN_ASSISTANT } from "./inboxlive.js";
+import type { GcSite } from "./chatreach.js";
+import type { ChatMsg } from "./chatview.js";
 import type { ChatLookSet } from "./chatlook.js";
 import type { LiveInbox } from "./inboxlive.js";
 import type { LiveChatAssist } from "./chatassist.js";
@@ -20,7 +27,7 @@ import { qrSvg } from "./qr.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface CwCtx { t: Tf; icon: (id: string) => string; money: (minor: number) => string; today: string; lang: () => string; inbox: () => LiveInbox; now: () => number; business: () => string; /** a team member's name */ person?: (id: string) => string; /** the business's own currency */ currency: () => string; /** the business's own assistant, and who works on it now */ assistant?: () => { A: LiveChatAssist; who: string }; /** LynkInv's price list and the way into LynkCRM and LynkInv, when the business has them */ sell?: () => { road: SaRoad; items: { sku: string; what: string; price: number }[]; country: string; by: string } | null }
+export interface CwCtx { /** The business's logo as this page shows it, "" when there is none. */ logo?: () => string; /** The page's one phone field (ts/src/fields.ts), where it has it. */ phoneField?: (id: string, label: string) => string; t: Tf; icon: (id: string) => string; money: (minor: number) => string; today: string; lang: () => string; inbox: () => LiveInbox; now: () => number; business: () => string; /** a team member's name */ person?: (id: string) => string; /** the business's own currency */ currency: () => string; /** the business's own assistant, and who works on it now */ assistant?: () => { A: LiveChatAssist; who: string }; /** LynkInv's price list and the way into LynkCRM and LynkInv, when the business has them */ sell?: () => { road: SaRoad; items: { sku: string; what: string; price: number }[]; country: string; by: string } | null }
 export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day", "cht_ask", "cht_basket", "cht_offline", "cht_branches", "cht_about", "cht_devices", "cht_closing", "cht_movein", "cht_find", "cht_gift", "cht_mine", "cht_practice", "cht_coach", "cht_words", "cht_doing", "cht_strict", "cht_tools", "cht_card", "cht_own", "cht_simple", "cht_sale", "cht_calls", "cht_lines", "cht_figures", "cht_first", "cht_screens", "cht_advice", "cht_apps", "cht_bills", "cht_outside"] as const;
 export const cwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A real day of the calendar, written as 2026-12-31. */
@@ -41,6 +48,36 @@ export class CwView {
   reset(): void { this.note = null; }
   /** The contact centre started again with a new inbox: guests write into that one. */
   private fresh(): LiveReach { const old = this.reach, links = old.links, r = new LiveReach(this.c.inbox(), "kivu.market", this.plan); for (const l of links) r.addLink(l); this.R = r; return r; }
+
+  /** A visitor of the website, tried out by the business itself: what they write lands in the team's inbox. */
+  private visitor = ""; private G: GuestChat | null = null;
+  get tried(): GuestChat { return (this.G ??= new GuestChat({
+    look: () => ({ t: this.t, icon: (id) => this.c.icon(id), chip: () => "", clock: (at) => this.moment(at, false) }), reg: CHAT, shop: () => (this.f["lname"] ?? "").trim() || this.c.business(), site: () => this.site(), now: () => this.c.now(), online: () => true, logo: () => this.c.logo?.() ?? "", ...(this.c.phoneField ? { phone: this.c.phoneField } : {}),
+    hours: () => { const cal = this.c.inbox().calendars[0]!, now = this.c.now(), open = !this.asShut() && bizMinutes(cal, now, now + 1) > 0, next = open ? null : bizMinutes(cal, now, now + 1) > 0 ? null : bizAdd(cal, now, 1) - 1, by = open ? this.answerAt() : null; return { open, opens: next === null ? "" : this.moment(next), answer: by === null ? "" : this.moment(by) }; },
+    details: (d) => { this.visitorIn(); this.reach.setSite(this.site()); return this.reach.details(this.visitor, d, this.c.now()); },
+    write: (text, ref) => { this.visitorIn(); this.reach.setSite(this.site()); return this.reach.guestWrite(this.visitor, text, this.c.now(), ref); },
+    msgs: () => { const g = this.reach.guests.get(this.visitor), I = this.c.inbox(); return g?.conv ? I.customerView(g.conv).map((m): ChatMsg => ({ id: `gu-${m.id}`, author: m.fromCustomer ? "customer" : m.author === IN_ASSISTANT ? "assistant" : "business", out: m.fromCustomer, text: m.text, at: m.at, state: "accepted", ...(m.fromCustomer ? {} : { from: { name: this.c.person?.(m.author) ?? "", business: this.c.business(), ownAssistant: m.author === IN_ASSISTANT } }) })) : []; },
+    waits: () => { const g = this.reach.guests.get(this.visitor), I = this.c.inbox(); return this.reach.asksContact(this.visitor) && !!g && (this.asShut() || !I.agents.some((a) => !a.gone && a.role !== "observer" && a.status === "online") || bizMinutes(I.calendars[0]!, this.c.now(), this.c.now() + 1) === 0); },
+    reach: (kind) => this.reach.leaveContact(this.visitor, kind, `vault:sample-${++this.codes}`).ok,
+  }, "of:cw:g")); }
+  private asShut(): boolean { return this.f["btshut"] === "yes"; }
+  private visitorIn(): void {
+    const R = this.guestsFit() ? this.reach : this.fresh(); if (this.visitor && R.guests.has(this.visitor)) return;
+    if (!R.links.some((l) => l.place === "website")) R.addLink({ place: "website", name: this.t("cw_at_website") }); const l = R.links.find((x) => x.place === "website") ?? R.links[0]; if (l) this.visitor = R.scan(l.id, `visitor-${++this.codes}`, this.c.lang(), this.c.now()).guest ?? "";
+  }
+  protected moment(min: number, day = true): string { const k = this.c.inbox().calendars[0]!; let o = k.offset; for (const x of k.changes ?? []) if (min >= x.from) o = x.offset; return new Intl.DateTimeFormat(this.c.lang(), { ...(day && Math.floor((min + o) / 1440) !== Math.floor((this.c.now() + o) / 1440) ? { weekday: "long" } : {}), hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date((min + o) * 60_000)); }
+  /** When an answer comes, from the chats answered so far; null while there is nothing to go by. */
+  protected answerAt(): number | null { return null; }
+  private site(): GcSite { const f = this.f, yes = (k: string): boolean => f[k] === "yes"; return { picture: f["btpic"] === "logo" ? "logo" : "sign", side: f["btside"] === "left" ? "left" : "right", size: f["btsize"] === "small" || f["btsize"] === "large" ? f["btsize"] : "medium", words: (f["btwords"] ?? "").trim(), closed: (f["btclosed"] ?? "").trim(), askName: yes("btname"), askCompany: yes("btcompany"), askPrivacy: yes("btprivacy") }; }
+  /** The chat button of the business's own website: how it looks, what it asks, a try, and the lines to put on the website. */
+  private buttonPart(fill: string, on: string): string {
+    const s = this.site(), words = s.words || this.t("cw_bt_words_eg"), yn = [["no", this.t("acl_no")], ["yes", this.t("acl_yes")]] as [string, string][], px = CHAT_WORLD.reach.site.sizes[s.size], logo = s.picture === "logo" ? this.c.logo?.() ?? "" : "", at = this.reach.links.find((l) => l.place === "website"), href = at ? this.reach.link(at.id)! : `https://shop.lynkomni.com/${this.reach.handle}/chat`;
+    const form = `<div class="acl-form">${this.select("btpic", "cw_bt_pic", [["sign", this.t("cw_bt_sign")], ["logo", this.t("cw_bt_logo")]])}${this.select("btside", "cw_bt_side", [["right", this.t("cw_bt_right")], ["left", this.t("cw_bt_left")]])}${this.select("btsize", "cw_bt_size", [["medium", this.t("cw_bt_medium")], ["small", this.t("cw_bt_small")], ["large", this.t("cw_bt_large")]])}${this.field("btwords", "cw_bt_words", this.t("cw_bt_words_eg"))}${this.field("btclosed", "cw_bt_closed", this.t("cw_bt_closed_eg"))}${this.select("btname", "cw_bt_ask_name", yn)}${this.select("btcompany", "cw_bt_ask_company", yn)}${this.select("btprivacy", "cw_bt_ask_yes", yn)}</div><p class="note">${cwEsc(this.t("cw_bt_ask_rule"))}</p>${s.picture === "logo" && !logo ? `<p class="note">${cwEsc(this.t("cw_bt_no_logo"))}</p>` : ""}<div class="acl-acts">${this.btn("site", "acl_save", "primary")}</div>`;
+    const G = this.tried, face = `<span class="cw-bt-face" style="inline-size:${px}px;block-size:${px}px;background:${cwEsc(fill)};color:${cwEsc(on)}">${logo || GC_SIGN}</span>`;
+    const site = `<div class="cw-site" data-side="${s.side}"><div class="cw-site-page" aria-hidden="true"><i></i><i></i><i></i><i></i></div>${G.open ? G.html() : `<button type="button" class="cw-bt" data-act="of:cw:g:open">${face}<span dir="auto">${cwEsc(words)}</span></button>`}</div><div class="acl-acts">${this.btn("shut", this.asShut() ? "cw_bt_as_open" : "cw_bt_as_shut")}</div>`;
+    const code = CHAT_WORLD.reach.site.code.replace(/\{(\w+)\}/g, (_m, k: string) => ({ href, side: s.side, size: String(px), fill, on, logo: s.picture === "logo" ? CHAT_WORLD.reach.site.code_logo : "", words: cwEsc(words) })[k] ?? "");
+    return `${this.section("cw_bt_title", form, "cw_bt_rule")}${this.section("cw_bt_try", site)}${this.section("cw_bt_code", copyFieldHtml(this.t, { name: this.t("cw_bt_code"), value: code, long: true, cls: "code" }), "cw_bt_code_rule")}`;
+  }
 
   // ---- parts ---------------------------------------------------------------------------------------------------------------------
   protected btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:cw:${cwEsc(act)}">${cwEsc(this.t(word))}</button>`; }
@@ -94,12 +131,15 @@ export class CwView {
     const s = this.set(), r = readable(s.colours.main), fill = r?.fill ?? "#15803D", on = r?.words ?? "#FFFFFF", plans = CW_PLANS.map((p) => [p, p[0]!.toUpperCase() + p.slice(1)] as [string, string]);
     const form = `<div class="acl-form">${this.select("plan", "cm_col_plan", plans)}${this.field("lname", "crl_f_name", "Kivu Fresh Market")}${this.field("colour", "gw_colour_primary", "#15803D")}${this.field("welcome", "cw_f_welcome", this.t("cw_hint_welcome"))}${this.field("foot", "cw_f_footer", "Kivu Fresh Market")}${this.select("powered", "cw_f_powered", [["yes", this.t("acl_yes")], ["no", this.t("acl_no")]])}</div><div class="acl-acts">${this.btn("look", "acl_save", "primary")}</div>`;
     const show = `<div class="cw-look" data-names="off"><p class="cw-look-top" style="background:${cwEsc(fill)};color:${cwEsc(on)}">${cwEsc(s.name || this.c.business())}</p><p class="cw-look-say">${cwEsc(s.welcome[0]!.text)}</p><p class="cw-look-foot">${cwEsc(s.footer.text)}${s.poweredBy ? `<br>${cwEsc(this.t("cw_powered_line"))}` : ""}</p></div>${r?.moved ? `<p class="note">${cwEsc(this.t("cw_moved"))}</p>` : ""}`;
-    return `${this.top("cht_look")}${this.section("cw_look_yours", form)}${this.section("cw_preview", show)}${this.section("cw_always", `<p>${cwEsc(this.t("cw_always_list"))}</p>`)}`;
+    return `${this.top("cht_look")}${this.section("cw_look_yours", form)}${this.section("cw_preview", show)}${this.buttonPart(fill, on)}${this.section("cw_always", `<p>${cwEsc(this.t("cw_always_list"))}</p>`)}`;
   }
 
   // ---- actions -------------------------------------------------------------------------------------------------------------------
   act(a: string): boolean {
     if (!a.startsWith("of:cw:")) return false; const [, , k = "", v = "", w = ""] = a.split(":"), f = this.f, now = this.c.now(), side = f["side"] ?? "shop"; this.note = null;
+    if (k === "g") { this.tried.doAct(a.slice(8)); if (a === "of:cw:g:send" && !this.tried.bad) this.use.conversation(); return true; }
+    if (k === "site") { this.visitorIn(); const s = this.site(), r = this.reach.setSite(s); if (r.why === "long") this.note = { ok: false, text: this.t("cw_bt_why_long", { n: CHAT_WORLD.reach.site.words_chars, m: CHAT_WORLD.reach.site.closed_chars }) }; else this.said(r, "fw_ok_saved"); return true; }
+    if (k === "shut") { this.f["btshut"] = this.asShut() ? "no" : "yes"; return true; }
     if (k === "addlink") { if (this.said(this.reach.addLink({ place: (f["place"] ?? "window") as RePlace, name: f["name"] ?? "" }), "cw_ok_code")) f["name"] = ""; }
     else if (k === "guest") { const i = this.reach.links.findIndex((l) => l.id === v), R = this.guestsFit() ? this.reach : this.fresh(), g = R.scan(R.links[i]?.id ?? "", `sample-${++this.codes}`, "en", now); if (this.said(g.ok ? R.guestWrite(g.guest!, "Are you open on Sunday? (sample)", now, "1") : g, "cw_ok_guest")) this.use.conversation(); }
     else if (k === "offer") { const p = this.amount("price"); if (p < 0) this.said({ ok: false, why: "number" }, ""); else if (!(f["what"] ?? "").trim()) this.said({ ok: false, why: "empty" }, ""); else if (!cwDay((f["ends"] ?? "").trim()) || f["ends"]!.trim() < this.c.today) this.said({ ok: false, why: "day" }, ""); else if (this.said(this.A.propose(side, side === "shop" ? "customer" : "shop", { what: f["what"]!.trim(), price: p, currency: this.c.currency(), quantity: 1, date: null, notes: "" }, { day: f["ends"]!.trim(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, now), "cw_ok_offer")) { f["what"] = ""; f["price"] = ""; } }
@@ -119,5 +159,5 @@ export class CwView {
   }
   /** Does the inbox the guests write to still stand (the contact centre may have loaded its sample since)? */
   private last: LiveInbox | null = null; private guestsFit(): boolean { const i = this.c.inbox(), same = this.last === null || this.last === i; this.last = i; return same; }
-  input(key: string, value: string): boolean { if (!key.startsWith("of:cw:f:")) return false; this.f[key.slice(8)] = value; return true; }
+  input(key: string, value: string): boolean { if (key.startsWith("of:cw:g:")) return !this.tried.typed(key.slice(8), value); if (!key.startsWith("of:cw:f:")) return false; this.f[key.slice(8)] = value; return true; }
 }

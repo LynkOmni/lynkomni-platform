@@ -64,6 +64,22 @@ class Cloud(unittest.TestCase):
         g = self.guest(); self.assertEqual(self.c.leave_contact(g, "aline@example.com")["why"], "vault")
         self.assertTrue(self.c.leave_contact(g, self.p.vault.put(g, "email", "aline@example.com"))["ok"]); self.assertEqual(self.c.seen_by(g), {"name": "guest", "reach": True, "contact": None})
 
+    def test_what_a_visitor_is_asked_and_that_a_name_is_kept_only_in_the_vault(self):
+        look = {"picture": "logo", "side": "left", "size": "large", "words": " Ask us ", "closed": "Back at nine", "ask_name": True, "ask_company": True, "ask_privacy": True}
+        self.assertEqual(self.c.site(SHOP)["size"], "medium")
+        for bad, why in (({"side": "top"}, "choice"), ({"picture": "face"}, "choice"), ({"words": "x" * 31}, "long"), ({"closed": "x" * 201}, "long")): self.assertEqual(self.c.set_site(SHOP, {**look, **bad})["why"], why)
+        self.assertTrue(self.c.set_site(SHOP, look)["ok"]); self.assertEqual((self.c.site(SHOP)["words"], self.c.site(SHOP)["side"]), ("Ask us", "left"))
+        g = self.guest(); self.assertEqual(self.c.guest_write(g, "a", "Hello", T)["why"], "privacy")
+        for name in ("aline@example.com", "077 123 45 67", "LynkOmni team", "x" * 51): self.assertEqual(self.c.guest_details(g, name, "", True, T)["why"], "name")
+        self.assertEqual(self.c.guest_details(g, "Aline", "", False, T)["why"], "privacy"); self.assertEqual(self.c.guest_details("gu-none", "", "", True, T)["why"], "guest")
+        self.assertTrue(self.c.guest_details(g, "Aline", "Contoso", True, T)["ok"]); self.assertTrue(self.c.guest_write(g, "a", "Hello", T)["ok"])
+        self.assertTrue(self.c.guest_details(g, "Aline B", "Contoso", False, T + 1)["ok"])      # the yes stays given
+        self.assertEqual(self.c.seen_by(g)["name"], "Aline B")
+        kept = [str(r) for r in self.p.c.store.db.execute("select * from cw_guest_says")]; self.assertFalse(any("Aline" in r or "Contoso" in r for r in kept))
+        conv = self.p.c.store.db.execute("select conv from cw_guest where guest=?", (g,)).fetchone()[0]
+        self.assertTrue(self.c.forget(SHOP, conv)["ok"]); self.assertEqual(self.c.seen_by(g)["name"], "guest"); self.assertEqual(self.p.c.store.db.execute("select count(*) from cw_guest_says").fetchone()[0], 0)
+        self.assertFalse(any("Aline" in str(r) or "Contoso" in str(r) for t in ("events",) for r in self.p.c.store.db.execute(f"select * from {t}")))
+
     # ---- the month ----
     def test_past_the_limit_everyone_is_still_taken_and_nothing_is_charged_without_the_owner(self):
         told = []

@@ -25,7 +25,7 @@ export class CwMore extends CwView {
   private when(at: number, zone = "UTC"): string { const l = localTime(at, zone), m = (n: number): string => String(n).padStart(2, "0"); return `${l.day} ${m(Math.floor(l.minute / 60))}:${m(Math.floor(l.minute % 60))}`; }
 
   /** A customer by name; a guest without an account by their number, never by an internal key. The first words stand in for a missing subject. */
-  protected who(c: { id: string; seq: number; customer: string; subject: string }): [string, string] { const first = this.c.inbox().of(c.id).find((m) => m.fromCustomer)?.text ?? ""; return [/^gu-\d+$/.test(c.customer) ? `${this.t("of_customer")} ${c.seq + 1}` : c.customer, c.subject || first]; }
+  protected who(c: { id: string; seq: number; customer: string; subject: string }): [string, string] { const first = this.c.inbox().of(c.id).find((m) => m.fromCustomer)?.text ?? ""; return [/^gu-\d+$/.test(c.customer) ? this.reach.guestName(c.customer) || `${this.t("of_customer")} ${c.seq + 1}` : c.customer, c.subject || first]; }
 
   /** The conversations that are not closed, by name. */
   protected chats(): [string, string][] { return this.c.inbox().convs.filter((c) => c.state !== "closed").map((c) => [c.id, this.who(c).filter(Boolean).join(" · ")]); }
@@ -70,11 +70,14 @@ export class CwMore extends CwView {
   }
 
   // ---- 56, 58 and 73. today ------------------------------------------------------------------------------------------------------
+  protected override answerAt(): number | null {
+    const I = this.c.inbox(), took = I.convs.map((c) => { const a = I.firstAnswer(c.id); return a === null ? null : Math.max(1, a - c.opened); }).filter((x): x is number => x !== null), on = I.agents.filter((a) => !a.gone && a.role !== "observer" && a.status === "online"), places = on.reduce((s, a) => s + (a.capacity.chat ?? 0), 0);
+    return took.length && places ? answerBy({ ahead: I.convs.filter((c) => I.unanswered(c.id).length > 0).length, people: 1, atOnce: places, minutes: Math.round(took.reduce((s, x) => s + x, 0) / took.length), cal: I.calendars[0]! }, this.c.now()) : null;
+  }
   private dayPage(): string {
     const I = this.c.inbox(), now = this.c.now(), start = now - (now % 1440), rows = I.convs.map((c) => ({ id: c.id, state: c.state, last: c.last, waiting: I.unanswered(c.id).length > 0 }));
     const left = openAtClose(rows, start, start + 1440).map((id) => { const c = I.conv(id)!; return [...this.who(c).map(cwEsc), cwEsc(this.when(c.last).slice(11))]; });
-    const took = I.convs.map((c) => { const a = I.firstAnswer(c.id); return a === null ? null : Math.max(1, a - c.opened); }).filter((x): x is number => x !== null), on = I.agents.filter((a) => !a.gone && a.role !== "observer" && a.status === "online"), places = on.reduce((s, a) => s + (a.capacity.chat ?? 0), 0);
-    const by = took.length && places ? answerBy({ ahead: rows.filter((r) => r.waiting).length, people: 1, atOnce: places, minutes: Math.round(took.reduce((s, x) => s + x, 0) / took.length), cal: I.calendars[0]! }, now) : null;
+    const by = this.answerAt();
     const w = week(I.convs.filter((c) => c.opened > now - 7 * 1440).map((c) => ({ person: c.customer, topic: this.who(c)[1], lost: false, missing: null, waited: 0, promised: 0 }))).top.map((x) => [cwEsc(x.topic), cwEsc(x.people)]);
     return `${this.top("cht_day")}${this.section("cw_waiting_title", left.length ? this.table(["of_customer", "ca_f_title", "sd_col_last"], left) : this.none())}${this.section("cw_answer_title", by === null ? `<p class="note">${cwEsc(this.t("sd_none"))}</p>` : `<p><strong>${cwEsc(this.t("cw_answer_at", { time: `${this.when(by)} UTC` }))}</strong></p>`)}${this.section("cw_ask_week", w.length ? this.table(["ca_f_title", "cc_people"], w, [1]) : this.none(), "cw_under5")}`;
   }

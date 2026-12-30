@@ -1551,8 +1551,15 @@
     },
     {
      "id": "chat_button",
-     "leader": "A guest's name, email, phone and privacy yes; the website button's picture, side and words, asking the name first, writing first, sending a message on",
-     "lynkomni": "Still to build, piece 5",
+     "leader": "A visitor's name, company, email, phone and privacy yes; the website button's picture, side, size and words",
+     "lynkomni": "The same; the name and the company may be left out; an email or a number is asked only while nobody can answer and is never shown to the team; the yes is never ticked in advance; the button is a plain link that sets no cookie and follows nobody",
+     "built": true,
+     "where": "catalog/chat-world.v1.json reach.site; ts/src/guestchat.ts; ts/src/chatreach.ts setSite, details; ts/src/cwview.ts; web/emulators/shop-page; services/chat_world.py set_site, guest_details"
+    },
+    {
+     "id": "chat_send_on",
+     "leader": "Sending a message on, polls and calls in a customer's own chats, writing first to a website visitor",
+     "lynkomni": "Still to build, piece 5b; writing first waits for the owner's word",
      "built": false,
      "build_in": "14",
      "where": "claude/lynkomni-options-lynkchat.md"

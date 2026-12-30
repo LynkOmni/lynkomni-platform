@@ -12,6 +12,19 @@
    "website",
    "stand"
   ],
+  "site": {
+   "pictures": ["sign", "logo"],
+   "sides": ["right", "left"],
+   "sizes": { "small": 48, "medium": 56, "large": 64 },
+   "name_chars": 50,
+   "company_chars": 60,
+   "words_chars": 30,
+   "closed_chars": 200,
+   "code": "<a href=\"{href}\" target=\"_blank\" rel=\"noopener\" style=\"position:fixed;bottom:16px;{side}:16px;display:inline-flex;align-items:center;gap:8px;min-height:{size}px;padding:0 18px;border-radius:999px;background:{fill};color:{on};font:600 16px sans-serif;text-decoration:none\">\n  {logo}{words}\n</a>",
+   "code_logo": "<img src=\"/logo.png\" alt=\"\" width=\"28\" height=\"28\">\n  ",
+   "code_rule": "The lines a business copies to its own website: never drawn by a LynkOmni page, which opens outside addresses only through the leaving notice.",
+   "rule": "The chat button on a website is a plain link with the business's own picture, side and size: it sets no cookie, looks at nothing and follows nobody. A visitor may always leave out the name and the company. A yes to the privacy note is asked only when the business chose it, is never ticked in advance, and nothing is written before it. An email address or a phone number is asked only when something waits and nobody can answer now, with its reason; the team sees that an answer can reach the visitor, never where."
+  },
   "guest_writes_per_minute": 20,
   "guest_days": 30,
   "phone_steps": [

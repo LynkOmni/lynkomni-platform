@@ -51,16 +51,22 @@ import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpa
 import type { KtLook } from "../../../ts/src/checkpage.js";
 import { CkScan } from "../../../ts/src/scanview.js";
 import type { KtIssuer, KtPage } from "../../../ts/src/checktrustlive.js";
+import { GC_SIGN, GuestChat } from "../../../ts/src/guestchat.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { countryNamer, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
+import type { FieldCtx } from "../../../ts/src/fields.js";
+import { setChatPictures } from "../../../ts/src/chatview.js";
+import type { ChatMsg } from "../../../ts/src/chatview.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "basket_saver", "basket_together", "together", "together_pay", "together_sent", "receive_saver", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "chat_asks", "chat_open", "chat_closed", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "basket_saver", "basket_together", "together", "together_pay", "together_sent", "receive_saver", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
 /** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | "betting" | { shop: string }, find: "", kind: "", tell: false, sum: null as { name: string; what: string; total: number } | null };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | "betting" | { shop: string }, chat: "", find: "", kind: "", tell: false, sum: null as { name: string; what: string; total: number } | null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -131,7 +137,26 @@ function world(): MkWorld {
     mine: P.none ? [] : [{ id: "home", label: "home", line: "12 Market Street", away: { kitchen: P.far ? 90_000 : 900, corner: P.far ? 90_000 : 2400, music: P.far ? 90_000 : 5200 } }, { id: "work", label: "work", line: "Main Road 4", away: {} }],   // the cloud works each distance out (services/my_addresses.py)
     offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
 }
-const look = (): MkLook => ({ link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
+/** The chat with a shop, with no account (ts/src/guestchat.ts). One sample shop asks for a name and a yes to its privacy note; one is closed now. The cloud answers each message after a moment. */
+setChatPictures(DATA.brand.identity);
+/** The one phone field (ts/src/fields.ts): what is typed is kept here, so nothing is lost when a message arrives. */
+const TEL = { country: "", digits: "" };
+let FCTX: { key: string; ctx: FieldCtx } | null = null;
+function fieldCtx(): FieldCtx {
+  const key = `${W.htmlLang()}|${S.lang}`; if (FCTX?.key === key) return FCTX.ctx; const packs = DATA.packs as unknown as FieldCtx["packs"];
+  const ctx: FieldCtx = { t, lang: W.htmlLang(), packs, packOrder: DATA.packOrder, countryName: countryNamer(W.htmlLang(), packs, t("sample_country")), onPhone: (_id, v) => { TEL.country = v.country; TEL.digits = v.digits; if (P.chat) talk(P.chat).c.typed("phone", v.valid ? v.international : ""); } };
+  FCTX = { key, ctx }; return ctx;
+}
+const TALKS: Record<string, { c: GuestChat; msgs: ChatMsg[] }> = {};
+const opensAt = (): string => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return new Intl.DateTimeFormat(W.htmlLang(), { weekday: "long", hour: "2-digit", minute: "2-digit" }).format(d); };
+function talk(id: string): { c: GuestChat; msgs: ChatMsg[] } {
+  const had = TALKS[id]; if (had) return had; const msgs: ChatMsg[] = [], asks = id === "corner", open = id !== "music";
+  const c = new GuestChat({ look: () => ({ t, icon: (i) => icon(i), chip, clock: (m) => C.clock(m * 60_000) }), reg: CHAT, shop: () => world().shops.find((x) => x.id === id)?.name ?? "", site: () => ({ picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: asks, askCompany: asks, askPrivacy: asks }),
+    now: () => Math.floor(Date.now() / 60_000), online: () => S.online, hours: () => ({ open, opens: open ? "" : opensAt(), answer: "" }), details: (d) => (asks && !d.yes ? { ok: false, why: "privacy" } : { ok: true }), msgs: () => msgs, phone: (i, label) => phoneFieldHtml(fieldCtx(), { id: i, label, country: TEL.country || S.country, digits: TEL.digits }), waits: () => !open && msgs.length > 0, reach: () => true,
+    write: (text, ref) => { const m: ChatMsg = { id: `g${ref}`, author: "customer", out: true, text, at: Math.floor(Date.now() / 60_000), state: S.online ? "sent" : "queued" }; msgs.push(m); if (S.online) later(() => { m.state = S.fail ? "failed" : "accepted"; }); return { ok: true }; } }, "gt");
+  c.open = true; return (TALKS[id] = { c, msgs });
+}
+const look = (): MkLook => ({ chat: (id) => `<button type="button" class="secondary" data-act="gt:to:${esc(id)}">${GC_SIGN}<span>${esc(t("ch_g_with_us"))}</span></button>`, link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
 function parse(text: string): number | null {
   const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
@@ -141,7 +166,7 @@ function parse(text: string): number | null {
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
-const address = (): string => { if (P.check === "betting") return `/${BET_SHOP.handle}/betting`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
+const address = (): string => { if (P.chat) return `/${world().shops.find((x) => x.id === P.chat)?.handle ?? ""}/chat`; if (P.check === "betting") return `/${BET_SHOP.handle}/betting`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
 
 /** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
 const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
@@ -179,7 +204,7 @@ function shopWorks(o: MoOrder): void {
   }, 3500);
 }
 /** An order placed now. A sample asks for a later step and then stands still; one the person placed goes on by itself. */
-function ordered(cash = false, upto: MkStep | null = null): void {
+function buyNow(cash = false, upto: MkStep | null = null): void {
   const shop = shopId(), r = mkReceive(M, world(), shop); if (!r.lines.length) return;
   const o = CLOUD.place(publicId("ORD"), r.way, cash, r.totals?.total ?? 0, secs()); P.order = o.id; P.step = null; keepOrder(o, shop); if (!cash) CLOUD.paid(o, true, secs());
   if (upto) for (const x of ["accepted", "ready", "on_the_way"] as const) { if (o.step === upto) break; CLOUD.move(o, x, "shop", secs()); }
@@ -234,6 +259,7 @@ function checkBody(): string {
   return `${told}${ckPageHtml(l, { business: s.name, handle: s.handle, ...(TRUST[s.id] ?? { marks: [], issuer: null }) }, CKS, s.avatarHtml)}<div class="kt-acts"><button type="button" class="secondary" data-act="mk:shop:${esc(s.id)}">${icon("ui-cart")}<span>${esc(s.name)}</span></button></div>`;
 }
 function body(): string {
+  if (P.chat) return talk(P.chat).c.html();
   if (P.check) return checkBody();
   const w = world();
   if (P.step) {
@@ -259,18 +285,20 @@ let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, sho
 /** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
 const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
 function ownLook(el: HTMLElement): void {
-  const p = M.place, id = P.step || P.check ? "" : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
+  const p = M.place, id = P.chat || P.step || P.check ? P.chat : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
   if (body && id) body.style.cssText = ownLookVars(p.at === "item" ? "product_page" : "storefront", { name: "", colour: COLOURS[id] ?? null }, S.dark ? "dark" : "light");
 }
 function draw(): void {
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const ae = document.activeElement, box = ae instanceof HTMLInputElement || ae instanceof HTMLTextAreaElement ? { id: ae.id, at: ae.selectionStart } : null;
   el.innerHTML = page();
+  if (box?.id.startsWith("gc_")) { const b = document.getElementById(box.id) as HTMLInputElement | HTMLTextAreaElement | null; b?.focus({ preventScroll: true }); if (b && b.type !== "email" && b.type !== "checkbox") b.setSelectionRange(box.at, box.at); }   // a message that arrives never takes the box away from who is typing
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address(), out = document.getElementById("address"); if (out) out.textContent = `shop.lynkomni.com${a}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
   ownLook(el);
-  shown = a; wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });
+  shown = a; if (P.chat) wireFields(el, fieldCtx()); wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.();
 }
@@ -284,7 +312,8 @@ function act(a: string): void {
     draw(); return;
   }
   if (k === "bf") { BETS.doAct(a); draw(); return; }
-  if (k === "mk") P.check = null;
+  if (k === "gt") { if (v.startsWith("to:")) { P.chat = v.slice(3); talk(P.chat); } else if (v === "close") P.chat = ""; else if (P.chat) talk(P.chat).c.doAct(v); draw(); return; }
+  if (k === "mk") { P.check = null; P.chat = ""; }
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
   if (k === "mk") {
@@ -308,7 +337,7 @@ function act(a: string): void {
     }
     if (asked === "cash" && M.place.at === "together") orderedAll(true);
     else if (asked === "cash" && mkReceive(M, world(), shopId()).repeat) repeats(true);
-    else if (asked === "cash") ordered(true); }
+    else if (asked === "cash") buyNow(true); }
   }
   if (k === "pay") { if (v === "send") { if (M.place.at === "together") { if (P.step === "review") orderedAll(false); } else send(); } if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { if (P.step === "done") seeOrder(); else P.step = null; } }
   draw();
@@ -316,13 +345,14 @@ function act(a: string): void {
 /** While someone types a name only the list changes, so the box keeps what is typed. */
 function ktList(): void { const box = document.createElement("div"); box.innerHTML = checkBody(); const now = document.querySelector("#screen .kt-list, #screen .kt > p.kt-card"), next = box.querySelector(".kt-list, .kt > p.kt-card"); if (now && next) now.replaceWith(next); }
 function load(k: Sample): void {
-  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", none: k === "receive_no_address", check: null, find: "", kind: "", tell: false }); CKS.reset();
+  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", none: k === "receive_no_address", check: null, chat: "", find: "", kind: "", tell: false }); CKS.reset();
   const go = (p: MkPlace): void => { M.place = p; }, put = (...ids: string[]): void => ids.forEach((i) => mkAct(M, world(), `add:${ID[i]}`));
   if (k === "search") M.query = t("p_rice").split(" ")[0] ?? "";
   if (k === "nothing_found") M.query = "zzzz";
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k.startsWith("chat_")) { P.chat = k === "chat_asks" ? "corner" : k === "chat_open" ? "kitchen" : "music"; delete TALKS[P.chat]; const x = talk(P.chat); if (k === "chat_closed") { x.c.typed("text", t("ch_g_message_eg")); x.c.doAct("send"); } }
   if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
@@ -349,7 +379,7 @@ function load(k: Sample): void {
   }
   if (k.startsWith("ask")) {
     const typed: Record<string, string> = { ask_found: `${t("p_rice")} 10`, ask_each: `${t("p_oil")}, ${t("p_soap")}, ${t("sh_headphones")}`, ask_over: `${t("sh_headphones")} 2`, ask_lost: "zzzz" }, h = M.help;
-    if (["ask_again", "ask_put", "ask_report"].includes(k)) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); ordered(false, "received"); }
+    if (["ask_again", "ask_put", "ask_report"].includes(k)) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); buyNow(false, "received"); }
     go({ at: "ask" }); if (typed[k]) { h.text = typed[k]!; mkAct(M, world(), "h_ask"); }
     if (k === "ask_again" || k === "ask_put") mkAct(M, world(), "h_again"); if (k === "ask_put") mkAct(M, world(), `h_yes:${M.past[0]!.order}`);
     if (k === "ask_item" || k === "ask_silent") { const id = ID["rice"]!; go({ at: "item", id }); mkInput(M, `h_q:${id}`, k === "ask_item" ? t("mk_h_sample") : "zzzz", parse); mkAct(M, world(), `h_item:${id}`); }
@@ -357,11 +387,11 @@ function load(k: Sample): void {
   }
   if (k === "list_opened") go({ at: "list", name: t("mk_g_groceries"), items: ["rice", "oil", "soap"].map((i) => ID[i]!) });   // the page of a list's link, as its reader sees it
   if (k.startsWith("again")) {
-    if (k === "again") { put("rice", "oil", "soap"); go({ at: "receive", shop: "corner" }); ordered(false, "received"); const p = M.past[0]!; p.lines[0]!.price = unit(4); const x = world().listings.find((y) => y.id === ID["soap"])!; p.lines.push({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty: 2 }); }
+    if (k === "again") { put("rice", "oil", "soap"); go({ at: "receive", shop: "corner" }); buyNow(false, "received"); const p = M.past[0]!; p.lines[0]!.price = unit(4); const x = world().listings.find((y) => y.id === ID["soap"])!; p.lines.push({ id: x.id, name: x.name, category: x.category, price: x.price, currency: x.currency, qty: 2 }); }
     go({ at: "again" });
   }
   if (/^(order_|order$|report|return|review)/.test(k)) {
-    put("rice", "oil", "oil"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; ordered(k === "order_cash_back", "received"); const p = M.past[0]!;
+    put("rice", "oil", "oil"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; buyNow(k === "order_cash_back", "received"); const p = M.past[0]!;
     if (k === "order_offer") p.problem = { kind: "damaged", step: "offered", offer: { outcome: "refund", amount: unit(2) }, outcome: "" };
     if (k === "order_support") { p.problem = { kind: "damaged", step: "with_support", offer: null, outcome: "" }; p.rets[ID["rice"]!] = "accepted"; p.revs[ID["oil"]!] = 4; }
     if (k === "order_cash_back") { p.problem = { kind: "damaged", step: "settled", offer: null, outcome: "refund" }; p.owed = { amount: unit(5), done: false }; }
@@ -379,7 +409,7 @@ function load(k: Sample): void {
     if (k !== "repeat") { repeats(true); if (k === "regular_waiting") M.regulars[0]!.state = "waiting"; }
   }
   if (k === "ordered" || k.startsWith("run_")) {
-    put("rice"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; ordered(k === "run_cash", k === "ordered" ? "placed" : k === "run_accepted" || k === "run_failed" ? "accepted" : "on_the_way"); const o = CLOUD.all.get(P.order)!;
+    put("rice"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; buyNow(k === "run_cash", k === "ordered" ? "placed" : k === "run_accepted" || k === "run_failed" ? "accepted" : "on_the_way"); const o = CLOUD.all.get(P.order)!;
     if (k === "run_code") CLOUD.showCode(o); if (k === "run_failed") CLOUD.move(o, "failed", "shop", secs());
   }
   if (k !== "compare_full" && k !== "together_sent") M.told = null;
@@ -400,7 +430,7 @@ function main(): void {
   }, { device: "phone", keys: true });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
-  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && (b.tagName !== "INPUT" || b.id === "gc_yes")) act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
     if ((e.target as HTMLElement).dataset["file"] === "mk:look") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) mlFile(f, (r) => { if (M.place.at !== "look") return; M.look = r; M.lookBad = !r; draw(); }); i.value = ""; return; }
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
@@ -409,7 +439,7 @@ function main(): void {
     else if (f === "ck:kind") { P.kind = el.value; draw(); }
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("bf:")) BETS.input(f, el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("bf:")) BETS.input(f, el.value); if (f.startsWith("gt:") && P.chat) talk(P.chat).c.typed(f.slice(3), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

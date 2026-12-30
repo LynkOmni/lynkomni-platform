@@ -245,6 +245,14 @@ def betting_words(emulator, words):
     return {k for k in words if k.startswith("bf_") and k not in ("bf_starts", "bf_results", "bf_odds_move", "bf_board_offline") and not (emulator != "account-site" and k in own) and not k.startswith("bf_shop_") and k not in ("bf_licence", "bf_ahead")}
 
 
+def visitor_words(emulator, words):
+    """A page that has only a visitor's chat (ts/src/guestchat.ts) shows its own words and those the shared chat part names; never the
+    office's or a person's own chats."""
+    if emulator != "shop-page": return set(words)
+    named = imported_literals(emulator)
+    return {k for k in words if not k.startswith("ch_") or k.startswith("ch_g_") or k in named}
+
+
 def checkout_words(emulator, texts):
     """LynkCart's words a page can show: the pay page's are all but the seller's; the Business app's are those the seller's side (ts/src/cartdesk.ts) names."""
     import re
@@ -381,6 +389,9 @@ def language_packs(emulator):
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith(os.path.join("web", "essential")):   # Pay a provider: a person's page, a counter or kiosk, and a business's list each carry their own words
             keep = essential_words(emulator, shared.get("en", {}).get("texts", {}))
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith(os.path.join("web", "chat")) and emulator == "shop-page":
+            keep = visitor_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("checkout"):
             keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))

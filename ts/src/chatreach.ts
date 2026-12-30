@@ -12,7 +12,10 @@ export type CwPlan = keyof typeof CHAT_WORLD.plans;
 export type RePlace = (typeof RE.link_places)[number];
 export interface CwRes { ok: boolean; why?: string; id?: string }
 export interface ReLink { id: string; place: RePlace; name: string; group: string | null; branch: string | null; hello: Record<string, string>; on: boolean; uses: number }
-export interface ReGuest { id: string; link: string; lang: string; conv: string | null; contact: { kind: "email" | "phone"; ref: string } | null; at: number; last: number; writes: number[] }
+/** The chat button on a website and what a visitor is asked. */
+export interface GcSite { picture: "sign" | "logo"; side: "right" | "left"; size: "small" | "medium" | "large"; words: string; closed: string; askName: boolean; askCompany: boolean; askPrivacy: boolean }
+const RE_SITE = RE.site;
+export interface ReGuest { /** What they chose to say of themselves, and when they said yes to the privacy note. */ name: string; company: string; yes: number | null; id: string; link: string; lang: string; conv: string | null; contact: { kind: "email" | "phone"; ref: string } | null; at: number; last: number; writes: number[] }
 export interface ReItem { id: string; name: string; price: number; currency: string; per: string }
 export interface ReOrder { id: string; phone: string; item: string; quantity: number; total: number; currency: string; place: string; at: number }
 export interface ReCall { phone: string; way: "text" | "voice"; step: (typeof RE.phone_steps)[number]; item: string | null; quantity: number; price: number; currency: string; place: string; at: number; lastRef: string; lastOut: ReSay }
@@ -23,6 +26,22 @@ const RE_COLOURS = ["green", "yellow", "blue", "orange", "violet", "red", "grey"
 
 export class LiveReach {
   links: ReLink[] = []; guests = new Map<string, ReGuest>(); orders: ReOrder[] = []; calls = new Map<string, ReCall>();
+  site: GcSite = { picture: "sign", side: "right", size: "medium", words: "", closed: "", askName: false, askCompany: false, askPrivacy: false };
+  setSite(s: GcSite): CwRes {
+    if (![[s.picture, RE_SITE.pictures], [s.side, RE_SITE.sides], [s.size, Object.keys(RE_SITE.sizes)]].every(([v, l]) => (l as readonly string[]).includes(v as string))) return { ok: false, why: "choice" };
+    if ([...s.words].length > RE_SITE.words_chars || [...s.closed].length > RE_SITE.closed_chars) return { ok: false, why: "long" }; this.site = { ...s, words: s.words.trim(), closed: s.closed.trim() }; return { ok: true };
+  }
+  /** What a visitor says of themself before writing. Both may be empty; a name is never an address, a number or one of LynkOmni's own. */
+  details(guest: string, d: { name: string; company: string; yes: boolean }, at: number): CwRes {
+    const g = this.guests.get(guest), name = d.name.trim(), company = d.company.trim(); if (!g) return { ok: false, why: "guest" };
+    if ([...name].length > RE_SITE.name_chars || [...company].length > RE_SITE.company_chars || [name, company].some((x) => /@|:\/\/|www\.|\d(?:[\s().-]?\d){5}/i.test(x) || CHAT_WORLD.look.reserved.some((r) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").includes(r)))) return { ok: false, why: "name" };
+    if (this.site.askPrivacy && !d.yes && g.yes === null) return { ok: false, why: "privacy" };
+    g.name = name; g.company = company; if (d.yes && g.yes === null) g.yes = at; return { ok: true };
+  }
+  /** Their chat was deleted at their own ask: what they said of themself and the way to reach them go with it. */
+  forget(customer: string): void { const g = this.guests.get(customer); if (g) Object.assign(g, { name: "", company: "", yes: null, contact: null }); }
+  /** The name of a guest as the team reads it, or "" when they left it out. */
+  guestName(customer: string): string { const g = this.guests.get(customer); return g ? [g.name, g.company].filter(Boolean).join(" · ") : ""; }
   private byDevice = new Map<string, string>(); private byConv = new Map<string, string>(); private n = 0;
   constructor(private I: LiveInbox, public handle: string, public plan: CwPlan = "free", private items: () => readonly ReItem[] = () => []) {}
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
@@ -41,12 +60,13 @@ export class LiveReach {
     const l = this.links.find((x) => x.id === link); if (!l) return { ok: false, why: "link" };
     const key = `${link}|${device}`, had = this.byDevice.get(key), g0 = had ? this.guests.get(had) : undefined;
     if (g0 && at - g0.last <= RE.guest_days * 1440) return { ok: true, guest: g0.id, hello: l.hello[lang] ?? l.hello["en"] ?? "" };
-    const id = this.id("gu"); this.guests.set(id, { id, link, lang, conv: null, contact: null, at, last: at, writes: [] }); this.byDevice.set(key, id); l.uses++;
+    const id = this.id("gu"); this.guests.set(id, { id, link, lang, conv: null, contact: null, at, last: at, writes: [], name: "", company: "", yes: null }); this.byDevice.set(key, id); l.uses++;
     return { ok: true, guest: id, hello: l.hello[lang] ?? l.hello["en"] ?? "" };
   }
   /** A guest writes, with no account and nothing asked. ref is the phone's own number for the message, so a message sent twice on a weak network is kept once. */
   guestWrite(guest: string, text: string, at: number, ref: string): CwRes & { conv?: string } {
     const g = this.guests.get(guest); if (!g) return { ok: false, why: "guest" };
+    if (this.site.askPrivacy && g.yes === null) return { ok: false, why: "privacy" };
     if (!text.trim()) return { ok: false, why: "empty" };
     g.writes = g.writes.filter((t) => at - t < 1); if (g.writes.length >= RE.guest_writes_per_minute) return { ok: false, why: "slow_down" };
     const l = this.links.find((x) => x.id === g.link)!;
@@ -60,7 +80,7 @@ export class LiveReach {
   /** Only the vault's reference is kept here, never the address or the number itself. */
   leaveContact(guest: string, kind: "email" | "phone", ref: string): CwRes { const g = this.guests.get(guest); if (!g) return { ok: false, why: "guest" }; if (!/^vault:/.test(ref)) return { ok: false, why: "vault" }; g.contact = { kind, ref }; return { ok: true }; }
   /** What a business sees of a person: a name and whether an answer can reach them, never the number, unless the person shares it. */
-  seenBy(conv: string): { name: string; reach: boolean; contact: null } { const g = this.guests.get(this.byConv.get(conv) ?? ""); return { name: g ? "guest" : "", reach: !!g?.contact, contact: null }; }
+  seenBy(conv: string): { name: string; reach: boolean; contact: null } { const g = this.guests.get(this.byConv.get(conv) ?? ""); return { name: g ? g.name || "guest" : "", reach: !!g?.contact, contact: null }; }
   /** On a weak network only words travel: pictures and files become a line that says what they are and how big, and open when tapped. */
   light<M extends { text: string; file?: { kind: string; kb: number } }>(m: M): { text: string; waiting: { kind: string; kb: number } | null } { return { text: m.text, waiting: m.file ? { kind: m.file.kind, kb: m.file.kb } : null }; }
 

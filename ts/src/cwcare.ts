@@ -49,7 +49,7 @@ export class CwCare extends CwShop {
     const f = this.f, now = this.c.now(), text = (n: string): string => (f[n] ?? "").trim(), no = (why: string): true => { this.said({ ok: false, why }, ""); return true; }, V = this.devices, same = (x: string): string => x.normalize("NFC").toLowerCase(); this.note = null;
     if (k === "forget") { const p = [...new Set(this.c.inbox().convs.map((c) => c.customer).filter(Boolean))][Number(v)]; if (!p) return no("missing"); this.sure = p; f["cust"] = p; }   // deleted words never come back, so it is asked once more
     else if (k === "forgetno") this.sure = "";
-    else if (k === "forgetyes") { const I = this.c.inbox(), p = this.sure; if (!p) return no("missing"); this.sure = ""; const r = this.mine(I).forget(p); this.note = { ok: true, text: this.t("cw_ok_forget", { n: r.removed }) }; delete f["cust"]; }
+    else if (k === "forgetyes") { const I = this.c.inbox(), p = this.sure; if (!p) return no("missing"); this.sure = ""; const r = this.mine(I).forget(p); this.reach.forget(p); this.note = { ok: true, text: this.t("cw_ok_forget", { n: r.removed }) }; delete f["cust"]; }
     else if (k === "device") { const n = text("devname"); if (!n) return no("empty"); const id = `dv-${this.names.size + 1}`; V.signIn(CW_OWNER, id, now); this.names.set(id, n); f["devname"] = ""; this.said({ ok: true }, "fw_ok_saved"); }
     else if (k === "gone") { const from = [...this.names.keys()].find((d) => d !== v && V.may(d)); this.said(from ? V.lostPhone(from, v) : { ok: false, why: "device" }, "cw_ok_lost"); }
     else if (k === "hire") { const n = text("staffname"); if (!n) return no("empty"); V.hire(`st-${++this.hired}`, CW_HERE, n); f["staffname"] = ""; this.said({ ok: true }, "fw_ok_saved"); }

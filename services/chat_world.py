@@ -54,6 +54,8 @@ class ChatWorld:
         create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, primary key(business, link));
         create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
         create table if not exists cw_write(guest text, at int);
+        create table if not exists cw_guest_says(guest text primary key, name text, company text, yes_at int);
+        create table if not exists cw_site(business text primary key, look text, privacy int default 0);
         create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, edited int, removed int, unique(business, ref));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
@@ -128,9 +130,36 @@ class ChatWorld:
             s.db.execute("update cw_link set uses=uses+1 where business=? and link=?", (business, link))
         return {"ok": True, "guest": guest}
 
+    def set_site(s, business, look):
+        """The chat button on a website and what a visitor is asked (chat-world.v1.json reach.site)."""
+        R = W.REACH["site"]
+        if look.get("picture") not in R["pictures"] or look.get("side") not in R["sides"] or look.get("size") not in R["sizes"]: return {"ok": False, "why": "choice"}
+        words, closed = str(look.get("words") or "").strip(), str(look.get("closed") or "").strip()
+        if len(words) > R["words_chars"] or len(closed) > R["closed_chars"]: return {"ok": False, "why": "long"}
+        kept = {**{k: look[k] for k in ("picture", "side", "size")}, "words": words, "closed": closed, **{k: bool(look.get(k)) for k in ("ask_name", "ask_company", "ask_privacy")}}
+        with s.db: s.db.execute("insert into cw_site values(?,?,?) on conflict(business) do update set look=excluded.look, privacy=excluded.privacy", (business, json.dumps(kept, ensure_ascii=False), int(kept["ask_privacy"])))
+        return {"ok": True}
+    def site(s, business):
+        r = s._one("select look from cw_site where business=?", business)
+        return json.loads(r[0]) if r else {"picture": "sign", "side": "right", "size": "medium", "words": "", "closed": "", "ask_name": False, "ask_company": False, "ask_privacy": False}
+    def _yes(s, business, guest):
+        """Is the yes to the privacy note there, where this business asks for it?"""
+        r = s._one("select privacy from cw_site where business=?", business); return not (r and r[0]) or bool(s._one("select 1 from cw_guest_says where guest=? and yes_at is not null", guest))
+    def guest_details(s, guest, name, company, yes, at):
+        """What a visitor says of themself; both may be empty. Kept only in the vault; no event says that a name was given."""
+        g, R, name, company = s._one("select business from cw_guest where guest=?", guest), W.REACH["site"], name.strip(), company.strip()
+        if not g: return {"ok": False, "why": "guest"}
+        odd = lambda x: re.search(r"@|://|www\.|\d(?:[\s().-]?\d){5}", x, re.I) or any(r in re.sub(r"[\W_]", "", x.lower()) for r in W.LOOK["reserved"])
+        if len(name) > R["name_chars"] or len(company) > R["company_chars"] or odd(name) or odd(company): return {"ok": False, "why": "name"}
+        had = s._one("select yes_at from cw_guest_says where guest=?", guest); was = had[0] if had else None
+        if s.site(g[0])["ask_privacy"] and not yes and was is None: return {"ok": False, "why": "privacy"}
+        put = lambda kind, x: s.p.vault.put(guest, kind, x) if x else None
+        with s.db: s.db.execute("insert or replace into cw_guest_says values(?,?,?,?)", (guest, put("guest_name", name), put("guest_company", company), was if was is not None else at if yes else None))
+        return {"ok": True}
     def guest_write(s, guest, ref, text, at):
         g = s._one("select business, conv, link, lang from cw_guest where guest=?", guest)
         if not g: return {"ok": False, "why": "guest"}
+        if not s._yes(g[0], guest): return {"ok": False, "why": "privacy"}
         if not text.strip(): return {"ok": False, "why": "empty"}
         business, conv, link, lang = g; key = f"{guest}|{ref}"
         if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
@@ -154,7 +183,8 @@ class ChatWorld:
     def seen_by(s, guest):
         """What a business sees of a guest: whether an answer can reach them, never how."""
         g = s._one("select contact from cw_guest where guest=?", guest)
-        return {"name": "guest" if g else "", "reach": bool(g and g[0]), "contact": None}
+        n = s._one("select name from cw_guest_says where guest=?", guest)
+        return {"name": ((s.p.vault.get(n[0]) if n and n[0] else None) or "guest") if g else "", "reach": bool(g and g[0]), "contact": None}
 
     # ---- messages and answers written offline ----------------------------------------------------------------------------------------
     def _keep(s, business, conv, ref, by, customer, text, at):
@@ -265,6 +295,10 @@ class ChatWorld:
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
         n = s.p.vault.delete_subject(conv)
         with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("delete from cw_known_told where conv=?", (conv,)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        g = s._one("select guest from cw_guest where business=? and conv=?", business, conv)
+        if g:                                                              # what a visitor said of themself goes with their words
+            s.p.vault.delete_subject(g[0])
+            with s.db: s.db.execute("delete from cw_guest_says where guest=?", (g[0],))
         return {"ok": True, "words": n}
 
     # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
