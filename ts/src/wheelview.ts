@@ -116,6 +116,7 @@ export class WheelPart extends ShopPart<WvState> {
   protected override viewNow(): string { return JSON.stringify(this.S.ask); }
   protected override wanted(view: string): SpWanted { const A = JSON.parse(view) as WsAsk, S = this.S; return { name: this.t(WV_KIND[A.kind]) + (A.where ? `, ${A.where}` : ""), sub: this.span(A.day, A.until), until: A.day, low: () => this.W.find(A, {}, "price")[0]?.quote.total ?? null, back: () => { S.ask = { ...A }; S.sort = "price"; S.at = "list"; } }; }
   protected override wantNow(): { date: string; list: FcOffer[] } { const a = this.S.ask; return { date: a.day, list: this.W.find(a, {}, "price").map((r) => { const { drivers, ...ask } = this.W.ask(r.shop, r.car, r.out, r.back, a); return { in: "rentals", business: r.shop.id, ask: { ask, drivers: drivers.map((d) => ({ age: d.age, licence: d.licence })) } }; }) }; }
+  protected override keeping(on: boolean): void { this.W.kept = on ? new Map() : null; }
   protected override countNow(): number { return this.rows().length; }
   private rows(): WsRow[] { const l = this.W.find(this.S.ask, this.S.f, this.S.sort); return this.S.mine ? l.filter((r) => this.saved.has(this.key(r))) : l; }
   private carRow(r: WsRow, no = 0): string {

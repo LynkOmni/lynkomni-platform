@@ -69,8 +69,13 @@ export abstract class ShopPart<S extends SpState> extends MpPart<S> {
   protected table(names: readonly (readonly [string, string])[], lines: readonly (readonly [string, readonly string[]])[]): string { const e = this.e; return `<section class="bc-ask">${this.h2(this.t("bc_sm_cmp"))}<div class="sl-cmp" tabindex="0" role="region" aria-label="${e(this.t("bc_sm_cmp"))}"><table><thead><tr><td></td>${names.map(([, n]) => `<th scope="col" data-names="off">${e(n)}</th>`).join("")}</tr></thead><tbody>${lines.map(([w, l]) => `<tr><th scope="row">${e(w)}</th>${l.map((x) => `<td>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${this.acts(...names.map(([id, n]) => this.btn(`one:${id}`, n, "secondary", false)), this.btn("cmpoff", this.t("close"), "secondary", false))}</section>`; }
   /** How many the list holds as it is filtered now; null: a page that does not count. */
   protected countNow(): number | null { return null; }
+  /** The engine keeps what it works out while the choices are tried. */
+  protected keeping(_on: boolean): void { /* a page whose list is quick keeps nothing */ }
   /** Every choice is tried on the list itself and taken back at once, so a number is never another rule than the list's own. */
   private counted(html: string): string {
+    this.keeping(true); try { return this.tried(html); } finally { this.keeping(false); }
+  }
+  private tried(html: string): string {
     if (this.countNow() === null) return html; const S = this.S as S & { f?: object }, keep = { ...S }, f = structuredClone(S.f);
     return mpCounted(html, (id, v) => { this.input(id, v, true); const n = this.countNow() ?? 0; Object.assign(S, keep, { f: structuredClone(f) }); return n; }, (n) => this.num(n));
   }
