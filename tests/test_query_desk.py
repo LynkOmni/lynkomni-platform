@@ -123,6 +123,17 @@ class Desk(unittest.TestCase):
         self.assertEqual(f("2026-12-01", [L("a"), L("b"), L("d")]), "accepted"); self.assertEqual(got(), {"a": (None, None, None), "b": (None, None, "2026-05-01"), "d": (None, None, "2026-12-01")}, "a second list on one day takes the first one's place"); self.assertEqual(self.d.links("m", SITE)[""]["gone"], [])
         for bad in (["x", "loud", 0, None], ["x", None, 2, None], ["x", None, None, "yesterday"], [3], ["x", None, None, None, None]): self.assertEqual(f("2026-12-20", [L("a", *bad)]), "fields", bad)
 
+    def test_wished_links_both_ways_and_links_over_time(self):
+        """By hand: first list three links from two websites, second list two links from two; news.example links from the second list on."""
+        W = "https://"; go, run = self.go, self.q.db.execute; put = lambda day, l, of="": go("links", {"of": of, "day": day, "rows": [[W + a, AT + "/rye" if not of else None] for a in l]})
+        self.assertEqual([go("wish", {"address": W + x}) for x in ("news.example/a", "food.example", SITE, "www.google.com", "nonsense")], ["accepted", "accepted", "not_yours", "bad_address", "bad_address"]); self.assertEqual(go("wish", {"address": W + "a.example"}, role="viewer"), "not_allowed")
+        self.assertEqual(put("2026-12-01", ["old.example/1", "old.example/2", "mill.example/x"]), "accepted"); self.assertEqual([w["came"] for w in self.d.wishes("m", SITE)], [None, None])
+        self.assertEqual([put("2026-12-20", ["news.example/b", "mill.example/x"]), put("2026-12-20", ["r.example/1"], "good-oven.example")], ["accepted"] * 2)
+        self.assertEqual([(w["host"], w["came"]) for w in self.d.wishes("m", SITE)], [("news.example", "2026-12-20"), ("food.example", None)]); self.assertEqual(self.d.link_line("m", SITE), {"": [["2026-12-01", 3, 2], ["2026-12-20", 2, 2]], "good-oven.example": [["2026-12-20", 1, 1]]})
+        run("insert into qy_file(owner, site, id, address, kind, n) values('m',?,1,'https://mill.example/flour','out',2)", (SITE,)); run("insert into qy_uses(owner, site, address, files) values('m',?,?,'[1]')", (SITE, AT + "/rye")); run("insert into qy_uses(owner, site, address, files) values('m',?,?,'[1]')", (SITE, AT + "/"))
+        self.assertEqual(self.d.both_ways("m", SITE), [["mill.example", 1, 2]]); self.assertEqual(go("wish_out", {"host": "food.example"}), "accepted"); self.assertEqual(put("2026-12-24", ["mill.example/x"]), "accepted"); self.assertEqual([w["came"] for w in self.d.wishes("m", SITE)], [None], "it links no more, so it is a wish again")
+        self.assertEqual(go("links_out", {"of": ""}), "accepted"); self.assertEqual((self.d.link_line("m", SITE), self.d.both_ways("m", SITE)), ({"good-oven.example": [["2026-12-20", 1, 1]]}, []))
+
     def test_link_lists_keep_what_was_lost(self):
         self.q.check.start("m", "staff", SITE, self.t); self.run_all(); f = lambda of, day, rows, **k: self.go("links", {"of": of, "day": day, "rows": rows}, **k)
         self.assertEqual(f("", "2026-11-01", [["https://a.example/1", AT + "/rye"], ["https://b.example/1", AT + "/"]]), "accepted"); self.assertEqual(f("", "2026-12-01", [["https://a.example/1", AT + "/rye"], ["https://a.example/2", AT + "/rye"]]), "accepted"); x = self.d.links("m", SITE)[""]

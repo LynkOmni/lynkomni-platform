@@ -63,7 +63,7 @@ def unsaid(word, text):
 
 
 class QueryDesk:
-    TABLES = ("qy_fact", "qy_fact_old", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link", "qy_cover")
+    TABLES = ("qy_fact", "qy_fact_old", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link", "qy_cover", "qy_wish", "qy_linkline")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -77,6 +77,8 @@ class QueryDesk:
         create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, kinds text, country text default '', primary key(owner, site, word, country, address));
         create table if not exists qy_meaning(owner text, site text, word text, lines text, primary key(owner, site, word));
         create index if not exists qy_outline_at on qy_outline(owner, address, state);
+        create table if not exists qy_wish(owner text, site text, host text, day text, came text, primary key(owner, site, host));
+        create table if not exists qy_linkline(owner text, site text, of text, day text, links integer, sites integer, primary key(owner, site, of, day));
         create table if not exists qy_linklist(owner text, site text, of text, day text, at integer, was text, primary key(owner, site, of));
         create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, words text, way text, pic integer, since text, primary key(owner, site, of, address, target));
         create table if not exists qy_shown(owner text, site text, page text, word text, day text, shows integer, clicks integer, primary key(owner, site, page, word, day));
@@ -153,13 +155,54 @@ class QueryDesk:
             s.db.execute("delete from qy_link where owner=? and site=? and of=? and last_day=? and (? is null or since=?)", (owner, site, of, day, was, day)); s.db.execute("update qy_link set last_day=? where owner=? and site=? and of=? and last_day=?", (was, owner, site, of, day))
         s.db.execute("insert or replace into qy_linklist values(?,?,?,?,?,?)", (owner, site, of, day, at, was))
         s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?,?,?,?,?)", [(owner, site, of, a, to or "", day, None if w is None else _said(w), way, pic, since if since and since <= day else known[(a, to or "")] if (a, to or "") in known else day if was else None) for a, to, w, way, pic, since in rows])
-        if not of: s.q.harm.arrived(owner, site, [r[0] for r in rows], day)
+        s.db.execute("insert or replace into qy_linkline values(?,?,?,?,?,?)", (owner, site, of, day, len({(a, to or "") for a, to, *_ in rows}), len({s.q.host_of(r[0]) for r in rows})))
+        s.db.execute("delete from qy_linkline where owner=? and site=? and of=? and day not in (select day from qy_linkline where owner=? and site=? and of=? order by day desc limit ?)", (owner, site, of, owner, site, of, L["line_most"]))
+        if not of: s.q.harm.arrived(owner, site, [r[0] for r in rows], day); s._wishes(owner, site)
         return site
+
+    # ---- links a business would like to have, and how many there are over time
+    def _wishes(s, owner, site):
+        """Which wished websites link now, by the own newest list, with the first day; one that links no more is a wish again."""
+        want = s.db.execute("select host, came from qy_wish where owner=? and site=?", (owner, site)).fetchall()
+        if not want: return
+        r = s.db.execute("select day from qy_linklist where owner=? and site=? and of=''", (owner, site)).fetchone(); here = {}
+        for a, since in s.db.execute("select address, since from qy_link where owner=? and site=? and of='' and last_day=?", (owner, site, r[0])) if r else (): h = s.q.host_of(a); here[h] = min(here.get(h, "9"), since or r[0])
+        s.db.executemany("update qy_wish set came=? where owner=? and site=? and host=?", [((came or here[h]) if h in here else None, owner, site, h) for h, came in want])
+
+    def _wish(s, owner, d, at, now):
+        site, h = s.q.keep._own(owner, d["site"]), s.q.host_of(d["address"])
+        if not h or "." not in h or Q.search_engine(d["address"]): raise Refused("bad_address")
+        if h == site: raise Refused("not_yours")
+        if s.db.execute("select count(*) from qy_wish where owner=? and site=? and host<>?", (owner, site, h)).fetchone()[0] >= L["wants_most"]: raise Refused("plan_limit")
+        s.db.execute("insert or ignore into qy_wish values(?,?,?,?,null)", (owner, site, h, _today(at))); s._wishes(owner, site); return site
+
+    def _wish_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_wish where owner=? and site=? and host=?", (owner, site, d["host"])).rowcount: raise Refused("not_found")
+        return site
+
+    def wishes(s, owner, site): return [{"host": h, "day": d, "came": c} for h, d, c in s.db.execute("select host, day, came from qy_wish where owner=? and site=? order by came is null, came desc, host", (owner, site))]
+
+    def link_line(s, owner, site):
+        out = {}
+        for of, *x in s.db.execute("select of, day, links, sites from qy_linkline where owner=? and site=? order by of, day", (owner, site)): out.setdefault(of, []).append(x)
+        return out
+
+    def both_ways(s, owner, site):
+        """Websites that link here, by the own newest list, and that own pages link to: [website, their links, own pages], most first."""
+        r = s.db.execute("select day from qy_linklist where owner=? and site=? and of=''", (owner, site)).fetchone()
+        if not r: return []
+        come, host, go = {}, {i: s.q.host_of(a) for i, a in s.db.execute("select id, address from qy_file where owner=? and site=? and n>0 and kind='out'", (owner, site))}, {}
+        for a, in s.db.execute("select address from qy_link where owner=? and site=? and of='' and last_day=?", (owner, site, r[0])): h = s.q.host_of(a); come[h] = come.get(h, 0) + 1
+        for l, in s.db.execute("select files from qy_uses where owner=? and site=?", (owner, site)) if host else ():
+            for h in {host[i] for i in json.loads(l) if i in host} & come.keys(): go[h] = go.get(h, 0) + 1
+        return sorted(([h, come[h], n] for h, n in go.items()), key=lambda x: (-x[1] - x[2], x[0]))[:L["wants_most"]]
 
     def _links_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_linklist where owner=? and site=? and of=?", (owner, site, d["of"])).rowcount: raise Refused("not_found")
-        s.db.execute("delete from qy_link where owner=? and site=? and of=?", (owner, site, d["of"]))
+        for x in ("qy_link", "qy_linkline"): s.db.execute(f"delete from {x} where owner=? and site=? and of=?", (owner, site, d["of"]))
+        s._wishes(owner, site)
         return site
 
     def links(s, owner, site):

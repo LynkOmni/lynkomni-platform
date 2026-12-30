@@ -196,6 +196,9 @@
   "tool": "Keyword Planner"
  },
  "links": {
+  "wants_most": 50,
+  "line_most": 60,
+  "line_shown": 13,
   "look_days": 30,
   "read_a_day": 1000,
   "everywhere": 100,
