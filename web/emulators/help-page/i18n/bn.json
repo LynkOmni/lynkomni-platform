@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "অনুবাদ",
   "hlp_size": "পর্দার আকার",
@@ -61,6 +61,7 @@
   "ohz_only": "শুধু এই কথাগুলো যাবে:",
   "ohz_sent": "আপনার প্রশ্ন এখন {business}-এর কাছে।",
   "ohz_yes": "হ্যাঁ, পাঠান",
+  "olb_changed": "শেষ পরিবর্তন: {date}",
   "olb_files": "নিবন্ধের সঙ্গে ফাইল",
   "olt_check_brief": "এখন সমাধান হয়েছে?",
   "olt_check_formal": "সব ধাপ সম্পন্ন হয়েছে। আপনার অনুরোধের কি সমাধান হয়েছে?",

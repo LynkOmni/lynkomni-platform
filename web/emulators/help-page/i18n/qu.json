@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Tikray",
   "hlp_size": "Pantallapa sayaynin",
@@ -61,6 +61,7 @@
   "ohz_only": "Kay simikunallam rin:",
   "ohz_sent": "Tapukuyniykiqa kunan {business}wanmi.",
   "ohz_yes": "Arí, apachiychik",
+  "olb_changed": "Qhipa tikray: {date}",
   "olb_files": "Qillqawan archivokuna",
   "olt_check_brief": "¿Kunan allichasqañachu?",
   "olt_check_formal": "Llapan ruwaykuna tukusqaña. ¿Mañakusqayki allichasqachu?",

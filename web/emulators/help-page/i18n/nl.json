@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Vertaling",
   "hlp_size": "Schermgrootte",
@@ -61,6 +61,7 @@
   "ohz_only": "Alleen deze woorden gaan mee:",
   "ohz_sent": "Uw vraag ligt nu bij {business}.",
   "ohz_yes": "Ja, versturen",
+  "olb_changed": "Laatst gewijzigd: {date}",
   "olb_files": "Bestanden bij het artikel",
   "olt_check_brief": "Nu opgelost?",
   "olt_check_formal": "Alle stappen zijn voltooid. Is uw verzoek opgelost?",

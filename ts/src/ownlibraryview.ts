@@ -1,8 +1,9 @@
 /** The help articles of a business's own help desk (SUPPORT, "Bold rows" G, 2026-12-30): who may read one, when it is read again, what a helper says is wrong in it, pieces of
  *  text used in many, and files that go with it. The rules are the engine's (ts/src/ownhelp.ts); this part only draws. Words: prefix olb_. */
 import { uploadHtml } from "./placeholder.js";
-import { ohSeen } from "./ownhelp.js";
+import { ohOldPath, ohSeen } from "./ownhelp.js";
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
+import type { Notice } from "./errorbox.js";
 import type { OhhKit } from "./ownhandview.js";
 import type { OhArticle, OhTicket, OwnHelpDesk } from "./ownhelp.js";
 
@@ -16,7 +17,7 @@ export const olbFor = (L: OlbLook, a: OhArticle): string => (a.for ? L.t(OLB_FOR
 /** In the form of one article: its readers, when to read it again, what is wrong in it and its files. */
 export function olbForm(L: OlbLook, K: OhhKit, f: Readonly<Record<string, string>>, a: OhArticle | undefined): string {
   const { t, esc } = L;
-  return `${K.pick("olbFor", "areaders", "olb_for", f["areaders"] ?? "", SUPPORT_PLANS.desk.library.for.map((x) => ({ value: x, label: t(OLB_FOR[x]!) })), false)}${K.pick("olbCheck", "acheck", "olb_check", f["acheck"] ?? "0", SUPPORT_PLANS.desk.library.check_months.map((n) => ({ value: String(n), label: n ? olbMonths(L, n) : t("ohb_nothing") })), false)}${K.pick("otcQuiet", "aquiet", "otc_quiet", f["aquiet"] ?? "", [{ value: "", label: t("otc_q_yes") }, { value: "1", label: t("otc_q_no") }], false)}${a?.flags?.length ? olbFlags(L, K, a) : ""}
+  return `${K.pick("olbFor", "areaders", "olb_for", f["areaders"] ?? "", SUPPORT_PLANS.desk.library.for.map((x) => ({ value: x, label: t(OLB_FOR[x]!) })), false)}${K.pick("olbCheck", "acheck", "olb_check", f["acheck"] ?? "0", SUPPORT_PLANS.desk.library.check_months.map((n) => ({ value: String(n), label: n ? olbMonths(L, n) : t("ohx_never") })), false)}${K.pick("otcQuiet", "aquiet", "otc_quiet", f["aquiet"] ?? "", [{ value: "", label: t("otc_q_yes") }, { value: "1", label: t("otc_q_no") }], false)}${a?.flags?.length ? olbFlags(L, K, a) : ""}
     ${a ? `<fieldset class="sow-set" id="olbFiles" tabindex="-1"><legend>${esc(t("olb_files"))}</legend>${(a.files ?? []).map((x) => (x.state === "checking" ? uploadHtml(x.name, 100, "sent", t) : `<p><bdi>${esc(x.name)}</bdi>${ohSeen(x) ? "" : ` · ${esc(t(x.state === "held" ? "ohv_f_held" : "ohv_f_refused"))}`}</p>`) + `<div class="sup-btns">${K.btn(`ohv:unfile:${esc(x.id)}`, "olv_remove", "", ` aria-label="${esc(`${t("olv_remove")}: ${x.name}`)}"`)}</div>`).join("")}<div class="sup-btns">${K.btn("ohv:artfile", "ohv_f_add")}</div><input type="file" id="olbFile" class="ohv-file" data-in="ohv:artfile" tabindex="-1" aria-label="${esc(t("olb_files"))}"></fieldset>` : ""}`;
 }
 const olbFlags = (L: OlbLook, K: OhhKit, a: OhArticle): string => `<ul class="sup-list" data-order="fixed" data-why="time_size">${a.flags!.map((x) => `<li class="sup-row sup-k"><span class="sup-title" dir="auto">${L.esc(x.text)}</span><span dir="auto">${L.esc(K.name(x.by))} · ${L.esc(L.when(x.at))}</span></li>`).join("")}</ul>`;
@@ -35,3 +36,30 @@ export function olbFound(L: OlbLook, K: OhhKit, D: OwnHelpDesk, x: OhTicket, f: 
 }
 /** Under an article on the help page: what goes with it, once it passed its check. */
 export function olbFilesHtml(L: Pick<OlbLook, "t" | "esc">, a: OhArticle): string { const list = (a.files ?? []).filter(ohSeen); return list.length ? `<h3>${L.esc(L.t("olb_files"))}</h3><div class="sup-btns">${list.map((x) => `<button type="button" data-act="owp:artfile:${L.esc(x.id)}"><bdi>${L.esc(x.name)}</bdi></button>`).join("")}</div>` : ""; }
+// ---- sections inside sections, the addresses an article had elsewhere, and when it was last changed (rows K, 2026-12-30) ------
+/** The articles by section, each section inside the one it stands in, with its few words; a section with nothing in it or below it is not shown. */
+export function olbShelf(L: Pick<OlbLook, "t" | "esc" | "lang">, D: OwnHelpDesk, live: readonly OhArticle[], list: (a: readonly OhArticle[]) => string, other: string): string {
+  const { esc } = L, kept = new Set(D.sections.map((s) => s.id)), none = live.filter((a) => !kept.has(a.section ?? ""));
+  const level = (up: string, h: number): string => D.sections.filter((s) => (s.in ?? "") === up).map((s) => ({ s, name: olbOwn(s.name, L.lang) })).sort((x, y) => x.name.localeCompare(y.name, L.lang)).map(({ s, name }) => {
+    const own = live.filter((a) => a.section === s.id), below = level(s.id, h + 1), about = s.about ? olbOwn(s.about, L.lang) : ""; if (!own.length && !below) return "";
+    return `<section class="olb-shelf"><h${h} dir="auto">${esc(name)}</h${h}>${about ? `<p dir="auto">${esc(about)}</p>` : ""}${own.length ? list(own) : ""}${below}</section>`;
+  }).join("");
+  return level("", 3) + (none.length ? `${none.length < live.length ? `<h3>${esc(other)}</h3>` : ""}${list(none)}` : "");
+}
+/** The name of a section with those it stands in, for a list or a choice. */
+export const olbWhere = (D: OwnHelpDesk, id: string, lang: string): string => [...D.above(id).reverse(), id].map((x) => olbOwn(D.sections.find((s) => s.id === x)?.name ?? {}, lang)).filter(Boolean).join(" / ");
+/** In the form of a section: a few words about it, and where it stands. */
+export function olbSection(L: OlbLook, K: OhhKit, D: OwnHelpDesk, f: Readonly<Record<string, string>>, id: string): string {
+  const may = D.sections.filter((s) => s.id !== id && !D.above(s.id).includes(id)).map((s) => ({ value: s.id, label: olbWhere(D, s.id, L.lang) })).sort((x, y) => x.label.localeCompare(y.label, L.lang));
+  return `${K.box("olbAbout", "sabout", "olb_about", f["sabout"] ?? "", L.t("sup_is_order_wrong"), true)}${may.length ? K.pick("olbIn", "sin", "olb_in", f["sin"] ?? "", [{ value: "", label: L.t("ohb_nothing") }, ...may], false) : ""}`;
+}
+/** In the form of an article: the addresses it had on another help desk, one on each line. */
+export const olbOlds = (L: OlbLook, K: OhhKit, f: Readonly<Record<string, string>>): string => `${K.box("olbOlds", "aolds", "olb_olds", f["aolds"] ?? "", "/hc/articles/12", true)}<p>${L.esc(L.t("olb_olds_rule"))}</p>`;
+/** What is wrong with the addresses or the place of a section, with its way out; null when all is well. */
+export function olbBad(L: OlbLook, D: OwnHelpDesk, r: { ok: boolean; why?: string; by?: string; limit?: number }): Notice | null {
+  if (r.ok) return null; const { t } = L, olds = { label: t("olb_olds"), focus: "olbOlds" };
+  if (r.why === "link") return { level: "error", text: t("olb_e_old", { address: r.by ?? "" }), fix: olds }; if (r.why === "in_use") return { level: "error", text: t("olb_e_taken", { title: olbOwn(D.articles.find((a) => a.id === r.by)?.title ?? {}, L.lang) }), fix: olds };
+  if (r.why === "step") return { level: "error", text: t("olb_e_deep", { n: L.num(SUPPORT_PLANS.desk.articles.levels) }), fix: { label: t("olb_in"), focus: "olbIn" } }; return null;
+}
+/** The old addresses as they are typed. */
+export const olbLines = (text: string): string[] => [...new Set(text.split("\n").filter((x) => x.trim()).map((x) => ohOldPath(x) ?? x.trim()))];

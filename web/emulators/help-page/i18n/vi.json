@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Bản dịch",
   "hlp_size": "Kích thước màn hình",
@@ -61,6 +61,7 @@
   "ohz_only": "Chỉ gửi những lời này:",
   "ohz_sent": "Câu hỏi của bạn hiện ở {business}.",
   "ohz_yes": "Vâng, gửi đi",
+  "olb_changed": "Thay đổi lần cuối: {date}",
   "olb_files": "Tệp đi kèm bài viết",
   "olt_check_brief": "Xong chưa?",
   "olt_check_formal": "Tất cả các bước đã hoàn tất. Yêu cầu của quý khách đã được giải quyết chưa?",

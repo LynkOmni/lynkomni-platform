@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Ubusobanuro",
   "hlp_size": "Ingano ya ekara",
@@ -61,6 +61,7 @@
   "ohz_only": "Haragenda aya magambo gusa:",
   "ohz_sent": "Ikibazo cyawe ubu kiri kuri {business}.",
   "ohz_yes": "Yego, mucyohereze",
+  "olb_changed": "Iheruka guhindurwa: {date}",
   "olb_files": "Amadosiye ajyana n'inyandiko",
   "olt_check_brief": "Ubu byakemutse?",
   "olt_check_formal": "Intambwe zose zirangiye. Ese icyo mwasabye cyakemutse?",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Tłumaczenie",
   "hlp_size": "Rozmiar ekranu",
@@ -61,6 +61,7 @@
   "ohz_only": "Zostaną wysłane tylko te słowa:",
   "ohz_sent": "Pytanie jest teraz tutaj: {business}.",
   "ohz_yes": "Tak, proszę wysłać",
+  "olb_changed": "Ostatnia zmiana: {date}",
   "olb_files": "Pliki do artykułu",
   "olt_check_brief": "Już rozwiązane?",
   "olt_check_formal": "Wszystkie kroki zostały wykonane. Czy sprawa została rozwiązana?",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "איבערזעצונג",
   "hlp_size": "גרייס פֿון עקראַן",
@@ -61,6 +61,7 @@
   "ohz_only": "נאָר די ווערטער גייען:",
   "ohz_sent": "אײַער פֿראַגע איז איצט בײַ {business}.",
   "ohz_yes": "יאָ, שיקט",
+  "olb_changed": "לעצטע ענדערונג: {date}",
   "olb_files": "טעקעס מיטן אַרטיקל",
   "olt_check_brief": "איז עס איצט געלייזט?",
   "olt_check_formal": "אַלע טריט זענען פֿאַרטיק. איז אייער בקשה געלייזט?",

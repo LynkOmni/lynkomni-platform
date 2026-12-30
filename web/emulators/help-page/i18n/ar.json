@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "الترجمة",
   "hlp_size": "حجم الشاشة",
@@ -61,6 +61,7 @@
   "ohz_only": "تُرسل هذه الكلمات فقط:",
   "ohz_sent": "سؤالك الآن لدى {business}.",
   "ohz_yes": "نعم، أرسلوه",
+  "olb_changed": "آخر تغيير: {date}",
   "olb_files": "ملفات مع المقالة",
   "olt_check_brief": "هل حُلّت الآن؟",
   "olt_check_formal": "اكتملت جميع الخطوات. هل تمت معالجة طلبك؟",

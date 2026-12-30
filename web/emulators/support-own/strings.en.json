@@ -784,5 +784,14 @@
  "sud_history": "History",
  "sud_h_opened": "Opened",
  "sud_h_given": "Given to an agent",
- "sud_h_back": "Back in line"
+ "sud_h_back": "Back in line",
+ "olb_about": "What this section is about",
+ "olb_in": "It stands inside",
+ "olb_olds": "Its old web addresses",
+ "olb_olds_rule": "One on each line. On your own web address, an old address then leads to this article.",
+ "olb_e_old": "This is not a web address: {address}",
+ "olb_e_taken": "This old address already belongs to: {title}",
+ "olb_e_deep": "Levels of sections, at most: {n}",
+ "olb_opened": "Times opened: {n}",
+ "olb_changed": "Last changed: {date}"
 }

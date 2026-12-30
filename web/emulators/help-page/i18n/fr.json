@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Traduction",
   "hlp_size": "Taille de l'écran",
@@ -61,6 +61,7 @@
   "ohz_only": "Seuls ces mots partent :",
   "ohz_sent": "Votre question est maintenant chez {business}.",
   "ohz_yes": "Oui, envoyez-la",
+  "olb_changed": "Dernière modification : {date}",
   "olb_files": "Fichiers joints à l'article",
   "olt_check_brief": "Résolu maintenant ?",
   "olt_check_formal": "Toutes les étapes sont terminées. Votre demande est-elle résolue ?",

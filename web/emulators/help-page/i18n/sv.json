@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Översättning",
   "hlp_size": "Skärmstorlek",
@@ -61,6 +61,7 @@
   "ohz_only": "Bara de här orden skickas:",
   "ohz_sent": "Din fråga är nu hos {business}.",
   "ohz_yes": "Ja, skicka den",
+  "olb_changed": "Senast ändrad: {date}",
   "olb_files": "Filer till artikeln",
   "olt_check_brief": "Löst nu?",
   "olt_check_formal": "Alla steg är slutförda. Har ditt ärende lösts?",

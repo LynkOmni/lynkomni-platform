@@ -669,6 +669,10 @@ class OwnHelp:
         if not x: return no("not_found")
         for a in s.articles:
             if a.get("section") == id_: del a["section"]
+        for y in s.sections:
+            if y.get("in") == id_:
+                del y["in"]
+                if x.get("in"): y["in"] = x["in"]
         return s._drop(s.sections, x, by, "section_removed", at)
     def _named(s, rows, p, by, id_, name, most, what, at, more=None):
         """A row that is only its name: added, or given another one."""
@@ -711,6 +715,55 @@ class OwnHelp:
         if live and not a["live"] and "news" in a: a["news"] = at
         a["live"] = live; s._did(by, "article_shown" if live else "article_hidden", id_, at); return yes(id_)
 
+    def _above(s, id_):
+        """The sections a section stands in, the nearest first."""
+        out = []; x = s._in(s.sections, id_)
+        while x and x.get("in") and x["in"] not in out: out.append(x["in"]); x = s._in(s.sections, x["in"])
+        return out
+    def set_about(s, by, id_, about, in_, at):
+        """A few words about a section, and the section it stands in; "" for the top."""
+        A = R["articles"]; x = s._in(s.sections, id_); about = {k: v.strip() for k, v in about.items()}
+        if not s.may(by, "set_up"): return no("rights")
+        if not x or (in_ and not s._in(s.sections, in_)): return no("not_found")
+        if any(len(v) > A["about_max"] for v in about.values()): return no("limit", limit=A["about_max"])
+        below = max([s._above(y["id"]).index(id_) + 1 for y in s.sections if id_ in s._above(y["id"])], default=0)
+        if in_ and (in_ == id_ or id_ in s._above(in_) or len(s._above(in_)) + 2 + below > A["levels"]): return no("step")
+        x.pop("in", None); new = {k: v for k, v in {**x.pop("about", {}), **about}.items() if v}
+        if new: x["about"] = new
+        if in_: x["in"] = in_
+        s._did(by, "section_changed", id_, at); return yes(id_)
+    @staticmethod
+    def old_path(x):
+        """The part of an address after the site, without what follows ? or #; None when it is not one."""
+        m = re.fullmatch(r"(?:https?://[^/\s]+)?(/[^\s?#]{1,300}?)/?(?:[?#]\S*)?", x.strip(), re.I); return m[1].lower() if m else None
+    def set_olds(s, by, id_, list_, at):
+        """Addresses this article had on another help desk, one for each line."""
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        want = [x for x in list_ if x.strip()]; new = [s.old_path(x) for x in want]
+        if None in new: return no("link", by=want[new.index(None)].strip())
+        new = list(dict.fromkeys(new))
+        if len(new) > R["articles"]["olds_max"]: return no("limit", limit=R["articles"]["olds_max"])
+        o = next((o for o in s.articles if o is not a and set(o.get("olds", ())) & set(new)), None)
+        if o: return no("in_use", by=o["id"])
+        a.pop("olds", None)
+        if new: a["olds"] = new
+        s._did(by, "article_changed", id_, at); return yes(id_)
+    def moved_to(s, path, who=""):
+        """The article an old address leads to, only one this reader may read."""
+        p = s.old_path(path); return next((a["id"] for a in s.articles if p and p in a.get("olds", ()) and s.may_read(a, who)), None)
+    def opened_article(s, id_, who=""):
+        """Only a number: nobody's name and no moment is kept."""
+        a = s._in(s.articles, id_)
+        if a and s.may_read(a, who): a["opens"] = a.get("opens", 0) + 1
+    def move_rule(s, by, id_, up, at):
+        """Rules run in this order."""
+        if not s.may(by, "set_up"): return no("rights")
+        r = s._in(s.rules, id_)
+        if not r: return no("not_found")
+        i = s.rules.index(r); j = i - 1 if up else i + 1
+        if not 0 <= j < len(s.rules): return no("step")
+        s.rules[i], s.rules[j] = s.rules[j], r; s._did(by, "rule_moved", id_, at); return yes(id_)
     def helped(s, id_, good):
         a = s._in(s.articles, id_)
         if a and a["live"]: a["yes" if good else "no"] += 1

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Terjemahan",
   "hlp_size": "Saiz skrin",
@@ -61,6 +61,7 @@
   "ohz_only": "Hanya perkataan ini dihantar:",
   "ohz_sent": "Soalan anda kini bersama {business}.",
   "ohz_yes": "Ya, hantar",
+  "olb_changed": "Kali terakhir diubah: {date}",
   "olb_files": "Fail bersama artikel",
   "olt_check_brief": "Sudah selesai?",
   "olt_check_formal": "Semua langkah telah selesai. Adakah permintaan anda telah diselesaikan?",

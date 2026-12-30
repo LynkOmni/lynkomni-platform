@@ -79,13 +79,13 @@ export interface OhReady { id: string; title: string; text: Record<string, strin
 export interface OhDoes { then: "" | "for_customer" | "solve"; kind: string }
 export type OhMany = "solve" | "wait" | "urgent" | "not_urgent" | "kind" | "label" | "pass";
 export interface OhManyRes { ok: boolean; why?: OhWhy; limit?: number; done?: string[]; left?: { id: string; why: OhWhy }[] }
-export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number; /** Since when these words are the ones. */ at?: number; /** New, and waits for somebody else's yes (Max). */ wait?: true; /** Changed words that wait while customers read the old ones. */ next?: OhWords; /** Older words, the newest first. */ was?: (OhWords & { at: number })[]; /** The day it shows by itself. */ from?: number; /** It is news since then: at the top of the help page for some days. */ news?: number; section?: string; pics?: OhPicture[]; pics_n?: number; /** Only for customers who signed in, or only for the helpers; absent: everybody. */ for?: "signed" | "team"; /** Kept away from search engines. */ quiet?: true; /** Read again every so many months, counted from right. */ check?: number; right?: number; /** What helpers say is wrong in it. */ flags?: { by: string; text: string; at: number }[]; files?: OhFile[] }
+export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number; /** Since when these words are the ones. */ at?: number; /** New, and waits for somebody else's yes (Max). */ wait?: true; /** Changed words that wait while customers read the old ones. */ next?: OhWords; /** Older words, the newest first. */ was?: (OhWords & { at: number })[]; /** The day it shows by itself. */ from?: number; /** It is news since then: at the top of the help page for some days. */ news?: number; section?: string; pics?: OhPicture[]; pics_n?: number; /** Only for customers who signed in, or only for the helpers; absent: everybody. */ for?: "signed" | "team"; /** Kept away from search engines. */ quiet?: true; /** Addresses it had on another help desk. */ olds?: string[]; /** How often it was opened; only a number. */ opens?: number; /** Read again every so many months, counted from right. */ check?: number; right?: number; /** What helpers say is wrong in it. */ flags?: { by: string; text: string; at: number }[]; files?: OhFile[] }
 /** A piece of text used in many articles as {{name}}. */
 export interface OhBlock { id: string; name: string; text: Record<string, string> }
 /** A picture inside an article, placed by [[n]] in its words. */
 export interface OhPicture { n: number; id: string; shows: Record<string, string> }
 export interface OhWords { title: Record<string, string>; text: Record<string, string>; by: string }
-export interface OhSection { id: string; name: Record<string, string> }
+export interface OhSection { id: string; name: Record<string, string>; about?: Record<string, string>; /** The section it stands in. */ in?: string }
 export interface OhLabel { id: string; name: string }
 export type OhFieldKind = (typeof OH.fields.kinds)[number];
 /** A field the team fills in on a ticket; customers never see it. */
@@ -140,6 +140,8 @@ const OH_LINK = /^https:\/\/[^\s<>"'\\/]+\.[^\s<>"'\\]+$/;
 const ohPlain = (s: string): string => ` ${s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
 const ohHas = (text: string, words: readonly string[]): number => { const x = ohPlain(text); return words.filter((w) => w.trim() !== "" && x.includes(ohPlain(w))).length; };
 /** May this plan use this way in? A way that needs a partner also needs one signed. */
+/** The part of an address after the site, without what follows ? or #; null when it is not one. */
+export const ohOldPath = (x: string): string | null => /^(?:https?:\/\/[^/\s]+)?(\/[^\s?#]{1,300}?)\/?(?:[?#]\S*)?$/i.exec(x.trim())?.[1]?.toLowerCase() ?? null;
 /** Letters by their number, as Python orders them, so both sides show the same list. */
 const ohOrder = (a: string, b: string): number => { const x = [...a], y = [...b]; for (let i = 0; i < Math.min(x.length, y.length); i++) { const d = x[i]!.codePointAt(0)! - y[i]!.codePointAt(0)!; if (d) return d; } return x.length - y.length; };
 export const ohWay = (tier: SpTier, way: OhWay, signed: readonly string[] = []): OhWhy | null => (OH_TIERS.indexOf(tier) < OH_TIERS.indexOf(OH.ways[way] as SpTier) ? "plan" : (OH.ways_from_a_partner as readonly string[]).includes(way) && !signed.includes(way) ? "partner" : null);
@@ -311,7 +313,7 @@ export class OwnHelpDesk {
   dropPicture(by: string, id: string, n: number, at: number): OhRes { const a = this.articles.find((y) => y.id === id); if (!a?.pics?.some((x) => x.n === n)) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; a.pics = a.pics.filter((x) => x.n !== n); this.did(by, "article_changed", id, at); return { ok: true, id }; }
   setSection(by: string, id: string, name: Record<string, string>, at: number): OhRes { const n = Object.fromEntries(Object.entries(name).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v)) as Record<string, string>; return this.named(this.sections, "c", by, id, Object.keys(n).length ? n : null, OH.articles.sections_max, "section", at, {}, Object.values); }
   /** Its articles stay on the page, outside every section. */
-  removeSection(by: string, id: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const x = this.sections.find((y) => y.id === id); if (!x) return { ok: false, why: "not_found" }; for (const a of this.articles) if (a.section === id) delete a.section; return this.drop(this.sections, x, by, "section_removed", at); }
+  removeSection(by: string, id: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const x = this.sections.find((y) => y.id === id); if (!x) return { ok: false, why: "not_found" }; for (const a of this.articles) if (a.section === id) delete a.section; for (const y of this.sections) if (y.in === id) { delete y.in; if (x.in) y.in = x.in; } return this.drop(this.sections, x, by, "section_removed", at); }
   /** A row that is mostly its name: added, or given another one. */
   private named<N extends string | Record<string, string>, T extends { id: string; name: N }>(rows: T[], p: string, by: string, id: string, name: N | null, most: number, what: string, at: number, more: Omit<T, "id" | "name">, all: (n: N) => string[]): OhRes {
     if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const x = id ? rows.find((y) => y.id === id) : undefined; if (id && !x) return { ok: false, why: "not_found" }; if (!name) return { ok: false, why: "empty" };
@@ -440,6 +442,30 @@ export class OwnHelpDesk {
     const id = this.id("p"), wait = spHas(this.tier, "answer_approval"); this.articles.push({ id, title: { ...x.title }, text: { ...x.text }, live: x.live && !wait, by, yes: 0, no: 0, at, ...(wait ? { wait: true as const } : {}) }); this.did(by, "article_added", id, at); return { ok: true, id };
   }
   showArticle(by: string, id: string, live: boolean, at: number): OhRes { const a = this.articles.find((x) => x.id === id); if (!a) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (live && a.wait) return { ok: false, why: "not_approved" }; delete a.from; if (live && !a.live && a.news !== undefined) a.news = at; a.live = live; this.did(by, live ? "article_shown" : "article_hidden", id, at); return { ok: true, id }; }
+  /** The sections a section stands in, the nearest first. */
+  above(id: string): string[] { const out: string[] = []; let x = this.sections.find((s) => s.id === id); while (x?.in && !out.includes(x.in)) { const up: string = x.in; out.push(up); x = this.sections.find((s) => s.id === up); } return out; }
+  /** A few words about a section, and the section it stands in; "" for the top. */
+  setAbout(by: string, id: string, words: Record<string, string>, into: string, at: number): OhRes {
+    const A = OH.articles, x = this.sections.find((s) => s.id === id), about = Object.fromEntries(Object.entries(words).map(([k, v]) => [k, v.trim()])); if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!x || (into && !this.sections.some((s) => s.id === into))) return { ok: false, why: "not_found" };
+    if (Object.values(about).some((v) => [...v].length > A.about_max)) return { ok: false, why: "limit", limit: A.about_max }; const below = Math.max(0, ...this.sections.map((y) => this.above(y.id).indexOf(id) + 1));
+    if (into && (into === id || this.above(into).includes(id) || this.above(into).length + 2 + below > A.levels)) return { ok: false, why: "step" };
+    const now = Object.fromEntries(Object.entries({ ...x.about, ...about }).filter(([, v]) => v)); delete x.in; delete x.about; if (Object.keys(now).length) x.about = now; if (into) x.in = into; this.did(by, "section_changed", id, at); return { ok: true, id };
+  }
+  /** Addresses this article had on another help desk, one for each line. */
+  setOlds(by: string, id: string, list: readonly string[], at: number): OhRes {
+    const a = this.art(by, id); if (typeof a === "string") return { ok: false, why: a }; const want = list.filter((x) => x.trim()), all = want.map(ohOldPath), bad = all.indexOf(null); if (bad >= 0) return { ok: false, why: "link", by: want[bad]!.trim() };
+    const now = [...new Set(all as string[])]; if (now.length > OH.articles.olds_max) return { ok: false, why: "limit", limit: OH.articles.olds_max }; const o = this.articles.find((x) => x !== a && x.olds?.some((y) => now.includes(y))); if (o) return { ok: false, why: "in_use", by: o.id };
+    delete a.olds; if (now.length) a.olds = now; this.did(by, "article_changed", id, at); return { ok: true, id };
+  }
+  /** The article an old address leads to, only one this reader may read. */
+  movedTo(path: string, who: OhReader = ""): string | null { const p = ohOldPath(path); return (p && this.articles.find((a) => a.olds?.includes(p) && this.mayRead(a, who))?.id) || null; }
+  /** Only a number: nobody's name and no moment is kept. */
+  openedArticle(id: string, who: OhReader = ""): void { const a = this.articles.find((x) => x.id === id); if (a && this.mayRead(a, who)) a.opens = (a.opens ?? 0) + 1; }
+  /** Rules run in this order. */
+  moveRule(by: string, id: string, up: boolean, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const i = this.rules.findIndex((r) => r.id === id), j = up ? i - 1 : i + 1; if (i < 0) return { ok: false, why: "not_found" }; if (j < 0 || j >= this.rules.length) return { ok: false, why: "step" };
+    const r = this.rules[i]!; this.rules[i] = this.rules[j]!; this.rules[j] = r; this.did(by, "rule_moved", id, at); return { ok: true, id };
+  }
   helped(id: string, yes: boolean): void { const a = this.articles.find((x) => x.id === id && x.live); if (a) { if (yes) a.yes++; else a.no++; } }
   /** Articles on the business's help page that speak of the same thing, best first; only shown ones, at most three. */
   search(text: string, lang: string, who: OhReader = ""): OhArticle[] {

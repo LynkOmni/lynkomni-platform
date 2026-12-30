@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Ìtumọ̀",
   "hlp_size": "Ìwọ̀n ojú ẹ̀rọ",
@@ -61,6 +61,7 @@
   "ohz_only": "Àwọn ọ̀rọ̀ yìí nìkan ló ń lọ:",
   "ohz_sent": "Ìbéèrè yín wà lọ́dọ̀ {business} báyìí.",
   "ohz_yes": "Bẹ́ẹ̀ ni, ẹ fi ránṣẹ́",
+  "olb_changed": "Àyípadà tó kẹ́yìn: {date}",
   "olb_files": "Àwọn fáìlì pẹ̀lú àpilẹ̀kọ náà",
   "olt_check_brief": "Ó ti yanjú báyìí?",
   "olt_check_formal": "Gbogbo ìgbésẹ̀ ti parí. Ṣé ìbéèrè yín ti yanjú?",

@@ -202,7 +202,9 @@ class OwnLooks:
         bare = str(path).split("?")[0].split("#")[0]
         if host != HOST:
             r = s.db.execute("select business, brand from own_look_sites where host=? and is_on=1", (str(host).lower(),)).fetchone()
-            return {"status": 200, "business": r[0], "brand": r[1]} if r and s.site_host(*r) and bare in ("", "/") else {"status": 404}
+            if not r or not s.site_host(*r): return {"status": 404}
+            if bare in ("", "/"): return {"status": 200, "business": r[0], "brand": r[1]}
+            to = s.desks.of(r[0]).moved_to(bare); return {"status": 301, "to": s.article_address(r[0], to)} if to else {"status": 404}          # an address from the business's former help desk
         parts = [x for x in bare.split("/") if x]
         if len(parts) == 4 and [x.lower() for x in parts[1:3]] == ["help", "articles"]: return s._article_at(parts, bare)
         if len(parts) not in (2, 3) or parts[1].lower() != "help": return {"status": 404}

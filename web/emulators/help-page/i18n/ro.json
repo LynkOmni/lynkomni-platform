@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "Traducere",
   "hlp_size": "Dimensiunea ecranului",
@@ -61,6 +61,7 @@
   "ohz_only": "Se trimit doar aceste cuvinte:",
   "ohz_sent": "Întrebarea dumneavoastră este acum la {business}.",
   "ohz_yes": "Da, trimiteți-o",
+  "olb_changed": "Ultima modificare: {date}",
   "olb_files": "Fișiere la articol",
   "olt_check_brief": "Rezolvat acum?",
   "olt_check_formal": "Toți pașii sunt încheiați. Solicitarea dumneavoastră a fost rezolvată?",

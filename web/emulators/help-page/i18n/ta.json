@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "மொழிபெயர்ப்பு",
   "hlp_size": "திரை அளவு",
@@ -61,6 +61,7 @@
   "ohz_only": "இந்தச் சொற்கள் மட்டுமே செல்லும்:",
   "ohz_sent": "உங்கள் கேள்வி இப்போது {business} இடம் உள்ளது.",
   "ohz_yes": "ஆம், அனுப்பவும்",
+  "olb_changed": "கடைசி மாற்றம்: {date}",
   "olb_files": "கட்டுரையுடன் உள்ள கோப்புகள்",
   "olt_check_brief": "இப்போது தீர்ந்ததா?",
   "olt_check_formal": "எல்லாப் படிகளும் முடிந்தன. உங்கள் கோரிக்கை தீர்க்கப்பட்டதா?",

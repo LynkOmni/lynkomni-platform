@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "7f256c53da7ca70861f275a0e1296c59da937d55eb84ca661feb2a02a402f6d4",
+ "source_sha256": "18cb22715ac56a81b0f20221d938f6db1d27fe26d0a393ad889d4dd8c8e00401",
  "texts": {
   "cw_translation": "ژباړه",
   "hlp_size": "د پردې کچه",
@@ -61,6 +61,7 @@
   "ohz_only": "یوازې دا خبرې ځي:",
   "ohz_sent": "ستاسو پوښتنه اوس له {business} سره ده.",
   "ohz_yes": "هو، ویې لېږئ",
+  "olb_changed": "وروستی بدلون: {date}",
   "olb_files": "د مقالې سره فایلونه",
   "olt_check_brief": "اوس حل شو؟",
   "olt_check_formal": "ټول ګامونه بشپړ شول. ایا ستاسو غوښتنه حل شوه؟",
