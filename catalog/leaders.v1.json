@@ -5988,6 +5988,13 @@
      "lynkomni": "Projects and tasks through the open API with kits in seven languages, signed notices when a task changes, the agents' door for AI tools, and calendar files both ways: another tool's tasks come into a project once, and dated tasks open in any calendar",
      "built": true,
      "where": "services/api_routes.py projects, core/calendar_file.py, services/projects.py from_calendar and calendar, tests/test_calendar_file.py"
+    },
+    {
+     "id": "task_list",
+     "leader": "One list of tasks with owners, dates, checklists, tasks below tasks, comments with mentions, history, repeats, many at once, a month calendar, a timeline with the kept plan, my work with what is new, a timer, guests and status updates (Asana, monday.com, Jira, Microsoft Planner)",
+     "lynkomni": "All of it on the same projects, people, plan, time and bills, never a second list: tasks of the plan join by themselves with the plan's days; done waits for what blocks a task and for the tasks below it; moving a date takes along what waits on it; time from the timer is approved by somebody else and billed once; an accepted change moves the plan and prepares the next budget version; the manager sees exactly what a guest sees; a business starts with its own first project instead of a sample",
+     "built": true,
+     "where": "ts/src/tasklive.ts, ts/src/taskview.ts (ts/test/tasks.test.ts, ts/test/taskview.test.ts)"
     }
    ],
    "tasks_target": 20,

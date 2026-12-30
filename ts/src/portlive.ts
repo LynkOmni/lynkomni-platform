@@ -165,6 +165,8 @@ export class LivePortfolio {
   project(id: string): Project | undefined { for (; this.pN < this.projects.length; this.pN++) { const p = this.projects[this.pN]!; this.pMap.set(p.id, p); } return this.pMap.get(id) ?? this.projects.find((x) => x.code === id); }
   task(id: string): PfTask | undefined { for (; this.tN < this.tasks.length; this.tN++) { const t = this.tasks[this.tN]!; this.tMap.set(t.id, t); } return this.tMap.get(id); }
   el(project: string, code: string): WbsEl | undefined { return this.wbs.find((x) => x.project === project && x.code === code); }
+  /** Who plans a project: the owner, a portfolio manager, or its own project manager. */
+  mayPlan(project: string, by: string): boolean { const p = this.project(project); return !!p && this.canPlan(p, by); }
   private canPlan(p: Project, by: string): boolean { return this.roles.get(by) === "owner" || this.roles.get(by) === "portfolio_manager" || (this.roles.get(by) === "project_manager" && p.pm === by); }
 
   /** Closed and cancelled projects are not planned or booked to any more. */
@@ -337,6 +339,13 @@ export class LivePortfolio {
     if (!this.canPlan(p, by) && !mine) return { ok: false, why: "role" };
     t.done = true; this.log(by, "task_done", t.id); return { ok: true };
   }
+  /** A finished task is opened again, by whoever may finish it. */
+  reopen(task: string, by: string): PfRes {
+    const t = this.task(task); if (!t || !t.done) return { ok: false, why: "task" };
+    const p = this.project(t.project)!; if (!this.canPlan(p, by) && !t.assign.some((a) => this.resource(a.resource)?.person === by)) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
+    t.done = false; this.log(by, "task_open", t.id); return { ok: true };
+  }
 
   // ---- shared resources -----------------------------------------------------------------------------------------------------
   resource(id: string): Resource | undefined { return this.resources.find((r) => r.id === id); }
@@ -431,18 +440,24 @@ export class LivePortfolio {
   open(c: Commitment): number { return Math.max(0, c.amount - c.billed); }
   /** Time logged by the person who did it, approved later by someone else. */
   logTime(o: { task: string; resource: string; day: string; minutes: number; billable: boolean }, by: string): PfRes {
-    const t = this.task(o.task), r = this.resource(o.resource); if (!t || !r) return { ok: false, why: "task" };
-    if (r.person !== by && !this.canPlan(this.project(t.project)!, by)) return { ok: false, why: "own_time" };
-    if (this.ended(this.project(t.project)!)) return { ok: false, why: "ended" };
+    const t = this.task(o.task); if (!t) return { ok: false, why: "task" };
+    return this.logWork({ project: t.project, wbs: t.wbs, text: t.name, resource: o.resource, day: o.day, minutes: o.minutes, billable: o.billable }, by);
+  }
+  /** Time on a part of the work, with or without a planned task (LynkProj's own task list, ts/src/tasklive.ts). */
+  logWork(o: { project: string; wbs: string; text: string; resource: string; day: string; minutes: number; billable: boolean }, by: string): PfRes {
+    const p = this.project(o.project), r = this.resource(o.resource); if (!p || !r) return { ok: false, why: "task" };
+    if (r.person !== by && !this.canPlan(p, by)) return { ok: false, why: "own_time" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
+    if (!this.isLeaf(p.id, o.wbs)) return { ok: false, why: "wbs_leaf" };
     if (!pfDayOk(o.day)) return { ok: false, why: "day" };
     if (o.day > this.today) return { ok: false, why: "future" };
     if (!pfWhole(o.minutes) || o.minutes <= 0 || o.minutes > 1440) return { ok: false, why: "minutes" };
     // a day has 1,440 minutes, however many tasks and projects they are on
     if (this.actuals.filter((a) => a.source === "time" && a.resource === r.id && a.day === o.day && !a.refusedBy).reduce((n, a) => n + a.minutes, o.minutes) > 1440) return { ok: false, why: "minutes" };
-    if (this.el(t.project, t.wbs)!.closed) return { ok: false, why: "wbs_closed" };
+    if (this.el(p.id, o.wbs)!.closed) return { ok: false, why: "wbs_closed" };
     const id = this.nid("AT");
-    this.actuals.push({ id, project: t.project, wbs: t.wbs, source: "time", day: o.day, amount: mulDiv(o.minutes, r.costRate, 60), by, approvedBy: null,
-      resource: r.id, minutes: o.minutes, billable: o.billable, markupBp: 0, commitment: null, bill: null, text: t.name });
+    this.actuals.push({ id, project: p.id, wbs: o.wbs, source: "time", day: o.day, amount: mulDiv(o.minutes, r.costRate, 60), by, approvedBy: null,
+      resource: r.id, minutes: o.minutes, billable: o.billable, markupBp: 0, commitment: null, bill: null, text: o.text });
     return { ok: true, id };
   }
   /** Expenses, materials and supplier bills; a supplier bill may name the commitment it clears. */

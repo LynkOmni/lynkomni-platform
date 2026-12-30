@@ -8,7 +8,7 @@
 import type { PlaceBook } from "./placebook.js";
 import { WorkMap } from "./workmap.js";
 import { LivePortfolio, PfList, PfCalendar } from "./portlive.js";
-import type { BillKind, EacMethod, Method, PfRole, PfInvoicer, Project } from "./portlive.js";
+import type { BillKind, EacMethod, Method, PfRes, PfRole, PfInvoicer, Project } from "./portlive.js";
 import { PORTFOLIO } from "./portfolio.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -41,12 +41,36 @@ export class PortView {
   private m(n: number): string { return poEsc(this.c.money(n)); }
   private get money(): boolean { return this.P.seesMoney(this.who); }
   private get proj(): Project | undefined { return this.P.project(this.pick) ?? this.P.projects[0]; }
-  private name(p: string): string { return PO_PEOPLE.find((x) => x[0] === p)?.[1] ?? p; }
+  name(p: string): string { return this.P.people.name(p); }
+  /** Everybody with a role here: the business's own people, or the sample's. */
+  folk(): [string, string, PfRole][] { return [...this.P.roles].map(([id, r]) => [id, this.P.people.name(id), r] as [string, string, PfRole]); }
+  leads(): [string, string][] { return this.folk().filter((x) => x[2] === "project_manager" || (!this.sampleOn && x[2] === "owner")).map(([id, nm]) => [id, nm]); }
+  /** The business's own first project: the person who starts is the owner, and one part of the work is there to begin with. */
+  begin(project: string): PfRes {
+    if (!project.trim()) return { ok: false, why: "name" };
+    const P = this.fresh(this.c.today), list = (P.people as PfList).list; list.length = 0; list.push({ id: "po-own", name: this.t("po_role_owner") });
+    P.setRole("po-own", "owner", "po-own"); P.addPortfolio(this.t("wk_page_pj_projects"), "po-own", "po-own");
+    P.addResource({ name: this.t("po_role_owner"), kind: "person", capacity: 480, costRate: 0, billRate: 0, person: "po-own" }, "po-own");
+    this.P = P; this.sampleOn = false; this.who = "po-own"; return this.plain(project, this.c.today, "po-own");
+  }
+  /** A project with its name and first day only: its code is the next free one and it has one part of the work. */
+  plain(name: string, start: string, pm: string): PfRes {
+    if (!name.trim()) return { ok: false, why: "name" };
+    let n = this.P.projects.length + 1; while (this.P.project(`P-${String(n).padStart(2, "0")}`)) n++;
+    const r = this.P.addProject({ code: `P-${String(n).padStart(2, "0")}`, name, portfolio: this.P.portfolios[0]!.id, pm, start }, this.who);
+    if (r.ok) { this.P.addWbs(r.id!, "1", name.trim(), "percent", this.P.mayPlan(r.id!, this.who) ? this.who : pm); this.pick = r.id!; } return r;
+  }
+  /** Somebody joins the projects, with what they may do. */
+  addPerson(name: string, role: PfRole): PfRes {
+    const x = name.trim(); if (!x) return { ok: false, why: "name" }; const list = (this.P.people as PfList).list, id = `po-u${list.length + 1}`;
+    if (list.some((y) => y.name.toLowerCase() === x.toLowerCase())) return { ok: false, why: "prp_name_already_used_here" };
+    const r = this.P.setRole(id, role, this.who); if (!r.ok) return r; list.push({ id, name: x }); this.P.addResource({ name: x, kind: "person", capacity: 480, costRate: 0, billRate: 0, person: id }, this.who); return { ok: true, id };
+  }
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
-    const who = PO_PEOPLE.map(([id, nm, r]) => [id, `${nm} · ${this.t(`po_role_${r}`)}`] as [string, string]);
+    const who = this.folk().map(([id, nm, r]) => [id, `${nm} · ${this.t(`po_role_${r}`)}`] as [string, string]);
     const projs = this.P.projects.map((p) => [p.id, `${p.code} · ${p.name}`] as [string, string]);
     return `<h1>${poEsc(this.t(`wk_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${poEsc(this.t("po_sample_on"))}</span></p>` : ""}
       <p class="note">${poEsc(this.t(`po_rule_${page}`))}</p>
@@ -115,7 +139,7 @@ export class PortView {
     });
     const head = ["po_col_project", "wf_col_state", ...(money ? ["po_m_cpi", "po_m_spi", "po_m_eac"] : []), "po_col_health", "of_col_action"];
     const kinds: [string, string][] = [["", this.t("po_internal")], ...PORTFOLIO.billing.kinds.map((k) => [k, this.t(`po_b_${k}`)] as [string, string]), ["capital", this.t("po_capital")]];
-    const pms: [string, string][] = PO_PEOPLE.filter((x) => x[2] === "project_manager").map(([id, nm]) => [id, nm]);
+    const pms = this.leads();
     const form = this.section("po_add_project", `<div class="acl-form">${this.field("poPc", "pc", "po_f_code", "po_hint_code")}${this.field("poPn", "pn", "wf_f_name", "po_hint_name")}${this.select("poPm", "ppm", "po_col_pm", pms)}
       ${this.field("poPs", "ps", "po_f_start", "of_hint_date", "numeric")}${this.select("poPk", "pk", "po_col_billing", kinds)}${this.field("poPv", "pv", "po_f_contract", "po_hint_amount", "decimal")}${this.field("poCu", "pcu", "po_f_customer", "po_hint_customer")}</div>
       <div class="acl-acts">${this.btn("project", "po_add_project", "primary")}</div>`, "po_add_rule");
@@ -293,7 +317,7 @@ export class PortView {
   }
 
   // ---- sample ------------------------------------------------------------------------------------------------------------------
-  private loadSample(): void {
+  loadSample(): void {
     // The sample starts 20 working days before today; add(k) is k working days from today.
     const today = this.c.today, tmp = new PfCalendar(today), start = tmp.day(tmp.index(today) - 20);
     const P = this.fresh(start); this.P = P; const add = (k: number): string => P.cal.day(20 + k);

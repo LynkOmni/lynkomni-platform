@@ -6,7 +6,6 @@
 import { LiveDemand, DM_CRITERIA, DM_SCALE, SP_POINTS } from "./demandlive.js";
 import type { DmCriterion, DmRequest } from "./demandlive.js";
 import type { LivePortfolio } from "./portlive.js";
-import { PO_PEOPLE } from "./portview.js";
 import type { PortView } from "./portview.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -34,12 +33,12 @@ export class DemandView {
   get Dm(): LiveDemand { if (!this.D || this.bound !== this.P) { this.D = new LiveDemand(this.P); this.bound = this.P; this.picks = []; this.el = ""; } return this.D; }
   private get who(): string { return this.port.who; }
   private m(n: number): string { return dmEsc(this.c.money(n)); }
-  private name(p: string): string { return PO_PEOPLE.find((x) => x[0] === p)?.[1] ?? p; }
+  private name(p: string): string { return this.port.name(p); }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
-    const who = PO_PEOPLE.map(([id, nm, r]) => [id, `${nm} · ${this.t(`po_role_${r}`)}`] as [string, string]);
+    const who = this.port.folk().map(([id, nm, r]) => [id, `${nm} · ${this.t(`po_role_${r}`)}`] as [string, string]);
     return `<h1>${dmEsc(this.t(`wk_page_${page}`))}</h1>${this.port.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${dmEsc(this.t("po_sample_on"))}</span></p>` : ""}
       <p class="note">${dmEsc(this.t(`dm_rule_${page}`))}</p><div class="acl-form">${this.choose("dmWho", "who", "wf_working_as", who, this.who)}</div>${n}`;
   }
@@ -87,7 +86,7 @@ export class DemandView {
   // ---- demand ----------------------------------------------------------------------------------------------------------------------
   private intakePage(): string {
     const D = this.Dm, who = this.who, open = D.ranked();
-    const pms: [string, string][] = PO_PEOPLE.filter((x) => x[2] === "project_manager").map(([id, nm]) => [id, nm]);
+    const pms = this.port.leads();
     const rows = open.map((r) => {
       const mine = r.by === who;
       const a = mine ? [this.btn(`withdraw:${r.id}`, "dm_withdraw", "link")] : [this.btn(`approve:${r.id}`, "wf_approve", "primary"), this.btn(`reject:${r.id}`, "wf_reject")];
@@ -120,7 +119,7 @@ export class DemandView {
     const live = budget > 0 ? `<p>${dmEsc(this.t(sum <= budget && (days <= 0 || sd <= days) ? "dm_fits" : "dm_not_fit", { cost: this.c.money(sum), days: sd, score: dmBp(ss) }))}</p>` : "";
     const form = `<div class="acl-form">${this.field("dmSn", "sname", "wf_f_name", "dm_hint_scenario")}${this.field("dmSb", "budget", "dm_f_budget", "po_hint_amount", "decimal")}${this.field("dmSd", "sdays", "dm_f_days_free", "po_hint_days", "numeric")}</div>
       ${this.suggested ? this.label("dm_suggestion_label") : ""}${live}<div class="acl-acts">${this.btn("suggest", "dm_suggest")}${this.btn("save", "dm_save_scenario", "primary")}</div>`;
-    const pms: [string, string][] = PO_PEOPLE.filter((x) => x[2] === "project_manager").map(([id, nm]) => [id, nm]);
+    const pms = this.port.leads();
     const sc = D.scenarios.map((s) => {
       const tt = D.totals(s);
       return [dmEsc(s.name), dmEsc(String(s.picks.length)), this.m(tt.cost), this.m(s.budget), dmEsc(String(tt.days)), dmEsc(dmBp(tt.score)),

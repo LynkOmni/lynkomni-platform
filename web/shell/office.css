@@ -334,3 +334,11 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .lr-letter { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface, var(--bg-subtle)); padding: 20px; display: grid; gap: 10px; max-width: 70ch; overflow-wrap: anywhere; } .lr-letter p { margin: 0; }
 .lr-rows li { flex-wrap: wrap; gap: 8px 12px; } .lr-rows li > div { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; } .lr-rows p { margin: 4px 0; }
 .lr-numbers td:first-child { min-width: 7em; overflow-wrap: break-word; }
+/* LynkProj's everyday pages (ts/src/taskview.ts): how far a project is, a task's days as a line, the month. */
+.tv-share, .tv-line { display: block; inline-size: 100%; } .tv-share { block-size: 6px; margin-block-start: 6px; } .tv-line { block-size: 24px; min-inline-size: 140px; }
+.tv-all { fill: var(--bg-subtle); } .tv-done { fill: var(--status-success-border); } .tv-bar { fill: var(--brand-primary); } .tv-crit { fill: var(--status-danger-border); } .tv-now { fill: var(--text-primary); }
+[dir="rtl"] .tv-share, [dir="rtl"] .tv-line { transform: scaleX(-1); }
+.tv-cal { container-type: inline-size; } .tv-grid { inline-size: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; margin-block-start: 12px; }
+.tv-grid th { font-weight: 600; font-size: 13px; text-align: start; overflow-wrap: anywhere; } .tv-day { block-size: 72px; vertical-align: top; padding: 6px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); overflow-wrap: anywhere; } .tv-day > * { display: block; margin-block-end: 8px; } .tv-day > .al-tag { display: inline-flex; }
+.tv-pick { display: flex; gap: 8px; align-items: center; } .tv-pick .of-check { flex: none; margin: 0; } .tv-pick button.link { text-align: start; min-inline-size: 0; } .tv-risk { font-weight: 600; } .tv-out { background: var(--bg-subtle); } .tv-today { border-color: var(--brand-ink); border-width: 2px; } .tv-long { display: none; } .tv-num { font-weight: 600; } .tv-day button.link { text-align: start; }
+@container (max-width: 900px) { .tv-grid, .tv-grid tbody, .tv-grid tr, .tv-day { display: block; } .tv-grid thead, .tv-empty { display: none; } .tv-day { block-size: auto; margin-block-end: 8px; } .tv-short { display: none; } .tv-long { display: inline; } }
