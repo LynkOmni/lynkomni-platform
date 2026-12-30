@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Bv3wYHAgbTpCUrHWpgNgmW+Tbrg4X/SVbvz5Xqm7e5o=' 'sha256-u/cTPrq/wCBcWTOvH5HkA2HmetObU7E2JI7DZhDlDz8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Bv3wYHAgbTpCUrHWpgNgmW+Tbrg4X/SVbvz5Xqm7e5o=' 'sha256-h6W7bSzKo4RwthiyVf55T4PMLZ803WqvQYysQYGFwSM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -129845,7 +129845,7 @@ class LiveRooms {
         return { why: "ref" }; const bad = vzToPaperProblem(this.used(v, who), v.state); if (bad)
         return { why: bad }; (v.onPaper ??= new Set()).add(who); this.R.write(id, by, "on_paper", "", now); return null; }
     backOnline(id, role, by, ref, now) { const v = this.E.votes.get(id), s = this.sums(v); if (!this.R.may(id, role, by, "voters"))
-        return { why: "role" }; if (!v.onPaper?.has(ref) || (v.state !== "ready" && v.state !== "open") || s.left < 1)
+        return { why: "role" }; if (!v.onPaper?.has(ref) || (v.state !== "ready" && v.state !== "open") || s.joined + s.spoilt)
         return { why: "state" }; v.onPaper.delete(ref); this.R.write(id, by, "on_paper", "-", now); return null; }
     sums(v) { const asked = v.onPaper?.size ?? 0, joined = v.paperIn ?? 0, spoilt = v.paperOut ?? 0; return { asked, joined, spoilt, left: asked - joined - spoilt }; }
     pile(id) { return this.piles.get(id) ?? null; }
@@ -129984,7 +129984,7 @@ class VoteRoomView {
         const { t, e, int, part, btn, acts, table, sums, code, nm } = this.L, s = this.Z.sums(v), p = this.Z.pile(v.id), by = this.L.who().by, l = [...(v.onPaper ?? [])];
         if (this.Z.paperProblem(v))
             return part("vg_z_paper", `<p>${e(t("vg_z_no_paper"))}</p>`);
-        const facts = sums([["vg_z_asked", int(s.asked)], ["vg_z_joined", int(s.joined)], ["vg_spoilt", int(s.spoilt)], ["vg_z_left", int(s.left)]]), who = l.length ? table(["vg_c_voter", "crl_f_name", "of_col_action"], l.map((r) => [code(r), nm(v.roll.find((x) => x.ref === r)?.name ?? ""), !over && s.left > 0 ? btn(`z:online:${r}`, "vg_z_online", "link", r) : "—"])) : "";
+        const facts = sums([["vg_z_asked", int(s.asked)], ["vg_z_joined", int(s.joined)], ["vg_spoilt", int(s.spoilt)], ["vg_z_left", int(s.left)]]), who = l.length ? table(["vg_c_voter", "crl_f_name", "of_col_action"], l.map((r) => [code(r), nm(v.roll.find((x) => x.ref === r)?.name ?? ""), !over && !s.joined && !s.spoilt ? btn(`z:online:${r}`, "vg_z_online", "link", r) : "—"])) : "";
         const ask = over ? "" : `<div class="acl-form">${this.box("pref", "vg_c_voter", "", "M7", " data-must")}</div>${acts(btn("z:paper", "vg_z_to", "primary"), btn("z:print", "vg_z_print"))}`;
         const waits = p ? noticeHtml(t, { level: "info", text: t("vg_z_waits", { name: p.by, n: int(p.rows.length) }) }) : "", grid = this.pileGrid(v);
         const pile = v.state !== "open" || s.left < 1 ? "" : part("vg_z_pile", `${waits}${p && p.by === by ? acts(btn("z:unpile", "of_grid_remove_short")) : `${grid.html((k, w) => (k.startsWith("#") ? t("vg_q_n", { n: int(Number(k.slice(1)) + 1) }) : t(k, w)), e, "of:vg", this.bad)}${acts(btn("z:pile", "rc_save", "primary"))}`}`, "vg_z_pile_rule");
@@ -130002,7 +130002,7 @@ class VoteRoomView {
         const { t, e, part, btn, acts } = this.L, at = this.L.username(), url = `${VOTE.voter.address.host}/${at}`;
         if (!at)
             return "";
-        return part("vg_z_home", `${copyFieldHtml(t, { name: t("vg_z_home"), value: url })}${this.may(v, "run") ? acts(btn(v.listed ? "z:unlist" : "z:list", v.listed ? "vg_z_unlist" : "vg_z_list")) : v.listed ? `<p>${e(t("vg_z_list"))}</p>` : ""}`, "vg_z_home_rule");
+        return part("vg_z_home", `${copyFieldHtml(t, { name: t("vg_z_home"), value: url })}${this.may(v, "run") ? acts(btn(v.listed ? "z:unlist" : "z:list", v.listed ? "vg_z_unlist" : "vg_z_list")) : ""}`, "vg_z_home_rule");
     }
     typed(v) {
         const qs = this.E.questions(v), bad = [], rows = this.pileGrid(v).filled().map((r, i) => { if (vzSpoilt(r["a0"] ?? ""))
