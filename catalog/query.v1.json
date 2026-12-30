@@ -260,7 +260,7 @@
   "questions_max": 500,
   "names_max": 30,
   "asks_max": 100000,
-  "text_max": 2000,
+  "text_max": 8000, "look_text": 2000, "fade_least": 5,
   "text_days": 90
  },
  "logs": {

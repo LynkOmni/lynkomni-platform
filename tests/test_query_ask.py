@@ -134,5 +134,16 @@ class Ask(unittest.TestCase):
         for i in range(19): self.go("question", question=f"R{i}?", fact=None); self.assertEqual(self.go("askwho", question=f"R{i}?", assistants=None, group=f"G{i}"), "accepted")
         self.assertEqual((self.go("askwho", question="Q2?", assistants=None, group="One more"), self.go("askwho", question="Q2?", assistants=None, group="G3")), ("plan_limit", "accepted")); self.go("askwho", question="Q0?", assistants=None); self.assertNotIn("group", self.a.questions("m", S)[0])
 
+    def test_whole_answers_sources_without_the_own_website_fading_pages_and_pages_only_read(self):
+        """By hand. Eight questions, two rounds 28 days apart. Before: /cakes is a source of all eight. Now: of Q0 alone; Q1 to Q3 name the business and show another website, the rest show nothing."""
+        self.go("name", name="Ama's Bread", mine=True); [self.go("question", question=f"Q{i}?", fact=None) for i in range(8)]; self.on(); w = lambda t, *l, read=(): {"ok": True, "text": t, "cited": list(l), "read": list(read)}
+        self.s.say = {f"Q{i}?": w("Ama's Bread.", f"https://{S}/cakes") for i in range(8)}; self.a.step("m", T); self.assertIsNone(self.a.result("m", S, T)["bare"]); self.assertIsNone(self.a.result("m", S, T)["fades"])
+        self.s.say = {"Q0?": w("Ama's Bread.\n\nOpen now.", f"https://{S}/cakes", read=[f"https://{S}/cakes", f"https://{S}/prices?x=1", "https://guide.example/a", "nonsense"]), **{f"Q{i}?": w("Ama's Bread.", "https://news.example/a", read=["https://guide.example/a"]) for i in (1, 2, 3)}, **{f"Q{i}?": w("Nobody.") for i in (4, 5, 6, 7)}}
+        t = T + 28 * Q.DAY; self.a.step("m", t); r = self.a.result("m", S, t)
+        self.assertEqual(r["bare"], {"n": 3, "of": 12, "by": [["Q1?", 1], ["Q2?", 1], ["Q3?", 1]]}); self.assertEqual(r["fades"], {"asked": [8, 8], "rows": [["/cakes", 1, 8]]}, "7 fewer: 49 is more than 4 times 9"); self.assertEqual(r["opened"], [[f"{S}/prices", 1], ["guide.example/a", 4]])
+        x = self.q.see.table("m", "staff", S, ["answers:Q0?"], t); self.assertEqual(x, [{"line": "answers:Q0?", "kind": "answers", "question": "Q0?", "list": [["Sample assistant A", Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t)), "Ama's Bread.\n\nOpen now.", [f"{S}/cakes"], ""]]}])
+        with self.assertRaises(PermissionError): self.q.see.table("m", "client", S, ["answers:Q0?"], t)
+        self.assertEqual(self.q.see.table("m", "staff", S, ["answers:Never asked"], t)[0]["list"], [])
+
 
 if __name__ == "__main__": unittest.main()

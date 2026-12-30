@@ -2620,6 +2620,14 @@
       "rivals": [],
       "weeks": [],
       "lost": [],
+      "bare": null,
+      "fades": null,
+      "opened": [
+       [
+        "bread-guide.example/kigali",
+        2
+       ]
+      ],
       "behind": [],
       "tied": [],
       "groups": [],
@@ -4825,6 +4833,14 @@
       "rivals": [],
       "weeks": [],
       "lost": [],
+      "bare": null,
+      "fades": null,
+      "opened": [
+       [
+        "bread-guide.example/kigali",
+        2
+       ]
+      ],
       "behind": [],
       "tied": [],
       "groups": [],
@@ -5189,6 +5205,9 @@
       "rivals": [],
       "weeks": [],
       "lost": [],
+      "bare": null,
+      "fades": null,
+      "opened": [],
       "behind": [],
       "tied": [],
       "groups": [],

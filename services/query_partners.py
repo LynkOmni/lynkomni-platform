@@ -11,7 +11,7 @@ class AnswerSource:
         raise NotImplementedError
 
     def ask(self, assistant, secret_ref, question, country=None):
-        """{ok, text, cited: [address], searches?: [what it searched for, where the provider says it]} or {ok: False, why: key | limit | busy}. country (two letters) only for an assistant with lands."""
+        """{ok, text, cited: [address], searches?: [what it searched for, where the provider says it], read?: [address it opened but did not name as a source, where the provider says it]} or {ok: False, why: key | limit | busy}. country (two letters) only for an assistant with lands."""
         raise NotImplementedError
 
 
@@ -24,7 +24,7 @@ class SandboxAnswerSource(AnswerSource):
         if not str(secret_ref).startswith("secret://"): return {"ok": False, "why": "key"}
         n = hashlib.sha256(f"{assistant}|{question}".encode()).digest()[0]
         who = ["Ama's Bread", "Good Oven", "Sun Bakery"][n % 3]
-        return {"ok": True, "text": f"Many people like {who}. (Sample answer)", "cited": ["https://city-news.example/bread"], "searches": [question.strip("?").lower()]}
+        return {"ok": True, "text": f"Many people like {who}. (Sample answer)", "cited": ["https://city-news.example/bread"], "searches": [question.strip("?").lower()], "read": ["https://bread-guide.example/kigali"]}
 
 
 class SearchFigures:
