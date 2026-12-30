@@ -3759,6 +3759,19 @@
   "begins_most": 20,
   "rule": "Pages a business looks at together under a name of its own: every page whose address begins in one of the ways a person writes down, so a new page joins by itself. A page counts once in a group and may stand in several. Pages, visits and things to fix as everywhere else; visits from search only when every day of the stretch was read."
  },
+ "effort": {
+  "small": ["title", "picture_no_words", "picture_words_long", "picture_words_file", "picture_empty", "link_broken", "link_out_broken", "link_moved", "link_empty", "link_vague", "link_space", "link_unsafe", "link_phone_wrong", "link_mail_wrong", "phone_not_tappable", "heading_empty", "main_heading_missing", "main_heading_long", "main_heading_same"],
+  "much": ["address", "answer", "basics", "speed", "safety", "scripts", "whole_site"],
+  "rule": "How much work a kind of fault usually takes, by its group or its own name; the name wins, everything else is some work. A usual guess, never a promise."
+ },
+ "matter": {
+  "levels": ["less", "usual", "more"],
+  "rule": "How important a word is to the business, said by a person. More: its worth goes half of the way up to 100; less: its worth is halved. Searches, difficulty and places stay as they are."
+ },
+ "daily": {
+  "pages": 20,
+  "rule": "Own pages a person chose are read once a day between two website checks; what changed is told like after a check. Each reading is a page of the plan."
+ },
  "once": {
   "pages": 20,
   "days": 30,

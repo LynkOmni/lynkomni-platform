@@ -4,7 +4,7 @@ import { QUERY_REG } from "./query.generated.js";
 import { asciiDigits } from "./codefield.js";
 import { qyJoin, qyNorm, qyShows, type QyFigure } from "./querywords.js";
 
-export interface QySiftRow { word: string; /** Searches a month; null where there is no figure. */ low: number | null; high: number | null; hard: { score: number; level: string } | null; want: string | null; /** Price of a click in cents; 0 where unknown. */ price: number; tags: string[] }
+export interface QySiftRow { word: string; /** Searches a month; null where there is no figure. */ low: number | null; high: number | null; hard: { score: number; level: string } | null; want: string | null; /** Price of a click in cents; 0 where unknown. */ price: number; tags: string[]; /** How important the business says it is. */ matter?: string }
 export interface QySiftAsk { find?: string; tag?: string; low?: number | null; high?: number | null; level?: string; want?: string; from?: number | null; to?: number | null; has?: string[]; not?: string[]; size?: number }
 export const QY_ORDERS = ["most", "worth", "least", "easy", "tough", "dear", "cheap", "az"] as const;
 
@@ -22,8 +22,10 @@ export function qySift<T extends QySiftRow>(rows: T[], a: QySiftAsk): T[] {
 }
 /** What is not known stands last, whichever way the list is turned. */
 /** How much a word is worth the work, from 1 to 100: many searches (each ten times more counts the same step) and easy to reach. Null when either is not known. */
-export function qyWordWorth(r: { low: number | null; high: number | null; hard: { score: number } | null }): number | null {
-  if (r.low === null || r.high === null || !r.hard) return null; const size = Math.min(1, Math.log10(1 + (r.low + r.high) / 2) / 5); return Math.max(1, Math.round(size * (100 - r.hard.score)));
+/** The business's own word on it: more goes half of the way up to 100, less halves it (catalog "matter"). */
+export const qyMatter = (n: number | null, level?: string): number | null => (n === null ? null : level === "more" ? Math.round((n + 100) / 2) : level === "less" ? Math.max(1, Math.round(n / 2)) : n);
+export function qyWordWorth(r: { low: number | null; high: number | null; hard: { score: number } | null; matter?: string }): number | null {
+  if (r.low === null || r.high === null || !r.hard) return null; const size = Math.min(1, Math.log10(1 + (r.low + r.high) / 2) / 5); return qyMatter(Math.max(1, Math.round(size * (100 - r.hard.score))), r.matter);
 }
 export function qyOrder<T extends QySiftRow>(rows: T[], by: string): T[] {
   const of = (r: T): number | null => (by === "easy" || by === "tough" ? r.hard?.score ?? null : by === "dear" || by === "cheap" ? r.price || null : by === "az" ? null : by === "worth" ? qyWordWorth(r) : r.high), up = by === "easy" || by === "cheap" || by === "least";

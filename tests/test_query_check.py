@@ -163,6 +163,22 @@ class Check(unittest.TestCase):
         fr = lambda n, st=200: self.c._frames("m", SITE, {"robots_status": 0, "list_ok": n is not None, "list_n": n, "list_status": st}, self.t); [fr(100), fr(110), fr(None, 503), fr(80), fr(None, 404)]
         self.assertEqual(see()[3:], [("list_changed", "110", "80"), ("list_changed", "80", "0")], "100 to 110 is little; no answer says nothing")
 
+    def test_chosen_pages_are_read_every_day(self):
+        n = [0]
+        def go(role="manager", **d): n[0] += 1; r = self.q.keep.apply("m", "Joel", role, "phone", [{"seq": n[0], "at": self.t, "kind": "daily", "data": {"site": SITE, "on": True, **d}}], self.t)[0]; return r["why"] or r["state"]
+        self.assertEqual([go(path=p) for p in ("/rye", "rye", "//x", "/a b")] + [go("viewer", path="/x"), go(path="/no", on=False)], ["accepted", "not_complete", "not_complete", "not_complete", "not_allowed", "not_found"]); self.run_all(); told = lambda: self.q.db.execute("select path, what from qy_own order by id").fetchall(); self.assertEqual(told(), [])
+        used = lambda: self.q.db.execute("select sum(pages) from qy_used").fetchone()[0]; before = used(); self.w.pages["/rye"] = html("Rye bread and rolls every day", "Rye. " + LONG); self.w.pages["/cakes"] = html("Other cakes now", "Cakes. " + LONG)
+        self.t += 86400; self.c.daily_day("m", self.t); self.c.daily_day("m", self.t)
+        for i in range(20): self.c.step(self.t + 30 * i)
+        self.assertEqual({p for p, _ in told()}, {"/rye"}, "only the chosen page"); self.assertIn(("/rye", "title_changed"), told()); self.assertEqual(used() - before, 1); k = len(told()); self.t += 86400; self.c.daily_day("m", self.t)
+        for i in range(20): self.c.step(self.t + 30 * i)
+        self.assertEqual((len(told()), used() - before), (k, 2), "the same page again says nothing"); self.assertEqual(go(path="/rye", on=False), "accepted"); self.assertEqual(self.c.dailies("m", SITE), [])
+
+    def test_kinds_of_faults_by_the_visits_on_their_pages(self):
+        self.run_all(); run = self.q.db.execute; run("delete from qy_found"); [run("insert into qy_found(owner, site, page, id, about, level, state) values('m',?,?,?,'{}','low','open')", (SITE, AT + p, i)) for p, i in (("/rye", "title_long"), ("/cakes", "title_long"), ("/rye", "slow_start"), ("/none", "page_gone"))]
+        [run("insert into qy_visit(owner, site, day, page, source, device, visits, views) values('m',?,'2026-12-20',?,'search','phone',?,?)", (SITE, p, v, v)) for p, v in (("/rye", 30), ("/cakes", 12))]
+        self.assertEqual(self.c._web("m", SITE, "2026-12-01")["risk"], [["title_long", 2, 42], ["slow_start", 1, 30]])
+
     def test_pages_without_the_visitor_counter(self):
         """With the counter off nothing is said; with it on, pages whose code does not hold the business's own key are named."""
         self.run_all(); web = lambda: self.c._web("m", SITE, "2026-01-01")["way"]["blind"]; self.assertIsNone(web())

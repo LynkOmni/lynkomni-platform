@@ -800,7 +800,7 @@ class QueryAutomations:
         l = s.q.write.month(subject, now) + s.q.write.week(subject, now); return {"drafts": l} if l else None
 
     def site_day(s, subject, payload, now=None):
-        s.q.leave.day(subject, now); s.q.check.frames_day(subject, _now(now)); n = s.q.site.day(subject, now); l = s.q.site.news(subject)
+        s.q.leave.day(subject, now); s.q.check.frames_day(subject, _now(now)); s.q.check.daily_day(subject, _now(now)); n = s.q.site.day(subject, now); l = s.q.site.news(subject)
         for x in l: s._tell(subject, "query_address_lost", x["address"], "query-moved-addresses")
         return {"waiting": n, "lost": l} if n or l else None
 

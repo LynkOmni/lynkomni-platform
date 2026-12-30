@@ -78,6 +78,10 @@ class See(unittest.TestCase):
         r = self.s.tries("m", S)[0]; self.assertEqual((r["day"], r["change"], r["answer"], r["low"], r["high"]), (today, a, "worked", 50, 50))
         self.assertEqual(go("half", name="Cakes", change=a, leave=b), "accepted", "a new one after the answer"); self.assertEqual(go("bunch_out", name="Cakes"), "accepted"); self.assertEqual(self.s.tries("m", S), [])
 
+    def test_how_important_a_word_is(self):
+        self.go("follow", words=["rye bread"]); self.assertEqual([self.go("matter", word="Rye  bread", level="more"), self.go("matter", word="no", level="more"), self.go("matter", word="rye bread", level="high"), self.go("matter", role="viewer", word="rye bread", level="less")], ["accepted", "not_found", "not_complete", "not_allowed"])
+        self.assertEqual(self.s.matters("m", S), {"rye bread": "more"}); self.assertEqual(self.go("matter", word="rye bread", level="usual"), "accepted"); self.assertEqual(self.s.matters("m", S), {})
+
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
         db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))

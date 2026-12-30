@@ -22,13 +22,14 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half")
+    TABLES = ("qy_view", "qy_view_seen", "qy_bunch", "qy_apart", "qy_aim", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result", "qy_half", "qy_matter")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
+        create table if not exists qy_matter(owner text, site text, word text, level text, primary key(owner, site, word)) without rowid;
         create table if not exists qy_half(owner text, site text, name text, day text, change text, leave text, answer text, low integer, high integer, primary key(owner, site, name));
         create table if not exists qy_view(owner text, site text, list text, name text, chosen text, primary key(owner, site, list, name)) without rowid;
         create table if not exists qy_view_seen(owner text, site text, list text, name text, day text, was text, keys text, came text, gone text, came_n integer, gone_n integer, primary key(owner, site, list, name)) without rowid;
@@ -131,6 +132,17 @@ class QuerySee:
         if page: s.db.execute("insert or replace into qy_aim values(?,?,?,?)", (owner, site, word, page))
         else: s.db.execute("delete from qy_aim where owner=? and site=? and word=?", (owner, site, word))
         s.q.keep.anew(owner, site); return site
+
+    def _matter(s, owner, d, at, now):
+        """How important a followed word is, by the business's own word; the usual takes it back."""
+        site, word, level = s.q.keep._own(owner, d["site"]), norm(d["word"]), d["level"]
+        if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, word)).fetchone(): raise Refused("not_found")
+        if level not in Q.REG["matter"]["levels"]: raise Refused("not_complete")
+        if level == "usual": s.db.execute("delete from qy_matter where owner=? and site=? and word=?", (owner, site, word))
+        else: s.db.execute("insert or replace into qy_matter values(?,?,?,?)", (owner, site, word, level))
+        return site
+
+    def matters(s, owner, site): return dict(s.db.execute("select word, level from qy_matter where owner=? and site=? order by word", (owner, site)))
 
     def aims(s, owner, site): return dict(s.db.execute("select word, page from qy_aim where owner=? and site=? order by word", (owner, site)))
 

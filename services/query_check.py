@@ -72,7 +72,7 @@ def _one_off(a, b):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_frame")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy", "qy_weight", "qy_soon", "qy_frame", "qy_daily")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -98,6 +98,7 @@ class QueryCheck:
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_cookie(owner text, site text, address text, name text, days integer, safe integer, shut integer, primary key(owner, site, address, name)) without rowid;
         create table if not exists qy_reach(owner text, site text, address text, said text, primary key(owner, site, address, said)) without rowid;
+        create table if not exists qy_daily(owner text, site text, path text, at integer, primary key(owner, site, path));
         create table if not exists qy_soon(owner text, site text, id text, level text, by_who text, at integer, primary key(owner, site, id));
         create table if not exists qy_frame(owner text, site text, what text, value text, at integer, primary key(owner, site, what));
         create table if not exists qy_weight(owner text, site text, path text, asked integer, counted integer, primary key(owner, site, path)) without rowid;
@@ -224,6 +225,7 @@ class QueryCheck:
         if x["why"] in ("moved", "listing") or x["why"].startswith(("door:", "once:")): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
         if x["why"].startswith("linked:"): s.q.harm.take(x, text_of(a["body"], a["headers"])); return
         if x["why"] in ("outline", "rival"): return
+        if x["why"] == "daily": s._daily_seen(x, t); return
         r = s.running(x["owner"], x["site"])
         if not r: return
         run, most, facts = r[0], r[1], json.loads(r[2]); a, why = x["answer"], x["why"]
@@ -421,12 +423,15 @@ class QueryCheck:
         for a, l in s.db.execute("select address, files from qy_uses where owner=? and site=? order by length(address), address", (owner, site)) if host else ():
             for h in {host[i] for i in json.loads(l) if i in host}: x = far.setdefault(h, [0, []]); x[0] += 1; x[1] = (x[1] + [urllib.parse.urlsplit(a).path or "/"])[:F["pages"]]
         far = sorted(far.items(), key=lambda x: (-x[1][0], x[0]))
+        came = dict(one("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", owner, site, since)); reach_ = {}
+        for i, p in one("select distinct id, page from qy_found where owner=? and site=? and state='open' and page like 'http%'", owner, site): r = reach_.setdefault(i, [0, 0]); r[0] += 1; r[1] += came.get(urllib.parse.urlsplit(p).path or "/", 0)
+        risk = sorted(([i, n, v] for i, (n, v) in reach_.items() if v), key=lambda x: (-x[2], -x[1], x[0]))[:20]
         files = {"out": {"all": len(far), "rows": [{"site": h, "n": k, "pages": p} for h, (k, p) in far[:F["shown"]]]}, "gone": {"all": len(gone), "rows": [{"address": a, "status": st, "n": k, "pages": p} for a, st, k, p in gone[:F["shown"]]]}, "heavy": {"all": len(big), "rows": [{"address": a, "kb": -(-b // 1000), "n": k, "pages": json.loads(p or "[]")} for a, b, k, p in big[:F["shown"]]]}}
         every = one("select kind, address, status, bytes, silent, n from qy_file where owner=? and site=? and kind<>'out' and n>0 order by coalesce(bytes,0)*n desc, n desc, address", owner, site)
         files["files"] = {"all": len(every), "rows": [[k, a, None if st is None else int(not s._bad(k, st, q)), None if b is None else -(-b // 1000), n] for k in ("pic", "js", "css") for k2, a, st, b, q, n in [x for x in every if x[0] == k][:F["listed"]] for k in (k2,)]}
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
-        return {**s.q.alike.report(owner, site), **files, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        return {**s.q.alike.report(owner, site), **files, "risk": risk, "way": way, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
     def _slips(s, owner, site):
@@ -641,6 +646,36 @@ class QueryCheck:
         shut = lambda x: any(not Q.allowed(Q.robots(x, r), front) for r in Q.REG["frames"]["robots"]); gone, new = [x for x in a if x not in b], [x for x in b if x not in a]
         if shut(text) and not shut(was): s._framed(owner, site, "robots_closed", "", " · ".join(new), t)
         elif gone or new: s._framed(owner, site, "robots_changed", " · ".join(gone), " · ".join(new), t)
+
+    # ---- own pages a person chose, read every day (catalog "daily")
+    def _daily(s, owner, d, at, now):
+        site, path = s.q.keep._own(owner, d["site"]), d["path"]
+        if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") or len(path) > Q.COUNTER["page_max"] or "#" in path or " " in path or type(d["on"]) is not bool: raise Refused("not_complete")
+        if not d["on"]:
+            if not s.db.execute("delete from qy_daily where owner=? and site=? and path=?", (owner, site, path)).rowcount: raise Refused("not_found")
+            return site
+        if s.db.execute("select count(*) from qy_daily where owner=? and site=? and path<>?", (owner, site, path)).fetchone()[0] >= Q.REG["daily"]["pages"]: raise Refused("plan_limit")
+        s.db.execute("insert or ignore into qy_daily values(?,?,?,0)", (owner, site, path)); return site
+
+    def dailies(s, owner, site): return [p for p, in s.db.execute("select path from qy_daily where owner=? and site=? order by path", (owner, site))]
+
+    def daily_day(s, owner, t):
+        """Puts the chosen pages in line once a day; while a website check runs, it reads them itself."""
+        for site in s.q.within(owner):
+            if s.running(owner, site): continue
+            front = s.q._site(owner, site)["front"].rstrip("/")
+            for path, in s.db.execute("select path from qy_daily where owner=? and site=? and at<=?", (owner, site, t - 20 * 3600)).fetchall():
+                s.q.ask(owner, [front + path], "daily", t); s.db.execute("update qy_daily set at=? where owner=? and site=? and path=?", (t, owner, site, path))
+        s.db.commit()
+
+    def _daily_seen(s, x, t):
+        """One chosen page beside what it was; a page never read before only leaves its print. Faults and health wait for the website check."""
+        a, key = x["answer"], (x["owner"], x["site"], x["address"])
+        if a["status"] in (0, 429) or a["status"] >= 500: return
+        was = s.db.execute("select kept from qy_print where owner=? and site=? and address=?", key).fetchone()
+        got = s.reader({"do": "pages", "to": a["address"], "was": json.loads(was[0]) if was else None, "list": Q.REG["search_box"]["text_max"], "robots_text": None, "names": [], "rules": s._rules_for(*key), "limits": s.scope(*key[:2])["limits"],
+                        "reads": [{"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}]})
+        if got and got[0]: s._own(x, got[0].get("kept"), {"known": bool(was)}, t)
 
     def frames_day(s, owner, t):
         """Once a day the robots file is looked at by itself, because a wrong line in it can take a whole website out of search. It costs no page of the plan."""

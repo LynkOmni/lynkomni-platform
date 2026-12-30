@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { qeName } from "../src/queryname.js";
 import { qyShareLink } from "../src/querysee.js";
 import { qeAct, qeDevice, qePage, qeSource, qeTyped } from "../src/queryembed.js";
+import { qyWordWorth } from "../src/querysift.js";
 import { qyHalves } from "../src/queryrank.js";
 import { QxIndex, qxNear, qxWords } from "../src/querysearch.js";
 
@@ -28,4 +29,7 @@ test("the search box finds pages, forgives one letter, and works in every alphab
 });
 test("alike pages are shared into two halves with about the same visits", () => {
   const h = qyHalves([["/a", 100], ["/b", 90], ["/c", 50], ["/d", 45], ["/e", 5]]); assert.deepEqual(h, { change: ["/a", "/d"], leave: ["/b", "/c"], visits: [145, 140] }, "the last odd page is left out"); assert.deepEqual(qyHalves([]).change, []);
+});
+test("a word worth 40 is worth 70 when it matters more, and 20 when it matters less", () => {
+  const r = { low: 99_999, high: 99_999, hard: { score: 60 } }; assert.deepEqual([qyWordWorth(r), qyWordWorth({ ...r, matter: "more" }), qyWordWorth({ ...r, matter: "less" }), qyWordWorth({ ...r, hard: null, matter: "more" })], [40, 70, 20, null]);
 });
