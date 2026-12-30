@@ -54,7 +54,7 @@ class LetterRegister(unittest.TestCase):
     def test_engine_brings_in_only_its_register_and_the_shared_checks(self):
         text = read("ts", "src", "letterlive.ts")
         imports = set(re.findall(r'^import [^;]*? from "\./([a-z0-9.]+)\.js";', text, re.M))
-        self.assertEqual(imports, {"letter.generated", "blog.generated", "bloglive", "sha256"})
+        self.assertEqual(imports, {"letter.generated", "blog.generated", "bloglive", "blogmarks", "sha256"})
 
     def test_desk_draws_letters_only_through_blogview(self):
         app = read("web", "emulators", "blog-desk", "app.ts")
