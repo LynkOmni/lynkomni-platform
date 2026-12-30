@@ -1,0 +1,32 @@
+name: photos
+# Gathers stock photos and videos for LynkOmni's own pages (catalog/photos.v1.json) for the owner to look at. It puts nothing on a
+# page and writes nothing to the repository: the pictures and look.html are the "photos-to-look-at" artifact.
+# Never on pull_request: the key must not reach a fork's code.
+on:
+  workflow_dispatch:
+    inputs: {only: {description: "uses to gather, separated by commas (empty: all)", required: false, default: ""}}
+  push:
+    branches: ["lynkomni-photos"]
+    paths: [catalog/photos.v1.json, tools/photos/**, core/photos.py, web/photos/photo.css, .github/workflows/photos.yml]
+permissions: {contents: read}
+concurrency: {group: "photos-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  gather:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env: {PHOTO_FACE_MODEL: /tmp/faces.onnx}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install pillow==12.3.0 opencv-python-headless==4.12.0.88
+      - name: the face finder (MIT licence; stops when the file is not the known one)
+        run: |
+          curl -fsSL --retry 3 -o "$PHOTO_FACE_MODEL" https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+          echo "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4  $PHOTO_FACE_MODEL" | sha256sum -c -
+      - name: find, check and enhance
+        env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", ONLY: "${{ inputs.only }}"}
+        run: python tools/photos/gather.py photos-out --only "$ONLY"
+      - uses: actions/upload-artifact@v7
+        with: {name: photos-to-look-at, path: photos-out, retention-days: 14, if-no-files-found: error}

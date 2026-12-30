@@ -1,0 +1,1467 @@
+{
+ "version": 1,
+ "agreed": "Owner, 30 December 2026: free photos and videos from Pixabay across all of LynkOmni, decided for each service, chosen for the purpose they serve and matching it, enhanced when not good enough, no paid service; LynkOmni's own drawings step in when Pixabay fails.",
+ "status": "look",
+ "status_note": "look: the job only gathers pictures for the owner to look at, and every page keeps LynkOmni's own drawing. live: an approved photo may show. Lynk Build M changes it, once the rule about stock photos is changed.",
+ "rule": "Every use says photo or drawing. A photo shows only when it was approved by the owner, its saved file is whole, and the screen is not Lite, not high contrast and not a protected screen; in every other case, a failure of Pixabay included, the fallback drawing shows. A page never asks Pixabay for anything: it reads only LynkOmni's own saved copy.",
+ "source": {
+  "name": "Pixabay",
+  "images": "https://pixabay.com/api/",
+  "videos": "https://pixabay.com/api/videos/",
+  "secret": "PIXABAY_API_KEY",
+  "license_page": "https://pixabay.com/service/license-summary/",
+  "per_minute": 60,
+  "cache_hours": 24,
+  "per_page": 60,
+  "paid": false
+ },
+ "people": {
+  "faces": false,
+  "note": "No recognisable face (Claude's safe choice, 30 December 2026; the owner may change it). Hands, and people too small or turned away to know, are fine. The check only looks whether a face is there; it never recognises anyone."
+ },
+ "take": {
+  "keep": 2,
+  "try": 8,
+  "videos": 1,
+  "min_width": 1920,
+  "min_height": 1080,
+  "max_bytes": 8388608,
+  "video_seconds": [
+   5,
+   40
+  ],
+  "video_max_bytes": 31457280
+ },
+ "places": {
+  "hero": {
+   "shapes": {
+    "computer": {
+     "ratio": [
+      16,
+      9
+     ],
+     "widths": [
+      1280,
+      1920
+     ]
+    },
+    "tablet": {
+     "ratio": [
+      4,
+      3
+     ],
+     "widths": [
+      1024
+     ]
+    },
+    "phone": {
+     "ratio": [
+      4,
+      5
+     ],
+     "widths": [
+      480,
+      800
+     ]
+    }
+   },
+   "words": {
+    "computer": [
+     "start",
+     "end"
+    ],
+    "tablet": [
+     "start",
+     "end"
+    ],
+    "phone": [
+     "bottom"
+    ]
+   }
+  },
+  "section": {
+   "shapes": {
+    "computer": {
+     "ratio": [
+      3,
+      2
+     ],
+     "widths": [
+      720,
+      1200
+     ]
+    },
+    "phone": {
+     "ratio": [
+      3,
+      2
+     ],
+     "widths": [
+      480
+     ]
+    }
+   },
+   "words": {
+    "computer": [
+     "bottom"
+    ],
+    "phone": [
+     "bottom"
+    ]
+   }
+  }
+ },
+ "enhance": {
+  "light_mean": [
+   85,
+   185
+  ],
+  "contrast_min": 38,
+  "sharp_radius_x10": 12,
+  "sharp_percent": 60,
+  "most_larger_x100": 160
+ },
+ "budgets_kb": {
+  "480": 70,
+  "720": 120,
+  "800": 130,
+  "1024": 190,
+  "1200": 220,
+  "1280": 230,
+  "1920": 380
+ },
+ "duplicate_bits": 10,
+ "design": {
+  "rule": "LynkOmni's own layer over a photo (owner, 30 December 2026): a veil in the page's own colour, a soft blur under the words and a violet glow, drawn by web/photos/photo.css from the design tokens. It is never painted into the photo, so it follows light and dark, and the reading direction. The strength of the veil is measured for each photo, shape, side and theme, so words on it always reach the contrast below. When a photo would need more than the most, words never stand on it.",
+  "contrast_x10": 45,
+  "veil_most": 88,
+  "veil_step": 4,
+  "blur_px": 10,
+  "words_share_pct": 55
+ },
+ "never_on": [
+  "payment",
+  "refund",
+  "void",
+  "cash_count",
+  "fiscal",
+  "pin",
+  "sign_in",
+  "security",
+  "signature",
+  "ballot",
+  "private_chat"
+ ],
+ "refuse": [
+  "woman",
+  "women",
+  "man",
+  "men",
+  "girl",
+  "girls",
+  "boy",
+  "child",
+  "children",
+  "baby",
+  "people",
+  "person",
+  "portrait",
+  "face",
+  "model",
+  "selfie",
+  "couple",
+  "family",
+  "nude",
+  "sexy",
+  "bikini",
+  "weapon",
+  "gun",
+  "blood",
+  "corpse",
+  "dead",
+  "death",
+  "war",
+  "alcohol",
+  "cigarette",
+  "smoking",
+  "drugs",
+  "flag",
+  "politics",
+  "religion",
+  "logo",
+  "brand",
+  "text",
+  "quote",
+  "lettering",
+  "sign",
+  "banner",
+  "illustration",
+  "vector",
+  "cartoon",
+  "3d",
+  "render",
+  "rendered",
+  "ai",
+  "generated"
+ ],
+ "uses": [
+  {
+   "id": "lynkpos",
+   "family": "lynkpos",
+   "use": "photo",
+   "purpose": "A shop counter where people buy, for the page about selling at the till",
+   "place": "section",
+   "search": [
+    "shop interior",
+    "market stall produce"
+   ],
+   "needs": [
+    [
+     "shop",
+     "store",
+     "market",
+     "counter",
+     "stall"
+    ],
+    [
+     "interior",
+     "counter",
+     "products",
+     "produce",
+     "vegetables",
+     "fruits",
+     "fruit",
+     "shelves",
+     "retail",
+     "groceries",
+     "grocery"
+    ]
+   ],
+   "refuse": [
+    "mall",
+    "abandoned"
+   ],
+   "fallback": "product-pos"
+  },
+  {
+   "id": "lynkacc",
+   "family": "lynkacc",
+   "use": "photo",
+   "purpose": "A desk with accounts being worked out, for the page about keeping the books",
+   "place": "section",
+   "search": [
+    "calculator accounting desk"
+   ],
+   "needs": [
+    [
+     "calculator",
+     "accounting",
+     "bookkeeping"
+    ],
+    [
+     "desk",
+     "office",
+     "paperwork",
+     "finance",
+     "business",
+     "pen"
+    ]
+   ],
+   "refuse": [
+    "bitcoin",
+    "crypto"
+   ],
+   "fallback": "product-acc"
+  },
+  {
+   "id": "lynkinv",
+   "family": "lynkinv",
+   "use": "photo",
+   "purpose": "Papers and a pen on a work desk, for the page about sending invoices",
+   "place": "section",
+   "search": [
+    "paperwork pen desk"
+   ],
+   "needs": [
+    [
+     "paperwork",
+     "document",
+     "documents",
+     "invoice",
+     "paper",
+     "papers"
+    ],
+    [
+     "pen",
+     "desk",
+     "office"
+    ]
+   ],
+   "refuse": [
+    "exam",
+    "school",
+    "letter",
+    "love"
+   ],
+   "fallback": "product-inv"
+  },
+  {
+   "id": "lynkcrm",
+   "family": "lynkcrm",
+   "use": "photo",
+   "purpose": "Two people shaking hands on business, seen as hands only, for the page about knowing customers",
+   "place": "section",
+   "search": [
+    "handshake business"
+   ],
+   "needs": [
+    [
+     "handshake",
+     "hands"
+    ],
+    [
+     "business",
+     "agreement",
+     "deal",
+     "cooperation",
+     "partnership"
+    ]
+   ],
+   "refuse": [
+    "robot",
+    "wedding",
+    "love"
+   ],
+   "fallback": "product-crm"
+  },
+  {
+   "id": "lynkstock",
+   "family": "lynkstock",
+   "use": "photo",
+   "purpose": "A warehouse with shelves of boxes, for the page about stock",
+   "place": "section",
+   "search": [
+    "warehouse shelves"
+   ],
+   "needs": [
+    [
+     "warehouse",
+     "storage",
+     "stock"
+    ],
+    [
+     "shelves",
+     "shelf",
+     "boxes",
+     "logistics",
+     "pallets",
+     "goods"
+    ]
+   ],
+   "refuse": [
+    "abandoned",
+    "old",
+    "wine",
+    "library"
+   ],
+   "fallback": "product-stock"
+  },
+  {
+   "id": "lynkrewards",
+   "family": "lynkrewards",
+   "use": "photo",
+   "purpose": "A cup of coffee at a cafe counter, the everyday visit a loyalty card rewards",
+   "place": "section",
+   "search": [
+    "coffee shop counter"
+   ],
+   "needs": [
+    [
+     "coffee",
+     "cafe",
+     "bakery"
+    ],
+    [
+     "shop",
+     "counter",
+     "bar",
+     "cup",
+     "restaurant"
+    ]
+   ],
+   "refuse": [
+    "alcohol",
+    "beer",
+    "wine"
+   ],
+   "fallback": "product-rewards"
+  },
+  {
+   "id": "lynksupport",
+   "family": "lynksupport",
+   "use": "photo",
+   "purpose": "A headset on a desk ready for work, for the page about helping customers",
+   "place": "section",
+   "search": [
+    "headset desk"
+   ],
+   "needs": [
+    [
+     "headset",
+     "headphones"
+    ],
+    [
+     "desk",
+     "office",
+     "computer",
+     "laptop",
+     "support",
+     "work"
+    ]
+   ],
+   "refuse": [
+    "gaming",
+    "gamer",
+    "music",
+    "dj"
+   ],
+   "fallback": "product-support"
+  },
+  {
+   "id": "lynkgrow",
+   "family": "lynkgrow",
+   "use": "photo",
+   "purpose": "A lively shopping street with shop fronts, for the page about reaching more customers",
+   "place": "section",
+   "search": [
+    "shopping street shops"
+   ],
+   "needs": [
+    [
+     "shops",
+     "shopping",
+     "storefront",
+     "shop"
+    ],
+    [
+     "street",
+     "city",
+     "facade",
+     "building"
+    ]
+   ],
+   "refuse": [
+    "abandoned",
+    "christmas"
+   ],
+   "fallback": "product-grow"
+  },
+  {
+   "id": "lynkmotion_land",
+   "family": "lynkmotion_land",
+   "use": "photo",
+   "purpose": "A lorry or van on an open road, for the page about vehicles on land",
+   "place": "hero",
+   "search": [
+    "truck highway",
+    "delivery van road"
+   ],
+   "needs": [
+    [
+     "truck",
+     "lorry",
+     "van",
+     "trucks"
+    ],
+    [
+     "road",
+     "highway",
+     "transport",
+     "logistics",
+     "street"
+    ]
+   ],
+   "refuse": [
+    "accident",
+    "military",
+    "toy",
+    "fire",
+    "vintage",
+    "oldtimer"
+   ],
+   "video": true,
+   "fallback": "product-motion-land"
+  },
+  {
+   "id": "lynkmotion_sea",
+   "family": "lynkmotion_sea",
+   "use": "photo",
+   "purpose": "A cargo ship at sea or in port, for the page about boats and ships",
+   "place": "hero",
+   "search": [
+    "container ship sea"
+   ],
+   "needs": [
+    [
+     "ship",
+     "vessel",
+     "boat"
+    ],
+    [
+     "cargo",
+     "container",
+     "port",
+     "harbor",
+     "freighter",
+     "freight"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "navy",
+    "wreck",
+    "shipwreck",
+    "cruise",
+    "toy"
+   ],
+   "video": true,
+   "fallback": "product-motion-sea"
+  },
+  {
+   "id": "lynkmotion_air",
+   "family": "lynkmotion_air",
+   "use": "photo",
+   "purpose": "An aircraft in clear sky, for the page about aircraft and drones",
+   "place": "hero",
+   "search": [
+    "drone flying sky",
+    "cargo aircraft"
+   ],
+   "needs": [
+    [
+     "drone",
+     "aircraft",
+     "airplane",
+     "plane"
+    ],
+    [
+     "sky",
+     "flight",
+     "flying",
+     "fly"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "military",
+    "fighter",
+    "crash",
+    "bomb",
+    "toy"
+   ],
+   "video": true,
+   "fallback": "product-motion-air"
+  },
+  {
+   "id": "lynkmap",
+   "family": "lynkmap",
+   "use": "photo",
+   "purpose": "Roads of a town from above, for the page about maps",
+   "place": "section",
+   "search": [
+    "aerial view city roads"
+   ],
+   "needs": [
+    [
+     "aerial",
+     "above",
+     "drone"
+    ],
+    [
+     "road",
+     "roads",
+     "city",
+     "streets",
+     "town",
+     "intersection",
+     "traffic"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "ruin",
+    "accident"
+   ],
+   "fallback": "product-map"
+  },
+  {
+   "id": "lynktrace",
+   "family": "lynktrace",
+   "use": "photo",
+   "purpose": "A parcel ready to be sent, for the page about following a delivery",
+   "place": "section",
+   "search": [
+    "parcel package box"
+   ],
+   "needs": [
+    [
+     "parcel",
+     "package",
+     "packages",
+     "carton",
+     "cardboard"
+    ],
+    [
+     "delivery",
+     "shipping",
+     "box",
+     "boxes",
+     "shipment",
+     "post"
+    ]
+   ],
+   "refuse": [
+    "christmas",
+    "gift",
+    "cat"
+   ],
+   "fallback": "product-trace"
+  },
+  {
+   "id": "lynkguard",
+   "family": "lynkguard",
+   "use": "photo",
+   "purpose": "A parked car at night under lights, for the page about protecting vehicles",
+   "place": "section",
+   "search": [
+    "parked car parking"
+   ],
+   "needs": [
+    [
+     "car",
+     "cars",
+     "vehicle"
+    ],
+    [
+     "parking",
+     "parked",
+     "garage"
+    ]
+   ],
+   "refuse": [
+    "accident",
+    "wreck",
+    "burnt",
+    "police",
+    "toy",
+    "oldtimer",
+    "vintage"
+   ],
+   "fallback": "product-guard"
+  },
+  {
+   "id": "lynkcctv",
+   "family": "lynkcctv",
+   "use": "photo",
+   "purpose": "A camera on an outside wall, for the page about security cameras",
+   "place": "section",
+   "search": [
+    "security camera wall"
+   ],
+   "needs": [
+    [
+     "camera",
+     "cctv",
+     "surveillance"
+    ],
+    [
+     "security",
+     "surveillance",
+     "monitoring",
+     "safety"
+    ]
+   ],
+   "refuse": [
+    "photographer",
+    "lens",
+    "dslr"
+   ],
+   "fallback": "product-cctv"
+  },
+  {
+   "id": "lynkgate",
+   "family": "lynkgate",
+   "use": "photo",
+   "purpose": "A barrier or entrance for cars, for the page about gates and tolls",
+   "place": "section",
+   "search": [
+    "parking barrier gate",
+    "toll gate road"
+   ],
+   "needs": [
+    [
+     "barrier",
+     "gate",
+     "toll"
+    ],
+    [
+     "parking",
+     "road",
+     "entrance",
+     "car",
+     "traffic",
+     "street"
+    ]
+   ],
+   "refuse": [
+    "garden",
+    "temple",
+    "castle",
+    "border",
+    "war"
+   ],
+   "fallback": "product-gate"
+  },
+  {
+   "id": "lynkessential",
+   "family": "lynkessential",
+   "use": "photo",
+   "purpose": "Fresh groceries, for the page about everyday needs",
+   "place": "section",
+   "search": [
+    "groceries bag vegetables"
+   ],
+   "needs": [
+    [
+     "groceries",
+     "grocery",
+     "vegetables",
+     "fruits"
+    ],
+    [
+     "bag",
+     "basket",
+     "food",
+     "shopping",
+     "fresh"
+    ]
+   ],
+   "refuse": [
+    "alcohol",
+    "meat"
+   ],
+   "fallback": "product-essential"
+  },
+  {
+   "id": "lynkattend",
+   "family": "lynkattend",
+   "use": "photo",
+   "purpose": "A clean workplace entrance or office, for the page about arriving at work",
+   "place": "section",
+   "search": [
+    "office entrance building",
+    "modern office interior"
+   ],
+   "needs": [
+    [
+     "office",
+     "workplace"
+    ],
+    [
+     "entrance",
+     "interior",
+     "building",
+     "lobby",
+     "modern",
+     "desk"
+    ]
+   ],
+   "refuse": [
+    "abandoned",
+    "war"
+   ],
+   "fallback": "product-attend"
+  },
+  {
+   "id": "lynkqueue",
+   "family": "lynkqueue",
+   "use": "photo",
+   "purpose": "Empty seats in a tidy waiting area, for the page about queues",
+   "place": "section",
+   "search": [
+    "waiting room chairs"
+   ],
+   "needs": [
+    [
+     "waiting",
+     "lounge",
+     "lobby"
+    ],
+    [
+     "chairs",
+     "seats",
+     "room",
+     "airport",
+     "hall",
+     "chair"
+    ]
+   ],
+   "refuse": [
+    "hospital",
+    "abandoned",
+    "dentist"
+   ],
+   "fallback": "product-queue"
+  },
+  {
+   "id": "lynkhr",
+   "family": "lynkhr",
+   "use": "photo",
+   "purpose": "A shared meeting table at work, for the page about teams",
+   "place": "section",
+   "search": [
+    "meeting room table office"
+   ],
+   "needs": [
+    [
+     "meeting",
+     "conference",
+     "office"
+    ],
+    [
+     "table",
+     "room",
+     "chairs",
+     "workplace"
+    ]
+   ],
+   "refuse": [
+    "wedding",
+    "restaurant"
+   ],
+   "fallback": "product-hr"
+  },
+  {
+   "id": "lynkproject",
+   "family": "lynkproject",
+   "use": "photo",
+   "purpose": "Plans on a table with tools, for the page about projects",
+   "place": "section",
+   "search": [
+    "construction plans blueprint",
+    "sticky notes planning"
+   ],
+   "needs": [
+    [
+     "plan",
+     "plans",
+     "blueprint",
+     "planning",
+     "sticky",
+     "architecture"
+    ],
+    [
+     "construction",
+     "project",
+     "work",
+     "notes",
+     "office",
+     "drawing",
+     "design"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "city"
+   ],
+   "fallback": "product-project"
+  },
+  {
+   "id": "lynkschool",
+   "family": "lynkschool",
+   "use": "photo",
+   "purpose": "A bright empty classroom, for the page about schools",
+   "place": "section",
+   "search": [
+    "empty classroom desks"
+   ],
+   "needs": [
+    [
+     "classroom",
+     "school"
+    ],
+    [
+     "desks",
+     "chairs",
+     "desk",
+     "blackboard",
+     "empty",
+     "education"
+    ]
+   ],
+   "refuse": [
+    "abandoned",
+    "lost",
+    "pupils",
+    "old",
+    "kids"
+   ],
+   "fallback": "product-school"
+  },
+  {
+   "id": "lynkacademy",
+   "family": "lynkacademy",
+   "use": "photo",
+   "purpose": "Books and a laptop on a study table, for the page about courses",
+   "place": "section",
+   "search": [
+    "laptop books study"
+   ],
+   "needs": [
+    [
+     "study",
+     "learning",
+     "education",
+     "learn"
+    ],
+    [
+     "books",
+     "laptop",
+     "book",
+     "notebook",
+     "desk"
+    ]
+   ],
+   "refuse": [
+    "bible",
+    "religion"
+   ],
+   "fallback": "product-academy"
+  },
+  {
+   "id": "lynkproperty",
+   "family": "lynkproperty",
+   "use": "photo",
+   "purpose": "Homes in a well kept street, for the page about property",
+   "place": "section",
+   "search": [
+    "apartment building houses",
+    "house keys"
+   ],
+   "needs": [
+    [
+     "house",
+     "houses",
+     "apartment",
+     "apartments",
+     "home"
+    ],
+    [
+     "building",
+     "architecture",
+     "residential",
+     "real",
+     "keys",
+     "key",
+     "property"
+    ]
+   ],
+   "refuse": [
+    "abandoned",
+    "ruin",
+    "haunted",
+    "castle",
+    "dream"
+   ],
+   "fallback": "product-property"
+  },
+  {
+   "id": "lynkfiles",
+   "family": "lynkfiles",
+   "use": "photo",
+   "purpose": "Folders on an office shelf, for the page about keeping documents",
+   "place": "section",
+   "search": [
+    "folders office files"
+   ],
+   "needs": [
+    [
+     "folder",
+     "folders",
+     "files",
+     "binder",
+     "binders",
+     "archive"
+    ],
+    [
+     "office",
+     "documents",
+     "organization",
+     "shelf",
+     "paperwork",
+     "document"
+    ]
+   ],
+   "refuse": [
+    "old",
+    "ancient"
+   ],
+   "fallback": "product-files"
+  },
+  {
+   "id": "lynkjobs",
+   "family": "lynkjobs",
+   "use": "photo",
+   "purpose": "Tools of a trade on a workbench, for the page about finding work",
+   "place": "section",
+   "search": [
+    "workshop tools workbench"
+   ],
+   "needs": [
+    [
+     "tools",
+     "workshop",
+     "workbench"
+    ],
+    [
+     "work",
+     "craft",
+     "craftsman",
+     "carpenter",
+     "wood",
+     "repair"
+    ]
+   ],
+   "refuse": [
+    "weapon",
+    "gun",
+    "knife"
+   ],
+   "fallback": "product-jobs"
+  },
+  {
+   "id": "market",
+   "family": "storefront",
+   "use": "photo",
+   "purpose": "Colourful goods on a market stall, for the marketplace",
+   "place": "hero",
+   "search": [
+    "market stall colorful goods",
+    "fruit market"
+   ],
+   "needs": [
+    [
+     "market",
+     "stall",
+     "bazaar"
+    ],
+    [
+     "fruits",
+     "fruit",
+     "vegetables",
+     "goods",
+     "products",
+     "food",
+     "shopping",
+     "colorful",
+     "fabric"
+    ]
+   ],
+   "refuse": [
+    "fish",
+    "meat",
+    "christmas",
+    "stock"
+   ],
+   "video": true,
+   "fallback": "onboarding-growth"
+  },
+  {
+   "id": "booking_flights",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "An airliner in the sky, for the top of the flights page",
+   "place": "hero",
+   "search": [
+    "airplane sky clouds",
+    "airplane wing window"
+   ],
+   "needs": [
+    [
+     "airplane",
+     "aircraft",
+     "plane",
+     "airliner"
+    ],
+    [
+     "sky",
+     "clouds",
+     "travel",
+     "flight",
+     "flying"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "military",
+    "fighter",
+    "crash",
+    "toy",
+    "vintage",
+    "propeller"
+   ],
+   "video": true,
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_stays",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "A made bed in a calm hotel room, for the stays page; never shown as a hotel that can be booked",
+   "place": "hero",
+   "search": [
+    "hotel room bed"
+   ],
+   "needs": [
+    [
+     "hotel",
+     "bedroom",
+     "room"
+    ],
+    [
+     "bed",
+     "interior",
+     "accommodation"
+    ]
+   ],
+   "refuse": [
+    "hospital",
+    "abandoned",
+    "love",
+    "sexy"
+   ],
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_cars",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "A car on an open road, for the cars and rides page",
+   "place": "hero",
+   "search": [
+    "car road trip landscape"
+   ],
+   "needs": [
+    [
+     "car",
+     "cars"
+    ],
+    [
+     "road",
+     "travel",
+     "trip",
+     "drive",
+     "driving"
+    ]
+   ],
+   "refuse": [
+    "accident",
+    "race",
+    "racing",
+    "toy",
+    "oldtimer",
+    "vintage",
+    "police",
+    "wreck"
+   ],
+   "video": true,
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_tickets",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "A train or bus on its way, for the bus, train and ferry page",
+   "place": "hero",
+   "search": [
+    "train railway travel",
+    "coach bus road"
+   ],
+   "needs": [
+    [
+     "train",
+     "bus",
+     "ferry"
+    ],
+    [
+     "railway",
+     "travel",
+     "transport",
+     "road",
+     "station",
+     "transportation"
+    ]
+   ],
+   "refuse": [
+    "steam",
+    "locomotive",
+    "abandoned",
+    "toy",
+    "model",
+    "graffiti",
+    "war",
+    "accident"
+   ],
+   "video": true,
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_events",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "Stage lights over an event, for the events page",
+   "place": "hero",
+   "search": [
+    "stage lights concert"
+   ],
+   "needs": [
+    [
+     "stage",
+     "concert",
+     "event",
+     "theater"
+    ],
+    [
+     "lights",
+     "light",
+     "lighting",
+     "show",
+     "seats"
+    ]
+   ],
+   "refuse": [
+    "alcohol",
+    "war",
+    "church"
+   ],
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_tours",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "A path through a fine landscape, for the tours page",
+   "place": "hero",
+   "search": [
+    "hiking trail landscape",
+    "boat tour lagoon"
+   ],
+   "needs": [
+    [
+     "trail",
+     "hiking",
+     "tour",
+     "tourism",
+     "excursion"
+    ],
+    [
+     "landscape",
+     "nature",
+     "mountains",
+     "mountain",
+     "sea",
+     "travel",
+     "lagoon"
+    ]
+   ],
+   "refuse": [
+    "war",
+    "grave",
+    "accident"
+   ],
+   "video": true,
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_restaurants",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "A table set for a meal, for the restaurants page",
+   "place": "hero",
+   "search": [
+    "restaurant table setting"
+   ],
+   "needs": [
+    [
+     "restaurant",
+     "dining"
+    ],
+    [
+     "table",
+     "interior",
+     "plates",
+     "cutlery",
+     "dinner",
+     "food"
+    ]
+   ],
+   "refuse": [
+    "wedding",
+    "christmas",
+    "beer",
+    "wine",
+    "alcohol"
+   ],
+   "fallback": "product-booking"
+  },
+  {
+   "id": "booking_appointments",
+   "family": "lynkbooking",
+   "use": "photo",
+   "purpose": "A calm salon or treatment room, for the appointments page",
+   "place": "hero",
+   "search": [
+    "hair salon interior",
+    "barber tools"
+   ],
+   "needs": [
+    [
+     "salon",
+     "barber",
+     "hairdresser",
+     "spa",
+     "hairdressing"
+    ],
+    [
+     "interior",
+     "chair",
+     "tools",
+     "scissors",
+     "chairs",
+     "comb",
+     "stones"
+    ]
+   ],
+   "refuse": [
+    "sexy",
+    "nude",
+    "massage",
+    "tattoo"
+   ],
+   "fallback": "product-booking"
+  },
+  {
+   "id": "lynkvcard",
+   "family": "lynkvcard",
+   "use": "drawing",
+   "why": "A card photo would show a real bank's card or number; LynkOmni draws its own cards.",
+   "fallback": "product-vcard"
+  },
+  {
+   "id": "lynkops",
+   "family": "lynkops",
+   "use": "drawing",
+   "why": "A bundle of three services; its drawing shows the three together.",
+   "fallback": "product-ops"
+  },
+  {
+   "id": "lynksuite",
+   "family": "lynksuite",
+   "use": "drawing",
+   "why": "A bundle of nine services; its drawing shows the nine together.",
+   "fallback": "product-suite"
+  },
+  {
+   "id": "lynkstat",
+   "family": "lynkstat",
+   "use": "drawing",
+   "why": "A photo of a screen shows made-up figures and another company's program.",
+   "fallback": "product-stat"
+  },
+  {
+   "id": "lynkchat",
+   "family": "lynkchat",
+   "use": "drawing",
+   "why": "A photo of a phone shows another company's chat app.",
+   "fallback": "product-chat"
+  },
+  {
+   "id": "lynkassist",
+   "family": "lynkassist",
+   "use": "drawing",
+   "why": "An assistant is not a person or a robot, so neither may stand for it.",
+   "fallback": "product-assist"
+  },
+  {
+   "id": "lynkdev",
+   "family": "lynkdev",
+   "use": "drawing",
+   "why": "A photo of code shows someone else's code and program.",
+   "fallback": "product-dev"
+  },
+  {
+   "id": "lynksurvey",
+   "family": "lynksurvey",
+   "use": "drawing",
+   "why": "A photo of a form carries writing, which the picture scanner refuses.",
+   "fallback": "product-survey"
+  },
+  {
+   "id": "lynkvote",
+   "family": "lynkvote",
+   "use": "drawing",
+   "why": "Ballots, flags and crowds point to a real election or side.",
+   "fallback": "product-vote"
+  },
+  {
+   "id": "lynkbet",
+   "family": "lynkbet",
+   "use": "drawing",
+   "why": "Betting is never made attractive; the law limits its pictures.",
+   "fallback": "product-bet"
+  },
+  {
+   "id": "lynkexchange",
+   "family": "lynkexchange",
+   "use": "drawing",
+   "why": "Banknotes show real people, and copying them is limited by law.",
+   "fallback": "product-exchange"
+  },
+  {
+   "id": "lynksentry",
+   "family": "lynksentry",
+   "use": "drawing",
+   "why": "Theft and calls for help are never shown with a real scene.",
+   "fallback": "product-sentry"
+  },
+  {
+   "id": "lynkcheck",
+   "family": "lynkcheck",
+   "use": "drawing",
+   "why": "A photo of an identity paper shows a real person's details.",
+   "fallback": "product-check"
+  },
+  {
+   "id": "lynkmpay",
+   "family": "lynkmpay",
+   "use": "drawing",
+   "why": "An engine inside other services; card and payment pictures show real brands.",
+   "fallback": "product-mpay"
+  },
+  {
+   "id": "lynkcheckout",
+   "family": "lynkcheckout",
+   "use": "drawing",
+   "why": "An engine inside other services; payment screens stay plain.",
+   "fallback": "product-checkout"
+  },
+  {
+   "id": "lynkrecover",
+   "family": "lynkrecover",
+   "use": "drawing",
+   "why": "An engine inside other services; nothing public shows it.",
+   "fallback": "product-recover"
+  }
+ ],
+ "approved": []
+}

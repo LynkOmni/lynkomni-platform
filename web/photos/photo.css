@@ -1,0 +1,22 @@
+/* LynkOmni's own layer over a photo (catalog/photos.v1.json design): veil, soft blur and glow, from the design tokens.
+   <figure class="ph" data-words="start|end|bottom" style="--ph-light:48;--ph-dark:60"><img alt=""><div class="ph-words">...</div></figure>
+   --ph-light and --ph-dark are the measured strengths (veil) of that photo, shape and side. */
+.ph { position: relative; isolation: isolate; overflow: hidden; margin: 0; border-radius: var(--radius-card); background: var(--bg-subtle); --ph-veil: var(--ph-light, 88); }
+[data-theme="dark"] .ph, .ph[data-theme="dark"] { --ph-veil: var(--ph-dark, 88); }
+.ph > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; animation: ph-drift 28s ease-in-out infinite alternate; }
+.ph::before, .ph::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ph::before { --ph-to: right; background: color-mix(in srgb, var(--bg-base) calc(var(--ph-veil) * 1%), transparent); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to var(--ph-to), black 60%, transparent 92%); mask-image: linear-gradient(to var(--ph-to), black 60%, transparent 92%); }
+.ph[data-words="end"]::before, [dir="rtl"] .ph[data-words="start"]::before { --ph-to: left; }
+[dir="rtl"] .ph[data-words="end"]::before { --ph-to: right; }
+.ph[data-words="bottom"]::before, [dir="rtl"] .ph[data-words="bottom"]::before { --ph-to: top; }
+.ph::after { background: radial-gradient(circle at 100% 0, var(--brand-glow), transparent 38%); }
+.ph[data-words="end"]::after, [dir="rtl"] .ph[data-words="start"]::after { background: radial-gradient(circle at 0 0, var(--brand-glow), transparent 38%); }
+[dir="rtl"] .ph[data-words="end"]::after { background: radial-gradient(circle at 100% 0, var(--brand-glow), transparent 38%); }
+.ph:not([data-words])::before { content: none; }
+.ph-words { position: absolute; z-index: 2; color: var(--text-primary); padding: 6%; box-sizing: border-box; inset-block: 0; inset-inline-start: 0; inline-size: 55%; display: flex; flex-direction: column; justify-content: center; }
+.ph[data-words="end"] .ph-words { inset-inline: auto 0; }
+.ph[data-words="bottom"] .ph-words { inset-block: auto 0; inset-inline: 0; inline-size: 100%; max-block-size: 55%; }
+@keyframes ph-drift { to { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .ph > img { animation: none; } }
+[data-mode="lite"] .ph > img { animation: none; }
