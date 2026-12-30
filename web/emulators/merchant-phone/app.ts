@@ -134,6 +134,7 @@ import type { PublicDemo } from "../../../ts/src/marketpublic.js";
 import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitorlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 import { QueueRulesPage } from "../../../ts/src/queuerulesview.js";
+import { QueueCounterPage } from "../../../ts/src/queuecounterview.js";
 
 interface BuildData {
   people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> };
@@ -405,8 +406,9 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
 /** Being served by video (ts/src/queuevideo.ts): the manager's switch for each section, and the counter's side of it. */
 const QV = new QueueVideo({ t, now: Date.now, ready: () => !S.realUser, find: (id) => PH.q.tk(id), may: () => S.role === "owner" || S.role === "manager" });
 /** The owner's own rules for the sections, counters and calling. */
-let QL_PAGE: QueueRulesPage | null = null; const qlPage = (): QueueRulesPage => (QL_PAGE ??= new QueueRulesPage(PH.q, () => locale()));
-const quLook = (): QuLook => ({ ...atLook(), rules: { section: (sc) => qlPage().section(sc, quLook()), counter: (id) => qlPage().counter(id, quLook()), calling: () => qlPage().calling(quLook()) }, video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => QV.setupHtml(PH.q.sections.map((s) => ({ code: s.code, name: quSecName(s, t) }))) }, place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
+let QL_PAGE: QueueRulesPage | null = null; const qlPage = (): QueueRulesPage => (QL_PAGE ??= new QueueRulesPage(PH.q, () => locale(), () => PH.members.map((m) => ({ id: m.id, name: m.display ?? m.name }))));
+let QN_PAGE: QueueCounterPage | null = null; const qnPage = (): QueueCounterPage => (QN_PAGE ??= new QueueCounterPage(PH.q, (n) => `https://shop.lynkomni.com/sample.place/queue#${n}`, PH.members[0]?.id ?? null));      // what more a counter and reception can do
+const quLook = (): QuLook => ({ ...atLook(), more: { serving: (c, tk) => qnPage().serving(c, tk, quLook()), free: (c) => qnPage().free(c, quLook()), reception: () => qnPage().reception(quLook()), given: (tk) => qnPage().given(tk, quLook()) }, rules: { section: (sc) => qlPage().section(sc, quLook()), counter: (id) => qlPage().counter(id, quLook()), calling: () => qlPage().calling(quLook()) }, video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => QV.setupHtml(PH.q.sections.map((s) => ({ code: s.code, name: quSecName(s, t) }))) }, place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
 /** Visitors invited before the day (ts/src/visitorlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
 const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
   signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });

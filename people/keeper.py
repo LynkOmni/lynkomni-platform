@@ -20,6 +20,7 @@ class QueueKeeper:
         s.booked = {}                                   # booked times that have their ticket (LynkBooking)
         s.tickets, s.seq, s.next_code, s.counters, s.served_since_priority, s.avg, s.learn = {}, 0, {}, {}, 0, {}, {}
         s.typed = {}
+        s.notes, s.help = [], {}                        # what the cloud needs to show the same line (tell_line), and kiosks where someone asked for help
         if pack: s.setup(pack)
     def setup(s, pack):
         """What the cloud gives an added device: the place's sections, counters, hours, priority balance and this device's blocks."""
@@ -60,10 +61,11 @@ class QueueKeeper:
         """Told before the ticket is taken when the wait is longer than the time left before closing."""
         sec = s._section(section); wait = R.wait_minutes(len(s.order(section)) + 1, s.avg[section], max(1, s.open_counters(section))); left = s._left(sec)
         return wait is not None and left is not None and wait > left
-    def issue(s, section, via="reception", priority=False, by=None, phone_mark=None, appointment=None):
+    def issue(s, section, via="reception", priority=False, by=None, phone_mark=None, appointment=None, then=(), only=None):
         s._ready(); added_device_may(s.box, "IssueTicket"); s._tidy(); sec = s._section(section); left = s._left(sec)
         rules = sec.get("rules", {}); today = s._abs() - s._minute()
         if refused := X.why(sec, rules, left, sum(1 for t in s.tickets.values() if t["first"] == section and t["at"] >= today)): raise LocalRejection(refused)          # "Laboratory is closed. Opens tomorrow at 8:00."
+        if then and X.visit_wrong([section, *then], {x["code"] for x in s.pack["sections"]}): raise ValueError("up to 5 different sections of this place")
         if s.pack.get("free_limit_reached"): raise LocalRejection("free_limit_reached")                      # LynkQueue Free: the day the limit is reached still works; later days need a paid tier
         if phone_mark and any(t["phone"] == phone_mark and t["section"] == section and t["state"] == "waiting" for t in s.tickets.values()): raise LocalRejection("one_waiting_ticket_per_phone")
         slot = s.next_code.get(section)
@@ -76,16 +78,19 @@ class QueueKeeper:
         until = s._abs() + (1440 if left == 1440 else X.opens_in(sec, rules.get("days"), s._weekday(), s._minute()))        # when the section opens again
         tid = uuid7(); s.seq += 1
         s.tickets[tid] = {"id": tid, "section": section, "first": section, "code": code, "seq": s.seq, "priority": bool(priority), "appointment": appointment, "held": False, "state": "waiting", "calls": 0, "counter": None,
-                          "phone": phone_mark, "late_used": False, "missed_min": None, "called_at": None, "until": until, "via": via, "at": s._abs()}
+                          "phone": phone_mark, "late_used": False, "missed_min": None, "called_at": None, "until": until, "via": via, "at": s._abs(),
+                          "then": list(then), "only": list(only) if only else None, "aside": False, "not_before": None}
         s.box._emit("TicketIssued", {"ticket_id": tid, "place_id": s.pack["place_id"], "section": section, "code": code, "via": via, "priority": bool(priority), "device_id": s.box.d})
         if priority and by: s.box._emit("TicketPriorityMarked", {"ticket_id": tid, "by": by})
+        if then or only: s._note(tid, then=list(then), only=s.tickets[tid]["only"])
         return {"ticket_id": tid, "number": R.ticket_number(section, code), "place": s.place(tid), "wait_minutes": s.wait(tid)}
     def issue_booked(s, booking):
         """A guest with a booked time from LynkBooking: the ticket keeps that time, so it is called then. Once for each booking."""
         a = next((x for x in s.pack.get("appointments", []) if x["booking"] == booking), None)
         if a is None: raise LocalRejection("not_booked_today")
         if booking in s.booked: raise LocalRejection("already_has_a_ticket")
-        out = s.issue(a["section"], via="appointment", appointment=a["minute"]); s.booked[booking] = out["ticket_id"]; return out
+        mine = [c["counter_id"] for c in s.pack["counters"] if a.get("member") and c.get("staff") == a["member"]]          # booked with one staff member: only their counter calls it, and it is told that the person is here
+        out = s.issue(a["section"], via="appointment", appointment=a["minute"], only=mine); s.booked[booking] = out["ticket_id"]; return {**out, **({"for_counters": mine} if mine else {})}
     def mark_priority(s, ticket, by):
         t = s._waiting(ticket); t["priority"] = True; s.box._emit("TicketPriorityMarked", {"ticket_id": ticket, "by": by})
     def _waiting(s, ticket):
@@ -94,13 +99,16 @@ class QueueKeeper:
         return t
 
     # ---- the fair order
-    def order(s, section=None, sections=None):
-        """The order Call next will follow for one section (or a counter's sections, in the order the manager set)."""
+    def _own(s, counter): return next((bool(c.get("own")) for c in s.pack["counters"] if c["counter_id"] == counter), False)
+    def order(s, section=None, sections=None, counter=None):
+        """The order Call next will follow for one section (or a counter's sections, in the order the manager set). counter: only who may be
+        called there (core/queue_rules.py at_counter)."""
+        now = s._abs(); may = (lambda t: X.at_counter(t, counter, s._own(counter), now)) if counter else (lambda t: X.in_line(t, now))
         secs = sections or ([section] if section else [x["code"] for x in s.pack["sections"]])
         lanes, since = [], s.served_since_priority; way = X.way(s.pack.get("calling", {}), s._minute()) if sections else "list"; since0 = since
         for code in secs:
             if way != "list": since = since0                                  # each section keeps its own fair order; the way only says which section's first person comes
-            line = R.line_order([t for t in s.tickets.values() if t["state"] == "waiting" and t["section"] == code], since, s._minute(), s.pack.get("priority_balance", R.PRIORITY_BALANCE)); lanes.append({"ids": line, "at": {i: s.tickets[i]["at"] for i in line}, "goal": next((x.get("rules", {}).get("goal") for x in s.pack["sections"] if x["code"] == code), None)})
+            line = R.line_order([t for t in s.tickets.values() if t["state"] == "waiting" and t["section"] == code and may(t)], since, s._minute(), s.pack.get("priority_balance", R.PRIORITY_BALANCE)); lanes.append({"ids": line, "at": {i: s.tickets[i]["at"] for i in line}, "goal": next((x.get("rules", {}).get("goal") for x in s.pack["sections"] if x["code"] == code), None)})
             for tid in line: since = 0 if s.tickets[tid]["priority"] else since + 1
         return X.counter_order(lanes, way)
     def open_counters(s, section=None): return sum(1 for c in s.counters.values() if c["state"] == "open" and (section is None or section in c["sections"]))
@@ -122,9 +130,12 @@ class QueueKeeper:
         s._ready(); added_device_may(s.box, "ServeTicket"); s._tidy(); c = s.counters[counter]
         if c["state"] != "open": raise LocalRejection("counter_closed")
         if c["serving"]: raise LocalRejection("still_serving")
-        o = s.order(sections=c["sections"])
+        if s.paperwork(counter): raise LocalRejection("paperwork_first")       # its own button ends it earlier
+        o = s.order(sections=c["sections"], counter=counter)
         if not o: raise LocalRejection("no_one_waiting")
-        t = s.tickets[o[0]]; t.update(state="called", calls=1, counter=counter, called_at=s.box.clock.timestamp()); c["serving"] = t["id"]
+        return s._call(c, counter, s.tickets[o[0]])
+    def _call(s, c, counter, t):
+        t.update(state="called", calls=1, counter=counter, called_at=s.box.clock.timestamp()); c["serving"] = t["id"]
         s.served_since_priority = 0 if t["priority"] else s.served_since_priority + 1
         s.box._emit("TicketCalled", {"ticket_id": t["id"], "counter_id": counter, "call": 1, "by_number": True})
         return {"ticket_id": t["id"], "number": R.ticket_number(t["first"], t["code"])}
@@ -136,21 +147,70 @@ class QueueKeeper:
         c, t = s._serving(counter)
         if t["calls"] >= R.CALLS_BEFORE_MISSED: raise LocalRejection("called_three_times")
         t["calls"] += 1; s.box._emit("TicketCalled", {"ticket_id": t["id"], "counter_id": counter, "call": t["calls"], "by_number": True})
-    def served(s, counter):
-        c, t = s._serving(counter); t["state"] = "served"; c["serving"] = None
+    def served(s, counter, what=()):
+        """Done. what: what was done, from the section's own list; it is counted for the section and the day, never beside the ticket. A visit
+        with more sections goes on by itself: the same ticket and arrival time wait in the next one."""
+        c, t = s._serving(counter); names = s._section(t["section"]).get("rules", {}).get("done") or []
+        if any(w not in names for w in what): raise ValueError("not in the owner's list")
+        for w in dict.fromkeys(what): s.notes.append({"id": uuid7(), "section": t["section"], "what": w, "day": s._abs() // 1440})
+        c["serving"], c["done_at"], c["done_in"] = None, s.box.clock.timestamp(), t["section"]
         s.learn[t["section"]] = R.learned(s.learn.get(t["section"], 400), int(s.box.clock.timestamp() - t["called_at"])); s.avg[t["section"]] = R.usual_minutes(s.learn[t["section"]])
-        s.box._emit("TicketServed", {"ticket_id": t["id"], "counter_id": counter})
+        if t["then"]: s._send(t, t["then"].pop(0)); s._note(t["id"], then=list(t["then"])); return
+        t["state"] = "served"; s.box._emit("TicketServed", {"ticket_id": t["id"], "counter_id": counter})
     def missed(s, counter):
         c, t = s._serving(counter)
         if t["calls"] < R.CALLS_BEFORE_MISSED: raise LocalRejection("call_three_times_first")
         t.update(state="missed", missed_min=s._abs()); c["serving"] = None
         s.box._emit("TicketMissed", {"ticket_id": t["id"]})
-    def send_to(s, counter, to_section):
-        """The same ticket and the same arrival time go on to another section: one ticket for the whole visit."""
+    def paperwork(s, counter):
+        """Seconds left for the paperwork of the last person (the section's own minutes); 0 when the next one can be called."""
+        c = s.counters[counter]; sec = next((x for x in s.pack["sections"] if x["code"] == c.get("done_in")), {})
+        return X.paperwork_left(sec.get("rules", {}).get("paperwork"), c.get("done_at"), s.box.clock.timestamp())
+    def ready(s, counter): s.counters[counter]["done_at"] = None
+    def _send(s, t, to, **hold):
+        t.update(section=to, state="waiting", calls=0, counter=None, **{"only": None, "aside": False, "not_before": None, **hold})
+        s.box._emit("TicketSentTo", {"ticket_id": t["id"], "to_section": to})
+    def _note(s, ticket, **what): s.notes.append({"id": uuid7(), "ticket": ticket, **what})
+    def take_notes(s): out, s.notes = s.notes, []; return out
+    def send_to(s, counter, to_section, to_counter=None, place="arrival", after=None, by=None):
+        """The same ticket goes on to another section: one ticket for the whole visit. It keeps its arrival time; or it goes on as priority (kept
+        with who did it, like every priority), or as the last. to_counter: that counter alone calls it, in the same section too. after: not
+        before so many minutes."""
         c, t = s._serving(counter); s._section(to_section)
-        if to_section == t["section"]: raise ValueError("another section")
-        t.update(section=to_section, state="waiting", calls=0, counter=None); c["serving"] = None
-        s.box._emit("TicketSentTo", {"ticket_id": t["id"], "to_section": to_section})
+        if to_counter is not None and (to_counter not in s.counters or to_section not in s.counters[to_counter]["sections"]): raise ValueError("a counter of that section")
+        if to_section == t["section"] and to_counter in (None, counter): raise ValueError("another section or counter")
+        if place not in X.R["send"] or (after is not None and not X._whole(after, X.R["later"])): raise ValueError("arrival, priority or last; 1 to 240 minutes")
+        c["serving"] = None; hold = {"only": [to_counter] if to_counter else None, "not_before": s._abs() + after if after else None}; t["then"] = [x for x in t["then"] if x != to_section]
+        s._send(t, to_section, **hold)
+        if place == "priority" and not t["priority"]: t["priority"] = True; s.box._emit("TicketPriorityMarked", {"ticket_id": t["id"], "by": by or counter})
+        after_t = max(s.tickets.values(), key=lambda x: x["seq"])["id"]                                   # the last of those who are here now, whenever the cloud hears of it
+        if place == "last": s.seq += 1; t.update(seq=s.seq, priority=False)
+        if to_counter or after or place == "last" or t["then"]: s._note(t["id"], then=list(t["then"]), **hold, **({"last": after_t} if place == "last" else {}))
+    def set_aside(s, counter):
+        """The person fills in a form or fetches a paper: the counter takes the next one, and this ticket waits outside the line until they are back."""
+        c, t = s._serving(counter); c["serving"] = None; s._send(t, t["section"], only=[counter], aside=True); s._note(t["id"], then=list(t["then"]), only=[counter], aside=True)
+    def set_aside_at(s, counter): return [t["id"] for t in s.tickets.values() if t["state"] == "waiting" and t["aside"] and counter in (t["only"] or [])]
+    def back_again(s, counter, ticket):
+        """Back with the form: the visit goes on at the counter where it began, as soon as that counter is free."""
+        c, t = s.counters[counter], s._waiting(ticket)
+        if not t["aside"] or counter not in (t["only"] or []): raise ValueError("not set aside here")
+        if c["state"] != "open": raise LocalRejection("counter_closed")
+        if c["serving"]: raise LocalRejection("still_serving")
+        t["aside"] = False; s._note(ticket, then=list(t["then"]), only=t["only"]); return s._call(c, counter, t)
+    def serve_now(s, counter, section):
+        """Someone stands at the counter without a ticket. Only while nobody waits in that section, so nobody is passed."""
+        c = s.counters[counter]
+        if c["state"] != "open": raise LocalRejection("counter_closed")
+        if c["serving"]: raise LocalRejection("still_serving")
+        if section not in c["sections"]: raise ValueError("a section of this counter")
+        if s.order(section): raise LocalRejection("people_wait")
+        return s._call(c, counter, s.tickets[s.issue(section)["ticket_id"]])
+    def take_off(s, ticket, by, reason):
+        """The person is not waiting any more, or cannot be helped here. The reason is kept with who did it."""
+        if reason not in X.R["off"]: raise ValueError("a reason from the list")
+        t = s._waiting(ticket); t["state"] = "left"; s.box._emit("TicketLeft", {"ticket_id": ticket}); s._note(ticket, off=reason, by=by)
+    def ask_help(s, device): s.help.setdefault(device, s._abs())                # pressed twice is one request; nothing about the person is kept
+    def help_given(s, device): s.help.pop(device, None)
     def put_back(s, ticket, by):
         """Within 15 minutes a missed ticket goes back in after the next 3 people (reception)."""
         s._tidy(); t = s.tickets.get(ticket)
@@ -211,7 +271,7 @@ class QueueKeeper:
     def take_over_from(s, old):
         s._ready(); added_device_may(s.box, "TakeOverQueueKeeper")
         s.booked = dict(old.booked)
-        s.tickets, s.seq, s.served_since_priority, s.avg = copy.deepcopy(old.tickets), old.seq, old.served_since_priority, dict(old.avg); s.learn = dict(old.learn); s.typed = dict(old.typed)
+        s.tickets, s.seq, s.served_since_priority, s.avg = copy.deepcopy(old.tickets), old.seq, old.served_since_priority, dict(old.avg); s.learn = dict(old.learn); s.typed = dict(old.typed); s.notes, s.help = old.take_notes(), dict(old.help)
         for cid, c in old.counters.items(): s.counters[cid] = dict(c)
         s.box._emit("QueueKeeperChanged", {"place_id": s.pack["place_id"], "device_id": s.box.d})
         unused = {code: v for code, v in old.next_code.items() if v["next"]}

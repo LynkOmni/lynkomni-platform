@@ -7,7 +7,7 @@ import json, os
 from core import queue_tickets as Q
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "queue-rules.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
-FIELDS = ("days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk")
+FIELDS = ("days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk", "paperwork", "done")
 
 
 def _whole(v, span): return type(v) is int and span[0] <= v <= span[1]
@@ -19,9 +19,36 @@ def wrong(r):
     out = [k for k in r if k not in FIELDS]
     d = r.get("days")
     if d is not None and not (isinstance(d, list) and len(d) == 7 and all(p is None or _pair(p) for p in d) and any(d)): out.append("days")
-    out += [k for k in ("most", "usual", "goal", "near") if r.get(k) is not None and not _whole(r[k], R[k])]
+    out += [k for k in ("most", "usual", "goal", "near", "paperwork") if r.get(k) is not None and not _whole(r[k], R[k])]
     out += [k for k in ("note", "group") if r.get(k) is not None and not (isinstance(r[k], str) and len(r[k].strip()) <= R[k])]
+    if r.get("done") is not None and names_wrong(r["done"]): out.append("done")
     return out + [k for k in ("stop", "kiosk") if r.get(k) is not None and type(r[k]) is not bool]
+
+
+def names_wrong(v):
+    """What a counter can say was done: 1 to 12 different names of at most 40 characters."""
+    return not (isinstance(v, list) and 1 <= len(v) <= R["done"] and all(isinstance(x, str) and 1 <= len(x.strip()) <= R["done_name"] for x in v) and len({x.strip().lower() for x in v}) == len(v))
+
+
+def visit_wrong(sections, known):
+    """The sections of one visit in the order the person needs them: 1 to 5, each once, each of this place."""
+    return not (1 <= len(sections) <= R["visit"] and len(set(sections)) == len(sections) and all(x in known for x in sections))
+
+
+def in_line(t, now):
+    """Does a waiting ticket stand in the line now: not set aside, and not sent on for later. now: whole minutes that never start again."""
+    return not t.get("aside") and (t.get("not_before") or 0) <= now
+
+
+def at_counter(t, counter, own, now):
+    """May this counter call it: it stands in the line, and it waits for everybody or for this counter. own: this counter takes only its own."""
+    only = t.get("only")
+    return in_line(t, now) and (counter in only if only else not own)
+
+
+def paperwork_left(minutes, done_s, now_s):
+    """Seconds a counter still has for the paperwork of the last person; 0 when the next one can be called."""
+    return max(0, minutes * 60 - (now_s - done_s)) if minutes and done_s is not None else 0
 
 
 def place_wrong(p):

@@ -197,6 +197,7 @@ for (const e of EMULATORS) {
   }
   // LynkRian on a business's own computer: the owner's page for it (its code is drawn by the QR part above)
   if (appSrc.includes("ts/src/queuerulesview.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/queuerulesview.js");   // LynkQueue: the owner's rules of a section and a counter
+  if (appSrc.includes("ts/src/queuecounterview.js")) e.modules.splice(e.modules.length - 1, 0, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/queuecounterview.js");   // LynkQueue: what more a counter and reception can do
   if (appSrc.includes("ts/src/rianownview.js")) e.modules.splice(e.modules.length - 1, 0, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/rianownview.js");
   // PERMISSIONS UPDATE (owner 2026-12-08): a page that asks for device access or shows team roles carries the one permissions part
   if (appSrc.includes("ts/src/permissions.js") && !e.modules.includes("ts/src/permissions.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/permissions.generated.js", "ts/src/permissions.js");

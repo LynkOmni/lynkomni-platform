@@ -1,2 +1,2 @@
 /** Made by tools/queue_rules_vectors.py from catalog/queue-rules.v1.json; never edit by hand. */
-export const QUEUE_RULES = {"order":["list","longest","goal"],"order_hours":6,"note":120,"group":30,"counter":20,"most":[1,5000],"usual":[1,240],"goal":[5,240],"near":[1,20]} as const;
+export const QUEUE_RULES = {"order":["list","longest","goal"],"order_hours":6,"note":120,"group":30,"counter":20,"most":[1,5000],"usual":[1,240],"goal":[5,240],"near":[1,20],"paperwork":[1,30],"done":12,"done_name":40,"visit":5,"later":[1,240],"send":["arrival","priority","last"],"off":["cannot_help","twice","went_away","wrong_section"]} as const;

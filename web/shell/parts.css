@@ -207,3 +207,7 @@
 .ql > .field + .sub { margin-block-start: -8px; }
 .ql > .primary { justify-self: start; }
 .ql .ph-row > .field { flex: 1 1 6rem; min-inline-size: 0; }
+.qn-qr { inline-size: min(220px, 100%); margin-block: 8px; color: var(--device-glass); } .qn-qr .qr-code { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-small); } .qn-qr .qr-bg { fill: var(--device-paper); }   /* dark on white in both themes, as a scanner needs it */
+.qn-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-block: 10px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); } .qn-note[role] p { flex: 1 1 10rem; margin: 0; color: var(--text-primary); }
+.ql textarea { inline-size: 100%; min-block-size: 88px; padding: 10px 12px; font: inherit; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-control); resize: vertical; }
+.qk-sec[aria-pressed="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); } .qk-sec .tag { justify-self: start; min-inline-size: 28px; text-align: center; font-weight: 700; color: var(--text-primary); }

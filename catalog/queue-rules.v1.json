@@ -1,13 +1,14 @@
 {
  "version": 1,
  "agreed": "Owner, 29 December 2026 (EVERY OPTION: every option the leader has, with improvements)",
- "rule": "What the owner or a manager sets for each section of LynkQueue: a line of text and a group for the customer, its own hours for each day of the week, the most tickets of a day, no new tickets from now on, the usual time, a goal for the wait, how early the person hears that the turn is near, and whether the kiosk offers it; and for the place who is called next. Without a choice everything stays as it was. Staff never choose who is next: a way of calling is a rule for everybody. Working values.",
+ "rule": "What the owner or a manager sets for each section of LynkQueue: a line of text and a group for the customer, its own hours for each day of the week, the most tickets of a day, no new tickets from now on, the usual time, a goal for the wait, how early the person hears that the turn is near, whether the kiosk offers it, the minutes for paperwork after each person and what a counter can say was done; and for the place who is called next. Without a choice everything stays as it was. Staff never choose who is next: a way of calling is a rule for everybody. Working values.",
  "day": "2026-12-30",
  "sources": {
   "rules": "https://experience-cloud.docs.qmatic.io/queue-management/working-with-calling-rules-and-conditions",
   "service": "https://experience-cloud.docs.qmatic.io/service-and-branch-configuration/service-configuration",
   "mobile": "https://experience-cloud.docs.qmatic.io/arrival-and-check-in/mobile-ticket"
  },
+ "counter_rule": "At a counter: a visit of several sections goes on by itself with one ticket; a ticket may wait for one counter or its staff member, for some minutes, or until the person is back with a form; a person is taken off the line only with a reason; whoever is served at once without a ticket in the line passes nobody, so it is offered only while nobody waits there. What was done is counted for each section and day, never beside a ticket or a person.",
  "order": ["list", "longest", "goal"],
  "order_hours": 6,
  "note": 120,
@@ -16,5 +17,12 @@
  "most": [1, 5000],
  "usual": [1, 240],
  "goal": [5, 240],
- "near": [1, 20]
+ "near": [1, 20],
+ "paperwork": [1, 30],
+ "done": 12,
+ "done_name": 40,
+ "visit": 5,
+ "later": [1, 240],
+ "send": ["arrival", "priority", "last"],
+ "off": ["cannot_help", "twice", "went_away", "wrong_section"]
 }

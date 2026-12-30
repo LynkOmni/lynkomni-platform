@@ -5,20 +5,34 @@ import { QUEUE_RULES } from "./queuerules.generated.js";
 
 export type QuDays = readonly (readonly [number, number] | null)[];
 export type QuWay = "list" | "longest" | "goal";
-export interface QuRule { days?: QuDays; stop?: boolean; most?: number; usual?: number; goal?: number; near?: number; note?: string; group?: string; kiosk?: boolean }
+export interface QuRule { days?: QuDays; stop?: boolean; most?: number; usual?: number; goal?: number; near?: number; note?: string; group?: string; kiosk?: boolean; /** Minutes for paperwork after each person. */ paperwork?: number; /** What a counter can say was done. */ done?: readonly string[] }
 export interface QuPlaceRule { order?: QuWay; hours?: readonly (readonly [number, number, QuWay])[] }
-interface QurReg { order: readonly QuWay[]; order_hours: number; note: number; group: number; counter: number; most: readonly [number, number]; usual: readonly [number, number]; goal: readonly [number, number]; near: readonly [number, number] }
+interface QurReg { order: readonly QuWay[]; order_hours: number; note: number; group: number; counter: number; most: readonly [number, number]; usual: readonly [number, number]; goal: readonly [number, number]; near: readonly [number, number]; paperwork: readonly [number, number]; done: number; done_name: number; visit: number; later: readonly [number, number]; send: readonly QuSend[]; off: readonly string[] }
+export type QuSend = "arrival" | "priority" | "last";
+/** Where a waiting ticket stands apart from the rest: for these counters only, set aside until the person is back, or not before a minute. */
+export interface QuHold { only?: readonly string[] | null; aside?: boolean; notBefore?: number | null }
 export const QUR = QUEUE_RULES as unknown as QurReg;
-const QUR_FIELDS = ["days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk"];
+const QUR_FIELDS = ["days", "stop", "most", "usual", "goal", "near", "note", "group", "kiosk", "paperwork", "done"];
 const qurPair = (p: unknown): boolean => Array.isArray(p) && p.length === 2 && p.every((m) => Number.isInteger(m) && m >= 0 && m <= 1440);
 
+/** A whole number typed in the digits of any script; NaN when it is not one. */
+export const quTyped = (s: string): number => { const t = [...s.trim()].map((c) => { if (!/\p{Nd}/u.test(c)) return c; let z = c.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && c.codePointAt(0)! - z < 9) z--; return String(c.codePointAt(0)! - z); }).join(""); return /^\d{1,6}$/.test(t) ? Number(t) : NaN; };
 export function quRuleWrong(r: QuRule): string[] {
   const v = r as Record<string, unknown>, has = (k: string): boolean => v[k] !== undefined && v[k] !== null, d = v["days"], out = Object.keys(v).filter((k) => !QUR_FIELDS.includes(k));
   if (has("days") && !(Array.isArray(d) && d.length === 7 && d.every((p) => p === null || qurPair(p)) && d.some(Boolean))) out.push("days");
-  for (const k of ["most", "usual", "goal", "near"] as const) if (has(k) && !(Number.isInteger(v[k]) && (v[k] as number) >= QUR[k][0] && (v[k] as number) <= QUR[k][1])) out.push(k);
+  for (const k of ["most", "usual", "goal", "near", "paperwork"] as const) if (has(k) && !(Number.isInteger(v[k]) && (v[k] as number) >= QUR[k][0] && (v[k] as number) <= QUR[k][1])) out.push(k);
   for (const k of ["note", "group"] as const) if (has(k) && !(typeof v[k] === "string" && [...(v[k] as string).trim()].length <= QUR[k])) out.push(k);
+  if (has("done") && quNamesWrong(v["done"])) out.push("done");
   return [...out, ...["stop", "kiosk"].filter((k) => has(k) && typeof v[k] !== "boolean")];
 }
+export function quNamesWrong(v: unknown): boolean {
+  return !(Array.isArray(v) && v.length >= 1 && v.length <= QUR.done && v.every((x) => typeof x === "string" && x.trim().length >= 1 && [...x.trim()].length <= QUR.done_name) && new Set(v.map((x: string) => x.trim().toLowerCase())).size === v.length);
+}
+export const quVisitWrong = (sections: readonly string[], known: readonly string[]): boolean => !(sections.length >= 1 && sections.length <= QUR.visit && new Set(sections).size === sections.length && sections.every((x) => known.includes(x)));
+export const quInLine = (t: QuHold, now: number): boolean => !t.aside && (t.notBefore ?? 0) <= now;
+export const quAtCounter = (t: QuHold, counter: string, own: boolean, now: number): boolean => quInLine(t, now) && (t.only?.length ? t.only.includes(counter) : !own);
+/** Seconds a counter still has for the paperwork of the last person; 0 when the next one can be called. */
+export const quPaperwork = (minutes: number | undefined, doneS: number | null, nowS: number): number => (minutes && doneS !== null ? Math.max(0, minutes * 60 - (nowS - doneS)) : 0);
 export function quPlaceWrong(p: QuPlaceRule): string[] {
   const h = (p.hours ?? []) as unknown as unknown[][], out = QUR.order.includes(p.order ?? "list") ? [] : ["order"];
   if (h.length > QUR.order_hours || h.some((x) => !(Array.isArray(x) && x.length === 3 && qurPair(x.slice(0, 2)) && x[0] !== x[1] && (QUR.order as readonly unknown[]).includes(x[2])))) out.push("hours"); return out;

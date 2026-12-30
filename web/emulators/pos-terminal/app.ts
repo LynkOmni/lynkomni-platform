@@ -47,6 +47,7 @@ import { AdReport } from "../../../ts/src/adreport.js";
 import { AdHold, mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
+import { QueueCounterPage } from "../../../ts/src/queuecounterview.js";
 
 interface BuildData {
   icons: Record<string, string>;
@@ -242,7 +243,8 @@ const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | n
   dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
 const phCtx = (): { online: boolean; redraw: () => void; language: string } => ({ online: S.online, redraw: draw, language: S.lang });
 /** How the LynkQueue screens look on this terminal: the ticket prints on the receipt printer, so it is not drawn on the screen too. */
-const quLook = (): QuLook => ({ ...atLook(), place: SHOP, powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, paper: false, journeys: (d) => quJourneysHtml(d, quLook()) });
+let QN_PAGE: QueueCounterPage | null = null; const qnPage = (): QueueCounterPage => (QN_PAGE ??= new QueueCounterPage(PH.q, (n) => `https://shop.lynkomni.com/sample.place/queue#${n}`, PH.members[0]?.id ?? null));      // what more a counter and reception can do
+const quLook = (): QuLook => ({ ...atLook(), more: { serving: (c, tk) => qnPage().serving(c, tk, quLook()), free: (c) => qnPage().free(c, quLook()), reception: () => qnPage().reception(quLook()), given: (tk) => qnPage().given(tk, quLook()) }, place: SHOP, powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, paper: false, journeys: (d) => quJourneysHtml(d, quLook()) });
 const quCtx = (): { online: boolean; partner: boolean; pairCode: () => string; redraw: () => void } => ({ online: S.online, partner: !S.realUser, pairCode, redraw: draw });
 /** The ticket on the receipt printer: the place, the section, the big number, its QR, the time and the place in the queue (no name, no phone number). */
 function printTicket(): void {
