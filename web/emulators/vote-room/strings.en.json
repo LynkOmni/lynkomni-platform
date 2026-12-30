@@ -1,0 +1,8 @@
+{
+ "title": "LynkVote Room Tablet",
+ "vm_vote": "Choose the new chair",
+ "vm_room": "Village hall",
+ "vm_code": "The voter types this code on the tablet. It works once, for {n} minutes.",
+ "vm_make": "Make a code",
+ "vm_staff": "For the helper"
+}

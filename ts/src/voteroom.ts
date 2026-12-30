@@ -39,3 +39,13 @@ export function vzHome(votes: readonly VzListed[], now: number): [string, "open"
   for (const v of votes) { if (!v.listed) continue; if (v.state === "open" && v.opens <= now && now < v.closes) out.push([0, v.closes, v.id, "open"]); else if (["set_up", "ready", "open"].includes(v.state) && now < v.opens) out.push([1, v.opens, v.id, "soon"]); else if (v.state === "certified" && v.shown) out.push([2, -v.closes, v.id, "results"]); }
   return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0)).map(([, , i, w]) => [i, w]);
 }
+const vzDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { let c = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(c - 1)) && (d.codePointAt(0)! - c) < 9) c--; return String(d.codePointAt(0)! - c); });
+/** One question of a paper ballot as it is typed: the numbers of the marked names, in an order the first choice first, or one number for each
+ *  name where numbers were given. Empty or 0 is blank. Null where it says something else. */
+export function vzTyped(q: VbQuestion, text: string): number[] | null {
+  const n = vbContest(q, q.id).options, kind = vbKind(q.method), l = vzDigits(text).split(/[\s,;.]+/).filter(Boolean); if (l.some((x) => !/^\d{1,4}$/.test(x))) return null; const nums = l.map(Number), out = Array<number>(n).fill(0);
+  if (!nums.length || nums.every((x) => x === 0)) return out; if (!["choose", "approve", "rank"].includes(kind)) return nums.length === n ? nums : null;
+  if (nums.some((x) => x < 1 || x > n) || new Set(nums).size !== nums.length) return null; nums.forEach((x, i) => { out[x - 1] = kind === "rank" ? i + 1 : 1; }); return out;
+}
+/** The word somebody types for a ballot that cannot be counted. */
+export const vzSpoilt = (text: string): boolean => /^\s*x\s*$/i.test(text);

@@ -1795,6 +1795,7 @@
     "vg_messages",
     "vg_trustees",
     "vg_sheets",
+    "vg_room",
     "vg_count",
     "vg_words",
     "vg_book"

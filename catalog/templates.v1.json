@@ -543,6 +543,7 @@
   "bet-counter": "device",
   "customer-display": "device",
   "rewards-stand": "device",
+  "vote-room": "device",
   "button-phone": "device",
   "lynk-kiosk": "device",
   "lynk-dscreen": "device",

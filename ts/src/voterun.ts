@@ -25,7 +25,7 @@ export class LiveRun {
   take(id: string, role: string, by: string, name: string, now: number): VrNo { const x = this.of(id); if (!this.may(id, role, by, "people")) return "role"; x.people = x.people.filter((p) => p.name !== name); this.write(id, by, "people", `${name} -`, now); return null; }
 
   // ---- messages
-  private persons(v: VgElection): VrPerson[] { const f = this.of(v.id).failed; return v.roll.map((x) => ({ ref: x.ref, group: x.group, voted: v.voted.has(x.ref), contact: x.contact, failed: f.has(x.ref) })); }
+  private persons(v: VgElection): VrPerson[] { const f = this.of(v.id).failed; return v.roll.map((x) => ({ ref: x.ref, group: x.group, voted: v.voted.has(x.ref) || !!v.onPaper?.has(x.ref), contact: x.contact, failed: f.has(x.ref) })); }
   reach(id: string, kind: string, to: string, group: string): { send: string[]; no_address: number } { return vrToWhom(kind, to, group, this.persons(this.E.votes.get(id)!)); }
   plan(id: string, role: string, by: string, m: { kind: string; at: number; subject: string; words: string; to: string; group: string }, now: number): VrNo {
     const v = this.E.votes.get(id)!, x = this.of(id); if (!this.may(id, role, by, "messages")) return "role"; if (v.state === "set_up") return "roll_first"; if (m.kind !== "results" && v.state !== "ready" && v.state !== "open") return "state"; if (m.kind === "results" && x.shown) return "state";

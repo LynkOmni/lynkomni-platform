@@ -450,6 +450,33 @@
    }
   },
   {
+   "id": "vote.room_tablet",
+   "service": "lynkvote",
+   "devices": [
+    "LynkTab"
+   ],
+   "built_in": "vote-room",
+   "build_section": 14,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 600,
+    "outputs": []
+   }
+  },
+  {
    "id": "pay.till",
    "service": "lynkpos",
    "devices": [
