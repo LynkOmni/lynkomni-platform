@@ -1894,6 +1894,13 @@
       "was": null
      }
     ],
+    "word_days": [
+     [
+      "2026-12-25",
+      4,
+      0
+     ]
+    ],
     "across": {
      "sites": [
       {
@@ -2026,6 +2033,11 @@
        ]
       ]
      },
+     "builds": {
+      "all": 0,
+      "rows": []
+     },
+     "tongues": null,
      "risk": [
       [
        "description_missing",
@@ -4083,6 +4095,13 @@
       "was": null
      }
     ],
+    "word_days": [
+     [
+      "2026-12-25",
+      4,
+      0
+     ]
+    ],
     "across": {
      "sites": [
       {
@@ -4192,6 +4211,11 @@
        ]
       ]
      },
+     "builds": {
+      "all": 0,
+      "rows": []
+     },
+     "tongues": null,
      "risk": [
       [
        "description_missing",
@@ -4956,6 +4980,7 @@
     "own_changes": [],
     "engine_days": [],
     "cover": [],
+    "word_days": [],
     "across": null,
     "ad_value": null,
     "kin": null,

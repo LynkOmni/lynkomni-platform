@@ -2,6 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { qyReadTitles } from "../src/queryfile.js";
+import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qsWorld } from "../src/querysample.js";
@@ -56,4 +58,18 @@ test("reviews of the own shop come into the box, and what is out of stock is nam
 
 test("a day that ends with a full stop does not bring a second one", () => {
   const v = new QueryView({ t: (k, x = {}) => (W[k] ?? "").replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])), num: String, money: (n) => `$${n}`, day: (d) => `${d}.` }, qsWorld(Date.UTC(2026, 11, 25) / 1000)); assert.ok(!v.draw().includes("..")); assert.ok(v.draw().includes("2027-03-31.</span>") || /\d{4}-\d\d-\d\d\.</.test(v.draw()));
+});
+test("titles and descriptions from one file become drafts, and every row left out says why", () => {
+  const v = make(), W2 = v as unknown as { w: ReturnType<typeof qsWorld>; takeTitles(x: string): void; titled: { made: number; same: number; out: { at: number; why: string }[] } }, w = W2.w, p = w.pages.filter((x) => x.status === 200 && !x.hops), path = (i: number): string => new URL(p[i]!.address).pathname, had = w.live.fixes.size;
+  W2.takeTitles(`Address,Title,Meta description\n${path(0)},A new title for this page,${p[0]!.desc}\n${path(0)},Again,\n/nowhere-at-all,X,Y\n${path(1)},,\nhttps://other.example/a,X,Y\n`);
+  assert.equal(W2.titled.made, 1); assert.deepEqual(W2.titled.out, [{ at: 3, why: "qy_mx_twice" }, { at: 4, why: "qy_mx_page" }, { at: 5, why: "qy_no_data" }, { at: 6, why: "qy_mx_page" }]); assert.equal(w.live.fixes.size, had + 1); assert.equal([...w.live.fixes.values()].at(-1)!.state, "draft");
+  v.act("go:approve"); assert.match(v.draw(), /This page stands in the file twice/); W2.takeTitles("nothing,here\n1,2\n"); assert.equal(v.note!.ok, false); assert.equal(v.note!.text, W["qy_mx_file"]);
+  assert.equal(qyReadTitles("/a\tTitle one\tWords\n/b\tTitle two\tMore", "x.example")!.rows.length, 2);   // without a heading row
+});
+test("pages built alike, pages in other languages, and words by two labels or without one", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w; v.act("go:site"); const h = v.draw(); assert.match(h, /Pages that are built alike/); assert.match(h, /Your pages in other languages/); assert.match(h, /does not name the others/);
+  v.act("buildtask:0"); assert.equal(v.note!.ok, true); assert.match(v.draw(), new RegExp(W["qy_in_task"]!)); assert.ok(w.web!.builds!.rows.length);
+  const r = (word: string, tags: string[]): never => ({ word, tags, low: null, high: null, price: 0, hard: null, want: "learn" }) as never, l = [r("a", ["x", "y"]), r("b", ["x"]), r("c", ["y"])];
+  assert.deepEqual(qySift(l, { tag: "x", and: "y" } as never).map((x) => (x as { word: string }).word), ["a"]); assert.deepEqual(qySift(l, { without: "x" } as never).map((x) => (x as { word: string }).word), ["c"]);
+  const q = w.live, set = (limits: Record<string, number>): boolean => q.setScope("Ama", w.site, { leave: [], most: null, every: "week", limits } as never).ok; assert.equal(set({ total_heavy: 40000 }), true); assert.equal(set({ total_heavy: 50001 }), false);
 });

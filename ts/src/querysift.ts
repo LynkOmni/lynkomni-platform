@@ -5,7 +5,7 @@ import { asciiDigits } from "./codefield.js";
 import { qyJoin, qyNorm, qyShows, type QyFigure } from "./querywords.js";
 
 export interface QySiftRow { word: string; /** Searches a month; null where there is no figure. */ low: number | null; high: number | null; hard: { score: number; level: string } | null; want: string | null; /** Price of a click in cents; 0 where unknown. */ price: number; tags: string[]; /** How important the business says it is. */ matter?: string }
-export interface QySiftAsk { find?: string; tag?: string; low?: number | null; high?: number | null; level?: string; want?: string; from?: number | null; to?: number | null; has?: string[]; not?: string[]; size?: number }
+export interface QySiftAsk { find?: string; tag?: string; /** The word must also carry this one, and must not carry that one. */ and?: string; without?: string; low?: number | null; high?: number | null; level?: string; want?: string; from?: number | null; to?: number | null; has?: string[]; not?: string[]; size?: number }
 export const QY_ORDERS = ["most", "worth", "least", "easy", "tough", "dear", "cheap", "az"] as const;
 
 /** Words typed with a comma or a new line between them, in any script. */
@@ -15,7 +15,7 @@ export function qyCount(s: string): number | null | undefined { const v = asciiD
 
 export function qySift<T extends QySiftRow>(rows: T[], a: QySiftAsk): T[] {
   const find = qyNorm(a.find ?? ""), low = a.low ?? null, high = a.high ?? null, from = a.from ?? null, to = a.to ?? null;
-  return rows.filter((r) => { const w = qyNorm(r.word); return (!find || w.includes(find)) && (!a.tag || r.tags.includes(a.tag))
+  return rows.filter((r) => { const w = qyNorm(r.word); return (!find || w.includes(find)) && (!a.tag || r.tags.includes(a.tag)) && (!a.and || r.tags.includes(a.and)) && (!a.without || !r.tags.includes(a.without))
     && (low === null || (r.high !== null && r.high >= low)) && (high === null || (r.low !== null && r.low <= high)) && (!a.level || r.hard?.level === a.level) && (!a.want || r.want === a.want)
     && (from === null || (r.price > 0 && r.price >= from)) && (to === null || (r.price > 0 && r.price <= to))
     && (!a.has?.length || a.has.some((x) => qyShows(w, x))) && !(a.not ?? []).some((x) => qyShows(w, x)) && (!a.size || w.split(" ").length >= a.size); });

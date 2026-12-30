@@ -12,7 +12,7 @@ export interface QyRead {
   /** What each file and link answered, where it was asked: 0 is no answer. */
   files?: Record<string, { status: number; bytes: number }>;
 }
-export interface QyPage { address: string; facts: QyFacts; title: string; desc: string; h1: string; words: string[]; mark: string; main: string | null; own: string[]; hl: { lang: string; address: string }[]; hidden: boolean; status: number; hops: number; data: { type: string; missing: string[] }[]; lang: string; /** What the page asks to be shown when somebody shares it: title, text, address of the picture. */ share?: [title: string, text: string, picture: string]; /** Phone numbers and email addresses people can tap on this page, each once and in one form. */ /** Cookies set with the page: name, days (null: goes with the browser), protected, closed to scripts. */ cookies?: [string, number | null, number, number][]; reach?: string[]; /** What the page brings along or leads to: other websites, pictures, scripts and styles. The service looks at each once for the whole website. */ uses?: QyUses; /** Every other website this page links to; left out when there are more than 200. */ away?: string[] }
+export interface QyPage { /** The parts of the page's frame, each once (catalog alike_build). */ shape?: string[]; address: string; facts: QyFacts; title: string; desc: string; h1: string; words: string[]; mark: string; main: string | null; own: string[]; hl: { lang: string; address: string }[]; hidden: boolean; status: number; hops: number; data: { type: string; missing: string[] }[]; lang: string; /** What the page asks to be shown when somebody shares it: title, text, address of the picture. */ share?: [title: string, text: string, picture: string]; /** Phone numbers and email addresses people can tap on this page, each once and in one form. */ /** Cookies set with the page: name, days (null: goes with the browser), protected, closed to scripts. */ cookies?: [string, number | null, number, number][]; reach?: string[]; /** What the page brings along or leads to: other websites, pictures, scripts and styles. The service looks at each once for the whole website. */ uses?: QyUses; /** Every other website this page links to; left out when there are more than 200. */ away?: string[] }
 export interface QyUses { html: number; out: string[]; pic: string[]; share?: string[]; js: string[]; css: string[]; /** Links to pages: where to, their words, and where on the page they stand (empty: in its own text); those of the own text first. */ links?: [to: string, words: string, zone: string][] }
 export interface QyFinding { id: string; group: string; level: QyLevel; page: string; count: number; type?: string; part?: string; /** The level the check has by itself, where the business chose another. */ usual?: QyLevel }
 
@@ -88,7 +88,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   // open to search
   const ownFind = /^\/(search|find|suche|buscar|recherche)\/?$/i.test(path) || ["s", "q", "query", "search"].some((k) => !!u.searchParams.get(k));
   const orders = [...meta("robots"), ...meta(QUERY_REG.robot.name.toLowerCase())].map((t) => (t.attrs["content"] ?? "").toLowerCase()).join(","), head = (H["x-robots-tag"] ?? "").toLowerCase(), says = (w: string): boolean => new RegExp(`\\b(${w}|none)\\b`).test(`${orders},${head}`);
-  page.hidden = says("noindex"); const blocked = robots ? !qyAllowed(robots, r.address) : false;
+  page.hidden = says("noindex"); page.shape = qyShape(p.tags); const blocked = robots ? !qyAllowed(robots, r.address) : false;
   const assets = [...all("script").map((t) => t.attrs["src"]), ...rel("stylesheet").map((t) => t.attrs["href"])].filter((x): x is string => !!x);
   Object.assign(f, { gone_day: qyYes(/unavailable_after/.test(`${orders},${head}`)), own_search_open: qyYes(ownFind && !page.hidden && !blocked && (!main || main === qyAddress(r.address))), noindex: qyYes(page.hidden), nofollow: qyYes(says("nofollow")), nosnippet: qyYes(/nosnippet|max-snippet:\s*0\b/.test(`${orders},${head}`)), robots_conflict: qyYes((/\bnoindex\b/.test(orders) && /(^|[,\s])index\b/.test(head)) || (/\bnoindex\b/.test(head) && /(^|[,\s])index\b/.test(orders))) });
   if (robots) Object.assign(f, { robots_blocked: qyYes(blocked), noindex_blocked: qyYes(blocked && page.hidden), asset_blocked: assets.filter((a) => { const x = full(a); return !!x && qySite(x) === qySite(r.address) && !qyAllowed(robots, x); }).length });
@@ -223,13 +223,18 @@ export function qyWhole(pages: QyPage[], s: QySiteFacts, front: string): QyFacts
   return f;
 }
 
+const QC_FRAME = new Set(["main", "article", "section", "aside", "header", "footer", "nav", "div", "form", "ul", "ol", "table", "figure", "dl"]);
+/** How a page is built: the boxes of its frame with their class names, each once and without numbers, which often change from page to page. */
+export function qyShape(tags: readonly QyTag[]): string[] {
+  const A = QUERY_REG.alike_build, out = new Set<string>(); for (const t of tags) { if (!QC_FRAME.has(t.name)) continue; const c = (t.attrs["class"] ?? "").split(/\s+/).map((x) => x.replace(/[-_]*\d[\w-]*/g, "")).filter((x) => x.length > 1).sort()[0] ?? ""; out.add([t.name, c].join(c ? "." : "").slice(0, A.letters)); if (out.size >= A.parts_most) break; }
+  return [...out].sort(); }
 // ---- asking the checks
 const qyHit = (op: string, v: number, want: number | readonly number[]): boolean => op === "eq" ? v === want : op === "gt" ? v > (want as number) : op === "lt" ? v < (want as number) : op === "in" ? (want as readonly number[]).includes(v) : v >= (want as readonly number[])[0]! && v <= (want as readonly number[])[1]!;
 export function qyCheck(facts: QyFacts, page: string, data: QyPage["data"] = [], limits: Record<string, number> = {}): { findings: QyFinding[]; asked: number; not_asked: number } {
   const out: QyFinding[] = []; let asked = 0, not = 0;
   for (const c of QUERY_REG.checks) {
     const v = facts[c.fact]; if (v === undefined) { not++; continue; } asked++;
-    const own = limits[c.id], want = own === undefined ? c.value : c.op === "between" ? [1, own - 1] : own;   // a business's own length: longer than this, or shorter than this
+    const own = limits[c.id], want = own === undefined ? c.value : Object.hasOwn(QUERY_REG.scope.limits_kb, c.id) ? own * 1_000 : c.op === "between" ? [1, own - 1] : own;   // a business's own length: longer than this, or shorter than this
     if (qyHit(c.op, v, want as number | readonly number[])) out.push({ id: c.id, group: c.group, level: c.level, page, count: c.op === "gt" && c.value === 0 ? v : 1 });
   }
   for (const d of data) { const need = (QUERY_REG.page_data as Record<string, Record<string, QyLevel>>)[d.type]!; asked += Object.keys(need).length; for (const m of d.missing) out.push({ id: ["data_", d.type, "_", m].join(""), group: "page_data", level: need[m]!, page, count: 1, type: d.type, part: m }); }

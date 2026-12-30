@@ -256,6 +256,23 @@ class See(unittest.TestCase):
             self.assertEqual(str(e.exception), why)
         self.assertTrue(ask("/rye", role="viewer")); self.assertRaises(PermissionError, ask, "/rye", role="client")
 
+    def test_pages_built_alike_and_pages_in_other_languages(self):
+        from services.query_check import alike_built
+        shop = tuple(f"div.a{i}" for i in "bcdefghijk"); near = shop[:-1] + ("ul.z",); blog = ("article", "h1", "p.lead"); g = dict(alike_built([(f"p{i}", shop) for i in range(4)] + [("p9", near), ("b1", blog), ("b2", blog), ("thin", ("div",))]))
+        self.assertEqual({g[f"p{i}"] for i in range(4)} | {g["p9"]}, {g["p1"]}, "nine parts of eleven are the same"); self.assertNotEqual(g["b1"], g["p1"]); self.assertNotIn("thin", g)
+        db, C = self.q.db.execute, self.q.check; [db("insert into qy_build values('m',?,?,?,?)", (S, F + x, "/" + x, n)) for x, n in (("a", 1), ("b", 1), ("c", 1), ("d", 1), ("e", 1), ("x", 2), ("y", 2))]
+        found = lambda x, i, st="open": db("insert into qy_found values('m',?,?,?,'{}','high',0,0,?,0,0,null)", (S, F + x, i, st)); [found(x, "h1_missing") for x in "abcd"]; [found(x, "title_long") for x in "abc"]; [found(x, "text_thin", "fixed") for x in "abcde"]
+        r = C.builds("m", S, {"/b": 7, "/a": 2}); self.assertEqual((r["all"], r["rows"][0]["n"], r["rows"][0]["visits"], r["rows"][0]["pages"][:2], r["rows"][0]["faults"]), (1, 5, 9, ["/b", "/a"], [["h1_missing", 4]]), "a fault on four fifths of the group, mended ones not counted, and two pages are no group")
+        self.assertIsNone(C.tongues("m", S, {})); name = lambda a, l, x: db("insert into qy_tongue values('m',?,?,?,?)", (S, F + a, l, F + x)); [db("insert into qy_web(owner, site, address) values('m',?,?)", (S, F + x)) for x in ("en", "fr", "de", "it", "en2", "fr2")]
+        for a in ("en", "fr"): name(a, "en", "en"); name(a, "fr", "fr"); name(a, "de", "de")
+        name("de", "de", "de")
+        for a in ("en2", "fr2"): name(a, "en", "en2"); name(a, "fr", "fr2")
+        r = C.tongues("m", S, {}); self.assertEqual((r["all"], r["broken"], r["langs"]), (2, 1, [["en", 2], ["fr", 2], ["de", 1]])); self.assertEqual(r["rows"][0], [["de", "/de", False], ["en", "/en", True], ["fr", "/fr", True]], "the German page names nobody back")
+
+    def test_days_on_which_words_were_added_or_removed(self):
+        self.go("follow", words=["rye", "oats"]); self.go("unfollow", word="oats"); self.assertEqual(self.q.keep.word_days("m", S, "2000-01-01"), [[Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T)), 2, 1]]); self.go("follow", words=["rye"]); self.assertEqual(self.q.keep.word_days("m", S, "2000-01-01")[0][1:], [2, 1], "a word that was there already is not added again")
+        self.assertEqual(self.q.keep.word_days("m", S, "2999-01-01"), [])
+
     def test_robots_published_addresses(self):
         L = Q.REG["logs"]["lists"]; ok = lambda x: {"status": 200, "body": json.dumps(x).encode()}
         self.web[L["Googlebot"]] = ok({"prefixes": [{"ipv4Prefix": "192.0.2.0/27"}, {"ipv6Prefix": "2001:db8::/64"}, {"ipv4Prefix": "rubbish"}]}); self.web[L["bingbot"]] = ok({"prefixes": [{"ipv4Prefix": "0.0.0.0/0"}]}); self.web[L["GPTBot"]] = ok([1]); self.web[L["CCBot"]] = {"status": 200, "body": b"<html>"}
