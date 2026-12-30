@@ -126,7 +126,7 @@ export class SmtpServer {
     let worst: Call | null = null, ip = ""; const now = Date.now(); for (const [c, x] of this.calls) { if (c.useful && now - c.heard < 60_000 || this.friends.has(x) && now - c.heard < 60_000) continue; if (!friend && now - c.since < 3000) continue; if (!worst || c.since < worst.since) { worst = c; ip = x; } }
     if (!worst) return false; this.drop(worst, ip); worst.away(); return true;
   }
-  listen(port = 0, host = "127.0.0.1"): Promise<number> { return new Promise((ok, bad) => { this.server.on("error", bad).listen(port, host, () => { ok(this.server.address().port); }); }); }
+  listen(port = 0, host = "127.0.0.1"): Promise<number> { return new Promise((ok, bad) => { this.server.on("error", bad).listen(port, host, 4096, () => { ok(this.server.address().port); }); }); }
   /** Stops taking new calls and lets the open ones finish the email they are in. */
   async stop(wait = 5000): Promise<void> { this.stopping = true; const closed = new Promise<void>((r) => { this.server.close(() => { r(); }); }), end = Date.now() + wait; while (this.calls.size && Date.now() < end) await new Promise((r) => { setTimeout(r, 20); }); for (const c of this.calls.keys()) c.end(); await Promise.race([closed, new Promise((r) => { setTimeout(r, 500); })]); }
 }

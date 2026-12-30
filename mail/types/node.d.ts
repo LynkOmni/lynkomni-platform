@@ -15,7 +15,7 @@ declare module "node:os" { export function tmpdir(): string; }
 declare module "node:net" {
   export interface Socket { on(e: "data", f: (b: Uint8Array) => void): this; on(e: "error", f: (e: Error) => void): this; on(e: "close" | "end" | "timeout" | "connect" | "drain", f: () => void): this; once(e: "drain" | "close" | "connect", f: () => void): this; removeAllListeners(e?: string): this;
     write(b: Uint8Array | string): boolean; end(b?: string): void; destroy(): void; setTimeout(ms: number): this; setNoDelay(on: boolean): this; pause(): this; resume(): this; readonly remoteAddress?: string; readonly destroyed: boolean }
-  export interface Server { on(e: "connection", f: (s: Socket) => void): this; listen(port: number, host: string, f: () => void): this; close(f?: () => void): this; address(): { port: number }; on(e: "error", f: (e: Error) => void): this; readonly listening: boolean }
+  export interface Server { on(e: "connection", f: (s: Socket) => void): this; listen(port: number, host: string, f: () => void): this; listen(port: number, host: string, backlog: number, f: () => void): this; close(f?: () => void): this; address(): { port: number }; on(e: "error", f: (e: Error) => void): this; readonly listening: boolean }
   export function createServer(o: { pauseOnConnect?: boolean }, f: (s: Socket) => void): Server; export function connect(port: number, host: string): Socket;
 }
 declare module "cloudflare:sockets" { export function connect(a: { hostname: string; port: number }, o: { secureTransport: "on" }): { readonly readable: ReadableStream<Uint8Array>; readonly writable: WritableStream<Uint8Array>; close(): Promise<void> }; }
@@ -33,7 +33,7 @@ declare module "node:http" {
   import type { Socket } from "node:net";
   export interface Incoming extends AsyncIterable<Uint8Array> { method?: string; url?: string; headers: Record<string, string | string[] | undefined>; statusCode?: number; socket: Socket; destroy(): void; on(e: "data", f: (b: Uint8Array) => void): this; on(e: "end", f: () => void): this; on(e: "error", f: (e: Error) => void): this }
   export interface Outgoing { setHeader(k: string, v: string): void; writeHead(s: number, h?: Record<string, string | string[]>): void; end(b?: Uint8Array | string): void; readonly headersSent: boolean }
-  export interface Server { on(e: "connection", f: (s: Socket) => void): this; listen(port: number, host: string, f: () => void): this; close(f?: () => void): this; closeAllConnections(): void; address(): { port: number } }
+  export interface Server { on(e: "connection", f: (s: Socket) => void): this; listen(port: number, host: string, f: () => void): this; listen(port: number, host: string, backlog: number, f: () => void): this; close(f?: () => void): this; closeAllConnections(): void; address(): { port: number } }
   export interface Asking { on(e: "timeout", f: () => void): this; on(e: "error", f: (e: Error) => void): this; end(b?: Uint8Array): void; destroy(): void }
   export type AskOptions = { method: string; headers: Record<string, string>; timeout: number; lookup: (h: string, o: { all?: boolean }, done: (e: Error | null, a: string | { address: string; family: number }[], f?: number) => void) => void };
   export function createServer(f: (q: Incoming, a: Outgoing) => void): Server; export function request(u: URL, o: AskOptions, f: (r: Incoming) => void): Asking;
