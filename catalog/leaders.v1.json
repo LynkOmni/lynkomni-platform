@@ -4888,6 +4888,13 @@
      "lynkomni": "One card for each person from a day to a day: a time changed, added or crossed out with a reason and the old line beside it, the place's own rounding and meal, confirmed by the person and by a manager, many at once, what changed since, and print, PDF, Word, Excel and CSV; rounding never takes time from a person",
      "built": true,
      "where": "people/timecards.py, core/attend_rules.py, ts/src/attendrules.ts, ts/src/timecardview.ts (catalog/attend-rules.v1.json)"
+    },
+    {
+     "id": "plan_leave_groups",
+     "leader": "Shift templates, weekly and rotating patterns, coverage against need, time off with limits, public holidays, employee groups and handing over a manager's work",
+     "lynkomni": "Named shifts, patterns of one to eight weeks, one day changed for one person, people planned and needed for each hour, leave by day or half day with a warning before it is saved, closed days from the country's holidays, groups with their own managers, and handing over that ends by itself and never gives PINs or devices; a missing check-out waits for the person's own shift",
+     "built": true,
+     "where": "people/attend_plan.py, core/attend_plan.py, ts/src/attendplan.ts, ts/src/attendplanview.ts (catalog/attend-rules.v1.json plan)"
     }
    ],
    "tasks_target": 20,

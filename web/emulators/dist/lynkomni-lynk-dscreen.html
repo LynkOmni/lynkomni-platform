@@ -1475,6 +1475,11 @@ body { margin: 0; min-height: 100vh; }
 /* a timecard: half when one side confirmed it, full when both did (the word is always there) */
 .tag.tc-half { background: var(--status-info-bg); color: var(--status-info-text); }
 .tag.tc-full { background: var(--status-success-bg); color: var(--status-success-text); }
+/* the week of everybody (LynkAttend): a day is one button with its whole text; the changed day opens under the person */
+.ap-cell { white-space: normal; text-align: start; font-weight: 500; }
+.ap-cell.ap-on { background: var(--brand-subtle); }
+@container (max-width: 900px) { .ap-week td .ap-cell { inline-size: 100%; } }
+.ap-week .tag { border-radius: var(--radius-small); white-space: normal; }
 
 /* MASTER UPDATE section 3 on every Business app device: the bell button and its badge, banners on the device screen, the
    staff lock screen, the manager's approval, LynkAssist's queued state and the card screens. Tokens only; logical CSS so

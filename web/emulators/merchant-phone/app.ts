@@ -136,6 +136,7 @@ import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 import { QueueRulesPage } from "../../../ts/src/queuerulesview.js";
 import type { QueueManagePage } from "../../../ts/src/queuemanageview.js";
 import type { TimecardPage } from "../../../ts/src/timecardview.js";
+import type { AttendPlanPage } from "../../../ts/src/attendplanview.js";
 import { QueueCounterPage } from "../../../ts/src/queuecounterview.js";
 
 interface BuildData {
@@ -395,12 +396,15 @@ const ATP: AttendPlace = madeLater<AttendPlace>((): AttendPlace => { const p = n
   who: () => S.role, now: Date.now, clock, devices: () => PH.att.devices.filter((d) => !d.locked), mine: () => PH.att.deviceId }); p.sample([["Riverside", [-1_303_200, 36_848_600], 50]]); return p; });
 /** The timecards of LynkAttend (ts/src/timecardview.ts, a later part). */
 let TC_PAGE: TimecardPage | null = null; const tcPage = (): TimecardPage => (TC_PAGE ??= new (late<typeof TimecardPage>("TimecardPage"))(PH.att, { look: () => atLook(), locale, tz: () => pack().tz }));
+/** The plan of LynkAttend (ts/src/attendplanview.ts, a later part): shifts, patterns, leave, groups and managers. */
+let AP_PAGE: AttendPlanPage | null = null; const apPage = (): AttendPlanPage => (AP_PAGE ??= new (late<typeof AttendPlanPage>("AttendPlanPage"))(PH.att, { look: () => atLook(), locale, tz: () => pack().tz, country: () => pack().code, place: shop }));
+const planLook = (): AtLook => ({ ...atLook(), ...(lateReady() ? { plan: { shifts: () => apPage().shiftsHtml(), leave: () => apPage().leaveHtml(), groups: () => apPage().groupsHtml() } } : {}) });
 const attendPlaceHtml = (): string => { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return ATP.html(); };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
-  attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, atLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
+  attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, planLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
   attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitCards() + visitorsView(PH.att, atLook()) },
-  attendance_checkers: { title: "ppl_checkers", draw: () => checkersView(PH.att, atLook()) }, attendance_shifts: { title: "ppl_at_shifts", draw: () => shiftsView(PH.att, atLook()) },
-  attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, atLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
+  attendance_checkers: { title: "ppl_checkers", draw: () => checkersView(PH.att, atLook()) }, attendance_shifts: { title: "ppl_at_shifts", draw: () => shiftsView(PH.att, planLook()) },
+  attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, planLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
   attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + attendPlaceHtml() + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
   attendance_door: { title: "ppl_door_title", draw: () => atDoor(PH.att, atLook(), SPEAK, true) + wasThisYou(PH.att, atLook()) + `<p class="sub">${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>` },
   attendance_reports: { title: "ppl_reports", draw: () => reportsView(PH.att, { ...atLook(), ...(lateReady() ? { cards: () => tcPage().html() } : {}) }) + fullCards() },

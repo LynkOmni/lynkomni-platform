@@ -20,6 +20,7 @@ from datetime import datetime
 from contract.tools.validate_contract import uuid4
 from core import attend_place as DOOR, attendance as R, regions, checks as CK
 from people import common
+from people.attend_plan import Plan
 from people.timecards import Timecards
 from people.common import EPOCH_DAY, NO_ZONE  # noqa: F401  (day numbers are counted from here)
 from services import billing
@@ -69,6 +70,7 @@ class Attendance:
         create table if not exists at_doors(place text primary key, merchant text, lat int, lon int, radius_m int, set_by text, at real);
         create table if not exists at_door_says(device_id text primary key, merchant text, says text, at real);
         create table if not exists at_seen(event_id text primary key);""")
+        s.plan = Plan(s)                                        # shifts, patterns, leave, groups and who looks after whom (people/attend_plan.py)
         s.cards = Timecards(s)                                  # a person's records as a card, with its two answers (people/timecards.py)
 
     # ---- small helpers
@@ -79,8 +81,10 @@ class Attendance:
     def _ent(s, merchant): return billing.Billing(s.p.c).entitlement(merchant, "lynkattend")
     def _log(s, merchant, by, what, member=None, now=None): s.db.execute("insert into at_history values(?,?,?,?,?)", (merchant, _now(now), by, what, member))
     def _is_manager(s, merchant, who): return s.db.execute("select 1 from at_managers where merchant=? and manager=?", (merchant, who)).fetchone() is not None
-    def _need_manager(s, merchant, who):
+    def _need_manager(s, merchant, who, member=None, now=None):
+        """A manager of the business; for one person, a manager who looks after that person's group."""
         if not s._is_manager(merchant, who): raise PermissionError("only_the_manager")
+        if member is not None and s.db.execute("select 1 from at_members where member_id=? and deleted is null", (member,)).fetchone() and not s.plan.may(merchant, who, member, now): raise PermissionError("another_group")
     def _tell(s, kind, person, event_id, now, record=None, business=None, role=None, facts=None):
         if s.n: return s.n.notify(kind, person, event_id, _now(now), facts=facts, record=record, business=business, role=role)
     def _managers(s, merchant): return [r[0] for r in s.db.execute("select manager from at_managers where merchant=?", (merchant,))]
@@ -192,7 +196,7 @@ class Attendance:
         return s.vault.get(r[0]) if r else None
     def change_set(s, merchant, member, set_name, by, now=None):
         """Changing the set needs the person's agreement again for a new means, so the PIN waits until it is given."""
-        s._need_manager(merchant, by); m = s._m(member)
+        s._need_manager(merchant, by, member, now); m = s._m(member)
         if set_name not in s.sets_for(m["place"]): raise ValueError("means_not_allowed_in_country")
         s.db.execute("update at_members set set_name=?, confirmed=0 where member_id=?", (set_name, member))
         s.cloud.event(merchant, "AttendanceSetChanged", {"member_id": member, "set": set_name}, now); s._log(merchant, by, "set_changed", member, now); s.db.commit()
@@ -209,7 +213,7 @@ class Attendance:
         m = s._m(member)
         return [x for x in ("face", "finger") if x in m["set"].split("_") and x not in json.loads(m["enrolled"])]
     def confirm(s, merchant, member, by, now=None):
-        s._need_manager(merchant, by); m = s._m(member)
+        s._need_manager(merchant, by, member, now); m = s._m(member)
         if "no_sharing" not in json.loads(m["covers"]) or any(x in m["set"].split("_") and x not in json.loads(m["covers"]) for x in ("face", "finger")): raise ValueError("the_person_has_not_agreed")
         s.db.execute("update at_members set confirmed=1 where member_id=?", (member,)); s._log(merchant, by, "confirmed", member, now); s.db.commit()
 
@@ -225,7 +229,7 @@ class Attendance:
         s.db.execute("insert into at_pins values(?,?,?)", (group, h(pin), member))
         return pin
     def create_pin(s, merchant, member, by, now=None):
-        s._need_manager(merchant, by); m = s._m(member)
+        s._need_manager(merchant, by, member, now); m = s._m(member)
         if not m["confirmed"]: raise ValueError("confirm_first")
         if m["pin_state"] != "none": raise ValueError("this_person_has_a_pin")
         pin = s._new_pin(m["group"], member)
@@ -233,19 +237,19 @@ class Attendance:
         s.cloud.event(merchant, "AttendancePinCreated", {"member_id": member, "pin_group_id": m["group"]}, now); s._log(merchant, by, "pin_created", member, now); s.db.commit()
     def recreate_pin(s, merchant, member, by, now=None):
         """A blocked PIN is dead for ever; the new one is created and sent the same way."""
-        s._need_manager(merchant, by); m = s._m(member)
+        s._need_manager(merchant, by, member, now); m = s._m(member)
         if m["pin_state"] != "blocked": raise ValueError("only_a_blocked_pin_is_re_created")
         pin = s._new_pin(m["group"], member)
         s.db.execute("update at_members set pin_ref=?, pin_state='live' where member_id=?", (s.vault.put(member, "pin", pin), member))
         s.cloud.event(merchant, "AttendancePinRecreated", {"member_id": member}, now); s._log(merchant, by, "pin_re_created", member, now); s.db.commit()
     def block_pin(s, merchant, member, by, now=None):
-        s._need_manager(merchant, by); s._m(member)
+        s._need_manager(merchant, by, member, now); s._m(member)
         s.db.execute("update at_members set pin_state='blocked' where member_id=?", (member,))
         s.cloud.event(merchant, "AttendancePinBlocked", {"member_id": member, "reason": "manager"}, now); s._log(merchant, by, "pin_blocked", member, now); s.db.commit()
     def send_pin(s, merchant, member, channel, by, now=None):
         """The PIN and the IDCN go together, only to the person's own contact. A text message waits for the messaging partner in
         that country ("Coming to your country soon."); email and LynkChat work everywhere."""
-        s._need_manager(merchant, by); m = s._m(member)
+        s._need_manager(merchant, by, member, now); m = s._m(member)
         if channel not in SEND_CHANNELS: raise ValueError("email, LynkChat or text message")
         if m["pin_state"] != "live": raise ValueError("no_live_pin")
         if channel in PARTNER_CHANNELS:
@@ -257,7 +261,7 @@ class Attendance:
         return {"state": "sent", "channel": channel}
     def show_pin(s, merchant, member, by, now=None):
         """Hidden as dots on the dashboard; every Show is recorded."""
-        s._need_manager(merchant, by); m = s._m(member)
+        s._need_manager(merchant, by, member, now); m = s._m(member)
         if not m["pin_ref"]: raise ValueError("no_pin")
         s.cloud.event(merchant, "AttendancePinShown", {"member_id": member, "by": by}, now); s._log(merchant, by, "pin_shown", member, now); s.db.commit()
         return s.vault.get(m["pin_ref"])
@@ -367,6 +371,7 @@ class Attendance:
         r = s.db.execute("select member, in_at, out_at, minutes, history from at_records where record_id=? and merchant=?", (record_id, merchant)).fetchone()
         if not r: raise KeyError("no such record")
         if r[0] == by: raise PermissionError("own_record")
+        s._need_manager(merchant, by, r[0], now)
         new_in, new_out = in_at if in_at is not None else r[1], out_at if out_at is not None else r[2]
         if new_out is not None and new_out < new_in: raise ValueError("a check-out comes after its check-in")
         history = json.loads(r[4]) + [{"in_at": r[1], "out_at": r[2], "minutes": r[3], "changed_by": by, "reason": reason, "at": _now(now)}]
@@ -386,15 +391,15 @@ class Attendance:
 
     # ---- missed check-out, leave, warning signs
     def set_leave(s, merchant, member, from_day, to_day, by, now=None):
-        s._need_manager(merchant, by); s._m(member)
+        s._need_manager(merchant, by, member, now); s._m(member)
         s.db.execute("insert into at_leave values(?,?,?)", (member, from_day, to_day)); s._log(merchant, by, "leave_approved", member, now); s.db.commit()
     def _on_leave(s, member, at): return s.db.execute("select 1 from at_leave where member=? and from_day<=? and to_day>=?", (member,) + (s._local(s._tz(member), at)[0],) * 2).fetchone() is not None
     def mark_no_check_out(s, merchant, now=None):
         """2 hours after the shift ends on the place's own clock (at midnight without shifts; a night shift ends the next day) an open record is marked "No check-out"; the manager fixes the time."""
         n, out = _now(now), []
-        for (rec, place, in_at) in s.db.execute("select record_id, place, in_at from at_records where merchant=? and out_at is null", (merchant,)).fetchall():
+        for (rec, place, in_at, member) in s.db.execute("select record_id, place, in_at, member from at_records where merchant=? and out_at is null", (merchant,)).fetchall():
             pl = s._place(place); day, minute = s._local(pl["tz"], in_at)
-            if n >= s._midnight(pl["tz"], day, R.no_check_out_due(minute, pl["shift_end_min"])) and s._flag(merchant, rec, "no_check_out", n): out.append(rec)
+            if n >= s._midnight(pl["tz"], day, R.no_check_out_due(minute, s.plan.end_of(member, day) or pl["shift_end_min"])) and s._flag(merchant, rec, "no_check_out", n): out.append(rec)
         return out
     def _sign(s, merchant, member, sign, record, now):
         if s.db.execute("select 1 from at_signs where member=? and sign=? and record=?", (member, sign, record)).fetchone(): return None
@@ -509,7 +514,7 @@ class Attendance:
         for (in_at, minutes) in s.db.execute("select in_at, minutes from at_records where member=? and minutes is not null", (member,)).fetchall():
             if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], s._local(pl["tz"], in_at)[0], minutes, n + years * 365 * DAY))
         s.db.execute("delete from at_records where member=?", (member,)); s.db.execute("delete from at_checkers where member=?", (member,)); s.db.execute("delete from at_leave where member=?", (member,))
-        s.db.execute("delete from at_names where member=?", (member,)); s.cards.forget(member)
+        s.db.execute("delete from at_names where member=?", (member,)); s.cards.forget(member); s.plan.forget(member)
         s.vault.delete_subject(member)
         s.db.execute("update at_members set deleted=?, id_ref=null, idcn_ref=null, contact_ref=null, pin_ref=null, id_check=null, pin_state='none' where member_id=?", (n, member))
         eid = s.cloud.event(merchant, "AttendanceDetailsDeleted", {"member_id": member, "by": by}, n)

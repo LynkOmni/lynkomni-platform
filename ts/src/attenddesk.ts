@@ -76,6 +76,9 @@ export class AttendDesk {
   private lastMinutes = 0;
   /** The timecards of this page (ts/src/timecardview.ts), a later part. */
   extCards: { act: (w: string, v: string) => void; input: (k: string, v: string) => boolean } | null = null;
+  /** The plan of this page (ts/src/attendplanview.ts), a later part; and the group each person is in. */
+  extPlan: { act: (w: string, v: string) => void; input: (k: string, v: string) => boolean; end: (person: string, at: number) => number | null } | null = null;
+  groups: string[] = []; groupOf: Record<string, string> = {};
   constructor(private emit: AtEmit, readonly plans: Record<AtTier, AtPlan>, private now: () => number = Date.now) {}
   static freshDoor(dir: "in" | "out" = "in"): DoorState { return { step: "pin", dir, pin: "", pinFails: 0, pausedUntil: 0, member: null, attempts: [], broken: [], typed: "", checker: null, out: null, note: "", minutes: 0, ownLang: false }; }
 
@@ -227,6 +230,7 @@ export class AttendDesk {
   corrected(rec: string, person: string, why: string): void { this.emit("AttendanceCorrected", { record_id: rec, by: this.me, reason: why === "missed_check_out" || why === "device_clock_wrong" ? why : "other" }); this.log(why === "missed_check_out" ? "corrected_missed_check_out" : "card_changed", person); }
   /** A manager took the confirmation of a card back. */
   tookBack(person: string): void { this.log("card_taken_back", person); }
+  planned(what: string, person: string | null = null): void { this.log(what, person); }
   private flag(rec: Rec, flag: string): void { if (rec.flags.includes(flag)) return; rec.flags.push(flag); this.emit("CheckInFlagged", { record_id: rec.id, flag }); }
   /** "Not me" on the person's own phone: the record is flagged and the manager is told at once. */
   notMe(recId: string): void { const rec = this.recs.find((r) => r.id === recId); if (rec) { this.flag(rec, "not_me"); this.messages = this.messages.filter((m) => m.rec !== recId); } }
@@ -239,7 +243,7 @@ export class AttendDesk {
    *  The minutes count from midnight of the check-in's own day, so more than 1440 is the next day (a night shift). */
   markNoCheckOut(minuteOfDay: number): number {
     let n = 0;
-    for (const r of this.recs) if (r.outAt === null) { const d = new Date(r.inAt); if (minuteOfDay >= noCheckOutDue(d.getHours() * 60 + d.getMinutes(), this.shiftEnd) && !r.flags.includes("no_check_out")) { this.flag(r, "no_check_out"); n++; } }
+    for (const r of this.recs) if (r.outAt === null) { const d = new Date(r.inAt); if (minuteOfDay >= noCheckOutDue(d.getHours() * 60 + d.getMinutes(), this.extPlan?.end(r.person, r.inAt) ?? this.shiftEnd) && !r.flags.includes("no_check_out")) { this.flag(r, "no_check_out"); n++; } }
     return n;
   }
   fixCheckOut(recId: string): boolean {
@@ -304,6 +308,7 @@ export class AttendDesk {
   input(key: string, value: string): boolean {
     if (!key.startsWith("at:")) return false;
     const k = key.slice(3);
+    if (k.startsWith("p:")) return this.extPlan?.input(k.slice(2), value) ?? false;
     if (k.startsWith("c:")) return this.extCards?.input(k.slice(2), value) ?? false;
     if (k === "name" && this.draft) this.draft.name = value.slice(0, 60);
     else if (k === "idnum" && this.draft) this.draft.idNumber = value.replace(/\s/g, "").slice(0, 24);
@@ -316,6 +321,7 @@ export class AttendDesk {
     if (!a.startsWith("at:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     switch (k) {
+      case "p": this.extPlan?.act(v, a.split(":").slice(3).join(":")); break;
       case "c": this.extCards?.act(v, a.split(":").slice(3).join(":")); break;
       case "new": this.startDraft(); break;
       case "doc": if (this.draft && !this.draft.id && (v === "official" || v === "work")) this.draft.idDoc = v; break;
@@ -372,7 +378,7 @@ export class AttendDesk {
 }
 
 // ---- drawing ------------------------------------------------------------------------------------------------------------
-export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean; /** the timecards, once their part is here */ cards?: () => string }
+export interface AtLook { t: T; icon: Icon; clock: (ms: number) => string; money: (usdCents: number) => string; online: boolean; partner: boolean; mayManage: boolean; /** the timecards, once their part is here */ cards?: () => string; /** the plan, leave and groups, once their part is here */ plan?: { shifts: () => string; leave: () => string; groups: () => string } }
 const atOn = (on: boolean): string => `aria-pressed="${on}"`;
 const atChip = (s: St, L: AtLook): string => `<span class="chip st-${s}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></span>`;
 const atTag = (text: string, kind = ""): string => `<span class="tag ${kind}">${esc(text)}</span>`;
@@ -402,7 +408,7 @@ export function peopleView(d: AttendDesk, L: AtLook): string {
     : `<li><p class="sub">${esc(L.t("ppl_at_no_requests"))}</p></li>`;
   return atCard("people_list", L.t("ppl_people"), `<button type="button" class="primary inline" data-act="at:new" ${atOff(!L.mayManage)}>${esc(L.t("ppl_at_register"))}</button>${d.full() ? `<p class="info">${esc(L.t("ppl_at_limit", { n: d.plan().people_included }))}</p>` : ""}<ul class="list">${rows}</ul>`)
     + atCard("pin_group", L.t("ppl_at_pin_group"), `<p>${esc(L.t("ppl_at_group_used", { used: g.used, size: g.size }))}</p>${g.warn ? `<p class="info" role="status">${esc(L.t("ppl_at_group_warn"))}</p>` : ""}<p class="sub">${esc(L.t("ppl_at_group_note"))}</p>`)
-    + atCard("requests", L.t("ppl_at_requests"), `<ul class="list">${reqList}</ul><div class="ph-row"><button type="button" class="ghost small" data-act="at:days:7" ${atOff(!reqs.length)}>${esc(L.t("ppl_at_sandbox_days", { n: 7 }))}</button></div><p class="sub">${esc(L.t("ppl_at_req_note"))}</p>`);
+    + atCard("requests", L.t("ppl_at_requests"), `<ul class="list">${reqList}</ul><div class="ph-row"><button type="button" class="ghost small" data-act="at:days:7" ${atOff(!reqs.length)}>${esc(L.t("ppl_at_sandbox_days", { n: 7 }))}</button></div><p class="sub">${esc(L.t("ppl_at_req_note"))}</p>`) + (L.plan ? L.plan.groups() : "");
 }
 
 /** Each desk message through the shared part (section 4C point 2): the field it is about and how to fix it. */
@@ -487,9 +493,10 @@ export function checkersView(d: AttendDesk, L: AtLook): string {
 export function shiftsView(d: AttendDesk, L: AtLook): string {
   const opts: [string, string][] = [["960", "16:00"], ["1020", "17:00"], ["1080", "18:00"], ["none", L.t("ppl_at_no_shift")]];
   return atCard("shift_times", L.t("ppl_at_shift_end"), `<div class="ph-choices small">${opts.map(([v, label]) => `<button type="button" class="ph-choice" data-act="at:shift:${v}" ${atOn(String(d.shiftEnd ?? "none") === v)} ${atOff(!L.mayManage)}><strong dir="ltr">${esc(label)}</strong></button>`).join("")}</div>`)
-    + atCard("missed_check_out", L.t("ppl_at_no_check_out"), `<p>${esc(L.t("ppl_at_no_check_out_rule"))}</p>`);
+    + (L.plan ? L.plan.shifts() : "") + atCard("missed_check_out", L.t("ppl_at_no_check_out"), `<p>${esc(L.t("ppl_at_no_check_out_rule"))}</p>`);
 }
 export function leaveView(d: AttendDesk, L: AtLook): string {
+  if (L.plan) return L.plan.leave();
   return atCard("leave_list", L.t("ppl_at_leave"), `<p class="sub">${esc(L.t("ppl_at_leave_note"))}</p><ul class="list">${d.people.map((p) => `<li><button type="button" class="ph-toggle" data-act="at:leave:${p.id}" ${atOn(p.onLeave)} ${atOff(!L.mayManage)}><span>${esc(p.name)}</span><strong>${esc(L.t(p.onLeave ? "ppl_at_on_leave" : "ppl_at_at_work"))}</strong></button></li>`).join("")}</ul>`);
 }
 export function eventsView(d: AttendDesk, L: AtLook): string {

@@ -18,5 +18,18 @@
  "card_days": 62,
  "why": ["missed_check_out", "device_clock_wrong", "missed_check_in", "double", "wrong_time", "agreed", "other"],
  "group": 40,
- "find": 60
+ "find": 60,
+ "plan_rule": "The plan of LynkAttend: named shifts, weekly patterns that may run over several weeks, one day changed for one person, days the place is closed, leave from a day to a day or for half a day, how many people are needed in the hours of a day, groups of people, and which manager looks after which groups. Leave says only that somebody is away, never why. A leave that puts more people away than the owner's own number is shown before it is saved and never refused by itself. Too little rest between two shifts is shown beside the shift. A manager may hand over to another person from a day to a day; it ends by itself and gives only what that manager had. LynkHR keeps the kinds of leave, balances, open shifts and swaps; nothing of it is kept twice. Nothing here measures a person.",
+ "plan": {
+  "name": 30,
+  "shift_minutes": 720,
+  "rest_minutes": 660,
+  "weeks": [1, 8],
+  "leave_days": 366,
+  "parts": ["whole", "morning", "afternoon"],
+  "most": [1, 500],
+  "need": [1, 999],
+  "groups": 60,
+  "hand_days": 366
+ }
 }

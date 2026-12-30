@@ -20,7 +20,7 @@ interface TcAnswer { mark: string; counted: number; at: number }
 interface TcForm { rec: string; day: string; from: string; to: string; why: string; no: string }
 export interface TcHost { look: () => AtLook; locale: () => string; tz: () => string; now?: () => number }
 export class TimecardPage {
-  private span: AtcSpan = "last_week"; private open = ""; private find = ""; private form: TcForm | null = null; private crossing = ""; private why = "double"; private said = ""; private no = "";
+  private span: AtcSpan = "last_week"; private open = ""; private find = ""; private group = ""; private form: TcForm | null = null; private crossing = ""; private why = "double"; private said = ""; private no = "";
   rule: AtcRule = {}; private set = { step: "1", meal: false, after: "360", minutes: "30", bad: [] as string[] };
   private whole: Record<string, number[]> = {}; private answers = new Map<string, { person: TcAnswer | null; manager: TcAnswer | null }>();
   /** SANDBOX: times of the past weeks, labelled Sample; a check-in at this door stands beside them. */
@@ -76,10 +76,10 @@ export class TimecardPage {
     else if (w === "rule") { const s = this.set, r: AtcRule = { ...(s.step === "1" ? {} : { step: Number(s.step) }), ...(s.meal ? { meal: { after: Number(s.after), minutes: Number(s.minutes) } } : {}) }; s.bad = atcRuleWrong(r); if (!s.bad.length) { this.rule = r; this.said = L.t("wf_ok_saved"); } }
   }
   private input(k: string, v: string): boolean {
-    const f = this.form; if (k === "find") { this.find = v; return true; } if (k === "why") { this.why = v; return false; } if (k === "step" || k === "after" || k === "minutes") { this.set[k] = v; return false; }
+    const f = this.form; if (k === "find") { this.find = v; return true; } if (k === "group") { this.group = v; return true; } if (k === "why") { this.why = v; return false; } if (k === "step" || k === "after" || k === "minutes") { this.set[k] = v; return false; }
     if (f && (k === "day" || k === "from" || k === "to" || k === "reason")) f[k === "reason" ? "why" : k] = v; return false;
   }
-  private shown(): AttendDesk["people"] { const q = this.find.trim().toLocaleLowerCase(); return this.d.people.filter((p) => !q || p.name.toLocaleLowerCase().includes(q)); }
+  private shown(): AttendDesk["people"] { const q = this.find.trim().toLocaleLowerCase(); return this.d.people.filter((p) => (!this.group || this.d.groupOf[p.id] === this.group) && (!q || p.name.toLocaleLowerCase().includes(q))); }
   private day(n: number, long = false): string { return new Intl.DateTimeFormat(this.h.locale(), { timeZone: "UTC", ...(long ? { dateStyle: "medium" } : { weekday: "short", day: "numeric", month: "short" }) }).format(n * TC_DAY); }
   private hm(L: AtLook, m: number): string { return L.t("ppl_at_h_m", { h: Math.floor(m / 60), m: m % 60 }); }
   private whyName(L: AtLook, w: string): string { return L.t(w === "device_clock_wrong" ? "ppl_flag_device_clock_wrong" : w === "other" ? "ppl_at_hand_other" : `ppl_tc_why_${w}`); }
@@ -87,7 +87,7 @@ export class TimecardPage {
     const s = atcSpan(this.span, this.today()), p = this.d.person(this.open), doc = screenDoc("at:c:out", p ? `${L.t("ppl_tc_title")}: ${p.name}` : L.t("ppl_tc_title"), [`${this.day(s[0], true)} – ${this.day(s[1], true)}`, L.t("of_out_made", { date: this.day(this.today(), true) })]); if (!doc || !p) return doc;
     return { ...doc, sections: [...doc.sections, { heading: L.t("ppl_tc_title"), lines: [`${L.t("ppl_tc_sig_person")}: ______________________________`, `${L.t("ppl_tc_sig_manager")}: ______________________________`] }] };
   }
-  private select(L: AtLook, id: string, key: string, label: string, opts: [string, string][], now: string): string { return `<label class="field" for="${id}"><span>${esc(label)}</span><select id="${id}" data-in="at:c:${key}">${opts.map(([v, x]) => `<option value="${v}" ${v === now ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`; }
+  private select(L: AtLook, id: string, key: string, label: string, opts: [string, string][], now: string): string { return `<label class="field" for="${id}"><span>${esc(label)}</span><select id="${id}" data-in="at:c:${key}">${opts.map(([v, x]) => `<option value="${esc(v)}" ${v === now ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`; }
   private formHtml(L: AtLook): string {
     const f = this.form!, box = (id: string, k: "day" | "from" | "to", label: string, type: string, eg: string): string => `<label class="field" for="${id}"><span>${esc(label)}</span><input id="${id}" type="${type}" data-in="at:c:${k}" value="${esc(f[k])}" placeholder="${eg}" dir="ltr"></label>`;
     return `<div class="ql" data-item="card_form"><p class="nm">${esc(L.t(f.rec ? "change" : "ppl_tc_add"))}</p>${box("tcD", "day", L.t("ppl_sv_type_date"), "date", "2026-12-24")}<div class="ph-row">${box("tcF", "from", L.t("ppl_check_in"), "time", "08:00")}${box("tcT", "to", L.t("ppl_at_check_out"), "time", "17:00")}</div>
@@ -113,7 +113,7 @@ export class TimecardPage {
     const S = this.set, num = (id: string, k: "after" | "minutes", label: string): string => `<label class="field" for="${id}"><span>${esc(t(label))}</span><input id="${id}" data-in="at:c:${k}" inputmode="numeric" value="${esc(S[k])}" placeholder="${k === "after" ? 360 : 30}" dir="ltr"${off}></label>`, one = this.open && l.some((p) => p.id === this.open) ? this.one(L, this.open) : "";
     const card = (item: string, title: string, body: string): string => `<div class="card ph-card" data-item="${item}" role="group" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${body}</div>`;
     return card("hours_report", t("ppl_tc_title"), `<div class="ph-row" role="group">${ATCR.spans.map((x) => `<button type="button" class="ghost small" data-act="at:c:span:${x}" aria-pressed="${x === this.span}">${esc(t(name[x]!))}</button>`).join("")}</div><p class="sub">${esc(this.day(s[0], true))} – ${esc(this.day(s[1], true))} <span class="tag">${esc(t("ppl_qm_sample"))}</span></p>
-      <label class="field" for="tcFind"><span>${esc(t("ppl_tc_find"))}</span><input id="tcFind" type="search" data-recents="at:cards" data-in="at:c:find" value="${esc(this.find)}" placeholder="${esc(t("hint_name"))}" autocomplete="off"></label>
+      <label class="field" for="tcFind"><span>${esc(t("ppl_tc_find"))}</span><input id="tcFind" type="search" data-recents="at:cards" data-in="at:c:find" value="${esc(this.find)}" placeholder="${esc(t("hint_name"))}" autocomplete="off"></label>${this.d.groups.length ? this.select(L, "tcG", "group", t("of_group"), [["", t("ppl_ap_all_groups")], ...this.d.groups.map((g): [string, string] => [g, g])], this.group) : ""}
       ${one || (l.length ? `<div class="of-room"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${esc(t(h))}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="sub">${esc(t("ppl_tc_none"))}</p>`)}${one ? `<button type="button" class="ghost inline" data-act="at:c:open:${this.open}">${esc(t("ppl_tc_everybody"))}</button>` : `<button type="button" class="primary inline" data-act="at:c:all"${off}>${esc(t("ppl_tc_yes_all"))}</button>`}
       ${this.said ? `<p class="info" role="status">${esc(this.said)}</p>` : ""}${outputsHtml((k) => t(k), esc, "at:c:out", "ghost small")}<p class="sub">${esc(t("ppl_tc_rule"))}</p>`)
       + card("card_rule", t("ppl_tc_how"), `<div class="ql">${this.select(L, "tcStep", "step", t("ppl_tc_step"), ATCR.steps.map((x) => [String(x), x === 1 ? t("ppl_tc_step1") : t("sk_minutes", { n: x })]), S.step)}<button type="button" class="ph-toggle" data-act="at:c:mealon" aria-pressed="${S.meal}"${off}><span>${esc(t("ppl_tc_meal_on"))}</span><strong>${esc(t(S.meal ? "ppl_on" : "ppl_off"))}</strong></button>

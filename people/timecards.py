@@ -22,8 +22,8 @@ class Timecards:
         m = s.a._m(member)
         if m["merchant"] != merchant: raise PermissionError("another business")
         return m
-    def _manager(s, merchant, member, by, why=None):
-        s.a._need_manager(merchant, by); s._of(merchant, member)
+    def _manager(s, merchant, member, by, why=None, now=None):
+        s.a.plan.need(merchant, by, member, now)
         if member == by: raise PermissionError("own_record")
         if why is not None and why not in A.R["why"]: raise ValueError("reason_missing")
 
@@ -45,10 +45,10 @@ class Timecards:
                                             (member, s.a._midnight(tz, first), s.a._midnight(tz, last + 1))).fetchall():
             day, minute = s.a._local(tz, a); out.append({"id": rid, "day": day, "in": minute, "out": None if b is None else minute + int((b - a) // 60), "gone": gone is not None})
         return out
-    def card(s, merchant, member, first, last, by):
+    def card(s, merchant, member, first, last, by, now=None):
         """The card for a manager, or for the person themself."""
         m = s._of(merchant, member)
-        if by != member: s.a._need_manager(merchant, by)
+        if by != member: s.a.plan.need(merchant, by, member, now)
         if not 0 <= last - first < A.R["card_days"]: raise ValueError("days")
         rows, rule = s._rows(member, first, last), s.rule(m["place"])
         whole = [d for (d,) in s.db.execute("select day from at_whole_days where member=? and day between ? and ?", (member, first, last))]
@@ -59,21 +59,21 @@ class Timecards:
 
     # ---- this is right
     def answer(s, merchant, member, first, last, by, as_manager, now=None):
-        if as_manager: s.a._need_manager(merchant, by)
-        c = s.card(merchant, member, first, last, by); today = s.a._local(s.a._tz(member), s.a._at(now))[0]
+        if as_manager: s.a.plan.need(merchant, by, member, now)
+        c = s.card(merchant, member, first, last, by, now); today = s.a._local(s.a._tz(member), s.a._at(now))[0]
         no = A.answer_no(by, member, as_manager, c["open"], last, today)
         if no: raise ValueError(no)
         s.db.execute("insert or replace into at_answers values(?,?,?,?,?,?,?,?)", (member, first, last, int(as_manager), by, s.a._at(now), c["mark"], c["counted"]))
         s.a._log(merchant, by, "card_right", member, now); s.db.commit()
     def answer_many(s, merchant, members, first, last, by, now=None):
         """A manager's yes for several people at once: whoever has something open stays out, with the reason."""
-        s.a._need_manager(merchant, by); out = {}
+        s.a.plan.boss(merchant, by, now); out = {}
         for m in members:
             try: s.answer(merchant, m, first, last, by, True, now); out[m] = None
-            except ValueError as e: out[m] = str(e)
+            except (ValueError, PermissionError) as e: out[m] = str(e)
         return out
     def take_back(s, merchant, member, first, last, by, as_manager, why, now=None):
-        if as_manager: s._manager(merchant, member, by, why)
+        if as_manager: s._manager(merchant, member, by, why, now=now)
         elif by != member: raise PermissionError("not_yours")
         if s.db.execute("delete from at_answers where member=? and from_day=? and to_day=? and as_manager=?", (member, first, last, int(as_manager))).rowcount: s.a._log(merchant, by, f"card_taken_back_{why}", member, now)
         s.db.commit()
@@ -81,7 +81,7 @@ class Timecards:
     # ---- changes: always a reason, never the own record, the old line stays
     def whole_day(s, merchant, member, day, by, why, on=True, now=None):
         """The meal of one day is given back (or taken off again)."""
-        s._manager(merchant, member, by, why)
+        s._manager(merchant, member, by, why, now=now)
         if on: s.db.execute("insert or replace into at_whole_days values(?,?,?,?)", (member, day, by, why))
         else: s.db.execute("delete from at_whole_days where member=? and day=?", (member, day))
         s.a._log(merchant, by, "card_meal", member, now); s.db.commit()
@@ -92,20 +92,20 @@ class Timecards:
     def change(s, merchant, record_id, by, why, in_at, out_at, now=None):
         r = s.db.execute("select member, in_at, out_at, minutes, history from at_records where record_id=? and merchant=?", (record_id, merchant)).fetchone()
         if not r: raise KeyError("no such record")
-        s._manager(merchant, r[0], by, why); s._check(r[0], in_at, out_at, why, now, but=record_id)
+        s._manager(merchant, r[0], by, why, now=now); s._check(r[0], in_at, out_at, why, now, but=record_id)
         old = json.loads(r[4]) + [{"in_at": r[1], "out_at": r[2], "minutes": r[3], "changed_by": by, "reason": why, "at": s.a._at(now)}]
         s.db.execute("update at_records set in_at=?, out_at=?, minutes=?, history=? where record_id=?", (in_at, out_at, None if out_at is None else int((out_at - in_at) // 60), json.dumps(old), record_id))
         s.db.execute("delete from at_gone where record_id=?", (record_id,)); s._told(merchant, record_id, by, why, r[0], now)
     def add(s, merchant, member, by, why, in_at, out_at, now=None):
         """A check-in and check-out the door never saw: marked as made by hand."""
-        s._manager(merchant, member, by, why); s._check(member, in_at, out_at, why, now); rid = str(uuid.uuid4())
+        s._manager(merchant, member, by, why, now=now); s._check(member, in_at, out_at, why, now); rid = str(uuid.uuid4())
         s.db.execute("insert into at_records values(?,?,?,?,null,?,?,'hand',null,null,?,?,?)", (rid, merchant, member, s.a._m(member)["place"], in_at, out_at, json.dumps(["by_hand"]), None if out_at is None else int((out_at - in_at) // 60),
                                                                                               json.dumps([{"in_at": None, "out_at": None, "minutes": None, "changed_by": by, "reason": why, "at": s.a._at(now)}])))
         s._told(merchant, rid, by, why, member, now); return rid
     def cross_out(s, merchant, record_id, by, why, now=None):
         r = s.db.execute("select member, in_at, out_at, minutes, history from at_records where record_id=? and merchant=?", (record_id, merchant)).fetchone()
         if not r: raise KeyError("no such record")
-        s._manager(merchant, r[0], by, why); old = json.loads(r[4]) + [{"in_at": r[1], "out_at": r[2], "minutes": r[3], "changed_by": by, "reason": why, "at": s.a._at(now)}]
+        s._manager(merchant, r[0], by, why, now=now); old = json.loads(r[4]) + [{"in_at": r[1], "out_at": r[2], "minutes": r[3], "changed_by": by, "reason": why, "at": s.a._at(now)}]
         s.db.execute("update at_records set out_at=coalesce(out_at, in_at), minutes=0, history=? where record_id=?", (json.dumps(old), record_id)); s.db.execute("insert or replace into at_gone values(?,?,?)", (record_id, by, why))
         s._told(merchant, record_id, by, why, r[0], now)
     def _told(s, merchant, record_id, by, why, member, now):
