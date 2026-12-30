@@ -5,7 +5,8 @@
  *  ids and codes only, never a name, an address or anyone's words. Times are whole minutes since 1970 (UTC), days YYYY-MM-DD. */
 import { SUPPORT_RULES } from "./support.generated.js";
 import type { LiveSupport, SuAsk, SuLevel, SuMessage, SuRes, SuTopic } from "./supportlive.js";
-import type { HlpAnswer, HlpReader, LiveHelp } from "./helplive.js";
+import { hlpTypedMoney } from "./helplive.js";
+import type { HlpAnswer, HlpReader, LiveHelp, HlpRes } from "./helplive.js";
 import { STATUS_SERVICES } from "./status.generated.js";
 import type { LiveStatus, StState, StStep } from "./statuslive.js";
 
@@ -33,6 +34,20 @@ export class SupportAutomations {
   private readonly rated = new Map<string, number>();                                        // case, stars
   readonly tooMany: { sender: string; day: string }[] = [];
   constructor(private readonly S: LiveSupport, private readonly H: LiveHelp, private readonly status: LiveStatus, private readonly reader: (account: string) => HlpReader) {}
+
+  /** An article begun from a solved ticket: the answers, without the person's name, web and email addresses and long numbers. Never from an urgent matter. */
+  articleFrom(who: string, id: string, name: string): { title: string; text: string } | null {
+    const c = this.S.forHelper(who, id); if (!c || c.fast || !this.H.can(who, "write")) return null; let x = c.messages.filter((m) => m.from === "helper" && !m.file).map((m) => m.text).join("\n\n"); if (!x) return null;
+    x = x.replace(/\S+@\S+|https?:\/\/\S+|[+\d][\d ().-]{4,}\d|LO[A-Z]+-[\d-]+/g, "…"); for (const n of [...new Set([name, ...name.split(/\s+/)])].sort((a, b) => b.length - a.length)) if ([...n].length > 1) x = x.replaceAll(n, "…"); return { title: "", text: x };
+  }
+  /** Saved as a draft that waits for somebody else at LynkFAQ. */
+  saveArticle(who: string, id: string, title: string, text: string): HlpRes {
+    const c = this.S.forHelper(who, id), body = text.split(/\n{2,}/).map((p) => p.replace(/\*\*/g, "").trim()).filter(Boolean); if (!c) return { ok: false, why: "missing" }; if (hlpTypedMoney(`${title}\n${text}`)) return { ok: false, why: "typed" };
+    let n = 1; while (this.H.get(`from_desk_${n}`)) n++; const key = `from_desk_${n}`, r = this.H.write(who, { id: key, kind: c.topic === "payments" || c.topic === "billing" ? "money" : "how_to", service: c.service, audience: "everyone", title, summary: body[0] ?? "", body }); return r.ok ? this.H.submit(who, key) : r;
+  }
+  /** Articles from the desk that wait for this person's yes. */
+  articlesWaiting(who: string): { id: string; title: string; body: readonly string[] }[] { return this.H.can(who, "approve") ? this.H.articles.filter((a) => a.id.startsWith("from_desk_") && a.state === "in_review" && a.writer !== who && !a.approvals.includes(who)) : []; }
+  answerArticle(who: string, id: string, yes: boolean, at: number): HlpRes { if (!yes) return this.H.sendBack(who, id); const r = this.H.approve(who, id); if (r.ok && this.H.get(id)!.state === "approved" && this.H.can(who, "publish")) return this.H.publish(who, id, sauDay(at)); return r; }
 
   switch(id: SauId, on: boolean): void { if (on) this.off.delete(id); else this.off.add(id); }
   /** Once per event: false when it ran for this already or is switched off. */

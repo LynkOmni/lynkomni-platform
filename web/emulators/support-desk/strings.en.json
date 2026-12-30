@@ -362,5 +362,13 @@
  "sup_history": "Save this ticket",
  "sud_say_solve": "Send and mark solved",
  "sud_list_full": "This list is full. Remove something first.",
- "sud_moved": "Someone else has this ticket now. Your answer was not sent."
+ "sud_moved": "Someone else has this ticket now. Your answer was not sent.",
+ "ohd_from": "Write a help article from this",
+ "ohd_from_rule": "Names and long numbers are taken out. Read it before you show it.",
+ "ohv_approve": "Approve",
+ "ohx_waits": "Saved. It waits for a second person to approve it.",
+ "ohe_days": "Each day",
+ "ohr_day": "Day",
+ "sow_l_articles": "Help articles",
+ "sud_no_money": "Take the amount of money out of the text first."
 }

@@ -44,7 +44,7 @@ import { SUPPORT_RULES } from "../../../ts/src/support.generated.js";
 /** The files themselves stay on this device in the sample; a real one goes to the cloud's store. */
 const FILES = new Map<string, Blob>();
 const TYPED = (): boolean => ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName ?? "") && (document.activeElement as HTMLInputElement).type !== "file" && (document.activeElement as HTMLInputElement).value !== "";
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "written_down", "emails_set_aside", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger", "several_at_once", "on_a_break", "ready_answers", "aside_and_followed", "answer_taken_back", "lead_sets_up"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "written_down", "emails_set_aside", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger", "several_at_once", "on_a_break", "ready_answers", "aside_and_followed", "answer_taken_back", "article_from_ticket", "lead_sets_up"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -87,7 +87,7 @@ const look = (): SudLook => ({ t, esc, lang: W.htmlLang(), reg: CHAT, name: (id)
 function stage(k: Stage): void {
   S.stage = k; const m = (h: number, min = 0): number => DAY + h * 60 + min;
   H = new LiveSupport([{ id: "ana", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }, { id: "lea", desk: "technical", langs: ["en"], lead: true, online: false, last: 0 }, { id: "sam", desk: "safety", langs: ["en"], lead: true, online: true, last: 0 }]);
-  const help = new LiveHelp({ wren: "writer", eda: "editor" }, {}), today = "2026-01-01";
+  const help = new LiveHelp({ wren: "writer", eda: "editor", ana: "writer", bilal: "writer", lea: "editor" }, {}), today = "2026-01-01";
   help.write("wren", { id: "printer", kind: "how_to", service: "pos", audience: "everyone", title: t("sud_x_printer"), summary: t("sud_x_fix"), body: [t("sud_x_fix")] }); help.submit("wren", "printer"); help.approve("eda", "printer"); help.publish("eda", "printer", today);
   A = new SupportAutomations(H, help, new LiveStatus({}, 0), (account) => ({ account, signedIn: true, businessStaff: false, partner: false, staff: false }));
   Object.assign(V, newSudState(V.me, m(10)));
@@ -130,14 +130,15 @@ function stage(k: Stage): void {
     if (k === "practice") { H.judge("lea", p1, true); s(); V.care.practice = V.me === "ana"; V.care.issue = "printer"; } else { lea.online = true; V.board = V.me === "lea"; if (k === "change_tried") { V.care.tryIssue = "printer"; V.care.tryTo = "billing"; V.care.tried = true; } }
   }
   if (k === "new_problem" || k === "new_problem_lead") { H.release({ change: [{ id: "printer" }, { id: "sync_stuck" }] }); if (k === "new_problem") { H.writeSample("lea", "printer", t("sud_x_printer")); H.sampleFresh("ana", "printer"); V.care.practice = V.me === "ana"; } else { H.helpers.find((h) => h.id === "lea")!.online = true; V.board = V.me === "lea"; } }
-  if (k === "ready_answers" || k === "aside_and_followed" || k === "answer_taken_back" || k === "lead_sets_up") {
+  if (k === "ready_answers" || k === "aside_and_followed" || k === "answer_taken_back" || k === "article_from_ticket" || k === "lead_sets_up") {
     H.helpers.push({ id: "bilal", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }); const lea = H.helpers.find((h) => h.id === "lea")!; for (const x of ["sud_t_technical", "sud_t_orders", "sud_t_complaint"]) H.addLabel("lea", t(x));
     H.addReady("lea", t("sud_x_printer"), t("ohv_ready_hint", { name: "{name}", number: "{number}" }), true); H.addReady("lea", t("sud_x_photo"), `${t("sud_x_fix")}\n- ${t("sud_x_photo")}`, true); H.addReady("ana", t("sud_x_same"), t("sud_x_fix"), false);
     const old = ask("grace", "sud_x_printer", m(7), { issue: "printer" }), o = H.find(old)!; o.helper = "bilal"; o.step = "assigned"; H.say("bilal", old, `**${t("sud_x_fix")}**`, m(7, 5)); H.resolve("bilal", old, m(7, 6)); H.rate("grace", old, 5, m(7, 8)); H.rateSay("grace", old, t("sud_x_fix"), m(7, 8));
     const other = ask("dora", "sud_x_same", m(9, 40)), x = H.find(other)!; x.helper = "bilal"; x.step = "assigned"; H.follow("ana", other); H.say("bilal", other, t("sud_x_fix"), m(9, 50)); H.label("ana", a, t("sud_t_technical"));
     if (k === "ready_answers") V.more.tool = "ready"; if (k === "answer_taken_back") smHold(H, V, t, `**${t("sud_x_fix")}**\n- ${t("sud_x_photo")}`, {}, Date.now() + 3_600_000);
+    if (k === "article_from_ticket") { H.say("ana", a, t("sud_x_fix"), m(9, 57)); const x = A.articleFrom("ana", a, NAMES["ama"]!)!; V.more.article = { ...x, tried: "" }; }
     if (k === "aside_and_followed") { H.say("ana", b, t("sud_x_fix"), m(9, 57)); H.setAside("ana", b, m(9) + 2 * 1440, m(9, 58)); H.say("ana", a, t("sud_x_fix"), m(9, 57)); V.more.tool = "aside"; }
-    if (k === "lead_sets_up") { lea.online = true; V.board = V.me === "lea"; }
+    if (k === "lead_sets_up") { A.saveArticle("bilal", old, t("sud_x_printer"), t("sud_x_fix")); for (let d = 1; d < 8; d++) for (let i = 0; i < (d * 5) % 7; i++) { const y = H.find(ask(`d${d}-${i}`, "sud_x_drawer", m(8) - d * 1440))!; y.answered = y.asked; y.step = "closed"; y.resolved = m(9) - d * 1440 + (i > 3 ? 1440 : 0); } lea.online = true; V.board = V.me === "lea"; }
   }
   if (k === "evening") V.now = m(19, 50);
   if (k === "offered" || k === "end_of_shift" || k === "team_board") teamDay(k, a, b);

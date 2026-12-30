@@ -109,6 +109,8 @@ export class LiveHelp {
     return { ok: true, id };
   }
   /** Published from a day (today when none is given) to an end day (none: no end). Every fact must be known and no money typed. */
+  /** Sent back to its writer, by somebody who may approve it. */
+  sendBack(who: string, id: string): HlpRes { const a = this.get(id); if (!this.can(who, "approve")) return { ok: false, why: "role" }; if (a?.state !== "in_review") return { ok: false, why: a ? "move" : "missing" }; if (a.writer === who) return { ok: false, why: "own" }; a.approvals = []; a.state = "draft"; return { ok: true, id }; }
   publish(who: string, id: string, today: string, from = "", end = ""): HlpRes {
     if (!this.can(who, "publish")) return { ok: false, why: "role" };
     const a = this.step(id, "published"); if (!a) return { ok: false, why: this.get(id) ? "move" : "missing" };

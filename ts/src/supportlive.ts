@@ -352,6 +352,16 @@ export class LiveSupport {
   }
   /** The words of ratings for a lead: never whose they are, the newest first. */
   ratedWords(lead: string): { stars: number; text: string }[] { const h = this.helper(lead); return h?.lead ? this.cases.filter((c) => c.said && c.stars !== undefined && c.desk === h.desk).sort((a, b) => b.resolved! - a.resolved!).slice(0, 20).map((c) => ({ stars: c.stars!, text: c.said! })) : []; }
+  /** Nothing but thanks, in the ticket's language or in English. A question mark always counts as something else. */
+  onlyThanks(text: string, lang: string): boolean {
+    if (/[?\u061f\uff1f]/.test(text)) return false; const plain = (s: string): string => ` ${s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `, W = SR.automations.thanks.words as Readonly<Record<string, readonly string[]>>;
+    let x = plain(text), hit = false; for (const w of [...(W[lang] ?? W[lang.split("-")[0]!] ?? []), ...W["en"]!].map(plain).sort((a, b) => b.length - a.length)) while (x.includes(w)) { x = x.replace(w, "  "); hit = true; } return hit && !x.trim();
+  }
+  /** Tickets that came and that were solved, day by day, for a lead: numbers only. */
+  days(lead: string, n: number, at: number): { day: number; came: number; solved: number }[] {
+    const h = this.helper(lead); if (!h?.lead) return []; const today = Math.floor(at / 1440), mine = this.cases.filter((c) => c.desk === h.desk && c.asked !== null && c.step !== "joined");
+    return Array.from({ length: n }, (_, i) => today - n + 1 + i).map((day) => ({ day, came: mine.filter((c) => Math.floor(c.asked! / 1440) === day).length, solved: mine.filter((c) => c.resolved !== null && Math.floor(c.resolved / 1440) === day).length }));
+  }
   // ---- by hand at the desk (SUPPORT, 2026-12-30) ----
   readonly answers: SuReady[] = [];
   readonly labels: { desk: SuDeskId; name: string }[] = [];
@@ -413,8 +423,10 @@ export class LiveSupport {
       if (r.ok) { const next = this.find(r.id!)!; next.after = c.id; if (next.step === "assistant") this.person(next.id, at); }
       return r;
     }
+    const only = c.step === "resolved" && c.asked !== null && this.onlyThanks(text, c.lang);
     delete c.aside; c.messages.push({ from: "person", who: mate ? by : c.account, text: text.trim(), at, origin: c.id });
     if (c.step === "waiting_for_person") { this.resume(c, at); if (c.helper && this.helper(c.helper)?.online) c.step = "assigned"; else { c.step = "waiting"; c.written = true; } }
+    else if (only) this.log(c, c.account, "thanked", at);
     else if (c.step === "resolved") {
       this.unwon(c.id); this.log(c, c.account, "reopened", at); c.pauses.push({ from: c.resolved!, to: at }); c.resolved = null; c.lines.push({ kind: "reopened", who: c.account, to: "", desk: c.desk, at });
       if (c.asked === null) { c.step = "assistant"; this.person(c.id, at); }        // LynkAssist's answer was not enough after all

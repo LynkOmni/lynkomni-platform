@@ -376,6 +376,7 @@
    "out_mb": 10,
    "rule": "One reply per case with its number and promise. Automatic mail is never answered. Mail that carries the number of the sender's own case is added to it; a number of someone else's case is ignored and never confirmed. More than 20 new cases a day from one sender open no more, and staff see it."
   },
+  "thanks": {"rule": "A message to a solved ticket that only says thank you leaves it solved; anything else, or a question mark, opens it again. English counts in every language.", "words": {"am": ["አመሰግናለሁ"], "ar": ["شكرًا"], "be": ["Дзякуй"], "bg": ["Благодаря"], "bn": ["ধন্যবাদ"], "bs": ["Hvala"], "ckb": ["سوپاس"], "de": ["Danke"], "el": ["Ευχαριστώ"], "en": ["Thank you", "Thanks"], "es": ["Gracias"], "fa": ["ممنون"], "fil": ["Salamat"], "fr": ["Merci"], "ha": ["Na gode"], "he": ["תודה"], "hi": ["धन्यवाद"], "hr": ["Hvala"], "hu": ["Köszönöm"], "id": ["Terima kasih"], "it": ["Grazie"], "ja": ["ありがとう"], "ko": ["감사합니다"], "ms": ["Terima kasih"], "nb": ["Takk"], "nl": ["Bedankt"], "pl": ["Dziękuję"], "ps": ["مننه"], "pt": ["Obrigado"], "qu": ["Añay"], "ro": ["Mulțumesc"], "ru": ["Спасибо"], "rw": ["Murakoze"], "sd": ["مهرباني"], "sm": ["Faʻafetai"], "sr": ["Хвала"], "sr-Latn": ["Hvala"], "sv": ["Tack"], "sw": ["Asante"], "ta": ["நன்றி"], "th": ["ขอบคุณ"], "tr": ["Teşekkürler"], "ug": ["رەھمەت"], "uk": ["Дякую"], "ur": ["شکریہ"], "vi": ["Cảm ơn"], "yi": ["אַ דאַנק"], "yo": ["Ẹ ṣé"], "zh-Hans": ["谢谢"], "zh-Hant": ["謝謝"], "zu": ["Ngiyabonga"]}},
   "rating": {
    "stars": [
     1,

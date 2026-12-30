@@ -84,14 +84,14 @@ function sudCase(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState
   return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${supDangerHtml(L.t, c)}${ticketFactsHtml(L, c)}${c.after ? `<p>${L.esc(L.t("sud_linked", { id: H.find(c.after)?.ref ?? "" }))}</p>` : ""}
     <div class="sud-clocks">${sudClock(L, "sud_first", k.reply, c.answered !== null || !sudOpen(c))}${sudClock(L, "sud_resolve", k.resolve, !sudOpen(c))}</div>${ticketNeedsHtml(H, L, c)}${c.mail ? noticeHtml(L.t, { level: c.mail.sure ? "info" : "warning", text: L.t(c.mail.sure ? "sud_mail" : "sud_unsure"), how: L.t("sud_mail_how") }) : ""}${tried}
     <article class="sud-block sud-talk">${talk}${acts}</article>
-    ${sudOpen(c) ? moreToolsHtml(H, L, st, c, mine) : ""}${mine ? ticketToolsHtml(H, L, st, c) + supportPassHtml(H, L, st, c) : ""}
+    ${sudOpen(c) ? moreToolsHtml(H, A, L, st, c, mine) : ""}${mine ? ticketToolsHtml(H, L, st, c) + supportPassHtml(H, L, st, c) : ""}
     <article class="sud-block"><h3>${L.esc(L.t("sud_add_note"))}</h3><p class="sud-only">${L.esc(L.t("sud_note_only"))}</p>${notes.map((m) => `<p class="sud-noted"><strong>${L.esc(L.name(m.who))}</strong> ${L.esc(m.text)}</p>`).join("")}
       <label class="field" for="sudNote"><span>${L.esc(L.t("sud_note"))}</span><input id="sudNote" data-in="sud:note" value="${L.esc(st.note)}" placeholder="${L.esc(L.t("sud_note_hint"))}" autocomplete="off"></label>${sudBtn(L, "sud:note", "sud_add_note", "ghost")}</article>
     ${sudOthers(H, L, st, c)}${sudHistory(L, c)}</div>`;
 }
 /** The whole desk for the helper signed in. */
 export function supportDeskHtml(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState): string {
-  return `${st.msg ? `<div class="sud-msg">${noticeHtml(L.t, st.msg)}</div>` : ""}${supportBarHtml(H, L, st)}${st.shift ? supportShiftHtml(H, L, st) : ""}${st.board ? supportBoardHtml(H, L, st) : st.board2.on ? ticketBoardHtml(H, L, st) : st.care.practice && mayPractise(H, st) ? practiceHtml(H, L, st) : `${restHtml(H, L, st)}${supportOffersHtml(H, L, st)}<div class="sud-grid">${sudList(H, L, st)}${sudCase(H, A, L, st)}</div>`}`;
+  return `${st.msg ? `<div class="sud-msg">${noticeHtml(L.t, st.msg)}</div>` : ""}${supportBarHtml(H, L, st)}${st.shift ? supportShiftHtml(H, L, st) : ""}${st.board ? supportBoardHtml(H, A, L, st) : st.board2.on ? ticketBoardHtml(H, L, st) : st.care.practice && mayPractise(H, st) ? practiceHtml(H, L, st) : `${restHtml(H, L, st)}${supportOffersHtml(H, L, st)}<div class="sud-grid">${sudList(H, L, st)}${sudCase(H, A, L, st)}</div>`}`;
 }
 const sudOk = (t: SudLook["t"], key: string): Notice => ({ level: "success", text: t(key) });
 const sudEmpty = (t: SudLook["t"], key: string, field: string, focus: string): Notice => ({ level: "error", text: t(key), fix: { label: t(field), focus } });
@@ -105,8 +105,8 @@ export function sudSay(H: LiveSupport, st: SudState, t: SudLook["t"], text: stri
 }
 /** The desk's own acts (the chat's stay with the host). True: draw again. */
 export function supportDeskAct(H: LiveSupport, A: SupportAutomations, st: SudState, t: SudLook["t"], act: string, langs: readonly string[] = ["en"], L?: SudLook): boolean {
-  const [, what = "", a = ""] = act.split(":"); if (what !== "open") st.msg = null; if (moreAct(H, st, t, what, a, L)) return true; if (["solve", "offer", "tolead", "endshift", "note", "join"].includes(what)) smRelease(H, st, t); if (supportTeamAct(H, st, t, act, langs)) return true; if (quickAct(H, st, t, what, a)) return true; if (ticketBoardAct(H, st, t, act)) { if (what === "tickets") st.care.practice = false; return true; }
-  if (what === "open") { H.opened(st.me, a, st.now); H.sawIt(st.me, a); st.more.tool = ""; st.board2.on = false; st.care.practice = false; st.board2.tool = ""; Object.assign(st, { open: a, draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" } }); return true; }
+  const [, what = "", a = ""] = act.split(":"); if (what !== "open") st.msg = null; if (moreAct(H, A, st, t, what, a, L)) return true; if (["solve", "offer", "tolead", "endshift", "note", "join"].includes(what)) smRelease(H, st, t); if (supportTeamAct(H, st, t, act, langs)) return true; if (quickAct(H, st, t, what, a)) return true; if (ticketBoardAct(H, st, t, act)) { if (what === "tickets") st.care.practice = false; return true; }
+  if (what === "open") { H.opened(st.me, a, st.now); H.sawIt(st.me, a); st.more.tool = ""; st.more.article = null; st.board2.on = false; st.care.practice = false; st.board2.tool = ""; Object.assign(st, { open: a, draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" } }); return true; }
   if (what === "use") { st.draft = sudDraft(A.suggest(st.me, st.open, st.now)?.answer?.sentences ?? [], []) || st.draft; return true; }
   if (!st.online && (what === "solve" || what === "note" || what === "join")) { st.msg = sudOffline(t); return true; }
   if (what === "solve") { if (H.resolve(st.me, st.open, st.now).ok) { st.open = sudMine(H, st.me)[0]?.id ?? ""; st.msg = sudOk(t, "sud_ok_solved"); H.assign(st.now); } return true; }
