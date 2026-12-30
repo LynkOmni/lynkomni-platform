@@ -18,7 +18,7 @@ export class CwCare extends CwShop {
   private mine(I: LiveInbox): MyData { const M = new MyData(); M.places.push({ name: "chat", list: (p) => I.convs.filter((c) => c.customer === p).map((c) => ({ id: c.id, business: CW_HERE, kind: "conversation", at: c.opened, keep: null })), remove: (_p, ids) => I.forget(ids) }); return M; }
   private aboutPage(): string {
     const I = this.c.inbox(), seen = new Set<string>(), people = I.convs.filter((c) => c.customer && !seen.has(c.customer) && !!seen.add(c.customer)).map((c) => [c.customer, this.who(c)[0]] as [string, string]);
-    if (!people.length) return `${this.top("cht_about")}${this.section("cc_conversations", this.none())}`;
+    if (!people.length) return `${this.top("cht_about")}${this.section("cc_conversations", this.noChats())}`;
     const p = people.some(([id]) => id === this.f["cust"]) ? this.f["cust"]! : people[0]![0], theirs = I.convs.filter((c) => c.customer === p), num = (n: number): string => n.toLocaleString(this.c.lang()), all = [CW_OWNER];
     const parts = glance(CW_OWNER, [{ part: "cc_conversations", roles: all, read: () => num(theirs.length) }, { part: "of_messages", roles: all, read: () => num(theirs.reduce((s, c) => s + I.of(c.id).length, 0)) }, { part: "cc_col_waiting", roles: all, read: () => num(theirs.reduce((s, c) => s + I.unanswered(c.id).length, 0)) }, { part: "crl_f_lang", roles: all, read: () => [...new Set(theirs.map((c) => c.lang))].join(", ") }]);
     const words = theirs.flatMap((c) => I.customerView(c.id)).slice(-5).map((m) => [cwEsc(m.fromCustomer ? people.find(([id]) => id === p)![1] : this.c.business()), cwEsc(m.text)]);

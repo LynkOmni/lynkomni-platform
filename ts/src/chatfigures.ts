@@ -44,3 +44,9 @@ export function chatStaff(rows: readonly FigRow[], today: number, anHour: number
   }
   return out;
 }
+/** The customers' own answers to "How good was the help?" (services/chat_automations.py ratings): one entry for each time it was asked, null while
+ *  not answered. How many gave each score only from five answers up, never who. */
+export function chatRatings(asked: readonly (number | null)[]): { asked: number; answered: number; scores: number[] | null } {
+  const R = CHAT_WORLD.team.rating, got = asked.filter((x): x is number => x !== null);
+  return { asked: asked.length, answered: got.length, scores: got.length >= R.min_answers ? Array.from({ length: R.scale }, (_, i) => got.filter((x) => x === i + 1).length) : null };
+}

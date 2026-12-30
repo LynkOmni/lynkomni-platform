@@ -18,7 +18,7 @@ export class CwSale extends CwOwn {
   private get sales(): [ChatSale, ChatSaleRow][] { return [this.joined_, this.own_].flatMap((s) => (s ? s.all.map((r) => [s, r] as [ChatSale, ChatSaleRow]) : [])).sort((a, b) => b[1].at - a[1].at); }
   protected override more(page: string): string { return page === "cht_sale" ? this.salePage() : super.more(page); }
   private salePage(): string {
-    const chats = this.chats(); if (!chats.length && !this.sales.length) return `${this.top("cht_sale")}${this.section("cc_conversations", this.none())}`;
+    const chats = this.chats(); if (!chats.length && !this.sales.length) return `${this.top("cht_sale")}${this.section("cc_conversations", this.noChats())}`;
     const conv = chats.some(([id]) => id === this.f["salechat"]) ? this.f["salechat"]! : chats[0]?.[0] ?? "", c = this.c.inbox().conv(conv);
     if (c && this.f["salefor"] !== conv) { this.f["salefor"] = conv; this.f["salechat"] = conv; this.f["salename"] = /^gu-\d+$/.test(c.customer) ? "" : c.customer; }          // the name the chat already knows
     const items = this.c.sell?.()?.items ?? [], typed = !items.some((i) => i.sku === this.f["saleitem"]), pick = items.length ? this.select("saleitem", "of_item", [["", this.t("fb_reason_other")], ...items.map((i) => [i.sku, `${i.what} · ${this.c.money(i.price)}`] as [string, string])]) : "";

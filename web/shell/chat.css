@@ -147,6 +147,8 @@
 .oc-sign { inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-control); background: none; font-size: 24px; line-height: 1; cursor: pointer; }
 .oc-sign:hover { background: var(--bg-subtle); }
 .oc-chosen { justify-items: start; }
+.oc-owe { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.oc-owe li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; overflow-wrap: anywhere; }
 .oc-poll { inline-size: min(320px, 100%); }
 .oc-opts { display: grid; gap: 6px; inline-size: 100%; }
 button.secondary.oc-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; inline-size: 100%; min-block-size: 48px; text-align: start; overflow-wrap: anywhere; }

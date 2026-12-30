@@ -9,6 +9,7 @@ import type { ShVote } from "./chatgroup.js";
 import { LiveCaptions } from "./chatspeech.js";
 import type { ChatMsg } from "./chatview.js";
 import { CHAT_WORLD } from "./chatworld.generated.js";
+import { copyFieldHtml } from "./copyfield.js";
 import { noticeHtml } from "./errorbox.js";
 
 export const OM_ME = "me";
@@ -18,7 +19,7 @@ export interface OmPort {
   /** The person's own chats that can be written to now, never a locked, blocked or left one. */
   chats: () => { id: string; name: string }[]; name: (conv: string) => string;
   /** Sample words the business says on the practice call, in another language, and LynkOmni's own translation of them. */
-  said: () => { lang: string; text: string }; reads: (text: string, from: string, to: string) => string | null | undefined;
+  said: () => { lang: string; text: string }; /** A code nobody can guess, for a link into a shared chat, and its whole address. */ code: () => string; link: (code: string) => string; money: (minor: number) => string; reads: (text: string, from: string, to: string) => string | null | undefined;
 }
 /** What the page does itself: sends a message on, or puts a card into the open chat. */
 export interface OmDone { on?: { msg: string; to: string[] }; card?: { kind: string; label: string } }
@@ -30,15 +31,15 @@ export class OwnMore {
   /** The message being sent on, and the chats picked for it. */
   onMsg = ""; readonly onTo = new Set<string>(); /** The chats the last one went to, said until the next step. */ went: string[] = []; /** Messages that came from another chat, as both sides see it. */ readonly sentOn = new Set<string>();
   readonly desk = new CallDesk("max"); calling = false; private caps = new LiveCaptions((x, from, to) => this.p.reads(x, from, to) ?? null); private step = 0; private back: number = OM_BACK[0];
-  readonly shared = new LiveShared("max"); /** The page's shared chats, by the chat's own id. */ readonly groups = new Map<string, string>();
-  asking: { q: string; o: string[] } | null = null; leaving = false; private bad = "";
+  readonly shared = new LiveShared("max", () => this.p.code()); /** The page's shared chats, by the chat's own id. */ readonly groups = new Map<string, string>();
+  asking: { q: string; o: string[] } | null = null; leaving = false; /** The link shown to pass on. */ inviting = false; private bad = "";
   constructor(private p: OmPort) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.p.t(k, v);
   private at = (): number => Math.floor(this.p.now() / OM_MIN);
   private btn(act: string, word: string, cls = "secondary", more = ""): string { return `<button type="button" class="${cls}" data-act="oc:${this.p.esc(act)}"${more}>${this.p.esc(word)}</button>`; }
   private minutes(n: number): string { return new Intl.NumberFormat(this.p.lang(), { style: "unit", unit: n < 60 ? "minute" : "hour", unitDisplay: "long" }).format(n < 60 ? n : n / 60); }
   /** Leaving a chat: what was half chosen goes. A call goes on. */
-  leave(): void { this.onMsg = ""; this.onTo.clear(); this.calling = false; this.asking = null; this.leaving = false; this.bad = ""; this.went = []; }
+  leave(): void { this.onMsg = ""; this.onTo.clear(); this.calling = false; this.asking = null; this.leaving = false; this.inviting = false; this.bad = ""; this.went = []; }
 
   // ---- sending a message on ------------------------------------------------------------------------------------------------------
   onButton(m: ChatMsg): string { return omMay(m) ? this.btn(`on:${m.id}`, this.t("oc_on")) : ""; }
@@ -72,10 +73,11 @@ export class OwnMore {
 
   // ---- a shared chat: who is here, and asking everyone -----------------------------------------------------------------------------
   /** The page's sample shared chat: another customer opened it, asked a question, and somebody answered. */
-  sample(conv: string, o: { record: string; opener: string; friend: string; staff: string; me: string; question: string; options: string[] }): string {
+  sample(conv: string, o: { record: string; opener: string; friend: string; staff: string; me: string; question: string; options: string[]; /** Who takes what, at which price in whole minor units, and the delivery all share. */ order: [string, string, number][]; shared: number }): string {
     const S = this.shared, at = this.at() - 40, id = S.open({ about: "order", record: o.record, by: "g1", name: o.opener }, at).id!; this.groups.set(conv, id);
     const code = S.invite(id, "g1", at).code!; for (const [who, name, staff] of [["g2", o.friend, false], ["g3", o.staff, true], [OM_ME, o.me, false]] as const) S.join(code, { id: who, name, staff }, true, at);
-    const v = S.ask(id, "g1", o.question, o.options, at + 1).id!; S.vote(id, v, "g2", 0); return v;
+    const v = S.ask(id, "g1", o.question, o.options, at + 1).id!; S.vote(id, v, "g2", 0);
+    for (const [who, sku, price] of o.order) S.order(id, who, sku, 1, price); S.agree(id, "g1", o.shared); S.paid(id, "g1", S.owe(id)[0]!.owes, "sample-g1"); return v;
   }
   private find(vote: string): { chat: string; v: ShVote } | null { for (const c of this.shared.chats.values()) { const v = c.votes.find((x) => x.id === vote); if (v) return { chat: c.id, v }; } return null; }
   isIn(conv: string): boolean { const c = this.shared.chats.get(this.groups.get(conv) ?? ""); return !!c && c.ended === null && c.people.some((x) => x.id === OM_ME && x.left === null); }
@@ -98,8 +100,20 @@ export class OwnMore {
     return `<div class="oc-box" role="group" aria-label="${e(this.t("oc_poll"))}">${f("oc-pq", "pq", this.t("pc_card_poll"), a.q, this.t("oc_g_s1"))}${a.o.map((o, i) => f(`oc-po${i}`, `po:${i}`, this.t("oc_p_o", { n: i + 1 }), o, this.t(`oc_g_o${(i % 3) + 1}`))).join("")}${this.bad ? noticeHtml(this.p.t, { level: "error", text: this.t("oc_p_why"), how: this.t("oc_p_why_how") }) : ""}<div class="pc-picks" data-order="fixed" data-why="steps">${this.btn("pollsend", this.t("oc_p_send"), "primary")}${a.o.length < OM_SHARED.options_max ? this.btn("pollmore", this.t("oc_p_more")) : ""}${this.btn("pollno", this.t("ch_cancel"))}</div></div>`;
   }
   groupChoices(conv: string): string {
-    if (!this.isIn(conv)) return "";
-    return `<div class="pc-picks" data-order="fixed" data-why="most_used">${this.btn("poll", this.t("oc_poll"))}${this.btn("gleave", this.t("oc_g_leave"))}</div>${this.leaving ? noticeHtml(this.p.t, { level: "warning", text: this.t("oc_g_leave_ask"), fix: { label: this.t("oc_g_leave"), act: "oc:gleaveyes" }, also: [{ label: this.t("ch_cancel"), act: "oc:gleaveno" }] }) : ""}`;
+    if (!this.isIn(conv)) return this.payHtml(conv);
+    return `${this.payHtml(conv)}<div class="pc-picks" data-order="fixed" data-why="most_used">${this.btn("poll", this.t("oc_poll"))}${this.btn("ginvite", this.t("pp_invite"), "secondary", ` aria-expanded="${this.inviting}"${this.p.online() ? "" : ` disabled data-why="${this.p.esc(this.t("pn_needs_net"))}"`}`)}${this.btn("gleave", this.t("oc_g_leave"))}</div>${this.inviteHtml(conv)}${this.leaving ? noticeHtml(this.p.t, { level: "warning", text: this.t("oc_g_leave_ask"), fix: { label: this.t("oc_g_leave"), act: "oc:gleaveyes" }, also: [{ label: this.t("ch_cancel"), act: "oc:gleaveno" }] }) : ""}`;
+  }
+  /** Who pays what: each their own things and an equal part of what is shared. It stays the same whoever leaves; paid only when the payment provider says so. */
+  mine(conv: string): number { return this.shared.stillOwed(this.groups.get(conv) ?? "").find((x) => x.person === OM_ME)?.owes ?? 0; }
+  mePaid(conv: string, amount: number, ref: string): void { this.shared.paid(this.groups.get(conv) ?? "", OM_ME, amount, ref); }
+  private payHtml(conv: string): string {
+    const c = this.shared.chats.get(this.groups.get(conv) ?? ""), e = this.p.esc; if (!c?.frozen) return ""; const left = new Map(this.shared.stillOwed(c.id).map((x) => [x.person, x.owes])), due = left.get(OM_ME) ?? 0;
+    const rows = c.frozen.map((x) => `<li><span data-names="off" dir="auto">${e(c.people.find((q) => q.id === x.person)?.name ?? "")}</span><strong>${e(this.p.money(x.owes))}</strong><span class="oc-note">${e(this.t(left.get(x.person) ? "ck_due" : "oc_paid"))}</span></li>`).join("");
+    return `<p id="oc-owe-h"><strong>${e(this.t("oc_g_who"))}</strong></p><ul class="oc-owe" role="list" aria-labelledby="oc-owe-h" data-order="fixed" data-why="time_size">${rows}</ul>${due > 0 ? `<div class="actions">${this.btn(`pay:${conv}`, this.t("pn_pay_now", { amount: this.p.money(due) }), "primary", this.p.online() ? "" : ` disabled data-why="${e(this.t("pn_needs_net"))}"`)}</div>` : ""}`;
+  }
+  private inviteHtml(conv: string): string {
+    const l = this.shared.chats.get(this.groups.get(conv) ?? "")?.link, e = this.p.esc; if (!this.inviting || !l || l.ends <= this.at()) return ""; const at = this.p.link(l.code);
+    return `<div class="oc-box">${copyFieldHtml(this.p.t, { name: this.t("pp_invite"), value: at, shown: at.slice(8) })}<p class="pc-sub">${e(this.t("oc_g_link", { time: this.p.clock(l.ends * OM_MIN) }))}</p><div class="actions">${this.btn("gunlink", this.t("oc_g_unlink"))}</div></div>`;
   }
   /** Typing in the question's boxes; nothing is drawn again. */
   typed(k: string, value: string): void { if (!this.asking) return; if (k === "pq") this.asking.q = value; else if (k.startsWith("po:")) this.asking.o[Number(k.slice(3))] = value; }
@@ -124,6 +138,7 @@ export class OwnMore {
       case "poll": this.asking = this.asking ? null : { q: "", o: ["", ""] }; break; case "pollno": this.asking = null; break;
       case "pollmore": if (this.asking && this.asking.o.length < OM_SHARED.options_max) this.asking.o.push(""); break;
       case "pollsend": { if (!this.asking) break; const r = this.shared.ask(g, OM_ME, this.asking.q, this.asking.o, now); if (!r.ok) { this.bad = r.why ?? "options"; break; } this.asking = null; return { card: { kind: "poll", label: r.id! } }; }
+      case "ginvite": this.inviting = !this.inviting; if (this.inviting && !(this.shared.chats.get(g)?.link && this.shared.chats.get(g)!.link!.ends > now)) this.shared.invite(g, OM_ME, now); break; case "gunlink": this.shared.stopLink(g, OM_ME); this.inviting = false; break;
       case "gleave": this.leaving = true; break; case "gleaveno": this.leaving = false; break;
       case "gleaveyes": this.shared.leave(g, OM_ME, now); this.leave(); break;
     }

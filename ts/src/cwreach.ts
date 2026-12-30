@@ -50,7 +50,7 @@ export class CwReach extends CwCare {
 
   // ---- 32 and 67. my messages --------------------------------------------------------------------------------------------------------------
   private minePage(): string {
-    const names = this.chats(), I = this.c.inbox(), now = this.c.now(); if (!names.length) return `${this.top("cht_mine")}${this.section("cc_conversations", this.none())}`;
+    const names = this.chats(), I = this.c.inbox(), now = this.c.now(); if (!names.length) return `${this.top("cht_mine")}${this.section("cc_conversations", this.noChats())}`;
     const conv = names.some(([id]) => id === this.f["mconv"]) ? this.f["mconv"]! : names[0]![0], all = I.of(conv).filter((m) => m.kind === "public"), c = catchUp(all.map((m) => ({ id: m.id, fromMe: !m.fromCustomer, text: m.text, at: m.at })), Math.max(0, ...all.filter((m) => !m.fromCustomer).map((m) => m.at))), asked = all.filter((m) => c.questions.includes(m.id) || c.questions.includes(m.text));
     const missed = `<p><strong>${cwEsc(this.t("of_messages"))}: ${cwEsc(c.count)}</strong></p>${asked.length ? this.table(["pl_col_question"], asked.map((m) => [cwEsc(m.text)])) : ""}`, own = all.filter((m) => !m.fromCustomer), rows = own.map((m) => [cwEsc(m.text), m.text !== this.t("cw_removed") && now - m.at <= CHAT_WORLD.trust.take_back_minutes ? this.btn(`undo:${m.id}`, "dp_take_back", "link") : ""]);
     return `${this.top("cht_mine")}<div class="acl-form">${this.select("mconv", "cc_console", names)}</div>${this.section("cw_missed", missed)}${this.section("of_page_cht_mine", rows.length ? this.table(["gw_fld_message", "of_col_action"], rows) : this.none())}`;

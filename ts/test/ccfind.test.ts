@@ -43,3 +43,10 @@ test("a reminder that was wrong is taken back with an apology, and by hand one m
   v.act("of:cc:sample"); const m = v.X.messages.find((x) => x.text.includes("idiot"))!; v.act(`of:cc:open:${m.conv}`); v.act("of:cc:try:open"); v.act(`of:cc:nothurt:${m.id}`); const h = v.draw("cht_inbox"); assert.ok(h.includes(EN["ch_line_reminder_mistake"]!) && h.includes("you idiot"), "open for everyone, and the customer reads the apology");
   v.X.fromCustomer(m.conv, "You are a pumpkin", v.now); v.act("of:cc:warn"); assert.equal(v.draw("cht_inbox").split("If hurtful messages go on").length - 1, 4, "two reminders, each on both sides"); v.act("of:cc:warn"); assert.equal(v.draw("cht_inbox").split("If hurtful messages go on").length - 1, 4, "never twice for one message");
 });
+
+test("where a customer is: only for who answers the chat or a lead, and gone when the time is over or the customer stops", () => {
+  const v = new CcView({ t: (k, o) => { const s = EN[k]; if (s === undefined) return k; return s.replace(/\{(\w+)\}/g, (_m, n: string) => String(o?.[n] ?? "")); }, icon: () => "", today: "2027-01-12", lang: () => "en" });
+  v.act("of:cc:sample"); const c = v.X.convs.find((x) => x.channel === "text" && x.assignee)!, page = (who: string): string => { v.input("of:cc:who", who); v.act(`of:cc:open:${c.id}`); return v.draw("cht_inbox"); }, at = (c.last + 60) as number;
+  const other = c.assignee === "ana" ? "ben" : "ana"; v.shares(c.id, [1, 2], at); assert.ok(page(c.assignee!).includes("ccPlace")); assert.ok(page("max").includes("ccPlace"), "a lead"); assert.ok(!page(other).includes("ccPlace"), "nobody else");
+  v.shares(c.id, [1, 2], 0); assert.ok(!page(c.assignee!).includes("ccPlace")); assert.ok(page(c.assignee!).includes(EN["cc_pl_over"]!)); v.shares(c.id, [1, 2], at); assert.ok(page(c.assignee!).includes("ccPlace")); v.act("of:cc:tick:60"); assert.ok(!page(c.assignee!).includes("ccPlace"), "the time is over");
+});

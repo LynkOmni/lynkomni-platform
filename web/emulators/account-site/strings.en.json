@@ -763,5 +763,9 @@
  "cw_sp_off": "Hide captions",
  "cw_sp_next": "Next words (sample)",
  "cw_sp_live": "Still being said",
- "cw_sp_orig": "Shown as it was said"
+ "cw_sp_orig": "Shown as it was said",
+ "oc_g_who": "Who pays what",
+ "oc_g_link": "This link works until {time}. Whoever opens it says yes before joining.",
+ "oc_g_unlink": "Stop the link",
+ "ck_due": "Still to pay"
 }

@@ -28,7 +28,7 @@ export class CwCall extends CwKeep {
   private live(): ChatCall | undefined { return [...this.calls.calls.values()].find((c) => c.ended === null); }
   protected override more(page: string): string { return page === "cht_calls" ? this.callsPage() : super.more(page); }
   private callsPage(): string {
-    const names = this.chats(), now = this.c.now(), head = `${this.top("cht_calls")}<p class="of-sample">${this.c.icon("ui-info")}<span>${cwEsc(this.t("cw_cl_soon"))}</span></p>`; if (!names.length) return `${head}${this.section("cc_conversations", this.none())}`;
+    const names = this.chats(), now = this.c.now(), head = `${this.top("cht_calls")}<p class="of-sample">${this.c.icon("ui-info")}<span>${cwEsc(this.t("cw_cl_soon"))}</span></p>`; if (!names.length) return `${head}${this.section("cc_conversations", this.noChats())}`;
     const c = this.live(), name = (id: string): string => names.find(([x]) => x === id)?.[1] ?? this.t("of_customer"), conv = names.some(([id]) => id === this.f["callconv"]) ? this.f["callconv"]! : names[0]![0];
     const back = CW_BACK_IN.map((n) => [String(n), this.t("sk_minutes", { n })] as [string, string]);
     const start = `<div class="acl-form">${this.select("callconv", "cc_console", names)}${this.select("callback", "cw_cl_back", back)}</div><div class="acl-acts">${this.btn(`callnow:${conv}`, "cw_cl_start", "primary")}${this.btn(`callvideo:${conv}`, "cw_sp_video")}${this.btn(`callback:${conv}`, "cw_cl_back")}</div>`;

@@ -87,7 +87,7 @@ export class CwShop extends CwMore {
 
   // ---- 38. answer offline ---------------------------------------------------------------------------------------------------------
   private offlinePage(): string {
-    const names = this.chats(); if (!names.length) return `${this.top("cht_offline")}${this.section("cc_conversations", this.none())}<div id="cwDesk">${this.deskHtml()}</div>`;
+    const names = this.chats(); if (!names.length) return `${this.top("cht_offline")}${this.section("cc_conversations", this.noChats())}<div id="cwDesk">${this.deskHtml()}</div>`;
     const conv = names.some(([id]) => id === this.f["oconv"]) ? this.f["oconv"]! : names[0]![0];
     const form = `<div class="acl-form">${this.select("oconv", "cc_console", names)}${this.field("otext", "dp_answer", this.t("cw_hint_welcome"))}</div><div class="acl-acts">${this.btn(`offwrite:${conv}`, "acl_save", "primary")}</div>`;
     return `${this.top("cht_offline")}${this.section("cw_write_offline", form)}<div id="cwDesk">${this.deskHtml()}</div>`;

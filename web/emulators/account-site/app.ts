@@ -735,9 +735,9 @@ const pcCanWrite = (): { id: string; name: string }[] => PC.threads.filter((x) =
 /** What the business says on the practice call: its sample line in French, or in Swahili for a reader of French. */
 const pcSaidOnCall = (): { lang: string; text: string } => { const lang = S.lang.startsWith("fr") ? "sw" : "fr", text = PACKS[lang]?.texts["pc_sample_open"] ?? t("pc_sample_open"); PC_FROM.set(text, "pc_sample_open"); return { lang, text }; };
 const OCV: OwnChatView = madeLater((): OwnChatView => pcShared(new (late<typeof OwnChatView>("OwnChatView"))({ t, icon: (id, cls) => icon(id, cls), esc, lang: () => (isTest() ? "en" : S.lang), clock: (at) => whenOf(at / 1000), bytes: pcBytes, now: () => Date.now(), draw: () => draw(), online: pcOnline,
-  emit: (type, origin, payload) => record(type, origin, payload), words: (m) => pcRead(m).text, here: async () => { const x = await hereNow(); return "why" in x ? `${t("pm_k_location")}: ${t(`pm_st_${await accessState("location")}`)}` : ""; }, reads: (text) => { const k = PC_FROM.get(text); return k ? t(k) : undefined; }, by: pcName, chats: pcCanWrite, name: (conv) => PC.threads.find((x) => x.id === conv)?.name ?? "", said: pcSaidOnCall, chip: (x) => pcChip(x), check: (conv) => act(`oc:opened:${conv}`), save: deliverOutput, dir: () => (document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr") })));
+  emit: (type, origin, payload) => record(type, origin, payload), words: (m) => pcRead(m).text, here: async () => { const x = await hereNow(); return "why" in x ? `${t("pm_k_location")}: ${t(`pm_st_${await accessState("location")}`)}` : ""; }, reads: (text) => { const k = PC_FROM.get(text); return k ? t(k) : undefined; }, by: pcName, chats: pcCanWrite, name: (conv) => PC.threads.find((x) => x.id === conv)?.name ?? "", said: pcSaidOnCall, chip: (x) => pcChip(x), money, code: () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join(""), link: (code) => `https://account.lynkomni.com${pagePath("messages")}#join=${code}`, check: (conv) => act(`oc:opened:${conv}`), save: deliverOutput, dir: () => (document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr") })));
 /** The sample shared chat starts with one question everyone answers. */
-function pcShared(v: OwnChatView): OwnChatView { const th = PC.threads.find((x) => x.shared)!, id = v.more.sample(th.id, { record: th.name, opener: "Grace", friend: "Paul", staff: "Ama · Mama's Kitchen", me: t("oc_you"), question: t("oc_g_s1"), options: [t("oc_g_o1"), t("oc_g_o2"), t("oc_g_o3")] }); th.msgs[0]!.card!.label = id; return v; }
+function pcShared(v: OwnChatView): OwnChatView { const th = PC.threads.find((x) => x.shared)!, id = v.more.sample(th.id, { record: th.name, opener: "Grace", friend: "Paul", staff: "Ama · Mama's Kitchen", me: t("oc_you"), question: t("oc_g_s1"), options: [t("oc_g_o1"), t("oc_g_o2"), t("oc_g_o3")], order: [["g1", "pizza", 1200], ["g2", "rice", 900], ["me", "salad", 1100]], shared: 500 }); th.msgs[0]!.card!.label = id; return v; }
 const pcLeft = (x: PcThread): ChatMsg[] => (lateReady() ? OCV.own.left(x.id, x.msgs, 60_000) : x.msgs);
 /** The marks, archives and photos of the person's own chats: what the part asks of the page is done here. */
 function ocAct(rest: string): void {
@@ -746,7 +746,7 @@ function ocAct(rest: string): void {
   const th = pcOpen(), g = OCV.act(rest, th?.id ?? "");
   if (g.go) { S.pcThread = ""; pcAct(`open:${g.go.conv}`); OCV.here = g.go.msg; draw(); return; }
   if (g.put) { S.pcDraft = `${S.pcDraft}${S.pcDraft && !/\s$/.test(S.pcDraft) ? " " : ""}${g.put}`; draw(); document.getElementById("chIn")?.focus(); return; }
-  if (k === "pay") { const b = PC_BILLS[id]; if (b && !b.paid && pcOnline()) { S.pay = { step: "review", way: "", ref: `chat-${id}-${Date.now()}`, at: 0, trip: "", amount: b.amount, bill: id }; S.screen = "pay"; } draw(); return; }
+  if (k === "pay") { if (PC.threads.some((x) => x.id === id && x.shared)) PC_BILLS[id] = { amount: OCV.more.mine(id), what: "oc_g_title", paid: false, name: "Mama's Kitchen", handle: "mamas.kitchen" }; const b = PC_BILLS[id]; if (b && !b.paid && pcOnline()) { S.pay = { step: "review", way: "", ref: `chat-${id}-${Date.now()}`, at: 0, trip: "", amount: b.amount, bill: id }; S.screen = "pay"; } draw(); return; }
   if (k === "share" && th && pcOnline()) { void OCV.share(th.id, th.name, Number(id)).then((got) => { if (!got) return; pcSend({ kind: "place", label: got }); window.setTimeout(() => { if (S.screen === "messages") draw(); }, Number(id) * 60_000 + 500); }); return; }
   if (g.save && th) deliverOutput(OCV.doc(th.id, th.name, pcLeft(th)), g.save);
   if (g.on && th) { pcSendOn(th, g.on.msg, g.on.to); return; }
@@ -947,7 +947,7 @@ function paySend(): void {
   window.setTimeout(() => {   // the sandbox provider's answer: written by the cloud, never by the device
     if (S.pay.ref !== ref || S.pay.step !== "waiting") return;
     S.pay.step = payMove("waiting", S.payRefused ? "failed" : "done"); S.pay.at = T_NOW();
-    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); if (S.pay.trip && S.pay.step === "done") MW.answered(true); const b = S.pay.bill ? PC_BILLS[S.pay.bill] : undefined; if (b && S.pay.step === "done") b.paid = true; draw();
+    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); if (S.pay.trip && S.pay.step === "done") MW.answered(true); const b = S.pay.bill ? PC_BILLS[S.pay.bill] : undefined; if (b && S.pay.step === "done") { b.paid = true; if (OCV.more.groups.has(S.pay.bill!)) OCV.more.mePaid(S.pay.bill!, b.amount, ref); } draw();
   }, 1200);
 }
 

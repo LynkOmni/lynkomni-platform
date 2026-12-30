@@ -20,7 +20,7 @@ import type { OmDone, OmPort } from "./ownmore.js";
 import { uploadHtml } from "./placeholder.js";
 
 export interface OcMsg extends ChatMsg { conv: string }
-export interface OcPort extends Pick<OmPort, "chats" | "name" | "said" | "chip"> {
+export interface OcPort extends Pick<OmPort, "chats" | "name" | "said" | "chip" | "code" | "link" | "money"> {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string, cls?: string) => string; esc: (s: string) => string; lang: () => string; clock: (at: number) => string; bytes: (n: number) => string;
   now: () => number; draw: () => void; online: () => boolean; emit: (type: string, origin: "device" | "server", payload: Record<string, unknown>) => void;
   /** The words of a message as they are shown, and who wrote it. */ words: (m: ChatMsg) => string; by: (m: ChatMsg, conv: string) => string;

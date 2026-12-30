@@ -21,7 +21,7 @@ export class CwFirst extends CwCall {
     return chatHeaderHtml(CHAT, { t: this.t, icon: this.c.icon, chip: () => "", clock: cwClock, reducedMotion: false }, { who: "business", business: this.c.business(), state: s.state, values });
   }
   private firstPage(): string {
-    const X = this.c.inbox(), names = this.chats().filter(([id]) => X.conv(id)?.state !== "solved"), head = this.top("cht_first"); if (!names.length) return `${head}${this.section("cc_conversations", this.none())}`;
+    const X = this.c.inbox(), names = this.chats().filter(([id]) => X.conv(id)?.state !== "solved"), head = this.top("cht_first"); if (!names.length) return `${head}${this.section("cc_conversations", this.noChats())}`;
     const id = names.some(([x]) => x === this.f["ficonv"]) ? this.f["ficonv"]! : names[0]![0], c = X.conv(id)!, now = this.c.now();
     const pick = c.assignee ? null : fiChoose(X, id, now), why = c.assignee ? this.person(c.assignee) : pick!.helper ? this.t(CW_FOUND[pick!.step]!, { name: this.person(pick!.helper) }) : this.t("cw_fi_lead");
     const next = c.assignee ? `<div class="acl-form">${this.field("finote", "cc_f_transfer_note", this.t("cc_hint_transfer_note"))}</div><div class="acl-acts">${this.btn(`fipass:${id}`, "cw_fi_pass", "primary")}</div>` : `<div class="acl-acts">${this.btn(`figive:${id}`, "cc_transfer", "primary")}</div>`;

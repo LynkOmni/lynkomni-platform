@@ -1558,7 +1558,7 @@
     {
      "id": "chat_send_on",
      "leader": "Sending a message on, polls and calls in a customer's own chats",
-     "lynkomni": "A message, photo or file goes on to up to five of the person's own chats without saying who wrote it; everyone in a shared chat is asked and answers; a business is called from its chat with captions in the reader's language and a time to be called back, never recorded (practice until the call partner is signed)",
+     "lynkomni": "A message, photo or file goes on to up to five of the person's own chats without saying who wrote it; everyone in a shared chat is asked and answers; a business is called from its chat with captions in the reader's language and a time to be called back, never recorded (practice until the call partner is signed); a person invites others by a link and sees who pays what",
      "built": true,
      "where": "ts/src/ownmore.ts, ts/src/chatcall.ts, ts/src/chatgroup.ts; web/emulators/account-site"
     },

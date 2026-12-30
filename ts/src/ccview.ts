@@ -31,6 +31,8 @@ import { noticeHtml } from "./errorbox.js";
 import { chatBytes, chatFileHtml, chatSign, chatSignsHtml, readChatFile } from "./chatfiles.js";
 import type { ChatFile, ChatFileIn, PictureAgain } from "./chatfiles.js";
 import { uploadHtml } from "./placeholder.js";
+import { PageMap } from "./pagemap.js";
+import type { LocPlace } from "./location.js";
 import { chatAsk, chatFits, chatMark, chatSlips, chatStyled } from "./chatstyle.js";
 import { deliverOutput, OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc } from "./outputs.js";
@@ -372,6 +374,17 @@ export class CcView {
       return `<p class="note">${ccEsc(this.t("cc_time", { time: f({ weekday: "short", hour: "2-digit", minute: "2-digit" }, this.c.lang?.() ?? "en") }))}${h < 7 || h >= 21 ? ` ${ccEsc(this.t("cc_time_night"))}` : ""}</p>`;
     } catch { return ""; }
   }
+  /** Where a customer is, while they share it: only who answers this chat sees it, and it is gone here the moment the time is over or the customer stops. */
+  private places = new Map<string, { at: LocPlace; ends: number; over: boolean }>(); private placeMap: PageMap | null = null;
+  private placeOf(conv: string): { at: LocPlace; ends: number; over: boolean } | undefined { const p = this.places.get(conv); if (p && !p.over && this.now >= p.ends) { p.over = true; p.at = [0, 0]; } return p; }
+  /** The customer's own device tells it, and tells when it stopped (ends 0). */
+  shares(conv: string, at: LocPlace, ends: number): void { const p = this.places.get(conv); if (ends <= this.now) { if (p) { p.over = true; p.at = [0, 0]; } return; } this.places.set(conv, { at, ends, over: false }); }
+  private theirPlace(c: Conversation): string {
+    const p = this.placeOf(c.id); if (!p || (c.assignee !== this.who && this.X.agent(this.who)?.role !== "lead")) return "";
+    if (p.over) return `<p class="note">${ccEsc(this.t("cc_pl_over"))}</p>`;
+    this.placeMap ??= new PageMap((k, v) => this.t(k, v), "ccPlace", () => { const o = this.X.conv(this.open), q = o && this.placeOf(o.id); return !o || !q || q.over ? null : { label: this.t("cc_pl_title"), act: "of:cc:spot", items: [{ id: "c1", at: q.at, text: this.nameOf(o), name: this.nameOf(o), on: false }] }; });
+    return `<h3>${ccEsc(this.t("cc_pl_title"))}</h3><p class="note">${ccEsc(this.t("cc_pl_rule", { time: this.at(p.ends) }))}</p>${this.placeMap.html()}`;
+  }
   /** What this customer wrote about before, newest first, with the way there. */
   private earlier(c: Conversation): string {
     const old = this.X.convs.filter((x) => x.id !== c.id && c.customer && x.customer === c.customer && !x.joined).sort((a, b) => b.last - a.last).slice(0, 5); if (!old.length) return "";
@@ -459,7 +472,7 @@ export class CcView {
     const transfer = `<div class="acl-form">${this.select("ccTo", "to", "cc_f_transfer", CC_GROUPS.map((g) => [g, this.t(`cc_group_${g}`)] as [string, string]))}${this.field("ccWhy", "why", "cc_f_transfer_note", "cc_hint_transfer_note")}</div><div class="acl-acts">${this.btn("transfer", "cc_transfer")}</div>`;
     const clocks = CC_METRICS.map((m) => `<p><span class="note">${ccEsc(this.t(`cc_metric_${m}`))}</span><br>${this.level(X.sla(c.id, m, this.now))}</p>`).join("");
     const live = c.state === "solved" || c.state === "closed";
-    return this.section("cc_console", `<p><strong>${ccEsc(this.t(`sd_ch_${c.channel}`))}</strong> · ${ccEsc(this.nameOf(c))} · ${this.stateOf(c)} · ${ccEsc(this.with(c))}</p>${this.theirTime(c)}${c.follows ? `<p class="note">${ccEsc(this.t("cc_follows"))}</p>` : ""}${this.carry(c)}${this.joinPart(c)}${clocks}${this.earlier(c)}${this.pinned(c.id)}<div class="acl-form">${this.pick1("ccOnly", "only", "sc_show", [["all", this.t("of_filter_all")], ["customer", this.t("cc_only_customer")], ["notes", this.t("sd_vf_notes")]], this.only)}</div>${msgs}${this.hidePart(c)}${manners}${this.useForm(c)}${c.state === "closed" || c.state === "solved" ? "" : this.assistant.beside(c.id)}${guard}${offer}${c.state === "closed" ? "" : write}${live ? "" : this.laterForm(c.id)}${c.state === "closed" ? "" : states}${live ? "" : transfer}${this.copying ? `<div class="acl-acts" role="group" aria-label="${ccEsc(this.t("cc_copy"))}">${OUTPUT_KINDS.map((k) => this.btn(`copy:${k}`, `of_out_${k}`)).join("")}</div>` : ""}<div class="acl-acts"><button class="secondary" aria-expanded="${this.copying}" data-act="of:cc:copying">${ccEsc(this.t("cc_copy"))}</button>${this.btn("next", "cc_next")}${this.btn("close", "cc_close_console", "link")}</div>`, "cc_console_rule") + this.tryPart(c);
+    return this.section("cc_console", `<p><strong>${ccEsc(this.t(`sd_ch_${c.channel}`))}</strong> · ${ccEsc(this.nameOf(c))} · ${this.stateOf(c)} · ${ccEsc(this.with(c))}</p>${this.theirTime(c)}${this.theirPlace(c)}${c.follows ? `<p class="note">${ccEsc(this.t("cc_follows"))}</p>` : ""}${this.carry(c)}${this.joinPart(c)}${clocks}${this.earlier(c)}${this.pinned(c.id)}<div class="acl-form">${this.pick1("ccOnly", "only", "sc_show", [["all", this.t("of_filter_all")], ["customer", this.t("cc_only_customer")], ["notes", this.t("sd_vf_notes")]], this.only)}</div>${msgs}${this.hidePart(c)}${manners}${this.useForm(c)}${c.state === "closed" || c.state === "solved" ? "" : this.assistant.beside(c.id)}${guard}${offer}${c.state === "closed" ? "" : write}${live ? "" : this.laterForm(c.id)}${c.state === "closed" ? "" : states}${live ? "" : transfer}${this.copying ? `<div class="acl-acts" role="group" aria-label="${ccEsc(this.t("cc_copy"))}">${OUTPUT_KINDS.map((k) => this.btn(`copy:${k}`, `of_out_${k}`)).join("")}</div>` : ""}<div class="acl-acts"><button class="secondary" aria-expanded="${this.copying}" data-act="of:cc:copying">${ccEsc(this.t("cc_copy"))}</button>${this.btn("next", "cc_next")}${this.btn("close", "cc_close_console", "link")}</div>`, "cc_console_rule") + this.tryPart(c);
   }
   // ---- one answer for a shared problem ---------------------------------------------------------------------------------------------------
   private knownPart(): string {
@@ -589,7 +602,7 @@ export class CcView {
     const a = mk("email", "contoso", "en", 9, 0, "normal", "Our invoice shows the wrong number of seats (sample).");
     const rude = mk("chat", "fabrikam", "en", 9, 40, "high", "The export to a spreadsheet stopped working (sample)."); X.fromCustomer(rude, "Answer me, you idiot! (sample)", ccMin(d, 9, 41));
     mk("in_app", "contoso", "fr", 9, 45, "normal", "Je ne trouve pas mon reçu (exemple).");
-    mk("text", "fabrikam", "en", 9, 50, "low", "Can I change my delivery day? (sample)");
+    const near = mk("text", "fabrikam", "en", 9, 50, "low", "Can I change my delivery day? (sample)");
     X.route(ccMin(d, 9, 50));
     for (const c of X.convs) if (c.offered) X.accept(c.id, c.offered.to, ccMin(d, 9, 50));
     X.write(a, X.conv(a)!.assignee ?? "ana", "public", "Thank you. We are checking the seats now (sample).", ccMin(d, 9, 55));
@@ -604,7 +617,7 @@ export class CcView {
     const A = this.assistant.A;
     A.helped(first("chat", "fabrikam", "en", 10, "What are your opening hours? (sample)"), true, ccMin(d, 9, 12)); A.helped(first("in_app", "contoso", "fr", 15, "Quelles sont vos heures d'ouverture ? (exemple)"), true, ccMin(d, 9, 16));
     A.helped(first("email", "contoso", "en", 20, "Can I change my delivery day? (sample)"), false, ccMin(d, 9, 30)); first("text", "fabrikam", "en", 52, "I want a refund and to change my delivery day (sample)");
-    this.now = ccMin(d, 10); this.sampleOn = true;
+    this.now = ccMin(d, 10); this.sampleOn = true; this.shares(near, [-1_283_600, 36_823_000], ccMin(d, 11));      // this customer shares where they are for an hour
   }
 
   // ---- actions -----------------------------------------------------------------------------------------------------------------
