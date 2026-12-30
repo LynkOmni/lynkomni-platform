@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QBksCAfxFf5EeU70JQbzHWPiqa3RX+dpCUhXp2J5aLY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nylnm6hvUsCAPjpUKoAF021vTEfvQqgPDFheF/fq5mY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Page</title>
 <meta name="description" content="Interactive emulator of the support page: LynkAssist first and a person one tap away, promises shown before writing, and a yes before a helper sees anything.">
@@ -604,6 +604,8 @@ button.lo-copy:is(.lo-copy, #lo-copy-strong):focus-visible { outline: 3px solid 
 .lkb .lkb-k { min-width: 0 !important; min-inline-size: 0 !important; }
 .lkb-many .lkb-k { padding: 0; font-size: 15px; }
 .lkb-most .lkb-k { font-size: 13px; }
+.lkb .lkb-broad { font-size: 14px; padding: 0; }
+.lkb-most .lkb-broad { font-size: 11px; }
 
 /* Shared by every real-device emulator: page head, stage, control panel, event log, the five state chips. Colours are design tokens only. */
 * { box-sizing: border-box; }
@@ -3408,7 +3410,7 @@ class DeviceKeyboard {
         if (!this.el)
             return;
         const k = this.kind(), t = this.t, lang = this.lang(), own = (K.languages[lang] ?? "latin") !== "latin" || ["ja", "zh-Hans", "zh-Hant"].includes(lang);
-        const keyBtn = (c) => `<button type="button" class="lkb-k" data-kb="${kbEsc(c)}" tabindex="-1">${kbEsc(c)}</button>`;
+        const keyBtn = (c) => `<button type="button" class="lkb-k${/[\u0b80-\u0bff]/.test(c) ? " lkb-broad" : ""}" data-kb="${kbEsc(c)}" tabindex="-1">${kbEsc(c)}</button>`;
         const s = this.screen(), keysOnly = !!(s && (s.dataset["touch"] === "no" || s.closest('[data-touch="no"]')));
         const pad = k === "number" || k === "phone";
         const rows = this.rows().map((r) => `<div class="lkb-row${r.length > 10 ? " lkb-many" : ""}${r.length > 11 ? " lkb-most" : ""}">${r.map((c) => (c === "⌫" ? `<button type="button" class="lkb-k lkb-wide" data-kbx="del" aria-label="${kbEsc(t("kb_delete"))}" tabindex="-1">⌫</button>` : keyBtn(c))).join("")}</div>`).join("");
