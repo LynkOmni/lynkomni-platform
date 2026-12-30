@@ -32,3 +32,4 @@ div.vt-row { cursor: default; flex-wrap: wrap; } .vt-row.on { border-color: var(
 div.vt-gone { background: var(--bg-subtle); color: var(--text-primary); } .vt-mate { display: inline-block; margin-inline-end: 8px; } .vt-res li > .vt-about { grid-column: 1 / -1; }
 /* LynkVote on the organiser's page: the ballot as a voter meets it */
 .vg-see { display: grid; gap: 12px; max-inline-size: 420px; } .vg-see .vt-card h1 { font-size: 20px; }
+.vt-write { margin-block-start: 8px; }
