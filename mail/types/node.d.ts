@@ -25,7 +25,7 @@ declare module "node:child_process" { export function execFileSync(f: string, a:
 declare module "cloudflare:email" { export class EmailMessage { constructor(from: string, to: string, raw: ReadableStream | string); } }
 declare module "node:test" { export function test(name: string, f: () => void | Promise<void>): void; }
 declare module "node:assert/strict" { const a: { equal(x: unknown, y: unknown, m?: string): void; notEqual(x: unknown, y: unknown, m?: string): void; deepEqual(x: unknown, y: unknown, m?: string): void; ok(x: unknown, m?: string): asserts x; throws(f: () => unknown, m?: unknown, why?: string): void; rejects(f: () => Promise<unknown>, m?: unknown): Promise<void>; match(x: string, r: RegExp, m?: string): void; doesNotMatch(x: string, r: RegExp, m?: string): void }; export default a; }
-declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; export function deflateSync(b: Uint8Array): Uint8Array; }
+declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; export function deflateSync(b: Uint8Array): Uint8Array; export function gzip(b: Uint8Array, o: object, done: (e: Error | null, b: Uint8Array) => void): void; export function brotliCompress(b: Uint8Array, o: object, done: (e: Error | null, b: Uint8Array) => void): void; export const constants: { BROTLI_PARAM_QUALITY: number }; }
 declare function setTimeout(f: () => void, ms: number): { unref(): void };
 declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };
 declare module "node:crypto" { export interface Hash { update(b: Uint8Array): Hash; digest(e: "hex"): string } export function createHash(a: string): Hash; }
@@ -38,5 +38,6 @@ declare module "node:http" {
   export type AskOptions = { method: string; headers: Record<string, string>; timeout: number; lookup: (h: string, o: { all?: boolean }, done: (e: Error | null, a: string | { address: string; family: number }[], f?: number) => void) => void };
   export function createServer(f: (q: Incoming, a: Outgoing) => void): Server; export function request(u: URL, o: AskOptions, f: (r: Incoming) => void): Asking;
 }
+declare module "node:worker_threads" { export class Worker { constructor(at: URL | string, o?: { eval?: boolean; workerData?: unknown }); on(n: "message", f: (x: unknown) => void): this; on(n: "error", f: (e: Error) => void): this; postMessage(x: unknown): void; terminate(): Promise<number>; unref(): void } export const parentPort: { on(n: "message", f: (x: unknown) => void): void; postMessage(x: unknown): void } | null; }
 declare module "node:https" { export { request } from "node:http"; }
 declare module "node:vm" { export function runInNewContext(code: string, x: Record<string, unknown>): unknown; }

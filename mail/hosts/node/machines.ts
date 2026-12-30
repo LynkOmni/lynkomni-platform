@@ -28,12 +28,17 @@ class Rooms implements Namespace {
   idFromName(n: string): unknown { return n; }
   get(id: unknown): { fetch(url: string, init: { method: string; body: string }): Promise<Response> } { return { fetch: (url, init) => this.with(String(id), (m) => m.fetch({ url, text: async () => init.body })) }; }
   alarm(name: string): Promise<void> { return this.with(name, async (m) => { await m.alarm?.(); }); }
-  private async with<T>(name: string, f: (m: Live) => Promise<T>): Promise<T> {
-    const { root, room, region, make, env, clocks, changed } = this.o; let x = this.open.get(name);
+  private at(name: string): { m: Live; st: DiskStorage; busy: number } {
+    const { root, room, region, make, env, clocks, changed } = this.o; let x = this.open.get(name); if (this.over) throw new Error("closing");
     if (!x) { const key = region ? `${room}:${region}` : room, st = new DiskStorage(new FileSql(path(root, "machines", key.replace(":", "-"), `${encodeURIComponent(name).replace(/%2F/g, "+").replace(/\./g, "%2E")}.db`)), clocks, key, name, changed); x = { st, busy: 0, m: new make({ id: { name, ...(region ? { jurisdiction: region } : {}) }, storage: st }, env()) }; }
-    this.open.delete(name); this.open.set(name, x); x.busy++; try { return await f(x.m); } finally { x.busy--; if (this.open.size > this.o.most) for (const [k, o] of this.open) { if (o.busy) continue; this.open.delete(k); o.st.db.close(); if (this.open.size <= this.o.most) break; } }
+    this.open.delete(name); this.open.set(name, x); return x;
   }
-  close(): void { for (const x of this.open.values()) x.st.db.close(); this.open.clear(); for (const r of this.regions.values()) r.close(); }
+  private over = false;
+  private async with<T>(name: string, f: (m: Live) => Promise<T>): Promise<T> {
+    const x = this.at(name); x.busy++; try { return await f(x.m); } finally { x.busy--; if (this.open.size > this.o.most) for (const [k, o] of this.open) { if (o.busy) continue; this.open.delete(k); o.st.db.close(); if (this.open.size <= this.o.most) break; } }
+  }
+  /** Whoever is at work may finish first, for a few seconds. */
+  async close(): Promise<void> { for (let i = 0; i < 100 && [...this.open.values()].some((x) => x.busy); i++) await new Promise((r) => { setTimeout(() => { r(null); }, 50); }); this.over = true; for (const x of this.open.values()) x.st.db.close(); this.open.clear(); for (const r of this.regions.values()) await r.close(); }
 }
 /** A folder that answers like Cloudflare's storage: names in one order, and a list that goes on behind any name. */
 export class FolderBucket implements Bucket {
@@ -67,5 +72,5 @@ export async function ground(root: string, more: Partial<Env>, o: { open?: numbe
   };
   const run = async (now = Date.now()): Promise<number> => { let n = 0; for (;;) { const l = clocks.due(now, 200).filter((x) => !busy.has(`${x.room} ${x.name}`)); if (!l.length) return n; n += l.length; for (let i = 0; i < l.length; i += o.atOnce ?? 16) await Promise.all(l.slice(i, i + (o.atOnce ?? 16)).map(one)); if (on === false && n > 100_000) return n; } };
   const soon = (): void => { if (timer !== null) clearTimeout(timer); const at = clocks.next(); timer = setTimeout(() => { timer = null; going = going.then(() => run()).catch((e: unknown) => { console.error("mail", e); }).then(() => { if (on && timer === null) soon(); }); }, Math.min(60_000, Math.max(5, (at ?? Infinity) - Date.now()))) as unknown as number; };
-  return { env, run, start: () => { on = true; soon(); }, stop: async () => { on = false; if (timer !== null) clearTimeout(timer); await going; for (const r of Object.values(rooms)) r.close(); clocks.s.close(); } };
+  return { env, run, start: () => { on = true; soon(); }, stop: async () => { on = false; if (timer !== null) clearTimeout(timer); await going; await Promise.all(Object.values(rooms).map((r) => r.close())); clocks.s.close(); } };
 }

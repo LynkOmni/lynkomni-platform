@@ -55,6 +55,8 @@ export function argon2id(password: Uint8Array, salt: Uint8Array, size: number, c
 const b64 = (b: Uint8Array): string => btoa(String.fromCharCode(...b)).replace(/=+$/, ""), un64 = (s: string): Uint8Array => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 /** The same written form as LynkOmni's other services keep, so either can check it. */
 export function keepPassword(password: string, c: Cost = COST, salt = crypto.getRandomValues(new Uint8Array(16))): string { return `$argon2id$v=19$m=${c.memory},t=${c.times},p=${c.lanes}$${b64(salt)}$${b64(argon2id(utf8(password.normalize("NFC")), salt, 32, c))}`; }
+/** Looks like a kept password and takes as long to try, but no password opens it. */
+export const nobodys = (c: Cost = COST): string => `$argon2id$v=19$m=${c.memory},t=${c.times},p=${c.lanes}$${b64(crypto.getRandomValues(new Uint8Array(16)))}$${b64(crypto.getRandomValues(new Uint8Array(32)))}`;
 export function passwordFits(password: string, kept: string): boolean {
   const m = /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$([\w+/]+)\$([\w+/]+)$/.exec(kept); if (!m) return false; const want = un64(m[5]!), c = { memory: Number(m[1]), times: Number(m[2]), lanes: Number(m[3]) }; if (c.memory > 262144 || c.times > 10 || c.lanes > 8) return false;
   const got = argon2id(utf8(password.normalize("NFC")), un64(m[4]!), want.length, c); let d = 0; for (let i = 0; i < want.length; i++) d |= want[i]! ^ got[i]!; return d === 0;
