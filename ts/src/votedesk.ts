@@ -3,7 +3,7 @@
 import { VOTE } from "./vote.generated.js";
 
 export const DESK = VOTE.desk;
-export interface VgVote { choices: readonly string[]; ballot: string; quorum_bp: number | null; majority: string; opens: number; closes: number; ways: readonly string[]; trustees: readonly string[]; threshold: number; maker?: string | null; giver?: string | null; tested?: boolean; /** further questions, how many have a wrong number to choose, and how many names have less beside them */ more?: readonly { choices: readonly string[] }[]; numbers_wrong?: number; unequal?: number; /** voters with no question at all, and questions fewer than five are asked */ only?: readonly [number, number]; /** a question where more than one choice is marked, put in order or given numbers */ not_choose?: boolean }
+export interface VgVote { choices: readonly string[]; ballot: string; quorum_bp: number | null; majority: string; opens: number; closes: number; ways: readonly string[]; trustees: readonly string[]; threshold: number; maker?: string | null; giver?: string | null; tested?: boolean; /** voters may write a name or a comment */ written?: boolean; /** further questions, how many have a wrong number to choose, and how many names have less beside them */ more?: readonly { choices: readonly string[] }[]; numbers_wrong?: number; unequal?: number; /** voters with no question at all, and questions fewer than five are asked */ only?: readonly [number, number]; /** a question where more than one choice is marked, put in order or given numbers */ not_choose?: boolean }
 export interface VgVoter { ref: string; contact?: string | null; group?: string | null; weight?: number }
 export interface VgLaw { quorum_bp: number; majority: string; notice_days: number }
 export interface VgFound { what: string; n: number }
@@ -27,7 +27,7 @@ export function vgLook(v: VgVote, roll: readonly VgVoter[], law: VgLaw | null, n
   const ch = new Set([...v.choices, ...(v.more ?? []).flatMap((q) => q.choices)].map(vgKey)), both = [...new Set(tr)].filter((x) => ch.has(x)).length; if (both) say("candidate_trustee", both);
   const phone = v.ways.some((w) => (VOTE.voter.phone.ways as readonly string[]).includes(w));
   if (phone && vgKey(v.maker) && vgKey(v.maker) === vgKey(v.giver)) say("same_giver");
-  if (phone && (v.more?.length || !(VOTE.voter.phone.methods as readonly string[]).includes(v.ballot))) say("phone_one_choice");
+  if (phone && (v.more?.length || v.written || !(VOTE.voter.phone.methods as readonly string[]).includes(v.ballot))) say("phone_one_choice");
   if (plan !== null && roll.length > plan) say("over_plan", roll.length - plan);
   if (law) {
     if (Math.floor(Math.max(0, v.opens - now) / 86400) < law.notice_days) say("short_notice", law.notice_days);

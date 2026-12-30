@@ -7,7 +7,7 @@ to somebody else. The events these need join contract version 24; until then onl
 import hashlib, secrets, time
 
 import providers
-from core import chat, vote_ballot as BL, vote_voter as R
+from core import chat, vote_ballot as BL, vote_voter as R, vote_written as WN
 from core.secrethash import code_hash, code_matches
 from services.billing import vote_contest_share_cents
 from services.improvements import Table
@@ -58,7 +58,7 @@ class VoterSide:
         when = R.window(r.get("opens_at"), r.get("closes_at"), now, r.get("early_from"), r.get("early_groups") or (), s.v._place(v, x["ref"])["group"])
         return {"vote": v["public_id"], "kind": r["kind"], "method": r["method"], "ballot": REG["methods"][r["method"]]["ballot"], "candidates": r["candidates"], "when": when if v["state"] == "open" else "soon" if v["state"] in ("set_up", "roll_ready") else "closed",
                 "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "voted": x["used"] is True, "again": bool(r["vote_again"]), "blank": bool(r.get("blank")), "top": r.get("top"), "points": r.get("points"), "assurance": r["assurance"],
-                "questions": [{**{k: q.get(k) for k in ("id", "method", "candidates", "seats", "least", "most", "blank", "top", "points")}, "ballot": REG["methods"][q["method"]]["ballot"]} for q in mine], "show": [y for q, y in zip(BL.questions(r), s.v.shown(vid)) if q["id"] in {z["id"] for z in mine}],
+                "comment": bool(r.get("comment")), "questions": [{**{k: q.get(k) for k in ("id", "method", "candidates", "seats", "least", "most", "blank", "top", "points")}, "written": WN.allowed(q), "ballot": REG["methods"][q["method"]]["ballot"]} for q in mine], "show": [y for q, y in zip(BL.questions(r), s.v.shown(vid)) if q["id"] in {z["id"] for z in mine}],
                 "contests": s.v.contests_of(v, x["ref"]), "key": s.v.key(v) if v["state"] == "open" else None, "pressure": bool(r.get("pressure")), "sheet": s.v.place(vid, code) in s.sheets, "passing": r["kind"] in RULES["delegation"]["kinds"]}
 
     def sign_in_with_directory(s, m, vid, answer, now=None):
@@ -136,7 +136,7 @@ class VoterSide:
     def load_sheets(s, m, vid, rows_by_ref):
         """The organiser's offline printer sends only locked ballots under fingerprints. Every one is checked; none can be told apart."""
         v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open")
-        if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"] or v["rules"].get("more") or v["rules"].get("weights"): raise PermissionError("code sheets are for high-assurance votes with one choice")
+        if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"] or v["rules"].get("more") or v["rules"].get("weights") or v["rules"].get("written") or v["rules"].get("comment"): raise PermissionError("code sheets are for high-assurance votes with one choice")
         keys = {x["ref"]: k for k, x in s.v.voters.items() if k.startswith(vid + "|") and not x.get("pressure")}
         for ref, made in rows_by_ref.items():
             if ref not in keys or not all(s.v_check(v, ref, r["ballot"]) for r in made["rows"] + made["spare"]) or [r["print"] for r in made["rows"]] != [r["print"] for r in made["spare"]]: raise ValueError("a sheet that does not check")
@@ -165,7 +165,7 @@ class VoterSide:
         """What the maker's own device sends: each sheet's number, its PINs under a slow hash and locked ballots under fingerprints. No
         voter, no code and no choice. Every ballot is checked before any sheet is kept."""
         v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open"); P, con = RULES["phone"], v["rules"]["contests"]
-        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"] or v["rules"].get("more") or v["rules"].get("weights"): raise PermissionError("voting sheets are for votes with one choice that are open to phones")
+        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"] or v["rules"].get("more") or v["rules"].get("weights") or v["rules"].get("written") or v["rules"].get("comment"): raise PermissionError("voting sheets are for votes with one choice that are open to phones")
         many, second, seen = con[0]["options"] + (0 in con[0]["totals"]), 2 if v["rules"].get("pressure") else 1, set()
         for x in sheets:
             if len(x["number"]) != P["number_digits"] or not (x["number"].isascii() and x["number"].isdigit()) or x["number"] in s.phone or x["number"] in seen: raise ValueError("a sheet number is taken or not whole")
@@ -391,11 +391,11 @@ class VoterSide:
         """The public results page, its map and its small copy for other sites: only after the count, small groups never shown."""
         v = s.v.votes.get(vid)
         if not v or v["state"] not in RULES["results"]["states"]: return {"state": "waiting"}
-        res, roll = v["results"], v["roll"]; by = {}
-        used = {x["ref"] for k, x in s.v.voters.items() if k.startswith(vid + "|") and x["used"] and not x.get("pressure")}
+        res, roll = WN.for_everybody(v["results"]), v["roll"]; by = {}
+        used = {x["ref"] for k, x in s.v.voters.items() if k.startswith(vid + "|") and x["used"] and not x.get("pressure")}; place = {c: i for i, c in enumerate(v["rules"]["candidates"])}
         for x in roll:
             if x["group"]: by.setdefault(x["group"], [0, 0]); by[x["group"]][0] += 1; by[x["group"]][1] += x["ref"] in used
         shown, hidden = R.groups_shown({g: n for g, (n, _) in by.items()}); cast = len(s.v._counted(vid)); total = sum((res.get("totals") or {}).values())
         return {"state": v["state"], "vote": v["public_id"], "kind": v["rules"]["kind"], "method": v["rules"]["method"], "winners": res.get("winners") or [], "result": {k: x for k, x in res.items() if k != "official"},
-                "rows": [{"name": c, "votes": n, "share_bp": R.share_bp(n, total)} for c, n in sorted((res.get("totals") or {}).items(), key=lambda t: (-t[1], v["rules"]["candidates"].index(t[0])))],
+                "rows": [{"name": c, "votes": n, "share_bp": R.share_bp(n, total)} for c, n in sorted((res.get("totals") or {}).items(), key=lambda t: (-t[1], place.get(t[0], len(place)), t[0]))],
                 "on_roll": len(roll), "ballots": cast, "turnout_bp": R.share_bp(cast, len(roll)), "not_counted": s.v.public_list(vid)["not_counted"], "groups": {g: {"on_roll": by[g][0], "turnout_bp": R.share_bp(by[g][1], by[g][0])} for g in shown}, "groups_hidden": hidden}

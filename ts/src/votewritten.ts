@@ -39,6 +39,7 @@ export function wnReadComment(opened: readonly bigint[]): string {
 }
 
 // ---- counting them
+/** Two spellings of one person; where the second is empty that person does not stand, and the name is set aside. */
 export type WnJoin = readonly [string, string];
 /** Every written name under its form for comparing, with the spelling used most and how many wrote it. */
 export function wnSpellings(names: readonly string[]): Map<string, [string, number]> {
@@ -48,15 +49,15 @@ export function wnSpellings(names: readonly string[]): Map<string, [string, numb
 export function wnJoined(k: string, joins: readonly WnJoin[] = []): string { const to = new Map(joins.map(([a, b]) => [wnKey(a), wnKey(b)])), been = new Set<string>(); while (to.has(k) && !been.has(k)) { been.add(k); k = to.get(k)!; } return k; }
 export function wnJoinProblem(pairs: readonly WnJoin[], a: string, b: string, names: readonly string[], listed: readonly string[]): "unknown" | "same" | "again" | "circle" | null {
   const have = new Set(names.map(wnKey)), on = new Set(listed.map(wnKey)), ka = wnKey(a), kb = wnKey(b);
-  if (!have.has(ka) || (!have.has(kb) && !on.has(kb))) return "unknown"; if (ka === kb || on.has(ka)) return "same"; if (pairs.some(([x]) => wnKey(x) === ka)) return "again";
+  if (!have.has(ka) || (kb && !have.has(kb) && !on.has(kb))) return "unknown"; if (ka === kb || on.has(ka)) return "same"; if (pairs.some(([x]) => wnKey(x) === ka)) return "again";
   return wnJoined(kb, [...pairs, [a, b]]) === ka || wnJoined(kb, pairs) === ka ? "circle" : null;
 }
 export interface WnCounted { names: string[]; values: number[]; written: Record<string, number>; unnamed: number; on_ballot: number }
 /** The question as if the written names had stood on the ballot (core/vote_written.py with_names). */
 export function wnWithNames(q: { candidates: readonly string[] }, ballot: string, listedValues: readonly number[], rows: readonly (readonly [readonly number[], readonly string[]])[], joins: readonly WnJoin[] = []): WnCounted {
   const listed = q.candidates, n = listed.length, at = new Map(listed.map((c, i) => [wnKey(c), i])), show = wnSpellings(rows.flatMap(([, t]) => t));
-  const keys = [...new Set([...show.keys()].map((k) => wnJoined(k, joins)))].filter((k) => !at.has(k)).sort(wnOrder), names = [...listed, ...keys.map((k) => show.get(k)?.[0] ?? joins.find(([, b]) => wnKey(b) === k)![1])];
-  const place = new Map([...at, ...keys.map((k, i): [string, number] => [k, n + i])]), where = (t: string): number | null => (t ? place.get(wnJoined(wnKey(t), joins))! : null), votes = names.map(() => 0); let unnamed = 0, on_ballot = 0, values: number[] = [];
+  const keys = [...new Set([...show.keys()].map((k) => wnJoined(k, joins)))].filter((k) => k && !at.has(k)).sort(wnOrder), names = [...listed, ...keys.map((k) => show.get(k)?.[0] ?? joins.find(([, b]) => wnKey(b) === k)![1])];
+  const place = new Map([...at, ...keys.map((k, i): [string, number] => [k, n + i])]), where = (t: string): number | null => (t ? place.get(wnJoined(wnKey(t), joins)) ?? null : null), votes = names.map(() => 0); let unnamed = 0, on_ballot = 0, values: number[] = [];
   if (ballot !== "rank") {
     listedValues.forEach((v, i) => { votes[i] = v; });
     for (const [marks, texts] of rows) { const had = new Set<number>(); marks.forEach((mark, k) => { if (!mark) return; const i = where(texts[k] ?? ""); if (i === null) unnamed++; else if (i < n && ballot === "approve") on_ballot++; else if (!had.has(i)) { had.add(i); votes[i]!++; } }); }

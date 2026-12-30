@@ -4,7 +4,7 @@ rights, results shown and taken back, and old votes put away. No event carries a
 nothing here knows how anybody voted. Lines of the book that count ballots say how many, never when one came."""
 import secrets
 
-from core import vote_ballot as BL, vote_running as N
+from core import vote_ballot as BL, vote_running as N, vote_written as WN
 from services.improvements import Table
 from services.vote import _fp
 
@@ -159,6 +159,37 @@ class Running:
         if not ok: s.write(vid, by, "agreed", f"{x['gone']} -", now); return {}
         gone = {k: list(y) for k, y in (v["rules"].get("gone") or {}).items()}; gone[x["q"]] = [*gone.get(x["q"], []), x["gone"]]
         s.v.change_rules(m, vid, {"gone": gone}, "a name stepped back", [x["by"], by]); s.write(vid, by, "stepped_back", x["gone"], now); return {}
+
+    # ---- written names and comments (piece 4) ----------------------------------------------------------------------------------------
+    def written(s, m, vid, role, by):
+        """After the count: every written spelling and how many wrote it, by question, with what is joined or set aside."""
+        v = s._may(m, vid, role, by, "results")
+        if v["state"] not in ("counted", "certified"): return {}
+        return {q["id"]: {"names": sorted(([t, n] for t, n in WN.spellings(s.v.written_names(v, q["id"])).values()), key=lambda x: (-x[1], [ord(c) for c in x[0]])), "joined": (v.get("joined") or {}).get(q["id"]) or []} for q in BL.questions(v["rules"]) if WN.allowed(q)}
+    def ask_join(s, m, vid, role, by, q, a, b, reason="", now=None):
+        """Two spellings are one person, or (b empty) that person does not stand. Somebody else confirms before anything is counted again."""
+        v = s._may(m, vid, role, by, "results"); one = next((x for x in BL.questions(v["rules"]) if x["id"] == q and WN.allowed(x)), None)
+        if v["state"] != "counted" or not one: return {"refused": "state"}
+        if not WN.key(b) and N.reason_problem(reason): return {"refused": "reason"}
+        bad = WN.join_problem((v.get("joined") or {}).get(q) or [], a, b, s.v.written_names(v, q), one["candidates"])
+        if bad: return {"refused": bad}
+        if s.asks.get(f"{vid}|join"): return {"refused": "asked"}
+        s.asks.put(f"{vid}|join", {"vote": "", "at": vid, "by": by, "q": q, "a": WN.tidy(a), "b": WN.tidy(b), "reason": N._t(reason)}); s.write(vid, by, "asked", s._pair(a, b, reason), now); return {}
+    @staticmethod
+    def _pair(a, b, reason=""): return f"{WN.tidy(a)} = {WN.tidy(b)}" if WN.key(b) else f"{WN.tidy(a)}: {N._t(reason)}"
+    def joining(s, m, vid): s.v._vote(m, vid); return s.asks.get(f"{vid}|join")
+    def answer_join(s, m, vid, role, by, ok, now=None):
+        v = s._may(m, vid, role, by, "results"); x = s.asks.get(f"{vid}|join")
+        if not x or v["state"] != "counted": return {"refused": "state"}
+        if ok and N.agree_problem(x["by"], by): return {"refused": "two_people"}
+        s.asks.pop(f"{vid}|join")
+        if not ok: s.write(vid, by, "agreed", f"{s._pair(x['a'], x['b'], x['reason'])} -", now); return {}
+        s.v.join_names(m, vid, x["q"], [*((v.get("joined") or {}).get(x["q"]) or []), [x["a"], x["b"]]], [x["by"], by]); s.write(vid, by, "joined", s._pair(x["a"], x["b"], x["reason"]), now); return {}
+    def comments(s, m, vid, role, by):
+        """Only the organiser reads what voters wrote, once five or more ballots count, in the mixed order: never who, when or beside which answer."""
+        v = s._may(m, vid, role, by, "run"); x = s.v.comments.get(vid)
+        if v["state"] not in ("counted", "certified") or not x: return {"state": "waiting"}
+        return {"state": "few"} if x["ballots"] < N.V.VOTE["small_group_min"] else {"state": "ready", "list": list(x["list"]), "ballots": x["ballots"]}
 
     # ---- the days, results, old votes ------------------------------------------------------------------------------------------------
     def days(s, m, vid, role, by):

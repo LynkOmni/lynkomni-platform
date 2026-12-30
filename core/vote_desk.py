@@ -52,7 +52,7 @@ def look(vote, roll, bylaws, now, plan_most=None):
     if both: say("candidate_trustee", both)
     phone = any(w in REG["voter"]["phone"]["ways"] for w in vote["ways"])
     if phone and _key(vote.get("maker")) and _key(vote.get("maker")) == _key(vote.get("giver")): say("same_giver")
-    if phone and (vote.get("more") or vote["ballot"] not in REG["voter"]["phone"]["methods"]): say("phone_one_choice")
+    if phone and (vote.get("more") or vote.get("written") or vote["ballot"] not in REG["voter"]["phone"]["methods"]): say("phone_one_choice")
     if plan_most is not None and len(roll) > plan_most: say("over_plan", len(roll) - plan_most)
     if bylaws:
         days = max(0, vote["opens"] - now) // 86400

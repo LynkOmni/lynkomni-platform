@@ -28,10 +28,10 @@ def build():
     R2 = [[[1, 1], ["Nia", "NIA"]], [[1, 1], ["Kofi", "Nia"]], [[1, 0], ["Bola Oke", "Kofi"]], [[0, 0], ["", ""]], [[1, 1], ["", "Kofi A"]]]
     R3 = [[[1, 2, 3], ["Nia"]], [[2, 0, 1], ["nia"]], [[1, 0, 2], ["Ama Mensah"]], [[0, 1, 2], [""]], [[1, 1, 0], [""]], [[0, 0, 1], ["Ama Mensah"]], [[0, 0, 0], [""]], [[3, 2, 1], [""]]]
     count = [[a, W.with_names(q, *a)] for a in (["choose", [4, 2], R1, []], ["choose", [4, 2], R1, [["Neea", "Nia"]]], ["choose", [4, 2], R1, [["Neea", "Ama Mensah"], ["Nia", "Neea"]]],
-             ["approve", [4, 2], R2, []], ["approve", [4, 2], R2, [["Kofi A", "Kofi"]]], ["rank", [], R3, []], ["rank", [], R3, [["Nia", "Bola Oke"]]], ["choose", [0, 0], [], []])]
+             ["approve", [4, 2], R2, []], ["approve", [4, 2], R2, [["Kofi A", "Kofi"]]], ["rank", [], R3, []], ["rank", [], R3, [["Nia", "Bola Oke"]]], ["rank", [], R3, [["Nia", ""]]], ["choose", [4, 2], R1, [["Neea", "Nia"], ["Nia", ""]]], ["choose", [0, 0], [], []])]
     names = ["Nia", "Neea", "Nya"]
     joins = [[a, W.join_problem(*a)] for a in ([[], "Neea", "Nia", names, L], [[], "Neea", "Ama Mensah", names, L], [[], "Ama Mensah", "Nia", names, L], [[], "Zed", "Nia", names, L], [[], "Nia", "nia", names, L], [[["Neea", "Nia"]], "Neea", "Nya", names, L],
-             [[["Neea", "Nia"]], "Nia", "Neea", names, L], [[["Neea", "Nia"]], "Nya", "Neea", names, L], [[], "Nia", "Zed", names, L])]
+             [[["Neea", "Nia"]], "Nia", "Neea", names, L], [[["Neea", "Nia"]], "Nya", "Neea", names, L], [[], "Nia", "Zed", names, L], [[], "Nia", "", names, L], [[["Nia", ""]], "Neea", "Nia", names, L])]
     shown = [[r, W.for_everybody(r)] for r in ({"winners": ["Ama"], "totals": {"Ama": 9, "Nia": 6, "Ed": 2}, "written": {"Nia": 6, "Ed": 2}, "unnamed": 1, "on_ballot": 0, "joined": [["Edd", "Ed"]]}, {"winner": "Ed", "rounds": [{"Ama": 1, "Ed": 2, "Nia": 1}, ["Ed", "Nia"]], "written": {"Ed": 2, "Nia": 1}, "unnamed": 0, "on_ballot": 1},
              {"winners": ["Ama"], "totals": {"Ama": 9}}, {"questions": [{"winners": [], "written": {"Nia": 1}, "unnamed": 0, "on_ballot": 0, "totals": {"Nia": 1}}], "official": True})]
     rng, vid = V.seeded_rng("lynkvote-written-1"), "LOVOT-0000-0000-0004"; h = pow(V.G, rng(), V.P)

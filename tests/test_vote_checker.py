@@ -20,7 +20,7 @@ class Checker(Base):
 
     def test_an_honest_vote_passes_and_each_way_of_cheating_is_named(self):
         vid, res, keys, _ = self.run_vote("plurality", CH, [[1, 0, 0], [0, 1, 0], [1, 0, 0]]); rec = self.record(vid)
-        code, steps = self.run_tool(rec); self.assertEqual((code, set(steps.values())), (0, {True}), steps); self.assertEqual(len(steps), 9)
+        code, steps = self.run_tool(rec); self.assertEqual((code, set(steps.values())), (0, {True}), steps); self.assertEqual(len(steps), 10)
         text = json.dumps(rec); self.assertFalse([w for w in ("M1", "Member", "example.org", "online_link\", \"code", "merchant") if w in text.replace('"ways": ["online_link"]', "")])
         at = [i for i, l in enumerate(rec) if l["line"] == "ballot"]
         def with_(change): x = copy.deepcopy(rec); change(x); return x

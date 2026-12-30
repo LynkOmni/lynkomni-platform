@@ -722,6 +722,7 @@
     "voter_added",
     "voter_corrected",
     "stepped_back",
+    "joined",
     "later",
     "closed",
     "trustee_opened",

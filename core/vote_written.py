@@ -100,10 +100,11 @@ def joined(k, joins):
 
 
 def join_problem(pairs, a, b, names, listed):
-    """Why spelling a cannot be joined to b, or None. b may be a name on the ballot."""
+    """Why spelling a cannot be joined to b, or None. b may be a name on the ballot, or nothing: that person does not stand, so the name is
+    set aside like one that stepped back."""
     have = {key(x) for x in names}; ka, kb = key(a), key(b)
     if ka not in have: return "unknown"
-    if kb not in have and kb not in {key(x) for x in listed}: return "unknown"
+    if kb and kb not in have and kb not in {key(x) for x in listed}: return "unknown"
     if ka == kb or ka in {key(x) for x in listed}: return "same"
     if any(key(x) == ka for x, _ in pairs or []): return "again"
     return "circle" if joined(kb, [*(pairs or []), [a, b]]) == ka or ka == joined(kb, pairs) else None
@@ -116,9 +117,9 @@ def with_names(q, ballot, listed_values, rows, joins=()):
     A name counts once for each ballot. A written name that stands on the ballot counts for it where a voter could not have chosen both;
     on a ballot with several choices it is only told apart (on_ballot), because nobody can see whether that voter had chosen it already."""
     listed = list(q["candidates"]); n = len(listed); at = {key(c): i for i, c in enumerate(listed)}
-    show = spellings([t for _, names in rows for t in names]); keys = sorted({joined(k, joins) for k in show} - set(at), key=lambda k: [ord(c) for c in k])
+    show = spellings([t for _, names in rows for t in names]); keys = sorted({joined(k, joins) for k in show} - {*at, ""}, key=lambda k: [ord(c) for c in k])
     label = {k: show[k][0] if k in show else next(b for _, b in joins if key(b) == k) for k in keys}
-    names = listed + [label[k] for k in keys]; place = {**at, **{k: n + i for i, k in enumerate(keys)}}
+    names = listed + [label[k] for k in keys]; place = {**at, **{k: n + i for i, k in enumerate(keys)}, "": None}
     unnamed = on_ballot = 0; votes = [0] * len(names)
     if ballot != "rank":
         votes[:n] = listed_values

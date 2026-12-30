@@ -29,18 +29,18 @@ class VoteDesk:
         v = s.v._vote(m, vid); r, k, now = v["rules"], s._k(vid), int(s.v.now() if now is None else now); g = s.v.gov.get(m); ent = s.v.limit(m); most = ent.get("voters_per_vote")
         first = lambda x: next((s.p.vault.get(x["vault"][f]) for f in ("email", "phone") if f in x["vault"]), None)
         qs, show = BL.questions(r), s.v.shown(vid)
-        vote = {"choices": r["candidates"], "more": [{"choices": q["candidates"]} for q in qs[1:]], "numbers_wrong": sum(1 for q in qs if BL.number_problem(q)), "not_choose": any(BL.kind(q["method"]) != "choose" for q in qs) and r["method"] != "weighted", "unequal": BL.unequal(show, qs) if show else 0, "only": BL.only_problem(qs, [x["group"] for x in v["roll"]]), "ballot": REG["methods"][r["method"]]["ballot"], "quorum_bp": r["quorum"] and r["quorum"] * 10000 // max(1, len(v["roll"])), "majority": r["majority"], "opens": int(r.get("opens_at") or now), "closes": int(r.get("closes_at") or 0), "ways": r["ways"],
+        vote = {"choices": r["candidates"], "more": [{"choices": q["candidates"]} for q in qs[1:]], "numbers_wrong": sum(1 for q in qs if BL.number_problem(q)), "not_choose": any(BL.kind(q["method"]) != "choose" or q.get("written") for q in qs) and r["method"] != "weighted", "unequal": BL.unequal(show, qs) if show else 0, "only": BL.only_problem(qs, [x["group"] for x in v["roll"]]), "ballot": REG["methods"][r["method"]]["ballot"], "quorum_bp": r["quorum"] and r["quorum"] * 10000 // max(1, len(v["roll"])), "majority": r["majority"], "opens": int(r.get("opens_at") or now), "closes": int(r.get("closes_at") or 0), "ways": r["ways"], "written": bool(r.get("comment") or any(q.get("written") for q in qs)),
                 "trustees": k["trustees"], "threshold": r["threshold"], "maker": k["maker"], "giver": k["giver"], "tested": k["tested"] == s._what(r)}
         return D.look(vote, [{"ref": x["ref"], "contact": first(x), "group": x["group"], "weight": x["weight"]} for x in v["roll"]], g and g["rules"], now, None if ent.get("extra_1000_voters_cents") else most)
     @staticmethod
-    def _what(r): return [x for q in BL.questions(r) for x in (q["method"], *q["candidates"])]           # a test counts only for the ballot it was made with
+    def _what(r): return [x for q in BL.questions(r) for x in (q["method"], *q["candidates"], *([f"+{q['written']}"] if q.get("written") else []))] + (["comment"] if r.get("comment") else [])           # a test counts only for the ballot it was made with
 
     def test(s, m, vid, role, rng=None):
         """The real way on a key made for this test only, for every question: locked, checked, added up unopened, opened by a threshold."""
         s._lead(role); v = s.v._vote(m, vid); s.v._need(v, "set_up", "roll_ready"); r, rng, tid = v["rules"], rng or V.real_rng(), f"test-{vid}"
         parts = [V.trustee_part(i, r["threshold"], rng, tid) for i in range(1, r["trustees"] + 1)]; pub = [x["public"] for x in parts]; h = V.joint_key(pub); js = list(range(1, r["threshold"] + 1)); each = []
         for q in BL.questions(r):
-            n = len(q["candidates"]); con = {"id": q["id"], "options": n, "values": [0, 1], "totals": [1]}; locked = [V.public_ballot(V.lock_ballot(h, tid, [con], [[int(k == i) for k in range(n)]], rng)) for i in D.test_choices(n)]
+            n = len(q["candidates"]); con = {"id": q["id"], "options": n, "values": [0, 1], "totals": [1], **({"text": q["written"]} if q.get("written") else {})}; locked = [V.public_ballot(V.lock_ballot(h, tid, [con], [[int(k == i) for k in range(n)]], rng)) for i in D.test_choices(n)]
             if not all(V.check_ballot(h, tid, [con], b) for b in locked): return {"right": False, "totals": []}
             totals = []
             for i in range(n):
