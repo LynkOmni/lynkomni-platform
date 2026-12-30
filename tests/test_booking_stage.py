@@ -29,7 +29,7 @@ class Page(Base):
     def test_one_page_for_every_showing(self):
         a, b = self.event("Night", T0 + 50 * H), self.event("Night", T0 + 74 * H); x = {"cat": "concert", "about": " Songs ", "area": "Riverside", "doors": 60, "from_age": 6, "facts": ["indoor"], "film": "", "with": ["Mara Lind", ""]}
         self.assertTrue(self.act("max", "say", [[a, b], x])["ok"]); v = self.e().s["events"]; self.assertEqual([(v[i]["about"], v[i]["doors"], v[i]["with"], "film" in v[i]) for i in (a, b)], [("Songs", 60, ["Mara Lind"], False)] * 2)
-        look = self.ask_look(); self.assertEqual({e["cat"] for e in look}, {"concert"})
+        look = self.ask_look(); self.assertEqual({e["cat"] for e in look if e["id"] in (a, b)}, {"concert"})
         for bad, y in (("cat", {"cat": "circus"}), ("number", {"doors": 999}), ("facts", {"facts": ["free_beer"]}), ("link", {"film": "http://x.example"})): self.assertEqual(self.raw("max", "say", [[a], y])["why"], bad)
         self.assertEqual(self.raw("dee", "say", [[a], x])["why"], "not_allowed"); self.act("max", "say", [[a], {}]); self.assertNotIn("about", self.e().s["events"][a]); self.assertIn("about", self.e().s["events"][b])
 

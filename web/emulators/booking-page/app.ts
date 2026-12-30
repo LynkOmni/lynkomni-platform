@@ -785,20 +785,23 @@ function main(): void {
   wireOutLinks(document.documentElement, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
+  /** A press on a button ends the typing first: the page is drawn again only after that press was heard, or the first press after typing would be lost. */
+  let down = false, wait = false; const tidy = (): void => { if (down) wait = true; else draw(); }, up = (): void => { window.setTimeout(() => { down = false; if (wait) { wait = false; draw(); } }, 0); };
+  document.addEventListener("pointerdown", () => { down = true; }, true); for (const k of ["pointerup", "pointercancel"]) document.addEventListener(k, up, true);
   $("#screen").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
-    if (el.dataset["photo"] === "hs" && el.files?.[0]) { void el.files[0].arrayBuffer().then((x) => { stays()?.photo(new Uint8Array(x), (y) => shaHex(sha256(y))); B.told = null; draw(); }); return; }
-    if (f.startsWith("hs:")) { stays()?.input(f.slice(3), el.value); draw(); return; }
-    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
-    else if (f.startsWith("mp:")) { more()?.input(f.slice(3), el.value, el.checked); if (f !== "mp:code") draw(); }
-    else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), el.value, el.checked); draw(); }
-    else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), el.value, el.checked); draw(); }
-    else if (f === "bk:lang") { S.lang = el.value; panel(); draw(); }
-    else if (f.startsWith("wd:")) { if (WD?.input(f.slice(3), el.value, el.checked, el.type === "checkbox")) draw(); }
-    else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), el.value); draw(); }
-    else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), el.value)) draw(); }
-    else if (f.startsWith("fv:") && (el.type === "checkbox" || el.type === "radio" || el.tagName === "TEXTAREA")) draw();                     // the choice was taken at the tap; now the page follows it
-    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), el.value)) { if (f === "bc:from" && el.value === "me" && !HERE) void findMe(); draw(); }
+    if (el.dataset["photo"] === "hs" && el.files?.[0]) { void el.files[0].arrayBuffer().then((x) => { stays()?.photo(new Uint8Array(x), (y) => shaHex(sha256(y))); B.told = null; tidy(); }); return; }
+    if (f.startsWith("hs:")) { stays()?.input(f.slice(3), el.value); tidy(); return; }
+    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); tidy(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("mp:")) { more()?.input(f.slice(3), el.value, el.checked); if (f !== "mp:code") tidy(); }
+    else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), el.value, el.checked); tidy(); }
+    else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), el.value, el.checked); tidy(); }
+    else if (f === "bk:lang") { S.lang = el.value; panel(); tidy(); }
+    else if (f.startsWith("wd:")) { if (WD?.input(f.slice(3), el.value, el.checked, el.type === "checkbox")) tidy(); }
+    else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), el.value); tidy(); }
+    else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), el.value)) tidy(); }
+    else if (f.startsWith("fv:") && (el.type === "checkbox" || el.type === "radio" || el.tagName === "TEXTAREA")) tidy();                     // the choice was taken at the tap; now the page follows it
+    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), el.value)) { if (f === "bc:from" && el.value === "me" && !HERE) void findMe(); tidy(); }
   });
   $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
   $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if ((f === "tp:near" || f === "tp:flight") && XV) XV.input(f.slice(3), el.value); else if (f === "mp:code") MV?.input("code", el.value); else if (f.startsWith("wd:") && el.tagName !== "SELECT" && el.type !== "checkbox") WD?.input(f.slice(3), el.value, false, false); else if (f.startsWith("fv:") && el.tagName !== "SELECT") FV?.input(f.slice(3), el.value); else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
