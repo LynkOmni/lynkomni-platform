@@ -73,6 +73,7 @@ class LiveLines:
         for x in o["paid"][told["paid"]:]:
             told["paid"] += 1; had = sum(p["amount"] for p in o["paid"][:told["paid"]])
             if x["ref"].startswith(CASH): O.taken(m, told["id"], x["amount"], "1000")
+            elif x["ref"].startswith("gift:"): O.taken(m, told["id"], x["amount"], "2200")
             elif not x["ref"].startswith(CART): ev("BookingPaid", part="full" if had >= o["total"] and told["paid"] == 1 else "balance", amount=x["amount"], currency=o["currency"], provider_reference=x["ref"])
         live = [t for t in l if t["state"] in ("live", "boarded")]
         if not told["in"] and any(t["state"] == "boarded" for t in live): told["in"] = True; O.owing(m, told["id"], o["owed_back"]); ev("BookingCheckedIn")
@@ -82,6 +83,7 @@ class LiveLines:
         for x in o["back"][told["back"]:]:
             told["back"] += 1
             if x["ref"].startswith(CASH): O.back(m, told["id"], x["amount"], "1000")
+            elif x["ref"].startswith("gift:"): O.back(m, told["id"], x["amount"], "2200")
             else: ev("BookingRefunded", amount=x["amount"], currency=o["currency"], provider_reference=x["ref"])
 
     def _books(s, m, e, ids):
@@ -208,7 +210,7 @@ class LiveLines:
             out.append(s._card(e, o, l))
         return {"ok": True, "orders": out, "passes": [s._pass_card(e, p) for p in e.s["passes"].values() if p["holder"] == who and (not p["gone"] or s._pass_owes(p) or p["gone"] > s.t - 30 * DAY)]}
     def _card(s, e, o, l):
-        money = lambda x: [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(x)]
+        money = lambda x: [{"amount": p["amount"], "ref": f"gift:{n}" if p["ref"].startswith("gift:") else str(n)} for n, p in enumerate(x)]
         ids = {t["id"] for t in l}; me = lambda w: w if "#" in w else "" if w == o["customer"] else w
         return {**{k: o[k] for k in ("company", "source", "tickets", "total", "currency", "rule", "free_until", "late_bp", "state", "until", "made", "owed_back", "extra")}, "id": o["told"]["id"], "pass": bool(o.get("pass")), "paid": money(o["paid"]), "back": money(o["back"]), "tickets": [{**{k: v for k, v in t.items() if k not in ("digest", "seen_by", "order", "who")}, "who": me(t["who"]), **({"given": s.p.vault.get(t["given"]) or ""} if t.get("given") else {})} for t in l],
                 "bags": [{k: b[k] for k in ("id", "tag", "ticket", "kind", "kg", "price", "steps")} | {"steps": [{"step": x["step"], "place": x["place"], "t": x["t"]} for x in b["steps"]]} for b in e.s["bags"].values() if b["ticket"] in ids], "way": o.get("way") or "", "kind": o.get("kind") or "", "kind_bp": o.get("kind_bp", 0), "trip_of": o.get("trip_of") or "", "review": s.trips.said(o), "waits": bool(o.get("waits")), "told": {t: e.s["told"][t] for t in ids if t in e.s["told"]}, "claims": {t: e.s["claims"][t] for t in ids if t in e.s["claims"]}, "helps": {t: e.s["helps"][t] for t in ids if t in e.s["helps"]}}

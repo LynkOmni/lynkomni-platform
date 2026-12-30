@@ -10,6 +10,7 @@ import { LiveLine } from "./linelive.js";
 import type { LnBagKind, LnCarKind, LnDoors, LnOrder, LnPerson, LnRes, LnTicket, LnTrip, LnWhole } from "./linelive.js";
 import { LineOps } from "./lineops.js";
 import type { LnBag, LnCosts } from "./lineops.js";
+import type { MnCard } from "./moneycloud.js";
 import type { LwLeg, LwWay } from "./lineways.js";
 import { LiveRail } from "./raillive.js";
 import type { RlWhole } from "./raillive.js";
@@ -110,7 +111,7 @@ export interface LrRow { business: string; name: string; handle: string; route: 
 /** A pass for many trips as a traveller has it: `pass` is its name in the engine, empty until it is paid. */
 export interface LrPass { id: string; svc: "bus" | "train" | "ferry"; company: string; from: string; to: string; trips: number; price: number; paid: number; pass: string; owed: number; back: number; gone: boolean; /** On a real page: whose lines it is good for, and its money. */ business?: string; currency?: string }
 /** A journey of the full page: a way there and perhaps one back, paid, changed and cancelled as one. */
-export interface LrGroup { id: string; state: "held" | "confirmed" | "off" | "cancelled"; made: number; legs: { business: string; order: string }[]; adds: Record<"big" | "bicycle" | "meal", number>; parts: { who: string; amount: number; paid: boolean }[] }
+export interface LrGroup extends MnCard { id: string; state: "held" | "confirmed" | "off" | "cancelled"; made: number; legs: { business: string; order: string }[]; adds: Record<"big" | "bicycle" | "meal", number>; parts: { who: string; amount: number; paid: boolean }[] }
 type LrPassRow = Omit<LrPass, "pass" | "business"> & { left: number; currency: string; uses: { trip: string; start: number; zone: string }[] };
 type LrCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 type LrMine = Omit<LnOrder, "customer" | "payer" | "key" | "tickets"> & { tickets: (Omit<LnTicket, "digest" | "seen_by" | "order">)[]; bags: Omit<LnBag, "claim">[]; told: Record<string, LcTold>; claims: Record<string, number>; helps: Record<string, { trip: string; from: string; to: string }> };

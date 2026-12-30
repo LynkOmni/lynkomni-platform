@@ -6,13 +6,14 @@ import type { BcLook } from "../src/bookcust.js";
 import type { MpAsked } from "../src/bookmore.js";
 import { cqOpen } from "../src/carpractice.js";
 import type { CqOpen } from "../src/carpractice.js";
+import type { PracticeMoney } from "../src/moneypractice.js";
 import type { SoOrder } from "../src/shoporder.js";
 
 const has = (s: string, r: RegExp, m?: string): void => assert.ok(r.test(s), m ?? `${r} in ${s.slice(0, 4000)}`), hasNo = (s: string, r: RegExp, m?: string): void => assert.ok(!r.test(s), m ?? String(r)), T0 = Date.parse("2027-03-01T09:00:00Z") / 1000, soon = async (): Promise<void> => { for (let i = 0; i < 25; i++) await new Promise((r) => setTimeout(r, 1)); };
 const look = (): BcLook => ({ t: (k: string, v?: Record<string, string | number>) => `${k}${v ? `(${Object.values(v).join(",")})` : ""}`, esc: (s: string) => s, icon: () => "", locale: "en", lang: "en", num: (n: number) => String(n), money: (n: number) => `$${n / 100}` } as unknown as BcLook);
-async function world(): Promise<{ X: CqOpen; did: MpAsked[]; W: { now: number; on: boolean; no: boolean }; why: string[]; act: (a: string) => Promise<void>; o: () => SoOrder; ask: () => { order: string; amount: number }; pay: (ref: string) => Promise<void>; one: (model: string) => Promise<void> }> {
+async function world(money_unit?: number): Promise<{ X: CqOpen; did: MpAsked[]; W: { now: number; on: boolean; no: boolean }; why: string[]; act: (a: string) => Promise<void>; o: () => SoOrder; ask: () => { order: string; amount: number }; pay: (ref: string) => Promise<void>; one: (model: string) => Promise<void> }> {
   const W = { now: T0, on: true, no: false }, did: MpAsked[] = [], why: string[] = []; let c = 0; const h = { look, me: "me", by: "desk", online: () => W.on, now: () => W.now, zone: () => "UTC", currency: () => "USD", unit: () => 100, code: () => `C${String(++c).padStart(5, "0")}`, did: (r: MpAsked) => void did.push(r) };
-  const X = cqOpen({ me: "me", now: h.now, online: h.online, fails: () => W.no, code: h.code, after: () => undefined, also: (w) => void why.push(w), heard: () => undefined, wait: 0 }, h); X.part.start("car", "2027-03-08"); await X.Q.C.seek();
+  const X = cqOpen({ me: "me", ...(money_unit ? { money_unit } : {}), now: h.now, online: h.online, fails: () => W.no, code: h.code, after: () => undefined, also: (w) => void why.push(w), heard: () => undefined, wait: 0 }, h); X.part.start("car", "2027-03-08"); await X.Q.C.seek();
   const ask = (): { order: string; amount: number } => { const r = did.at(-1); if (r?.do !== "pay") throw new Error("nothing was asked for"); return r; }, act = async (a: string): Promise<void> => { assert.equal(X.part.act(a), null, a); await soon(); };
   return { X, did, W, why, act, o: () => X.part.W.O.get(X.part.S.id)!, ask, pay: async (ref) => { const p = ask(); X.V.paid(p.order, ref); await X.part.answered(p.order); }, one: async (model) => { const r = X.part.W.find(X.part.S.ask).find((y) => y.car.model === model)!; await act(`one:${r.shop.id}~${r.car.cls}~${r.out}`); } };
 }
@@ -50,4 +51,11 @@ test("WCL-06 a price that is followed: the cloud says it once it is lower, and t
 test("WCL-07 a month into another country with a club number: one price, the papers on the ticket, and the number only where it is good", async () => {
   const { X, act, o, ask, pay, one } = await world(), P = X.part; await one("Kite 3"); await act("months:1"); P.input("club", "CC-1", false); await act("pay"); has(P.html(), /bc_wh_club_no/); P.input("club", "cc 4471-208", false); await act("pay");
   assert.equal(ask().amount, Math.round(24 * 100 * 18 * 1.18)); await pay("p1"); has(P.html(), /City Cars Club: CC4471208/); assert.equal(o().state, "booked"); has(P.html(), /bc_wh_l_months \(1\)/); const d = [...X.Q["S"][0]!.E.rentals.values()].at(-1)!; assert.equal(d.ask.club, "CC4471208");
+});
+test("WCL-06 the cover, a lender and a gift beside a rented car", async () => {
+  const { X, did, act, o, ask, pay, one } = await world(100), P = X.part, mon = (X.Q as unknown as { mon: PracticeMoney }).mon, again = async (): Promise<void> => { P.start("car", "2027-03-08"); await one("Kite 3"); };
+  await one("Kite 3"); await act("pay"); has(P.html(), /bc_f_v_yes \(\$4\.24\)/, "a twentieth of 84.96, rounded down"); P.input("mncover", "yes", true); await soon(); assert.equal(P.W.O.total(o()), 8_920); await act("again"); assert.equal(ask().amount, 8_920); await pay("k1"); assert.equal(o().state, "booked"); assert.equal(P.W.O.open(o()), 0); mon.insurer(o().id, true); await X.Q.C.open("citycars"); has(P.html(), /bc_bm_on/);
+  await act("open:cancel"); await act("cancel:8496"); assert.deepEqual(did.at(-1), { do: "back", order: o().id, amount: 8_920 }); await X.V.back(o().id); assert.equal(o().owed, 0);
+  await again(); await act("pay"); await act("mnlend:parts3"); has(P.html(), /bc_f_parts_wait\(Sample lender\)/); mon.lender(o().id, true); await P.answered(o().id); assert.equal(o().state, "booked"); has(P.html(), /bc_bm_loan_yes\(Sample lender,3/);
+  await again(); P.input("code", "samplegift", false); await act("code"); has(P.html(), /bc_f_cr_gift\(\$50\)/); await act("pay"); assert.equal(o().state, "held"); await act("again").catch(() => undefined); assert.equal(ask().amount, 3_496, "84.96 less the gift of 50.00"); await pay("k3"); assert.equal(o().state, "booked"); await act("open:cancel"); await act("cancel:8496"); assert.deepEqual(did.at(-1), { do: "back", order: o().id, amount: 3_496 }); await X.V.back(o().id); assert.equal(o().owed, 5_000); await act("mnback"); has(P.html(), /bc_gift_over\(\$50\)/); assert.equal(o().owed, 0);
 });

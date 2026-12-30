@@ -7,6 +7,8 @@ import { bpNames } from "./bookphoto.js";
 import { lrStart } from "./bookride.js";
 import type { LrState, LrSvc, RidePart } from "./bookride.js";
 import type { LnRules, LnTo } from "./linelive.js";
+import { MN_ACTS, mnGiftOwed } from "./moneycloud.js";
+import type { MoneyCloud } from "./moneycloud.js";
 import type { OcPay } from "./offercloud.js";
 import { tcAdds } from "./tripcloud.js";
 import type { TcLeg, TripCloud } from "./tripcloud.js";
@@ -52,6 +54,7 @@ export class LinePart extends ShopPart<LvState> {
   // ---- on a real page every step that counts is the cloud's own answer
   private asks0 = false; private tc: TripCloud | null = null; private get cloud(): TripCloud | null { return this.lh.trips && this.lh.lines?.() ? (this.tc ??= this.lh.trips(this.O, this.books)) : null; }
   protected override get reports(): { reportPhoto(id: string, reason: string): Promise<boolean> } | null { const C = this.cloud; return C && { reportPhoto: (id, reason) => C.reportPhoto(id, reason) }; }
+  protected override get beside(): MoneyCloud | null { return this.cloud?.money ?? null; }
   protected override get real(): boolean { return !!this.lh.trips; }
   /** The lines were read again: every journey as the cloud has it now. */
   fill(): void { if (this.cloud && !this.asks0) { this.asks0 = true; this.followRead(); void this.cloud.kept().then(() => { this.routes = new Set(this.cloud!.saved); this.h.did?.(null); }); } this.cloud?.fill(); for (const o of this.O.orders) this.sync(o); }
@@ -65,17 +68,17 @@ export class LinePart extends ShopPart<LvState> {
   private asked(l: readonly LrState[]): TcLeg[] { const R = this.R, was = R.S, out = l.map((x): TcLeg => { const t = this.trip(x)!; R.S = x; return { trip: t.id, from: t.a, to: t.b, ...R.party(R.L.trips.get(t.id)!, t.a, t.b) }; }); R.S = was; return out; }
   /** True: the cloud was asked, and the page is drawn again with its answer. */
   private cloudDo(k: string, v: string): boolean {
-    const C = this.cloud, S = this.S, h = this.h; if (!this.real || !["pay", "code", "askq", "again", "share", "part", "see", "yes", "drop", "cancel", "rate", "lower", "keep"].includes(k)) return false; if (!C || !h.online() || C.C.busy) return true;
-    const o = S.at === "order" ? this.O.get(S.id) : undefined, id = o?.id ?? "", tell = (r: MpAsked): void => h.did?.(r), done = (word = ""): void => { if (word) S.did = this.t(word); const w = this.O.get(id); if (w) this.sync(w); tell(null); }, money = (p: OcPay | null): void => { if (p) tell({ do: "pay", order: p.order, amount: p.amount }); else done(); }, back = (word = ""): void => { const w = this.O.get(id); if (w?.owed) { this.sync(w); if (word) S.did = this.t(word); tell({ do: "back", order: id, amount: w.owed }); } else done(word); }; S.why = ""; S.did = "";
+    const C = this.cloud, S = this.S, h = this.h; if (!this.real || !["pay", "code", "askq", "again", "share", "part", "see", "yes", "drop", "cancel", "rate", "lower", "keep", ...MN_ACTS].includes(k)) return false; if (!C || !h.online() || C.C.busy) return true;
+    const o = S.at === "order" ? this.O.get(S.id) : undefined, id = o?.id ?? "", tell = (r: MpAsked): void => h.did?.(r), done = (word = ""): void => { if (word) S.did = this.t(word); const w = this.O.get(id); if (w) this.sync(w); tell(null); }, money = (p: OcPay | null): void => { if (p) tell({ do: "pay", order: p.order, amount: p.amount }); else done(); }, back = (word = ""): void => { const w = this.O.get(id); if (w && w.owed > mnGiftOwed(w)) { this.sync(w); if (word) S.did = this.t(word); tell({ do: "back", order: id, amount: w.owed - mnGiftOwed(w) }); } else done(word); }; S.why = ""; S.did = "";
     if (k === "keep") { void C.save(v, !C.saved.has(v)).then(() => { this.routes = new Set(C.saved); done(); }); return true; }
     if (k === "askq") { const q = S.q.trim().replace(/\s+/g, " "); S.bad = !spAskOk(q); if (!S.bad) void C.ask(v, q, this.k.lang).then((ok) => { if (ok) S.q = ""; this.heard(v); done(); }); return true; }
     if (S.at === "one") {
       const l = S.legs; if (l[1] && this.trip(l[1])!.from <= this.trip(l[0]!)!.to) { S.why = "bc_ln_too_early"; return true; } const card = l[0]!.card, legs = this.asked(l);
-      if (k === "code") { const c = S.code.trim().toUpperCase(); if (!c) { S.noCode = true; return true; } void C.code(legs, S.kind, card, c).then((n) => { S.noCode = !n; S.off = n ? { ref: c, amount: n } : null; if (S.why === this.whyWord("code")) S.why = ""; done(); }); return true; }
-      if (k === "pay") void C.start(legs, { kind: S.kind, code: S.off?.ref ?? card, adds: tcAdds(this.bought(S.extras)) }).then(async (i) => { const w = i ? this.O.get(i) : undefined; if (!i || !w) { done(); return; } S.at = "order"; S.id = i; S.open = ""; this.sync(w); money(await C.pay(i)); });
+      if (k === "code") { const c = S.code.trim().toUpperCase(); if (!c) { S.noCode = true; return true; } void C.code(legs, S.kind, card, c).then(async (n) => { const one = l.every((x) => this.shopOf(x) === this.shopOf(l[0]!)); S.gift = n || !one ? null : await C.money.worth(this.shopOf(l[0]!), c, this.h.currency()).then((g) => (g ? { card: c, left: g } : null)); S.noCode = !n && !S.gift; S.off = n ? { ref: c, amount: n } : null; if (S.why === this.whyWord("code")) S.why = ""; done(); }); return true; }
+      if (k === "pay") void C.start(legs, { kind: S.kind, code: S.off?.ref ?? card, adds: tcAdds(this.bought(S.extras)) }).then(async (i) => { const w = i ? this.O.get(i) : undefined; if (!i || !w) { done(); return; } S.at = "order"; S.id = i; S.open = ""; this.sync(w); if (S.gift) await C.money.gift(i, S.gift.card); if (this.O.get(i)?.state === "booked") { this.made.push(i); this.sync(this.O.get(i)!); await C.news(i); tell(null); return; } if (await C.money.look(i)) { this.sync(this.O.get(i)!); tell(null); return; } money(await C.pay(i)); });
       return true;
     }
-    if (!o) return true;
+    if (!o || this.mnDo(C.money, id, k, v, () => { const w = this.O.get(id); if (w) this.sync(w); done(); })) return true;
     if (k === "drop") { S.open = ""; S.to.trip = ""; void C.drop(id).then(() => done()); } else if (k === "again") { const w = C.waits.get(id); if (w) money(w); else void C.pay(id).then(money); } else if (k === "part") { const p = o.parts[0]; if (p && !p.ref) tell({ do: "pay", order: id, amount: p.amount }); }
     else if (k === "share") void C.pay(id, S.people).then((p) => { if (p) { S.links[id] = p.code; S.open = ""; } done(); });
     else if (k === "rate") { const e = C.ended(id); if (e) void C.review(id, e.order, S.stars, S.words.trim()).then((ok) => { if (ok) S.words = ""; done(ok ? "bc_rate_thanks" : ""); }); }
@@ -88,7 +91,7 @@ export class LinePart extends ShopPart<LvState> {
   async told(shop: string): Promise<void> { await this.cloud?.read(shop); this.heard(shop); }
   /** The person's own questions, with the answers the company gave. */
   heard(shop: string): void { this.questions = [...this.questions.filter((q) => q.of !== shop), ...(this.cloud?.questions(shop) ?? []).filter((q) => q.mine).map((q) => ({ id: q.id, of: shop, q: q.q, a: q.a ?? "" }))]; }
-  protected override cancelBox(o: SoOrder): string { const c = this.real ? this.cloud?.cost(o.id) : null; return c ? this.cancelAsk(c.fee, c.back, this.O.paidIn(o) > 0) : this.real ? "" : super.cancelBox(o); }
+  protected override cancelBox(o: SoOrder): string { const c = this.real ? this.cloud?.cost(o.id) : null; return c ? this.cancelAsk(c.fee, c.back, this.O.paidIn(o) > 0, this.beside?.helps(o.id, c.fee, this.h.now(), o.at, OFFERS.cover.late_h * 3600) ?? 0) : this.real ? "" : super.cancelBox(o); }
   /** A way that costs less today than when it was booked, while changing it is free. */
   private fallen(o: SoOrder): { leg: number; to: LnTo } | null { const L = this.R.L; for (const [leg, ref] of o.refs.entries()) { const t = (L.orders.get(ref)?.tickets ?? []).map((k) => L.tickets.get(k)!).find((k) => k.state === "live"), to = t && { trip: t.trip, from: t.from, to: t.to }; if (to && L.change(ref, to, true).ok) return { leg, to }; } return null; }
   protected override relook(o: SoOrder): SoRes | null {
@@ -181,7 +184,7 @@ export class LinePart extends ShopPart<LvState> {
   private order(): string {
     const S = this.S, R = this.R, o = this.O.get(S.id)!; if (o.state === "paying" && !o.next && !o.lender && this.h.now() >= o.until) this.O.notPaid(o.id); if (!this.real) this.O.tick(); const m = this.sync(o); if (m.state === "held") return this.heldPage(o, m); const b = this.books.get(o.id)!, live = o.state === "booked", ahead = live && o.at > this.h.now(), n = o.next;
     const what = !n ? "" : n.tag === "extras" ? n.extras.filter((q) => !o.extras.some((y) => y.kind === q.kind && y.n === q.n)).map((q) => this.lineWord({ what: "extra", tag: q.kind, n: q.n, amount: 0 })).join(", ") : S.to.trip ? this.when(this.trip({ ...b.legs[S.to.leg]!, trip: S.to.trip })?.from ?? n.at) : "", tickets = live ? b.legs.map((x, i) => `${b.legs.length > 1 ? this.h2(`${x.from} – ${x.to}`) : ""}${R.within(o.refs[i]!)}`).join("") : "";
-    return `${this.head(this.t("bc_ticket"))}${this.say()}${live ? "" : this.card(m)}${tickets}${this.paidLine(m)}${this.dueBox(o)}${this.nextBox(o, what)}${this.lowerBox(o)}${!n && S.open ? this.changeBox(o) : ""}${ahead && !S.open && !n ? this.acts(this.btn("open:time", this.t("bc_ln_other"), "secondary", false), this.btn("open:more", this.t("bc_of_add"), "secondary", false), this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}${live && m.total ? this.billBox(o) : ""}${live ? `${this.rateBox(o)}${this.askBox(this.real ? this.shopOf(b.legs[0]!) : this.trip(b.legs[0]!)?.firm ?? "")}` : ""}${this.acts(this.btn("rebook", this.t("bc_st_again"), "secondary", false))}`;
+    return `${this.head(this.t("bc_ticket"))}${this.say()}${live ? "" : this.card(m)}${tickets}${this.paidLine(m)}${this.besideTicket(o)}${this.dueBox(o)}${this.nextBox(o, what)}${this.lowerBox(o)}${!n && S.open ? this.changeBox(o) : ""}${ahead && !S.open && !n ? this.acts(this.btn("open:time", this.t("bc_ln_other"), "secondary", false), this.btn("open:more", this.t("bc_of_add"), "secondary", false), this.btn("open:cancel", this.t("bo_cancel_booking"), "secondary", false)) : ""}${live && m.total ? this.billBox(o) : ""}${live ? `${this.rateBox(o)}${this.askBox(this.real ? this.shopOf(b.legs[0]!) : this.trip(b.legs[0]!)?.firm ?? "")}` : ""}${this.acts(this.btn("rebook", this.t("bc_st_again"), "secondary", false))}`;
   }
   /** The order that a line's own order belongs to. */
   orderOf(line: string): string | null { return this.O.orders.find((o) => o.refs.includes(line))?.id ?? null; }
@@ -191,7 +194,7 @@ export class LinePart extends ShopPart<LvState> {
 
   // ---- steps
   input(f: string, v: string, on: boolean): void {
-    const S = this.S, [a = "", b = ""] = f.split("."); if (this.spInput(f, v, on)) return; if (f === "back") S.back = v; else if (f === "stars") S.stars = Number(v) || 5; else if (f === "words") S.words = v.slice(0, 1000); else if (f === "sort") S.sort = v as LvState["sort"]; else if (f === "kind") { S.kind = v as LvKind; if (this.real) S.off = null; } else if (a === "fact") S.f = { ...S.f, facts: on ? [...S.f.facts.filter((k) => k !== b), b] : S.f.facts.filter((k) => k !== b) }; else if (a === "f") S.f = { ...S.f, [b]: b === "most" ? Number(v) || 0 : v }; else if (a === "t") { S.to = { ...S.to, trip: "", ...(b === "leg" ? { leg: Number(v), day: this.books.get(S.id)!.legs[Number(v)]!.day } : { day: v }) }; }
+    const S = this.S, [a = "", b = ""] = f.split("."); if (this.spInput(f, v, on)) return; if (f === "mncover") { this.cloudDo(f, v); return; } if (f === "back") S.back = v; else if (f === "stars") S.stars = Number(v) || 5; else if (f === "words") S.words = v.slice(0, 1000); else if (f === "sort") S.sort = v as LvState["sort"]; else if (f === "kind") { S.kind = v as LvKind; if (this.real) S.off = null; } else if (a === "fact") S.f = { ...S.f, facts: on ? [...S.f.facts.filter((k) => k !== b), b] : S.f.facts.filter((k) => k !== b) }; else if (a === "f") S.f = { ...S.f, [b]: b === "most" ? Number(v) || 0 : v }; else if (a === "t") { S.to = { ...S.to, trip: "", ...(b === "leg" ? { leg: Number(v), day: this.books.get(S.id)!.legs[Number(v)]!.day } : { day: v }) }; }
   }
   act(a: string): MpAsked {
     const S = this.S, R = this.R, i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1); if (this.cloudDo(k, v)) return null; const done = this.spAct(a); if (done !== undefined) return done; const o = S.at === "order" ? this.O.get(S.id) : undefined, no = (w: string | undefined): null => { S.why = this.whyWord(w ?? ""); return null; };
