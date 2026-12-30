@@ -30,6 +30,7 @@ class DeskLine extends LiveLine {
   override addRoute(r: Parameters<LiveLine["addRoute"]>[0], by: string): LnRes { return this.once.run(this, "add_route", by, [r], () => super.addRoute(r, by)); }
   override setFares(route: string, from: number, upto: readonly number[], by: string): LnRes { return this.once.run(this, "set_fares", by, [route, from, upto], () => super.setFares(route, from, upto, by)); }
   override setJoined(...a: Parameters<LiveLine["setJoined"]>): LnRes { return this.once.run(this, "set_joined", a[2], a.slice(0, 2), () => super.setJoined(...a)); }
+  override setOffer(...a: Parameters<LiveLine["setOffer"]>): LnRes { return this.once.run(this, "set_offer", a[2], a.slice(0, 2), () => super.setOffer(...a)); }
   override setPass(...a: Parameters<LiveLine["setPass"]>): LnRes { return this.once.run(this, "set_pass", a[3], a.slice(0, 3), () => super.setPass(...a)); }
   override setDeck(...a: Parameters<LiveLine["setDeck"]>): ReturnType<LiveLine["setDeck"]> { return this.once.run(this, "set_deck", a[3], a.slice(0, 3), () => super.setDeck(...a)); }
   override setCars(...a: Parameters<LiveLine["setCars"]>): LnRes { return this.once.run(this, "set_cars", a[2], a.slice(0, 2), () => super.setCars(...a)); }

@@ -16,6 +16,7 @@ from core.bookings import DAY, date_of, no
 from core.lines import ADDS, KINDS, L as REG, RULES, RAIL, Lines
 from services.bookings import CART, CASH, GIVEN, People, _ts
 from services.improvements import Table
+from services.line_trips import LineTrips
 
 BLOCK, SHOWN_DAYS, KEPT_DAYS, BACK_DAYS, SVCS, CARDS = 1_000_000, 60, 3, 14, ("bus", "train", "ferry"), ("student", "resident")
 WAY_MOST, CHANGE_S, WAIT_S, HOLD_S = 3, REG["rail"]["change_min"] * 60, 8 * 3600, RULES["hold"]["pay_s"]             # a journey: at most three parts, minutes to change, hours to wait
@@ -32,8 +33,9 @@ class LiveLines:
         auto.options = lambda m, i, after: [] if s.pub.get(i) else options(m, i, after)                    # another trip is the company's to offer, never moved by itself
         s.ops = {"look": s._look, "mine": s._mine, "hold": s._hold, "pay": s._pay, "let_go": s._let_go, "codes": s._codes, "cancel": s._cancel, "say": s._say, "bag": s._bag, "meal": s._meal, "help": s._help, "desk": s._desk, "acts": s._acts, "number": s._number, "pass_buy": s._pass_buy, "pass_pay": s._pass_pay, "pass_use": s._pass_use, "pass_off": s._pass_off}
         act = lambda op: lambda e, by, a: getattr(e, op)(*a, by)                                             # the engine itself asks who may do it
-        s.does = {**{op: act(op) for op in ("add_route", "add_vehicle", "add_trip", "set_fares", "set_pass", "set_joined", "set_deck", "set_cars", "put_car", "measure", "set_cabins", "set_night", "put_bed", "put_meal", "no_meal", "refit", "late", "reseat", "cancel_trip", "set_costs", "add_bag", "claim", "claim_yes", "left_out", "other_stop", "platform", "set_help", "delay")},
+        s.does = {**{op: act(op) for op in ("add_route", "add_vehicle", "add_trip", "set_fares", "set_pass", "set_joined", "set_offer", "set_deck", "set_cars", "put_car", "measure", "set_cabins", "set_night", "put_bed", "put_meal", "no_meal", "refit", "late", "reseat", "cancel_trip", "set_costs", "add_bag", "claim", "claim_yes", "left_out", "other_stop", "platform", "set_help", "delay")},
                   "swap": lambda e, by, a: e.swap(a[0], a[1], by, a[2]), "close_stop": act("close_stop"), "hand": lambda e, by, a: e.hand(a[0], a[1], by, a[2]), "cancel": lambda e, by, a: e.cancel(a[0], "operator", by), "rescue": lambda e, by, a: e.rescue(a[0], a[1], a[2], by), "look": s._a_look, "help_for": lambda e, by, a: e.help_for(a[0]), "sell": s._a_sell}
+        s.trips = LineTrips(s)
 
     # ---- kept and written
     def engine(s, m):
@@ -125,6 +127,7 @@ class LiveLines:
         """The clock: places nobody paid for in time are free again."""
         out = []; s.t = int(time.time() if now is None else now)
         for w in [w for _, w in s.ways.items() if w["state"] == "held"]: s._way_look(w)
+        s.trips.tick()
         for m, _ in list(s.meta.items()):
             s.t = int(time.time() if now is None else now); e = s.engine(m); l = e.sweep()
             for i, p in list(e.s["passes"].items()):
@@ -186,7 +189,7 @@ class LiveLines:
         e.sweep(); own = e.by_customer.get(who, []); mine, been = {o["id"] for o in own}, {e.ticket(k)["trip"] for o in own for k in o["tickets"]}
         trips = [t for t in e.s["trips"].values() if t["id"] in been or (t["state"] == "planned" and s.t < e.end(t) + t["late_s"] and t["start"] < s.t + SHOWN_DAYS * DAY)]
         rules = lambda r: {**r, "codes": {k: v for k, v in r["codes"].items() if k in CARDS}}
-        return {"ok": True, "now": s.t, "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in {t["id"] for t in trips}}, "routes": [{**{k: v for k, v in r.items() if k != "public"}, "rules": rules(r["rules"])} for r in e.s["routes"].values()], "vehicles": [{k: v[k] for k in ("id", "name", "seats", "lift", "hold_kg", "deck", "cabins") if k in v} for v in e.s["vehicles"].values()],
+        return {"ok": True, "now": s.t, "stars": s.trips.stars(e), "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in {t["id"] for t in trips}}, "routes": [{**{k: v for k, v in r.items() if k != "public"}, "rules": rules(r["rules"])} for r in e.s["routes"].values()], "vehicles": [{k: v[k] for k in ("id", "name", "seats", "lift", "hold_kg", "deck", "cabins") if k in v} for v in e.s["vehicles"].values()],
                 "trips": [{k: t[k] for k in ("id", "route", "vehicle", "start", "state", "closed", "late_s", "number") if k in t} for t in trips],
                 "beds": {t["id"]: l for t in trips if (l := [{"ref": "", "kind": x["kind"], "n": x["n"]} for x in e.parties(t["id"]) if x["ref"] not in mine])},
                 "decks": {t["id"]: l for t in trips if (l := [{"from": x["from"], "to": x["to"], "cm": x["car"]["cm"], "kg": x["car"]["kg"]} for x in e.by_trip.get(t["id"], []) if e._on_deck(x) and e.order(x["order"])["state"] != "released" and x["order"] not in mine])},
@@ -207,7 +210,7 @@ class LiveLines:
         money = lambda x: [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(x)]
         ids = {t["id"] for t in l}; me = lambda w: w if "#" in w else "" if w == o["customer"] else w
         return {**{k: o[k] for k in ("company", "source", "tickets", "total", "currency", "rule", "free_until", "late_bp", "state", "until", "made", "owed_back", "extra")}, "id": o["told"]["id"], "pass": bool(o.get("pass")), "paid": money(o["paid"]), "back": money(o["back"]), "tickets": [{**{k: v for k, v in t.items() if k not in ("digest", "seen_by", "order", "who")}, "who": me(t["who"])} for t in l],
-                "bags": [{k: b[k] for k in ("id", "tag", "ticket", "kind", "kg", "price", "steps")} | {"steps": [{"step": x["step"], "place": x["place"], "t": x["t"]} for x in b["steps"]]} for b in e.s["bags"].values() if b["ticket"] in ids], "way": o.get("way") or "", "waits": bool(o.get("waits")), "told": {t: e.s["told"][t] for t in ids if t in e.s["told"]}, "claims": {t: e.s["claims"][t] for t in ids if t in e.s["claims"]}, "helps": {t: e.s["helps"][t] for t in ids if t in e.s["helps"]}}
+                "bags": [{k: b[k] for k in ("id", "tag", "ticket", "kind", "kg", "price", "steps")} | {"steps": [{"step": x["step"], "place": x["place"], "t": x["t"]} for x in b["steps"]]} for b in e.s["bags"].values() if b["ticket"] in ids], "way": o.get("way") or "", "kind": o.get("kind") or "", "kind_bp": o.get("kind_bp", 0), "trip_of": o.get("trip_of") or "", "review": s.trips.said(o), "waits": bool(o.get("waits")), "told": {t: e.s["told"][t] for t in ids if t in e.s["told"]}, "claims": {t: e.s["claims"][t] for t in ids if t in e.s["claims"]}, "helps": {t: e.s["helps"][t] for t in ids if t in e.s["helps"]}}
 
     # ---- the traveller's steps
     def _hold(s, e, m, who, a):
@@ -222,7 +225,7 @@ class LiveLines:
             e.sweep(); why = e.bed_why(str(a["trip"]), str(bed), sum(1 for p in people if not p.get("lap")))
             if why: return no(why)
         source = a.get("source") if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking"
-        r = e.hold(str(a["trip"]), a["from"], a["to"], people, who, key, source, None, str(a.get("code") or ""))
+        r = e.hold(str(a["trip"]), a["from"], a["to"], people, who, key, source, None, str(a.get("code") or ""), None, str(a.get("kind") or ""))
         if r["ok"] and car is not None:
             l = [e.ticket(k) for k in e.order(r["id"])["tickets"]]
             if not any(t.get("car") for t in l):
@@ -238,6 +241,7 @@ class LiveLines:
         """What is due now, paid on LynkCart's own page. Only the provider's answer gives tickets."""
         e.sweep(); o = s._own(e, m, who, a); due = e.due(o) - e.paid_in(o) + sum(b["amount"] for b in o["back"]); K, pub = s.p.booking_links, o["told"]["id"]
         if o["state"] == "released": return no("hold_over")
+        if o.get("trip_of") and o.get("waits"): return no("state")                         # a way of a journey is paid with the journey (services/line_trips.py)
         if due <= 0: return no("nothing_due") if o["state"] == "confirmed" or o.get("waits") else {**s._free(e, m, o), "order": pub}
         until = o["until"] if o["state"] == "held" else max(e.at(t["trip"], t["from"], True) for t in map(e.ticket, o["tickets"]))
         if not K.drop(m, pub, who, s.t): return no("state")
@@ -456,7 +460,7 @@ class LiveLines:
         if not e.may(who, "crew"): return no("not_allowed")
         e.sweep(); e.follow(); full = e.may(who, "desk"); trips = [t for t in e.s["trips"].values() if e.end(t) > s.t - KEPT_DAYS * DAY]; on = {t["id"] for t in trips}; tickets = [t for i in on for t in e.by_trip.get(i, [])]; orders = {t["order"] for t in tickets}
         tickets = [e.ticket(k) for i in sorted(orders, key=lambda i: int(i[2:])) for k in e.order(i)["tickets"]]; on |= {t["trip"] for t in tickets}; ids = {t["id"] for t in tickets}
-        bare = lambda t: {**t, "who": s._name(t["who"]), **({} if full else {"nation": "", "price": 0, "fee": 0})}; order = lambda o: {**{k: v for k, v in o.items() if k not in ("told", "off_by")}, "customer": s._name(o["customer"]), "payer": "", "key": o["id"], **({} if full else {"paid": [], "back": [], "total": 0, "owed_back": 0, "extra": 0})}
+        bare = lambda t: {**t, "who": s._name(t["who"]), **({} if full else {"nation": "", "price": 0, "fee": 0})}; order = lambda o: {**{k: v for k, v in o.items() if k not in ("told", "off_by", "trip_of", "code")}, **({"review": s.trips.said(o)} if o.get("review") else {}), "customer": s._name(o["customer"]), "payer": "", "key": o["id"], **({} if full else {"paid": [], "back": [], "total": 0, "owed_back": 0, "extra": 0})}
         return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "passes": [{**{k: p[k] for k in ("id", "trips", "left", "price", "company", "svc", "from", "to")}, "holder": s._name(p["holder"]), "uses": [{"trip": u["trip"], "who": "", "t": u["t"]} for u in p["uses"]], "over": []} for p in e.s["passes"].values() if full and p["paid"] and not p["gone"] and p["left"]], "routes": [{k: v for k, v in r.items() if k != "public"} for r in e.s["routes"].values()], "vehicles": list(e.s["vehicles"].values()), "trips": [t for t in e.s["trips"].values() if t["id"] in on],
                 "tickets": [bare(t) for t in tickets], "orders": [order(e.order(i)) for i in sorted(orders, key=lambda i: int(i[2:]))], "bags": [b if full else {**b, "price": 0, "claim": None} for b in e.s["bags"].values() if b["ticket"] in ids], "costs": [c for i, c in e.s["costs"].items() if full and i in on],
                 "resume": {k: v for k, v in e.s["resume"].items() if k in ids}, "linked": {k: v for k, v in e.s["linked"].items() if k in ids}, "told": {k: v for k, v in e.s["told"].items() if k in ids}, "platforms": {k: v for k, v in e.s["platforms"].items() if k.split("|")[0] in on}, "staff": {k: v for k, v in e.s["staff"].items() if k[-10:] >= date_of(s.t - DAY, "UTC")}, "ramps": e.s["ramps"], "helps": {k: v for k, v in e.s["helps"].items() if k in ids}, "claims": {k: v for k, v in e.s["claims"].items() if full and k in ids}}
