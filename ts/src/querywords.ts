@@ -66,7 +66,7 @@ export function qyPageLangs(pages: readonly { lang?: string }[]): string[] { con
 export interface QyShare { term: string; words: string[] }
 /** The words of one text; writing without spaces is cut where the language's own rules cut it. */
 const QW_JOINED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/;
-const qwTerms = (w: string): string[] => {
+export const qyTerms = (w: string): string[] => {
   const cut = (x: string): string[] => (QW_JOINED.test(x) && "Segmenter" in Intl ? [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(x)].map((y) => y.segment).flatMap((y) => (/^[\u3400-\u9fff]{3,}$/.test(y) ? [y, ...Array.from({ length: y.length - 1 }, (_, i) => y.slice(i, i + 2))] : [y])) : [x]);
   return [...new Set(w.split(/[^\p{L}\p{N}\p{M}+#]+/u).flatMap(cut))].filter((x) => /[\u3400-\u9fff]/.test(x) || [...x].length > 2); };
 /** What changed between two texts: runs of words both hold, only the old one holds, and only the new one holds. Writing without spaces is compared letter by letter. */
@@ -81,7 +81,7 @@ export function qyTextRuns(was: string, now: string): [kind: "same" | "out" | "i
 }
 /** Words that belong together by the terms they share (catalog "together"), the largest group first. The words keep the order they came in. */
 export function qyTogether(list: readonly string[], least: number = QUERY_REG.together.least): QyShare[] {
-  const R = QUERY_REG.together, words = [...new Set(list)], by = new Map<string, Set<number>>(); words.forEach((w, i) => { for (const x of qwTerms(w)) (by.get(x) ?? by.set(x, new Set()).get(x)!).add(i); });
+  const R = QUERY_REG.together, words = [...new Set(list)], by = new Map<string, Set<number>>(); words.forEach((w, i) => { for (const x of qyTerms(w)) (by.get(x) ?? by.set(x, new Set()).get(x)!).add(i); });
   const terms = [...by.keys()].sort(); for (let i = terms.length - 1; i > 0; i--) { const long = terms[i]!; for (let j = i - 1; j >= 0 && long.startsWith(terms[j]!.slice(0, 4)) && [...terms[j]!].length > 3; j--) { const short = terms[j]!; if (long.startsWith(short) && long.length - short.length <= 2) { for (const n of by.get(long)!) by.get(short)!.add(n); by.delete(long); break; } } }          // cake and cakes
   const same = new Map<string, string[]>(); for (const [x, s] of by) { if (s.size < least || (words.length >= R.common_from && s.size * 2 > words.length)) continue; const k = [...s].sort((a, b) => a - b).join(","); (same.get(k) ?? same.set(k, []).get(k)!).push(x); }
   return [...same].map(([k, l]) => { const at = k.split(",").map(Number), first = words[at[0]!]!; const own = l.filter((x) => !l.some((y) => y !== x && y.includes(x))).sort((a, b) => first.indexOf(a) - first.indexOf(b)); return { term: QW_JOINED.test(own[0]!) ? own[0]! : own.join(" "), words: at.map((n) => words[n]!) }; }).sort((a, b) => b.words.length - a.words.length || (a.term < b.term ? -1 : 1)).slice(0, R.shown);

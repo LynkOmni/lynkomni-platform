@@ -31,6 +31,15 @@ class Desk(unittest.TestCase):
     def go(self, kind, data, role="owner", at=None):
         self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": at or self.t, "kind": kind, "data": {"site": SITE, **data}}], self.t)[0]; return r["why"] or r["state"]
 
+    def test_what_stands_around_a_link(self):
+        """By hand: 100 letters on each side, the nearest, no half word, no contact; every other shape is refused."""
+        f = lambda near, **k: self.go("links", {"of": "", "day": "2026-12-20", "rows": [["https://a.example/1", AT + "/", "bread", None, None, None, near]], **k}); got = lambda: self.d.links("m", SITE)[""]["links"][0].get("around")
+        self.assertEqual(f(["We walk  to the market for", "every\nSunday.", "Food"]), "accepted"); self.assertEqual(got(), ["We walk to the market for", "every Sunday.", "Food"])
+        long = " ".join(["bread"] * 40)                                       # 239 letters; the last 100 begin inside a word
+        self.assertEqual(f([long, long, ""]), "accepted"); self.assertEqual([len(x) for x in got()], [95, 95, 0]); self.assertTrue(all(x == " ".join(["bread"] * 16) for x in got()[:2]))
+        self.assertEqual(f(["Write to ama@bakery.example", "or call +250 788 123 456", ""]), "accepted"); self.assertIsNone(got())
+        for bad in ("text", ["a", "b"], ["a", 1, "c"], ["a" * 401, "", ""]): self.assertEqual(f(bad), "fields", bad)
+
     def test_how_much_of_its_topic_a_page_covers(self):
         """Three listed pages: Bread and Prices stand on all three, Opening hours on two, Our story on one. The own page says bread and price, so two of three."""
         run, day, before = self.q.db.execute, "2026-12-20", "2026-11-20"; page = lambda text, st=200: (run("delete from qy_list"), run("insert into qy_list values('m',?,?,'Rye bread','The price',?,0)", (AT + "/rye", SITE, text))); cover = lambda d=day: self.d.cover("m", SITE, d)
@@ -121,7 +130,7 @@ class Desk(unittest.TestCase):
         self.assertEqual(f("2026-11-01", [L("a"), L("b", None, "nofollow", 1, "2026-05-01")]), "accepted"); self.assertEqual(got(), {"a": (None, None, None), "b": ("nofollow", True, "2026-05-01")}, "the first list says nothing about when")
         self.assertEqual(f("2026-12-01", [L("a", "x", "follow", 0, None), L("c")]), "accepted"); self.assertEqual(got(), {"a": ("follow", False, None), "c": (None, None, "2026-12-01")})
         self.assertEqual(f("2026-12-01", [L("a"), L("b"), L("d")]), "accepted"); self.assertEqual(got(), {"a": (None, None, None), "b": (None, None, "2026-05-01"), "d": (None, None, "2026-12-01")}, "a second list on one day takes the first one's place"); self.assertEqual(self.d.links("m", SITE)[""]["gone"], [])
-        for bad in (["x", "loud", 0, None], ["x", None, 2, None], ["x", None, None, "yesterday"], [3], ["x", None, None, None, None]): self.assertEqual(f("2026-12-20", [L("a", *bad)]), "fields", bad)
+        for bad in (["x", "loud", 0, None], ["x", None, 2, None], ["x", None, None, "yesterday"], [3], ["x", None, None, None, None, None]): self.assertEqual(f("2026-12-20", [L("a", *bad)]), "fields", bad)
 
     def test_wished_links_both_ways_and_links_over_time(self):
         """By hand: first list three links from two websites, second list two links from two; news.example links from the second list on."""

@@ -39,6 +39,15 @@ def _line(x):
     return x
 
 
+def _beside(x, before):
+    """The text on one side of a link as it is kept: the letters nearest to it, never cut inside a word and never somebody's contact ("": nothing kept). The same as qyBesideLink in ts/src/queryown.ts."""
+    x, n = " ".join(unicodedata.normalize("NFC", re.sub(r"[\x00-\x1f\ufffd]", " ", x)).split()), L["around_letters"]
+    if re.search(r"[^\s@]+@[^\s@]+|\+?\d(?:[\s().-]?\d){8,}", x): return ""
+    if len(x) <= n: return x
+    if before: return (x[-n:] if x[-n - 1] == " " else re.sub(r"^\S+\s", "", x[-n:])).strip()
+    return (x[:n] if x[n] == " " else re.sub(r"\s\S+$", "", x[:n])).strip()
+
+
 def _said(x):
     """The words of a link as they are kept: never somebody's contact (None: not kept). The same as qyLinkText in ts/src/queryown.ts."""
     if not isinstance(x, str): return None
@@ -80,7 +89,7 @@ class QueryDesk:
         create table if not exists qy_wish(owner text, site text, host text, day text, came text, primary key(owner, site, host));
         create table if not exists qy_linkline(owner text, site text, of text, day text, links integer, sites integer, primary key(owner, site, of, day));
         create table if not exists qy_linklist(owner text, site text, of text, day text, at integer, was text, primary key(owner, site, of));
-        create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, words text, way text, pic integer, since text, primary key(owner, site, of, address, target));
+        create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, words text, way text, pic integer, since text, around text, primary key(owner, site, of, address, target));
         create table if not exists qy_shown(owner text, site text, page text, word text, day text, shows integer, clicks integer, primary key(owner, site, page, word, day));
         create table if not exists qy_changed(owner text, site text, page text, day text, primary key(owner, site, page));""")
         cloud.desk = s
@@ -143,9 +152,9 @@ class QueryDesk:
         if not _day(day) or day > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= L["list_max"]: raise Refused("fields")
         if of and not s.db.execute("select 1 from qy_linklist where owner=? and site=? and of=?", (owner, site, of)).fetchone() and s.db.execute("select count(*) from qy_linklist where owner=? and site=? and of<>''", (owner, site)).fetchone()[0] >= L["rivals_max"]: raise Refused("plan_limit")
         s._newest("select at from qy_linklist where owner=? and site=? and of=?", (owner, site, of), at)
-        if not all(isinstance(r, list) and 2 <= len(r) <= 6 for r in rows): raise Refused("fields")
-        rows = [(*r, *[None] * (6 - len(r))) for r in rows]
-        if not all((w is None or isinstance(w, str)) and (way is None or way in L["ways"]) and pic in (None, 0, 1) and (since is None or (isinstance(since, str) and _day(since))) for _, _, w, way, pic, since in rows): raise Refused("fields")
+        if not all(isinstance(r, list) and 2 <= len(r) <= 7 for r in rows): raise Refused("fields")
+        rows = [(*r, *[None] * (7 - len(r))) for r in rows]
+        if not all((w is None or isinstance(w, str)) and (way is None or way in L["ways"]) and pic in (None, 0, 1) and (since is None or (isinstance(since, str) and _day(since))) and (near is None or (isinstance(near, list) and len(near) == 3 and all(isinstance(v, str) and len(v) <= 4 * L["around_letters"] for v in near))) for _, _, w, way, pic, since, near in rows) or sum(r[6] is not None for r in rows) > L["around_most"]: raise Refused("fields")
         for a, to, *_ in rows:
             if not s.q.host_of(a) or len(a) > Q.ROBOT["address_max"] or (to is not None and (of or s.q.host_of(to) != site or len(to) > Q.ROBOT["address_max"])): raise Refused("fields")
         old = s.db.execute("select day, was from qy_linklist where owner=? and site=? and of=?", (owner, site, of)).fetchone()
@@ -154,7 +163,7 @@ class QueryDesk:
         if old and old[0] == day:                                           # the same day again: the new list alone counts, and what stood in the one before goes back there
             s.db.execute("delete from qy_link where owner=? and site=? and of=? and last_day=? and (? is null or since=?)", (owner, site, of, day, was, day)); s.db.execute("update qy_link set last_day=? where owner=? and site=? and of=? and last_day=?", (was, owner, site, of, day))
         s.db.execute("insert or replace into qy_linklist values(?,?,?,?,?,?)", (owner, site, of, day, at, was))
-        s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?,?,?,?,?)", [(owner, site, of, a, to or "", day, None if w is None else _said(w), way, pic, since if since and since <= day else known[(a, to or "")] if (a, to or "") in known else day if was else None) for a, to, w, way, pic, since in rows])
+        s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?,?,?,?,?,?)", [(owner, site, of, a, to or "", day, None if w is None else _said(w), way, pic, since if since and since <= day else known[(a, to or "")] if (a, to or "") in known else day if was else None, None if near is None or not any(kept := [_beside(near[0], True), _beside(near[1], False), _beside(near[2], False)]) else json.dumps(kept, ensure_ascii=False)) for a, to, w, way, pic, since, near in rows])
         s.db.execute("insert or replace into qy_linkline values(?,?,?,?,?,?)", (owner, site, of, day, len({(a, to or "") for a, to, *_ in rows}), len({s.q.host_of(r[0]) for r in rows})))
         s.db.execute("delete from qy_linkline where owner=? and site=? and of=? and day not in (select day from qy_linkline where owner=? and site=? and of=? order by day desc limit ?)", (owner, site, of, owner, site, of, L["line_most"]))
         if not of: s.q.harm.arrived(owner, site, [r[0] for r in rows], day); s._wishes(owner, site)
@@ -207,9 +216,9 @@ class QueryDesk:
 
     def links(s, owner, site):
         """Each list with its links and those of the list before, in the shape the screens use."""
-        out, one = {}, lambda a, t, x, w, way, pic, since: {"from": a, "to": t or None, **({} if w is None else {"words": w}), **({"way": way} if way else {}), **({"pic": bool(pic)} if pic is not None else {}), **({"since": since} if since else {})}
+        out, one = {}, lambda a, t, x, w, way, pic, since, near: {"from": a, "to": t or None, **({} if w is None else {"words": w}), **({"way": way} if way else {}), **({"pic": bool(pic)} if pic is not None else {}), **({"since": since} if since else {}), **({"around": json.loads(near)} if near else {})}
         for of, day, was in s.db.execute("select of, day, was from qy_linklist where owner=? and site=? order by of", (owner, site)).fetchall():
-            l = s.db.execute("select address, target, last_day, words, way, pic, since from qy_link where owner=? and site=? and of=? order by address, target", (owner, site, of)).fetchall()
+            l = s.db.execute("select address, target, last_day, words, way, pic, since, around from qy_link where owner=? and site=? and of=? order by address, target", (owner, site, of)).fetchall()
             out[of] = {"day": day, "links": [one(*x) for x in l if x[2] == day], "gone": [one(*x) for x in l if x[2] == was != day],
                        **({} if of else {"lost": [{**one(*x), "last": x[2]} for x in sorted((x for x in l if x[2] != day), key=lambda x: x[2], reverse=True)[:L["lost_shown"]]]})}
         return out

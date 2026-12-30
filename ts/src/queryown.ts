@@ -7,13 +7,13 @@ import type { QyOwnWhat } from "./queryrivals.js";
 import { qyLinkGap, qyRescue } from "./querylinks.js";
 import type { QyHome } from "./querylinks.js";
 import { qyAddress, qyHost, qySite } from "./queryweb.js";
-import { qyNorm } from "./querywords.js";
+import { qyNorm, qyTerms } from "./querywords.js";
 import { splitCsv } from "./statements.js";
 
 /** words: what the link says on the other website, when the list has a column for it ("" is a picture, or nothing). */
 /** `way`: followed or not, as the list says; `pic`: the link is a picture; `since`: the day it was first seen. What a list does not say is left out. */
 export type QyLinkWay = "follow" | "nofollow" | "sponsored" | "ugc";
-export interface QyLink { from: string; to: string | null; words?: string; way?: QyLinkWay; pic?: boolean; since?: string }
+export interface QyLink { from: string; to: string | null; words?: string; way?: QyLinkWay; pic?: boolean; since?: string; /** The text before and after the link, and what its page is about, when the list has columns for them; for one link of each website. */ around?: [before: string, after: string, topic: string] }
 /** `lost`: links that are in the list no more, each with the last day it was. */
 export interface QyLinkList { day: string; links: QyLink[]; before: QyLink[] | null; lost?: (QyLink & { last: string })[] }
 /** A new list takes the place of the old one: what stays keeps its first day, what is new gets today's, what is missing goes to the lost ones. */
@@ -51,19 +51,34 @@ export function qyWordColumns(from: string | string[][]): { at: number; name: st
 /** The rows of a links list. `own` is the website the links go to when it is the business's own list, null for a rival's; `column`: the one with the words, when a person chose it. */
 export function qyReadLinks(from: string | string[][], own: string | null, column = -1): { links: QyLink[]; out: number; rows: number } {
   const rows = qyLinkRows(from);
-  const seen = new Set<string>(), links: QyLink[] = [], H = QUERY_REG.links.way_heads, col: Partial<Record<keyof typeof H, number>> = {}; let out = 0, n = 0, begun = false, at = column;
+  const seen = new Set<string>(), links: QyLink[] = [], H = QUERY_REG.links.way_heads, col: Partial<Record<keyof typeof H, number>> = {}; const A = QUERY_REG.links.around_heads, side: Partial<Record<keyof typeof A, number>> = {}, told = new Set<string>(); let out = 0, n = 0, begun = false, at = column;
+  const around = (r: string[], src: string): Pick<QyLink, "around"> => { const s = qySite(src), has = (k: keyof typeof A): string => (side[k] === undefined ? "" : r[side[k]!] ?? ""), l: [string, string, string] = [qyBesideLink(has("before"), true), qyBesideLink(has("after"), false), qyBesideLink(has("topic").replace(/[\s:;(-]*\d+[%)]*\s*$/, ""), false)]; if (!l.some(Boolean) || told.has(s) || told.size >= QUERY_REG.links.around_most) return {}; told.add(s); return { around: l }; };
   const yes = (r: string[], k: keyof typeof H): boolean | undefined => { if (col[k] === undefined) return undefined; const v = qyNorm(r[col[k]!] ?? ""); return ["true", "yes", "1"].includes(v) ? true : ["false", "no", "0", ""].includes(v) ? false : undefined; };
   const more = (r: string[]): Pick<QyLink, "way" | "pic" | "since"> => { const no = yes(r, "nofollow"), form = col.form === undefined ? "" : qyNorm(r[col.form] ?? ""), day = col.first === undefined ? null : /^(\d{4}-\d{2}-\d{2})(?!\d)/.exec((r[col.first] ?? "").trim())?.[1] ?? null, pic = yes(r, "image") ?? (form === "image" ? true : form === "text" ? false : undefined), way = yes(r, "ugc") ? "ugc" as const : yes(r, "sponsored") ? "sponsored" as const : no === undefined ? undefined : no ? "nofollow" as const : "follow" as const;
     return { ...(way ? { way } : {}), ...(pic === undefined ? {} : { pic }), ...(day && !Number.isNaN(Date.parse(day)) ? { since: day } : {}) }; };
   for (const r of rows) {
     const a = r.map(qoAddress).filter((x): x is string => x !== null), src = own === null ? a[0] : a.find((x) => qySite(x) !== own), to = own === null ? null : a.find((x) => qySite(x) === own) ?? null;
-    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0 && column < 0) at = i; for (const [k, names] of Object.entries(H)) { const j = r.findIndex((x) => (names as readonly string[]).includes(qyNorm(x))); if (j >= 0) col[k as keyof typeof H] = j; } continue; }   // titles above the table
-    begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); const words = at < 0 ? null : qyLinkText(r[at] ?? ""); links.push({ from: src, to, ...(words === null ? {} : { words }), ...more(r) });
+    if (!a.length && !begun) { const i = r.findIndex((x) => (QUERY_REG.links.words_heads as readonly string[]).includes(qyNorm(x))); if (i >= 0 && column < 0) at = i; for (const [k, names] of Object.entries(H)) { const j = r.findIndex((x) => (names as readonly string[]).includes(qyNorm(x))); if (j >= 0) col[k as keyof typeof H] = j; } for (const [k, names] of Object.entries(A)) { const j = r.findIndex((x) => (names as readonly string[]).includes(qyNorm(x))); if (j >= 0) side[k as keyof typeof A] = j; } continue; }   // titles above the table
+    begun = true; n++; const k = `${src}\n${to}`; if (!src || seen.has(k) || links.length >= QUERY_REG.links.list_max) { out++; continue; } seen.add(k); const words = at < 0 ? null : qyLinkText(r[at] ?? ""); links.push({ from: src, to, ...(words === null ? {} : { words }), ...more(r), ...around(r, src) });
   }
   return { links, out, rows: n };
 }
 /** The words of a link as they are kept: never somebody's contact (null: not kept). The same as _said in services/query_desk.py. */
 export function qyLinkText(raw: string): string | null { const x = [...raw.normalize("NFC").replace(/[\u0000-\u001f\ufffd\p{Z}]+/gu, " ").trim()].slice(0, QUERY_REG.links.words_max).join("").trim(); return /[^\s@]+@[^\s@]+|\+?\d(?:[\s().-]?\d){8,}/.test(x) ? null : x; }
+/** The text on one side of a link as it is kept: the letters nearest to it, never cut inside a word and never somebody's contact. The same as _beside in services/query_desk.py. */
+export function qyBesideLink(raw: string, before: boolean): string {
+  const x = raw.normalize("NFC").replace(/[\u0000-\u001f\ufffd\p{Z}]+/gu, " ").trim(), l = [...x], N = QUERY_REG.links.around_letters; if (/[^\s@]+@[^\s@]+|\+?\d(?:[\s().-]?\d){8,}/.test(x)) return ""; if (l.length <= N) return x;
+  const cut = before ? l.slice(-N).join("") : l.slice(0, N).join(""), whole = before ? (l[l.length - N - 1] === " " ? cut : cut.replace(/^\S+\s/, "")) : l[N] === " " ? cut : cut.replace(/\s\S+$/, ""); return whole.trim();
+}
+/** What stands around the links of a list, each website once: whether a text is there, the words most often beside them, rivals named in the same
+ *  passage, and what the pages are about. null: the list has no column for it. Rules: catalog "links.around_rule". */
+export function qyAroundLinks(l: readonly QyLink[], own: readonly string[], rivals: readonly string[], follow: readonly string[]): { sites: number; text: number; alone: number; words: { word: string; sites: number; follow: boolean }[]; all: number; rivals: { word: string; sites: number }[]; topics: { word: string; sites: number }[] } | null {
+  const L = QUERY_REG.links, had = l.filter((x) => x.around), said = had.filter((x) => x.around![0] || x.around![1]); if (!had.length) return null;
+  const parts = (s: string): string[] => qyNorm(s).split(/[^\p{L}\p{N}\p{M}'\u2019]+/u).filter(Boolean), no = new Set([QUERY_REG.phrases.little, ...Object.values(QUERY_REG.page_ideas.small as Record<string, string>)].flatMap((x) => x.split(" "))), mine = own.map((x) => parts(x).join(" ")).filter(Boolean), bare = (s: string): string => mine.reduce((x, m) => x.split(` ${m} `).join(" | "), ` ${parts(s).join(" ")} `), count = (m: Map<string, number>): { word: string; sites: number }[] => [...m].map(([word, sites]) => ({ word, sites })).sort((a, b) => b.sites - a.sites || (a.word < b.word ? -1 : 1)), add = (m: Map<string, number>, s: Iterable<string>): void => { for (const x of new Set(s)) m.set(x, (m.get(x) ?? 0) + 1); };
+  const words = new Map<string, number>(), others = new Map<string, number>(), topics = new Map<string, number>(); let text = 0;
+  for (const { around } of had) { const [a, b, topic] = around!; if (topic) add(topics, [topic]); if (!a && !b) continue; const w = [...parts(a), ...parts(b)]; if (w.length >= L.around_text || /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]{12}/.test(a + b)) text++; add(words, qyTerms(`${bare(a)} | ${bare(b)}`).map(qyNorm).filter((x) => !no.has(x) && !/^\p{N}+$/u.test(x))); add(others, rivals.filter((n) => ` ${parts(`${a} ${b}`).join(" ")} `.includes(` ${parts(n).join(" ")} `))); }
+  const all = count(words).filter((x) => x.sites >= L.around_least), F = new Set(follow.flatMap(parts)); return { sites: said.length, text, alone: said.length - text, words: all.slice(0, L.words_shown).map((x) => ({ ...x, follow: F.has(x.word) })), all: all.length, rivals: count(others), topics: count(topics) };
+}
 export type QySaidKind = "name" | "address" | "word" | "other" | "none";
 /** What other websites say in their links here: each text once with how many websites use it, by kind. Every website counts once in a text
  *  and once in a kind. null: the list has no column for the words. */

@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { QUERY_REG } from "../src/query.generated.js";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
 import { qyKnownReach, qyOnlyThere } from "../src/querysee.js";
-import { qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWordColumns, qyWouldWin } from "../src/queryown.js";
+import { qyAroundLinks, qyBesideLink, qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWordColumns, qyWouldWin } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
@@ -744,4 +744,13 @@ test("whose websites assistants use, and a page planned from a question where on
   const { v, w } = make(), q = w.live, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "answers"; const h = plain(v.draw()), i = h.indexOf(W["qy_vm"]!); assert.ok(i > 0); const c = h.slice(i, i + 4000);
   for (const x of ["9 (21%)", "12 (29%)", "21 (50%)", W["qy_vp"]!, "4 / 11"]) assert.ok(c.replace(/\s%/g, "%").includes(x), x); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_vm"]!));
   const lost = w.ai.result.lost![0]!.question, act = `planask:${lost}`; assert.ok(h.includes(`data-qy="${act}"`)); v.act(act); assert.equal(v.note!.ok, true); assert.ok(q.writing(w.site).some((x) => x.word === qyNorm(lost) && x.month === w.today.slice(0, 7))); assert.ok(!plain(v.draw()).includes(`data-qy="${act}"`)); v.who = "Lina"; assert.ok(!v.draw().includes("planask:"));
+});
+
+test("what stands around the links of a list: read, kept with one link of each website, and counted by website", () => {
+  const S = "ama.example", rows = [["Referring page URL", "Target URL", "Left context", "Anchor", "Right context", "Topic"], ["https://a.example/1", `https://${S}/`, "Every Sunday we buy fresh bread from", "Ama", "in the old market.", "Food/Baking: 23"], ["https://a.example/2", `https://${S}/`, "again fresh bread", "Ama", "", "Food"], ["https://b.example/", `https://${S}/`, "Good Oven is fine, but the bread of", "Ama", "is fresh each day.", "Food/Baking 7"], ["https://c.example/", `https://${S}/`, "Partners:", "Ama", "", ""], ["https://d.example/", `https://${S}/`, "", "Ama", "write to d@d.example", ""]];
+  const got = qyReadLinks(rows, S), near = got.links.map((x) => x.around); assert.deepEqual(near, [["Every Sunday we buy fresh bread from", "in the old market.", "Food/Baking"], undefined, ["Good Oven is fine, but the bread of", "is fresh each day.", "Food/Baking"], ["Partners:", "", ""], undefined]);
+  // by hand: 3 websites with text, 2 of them with six words or more; "bread" and "fresh" on two each; Good Oven on one; the topic on two
+  const x = qyAroundLinks(got.links, ["Ama", S], ["Good Oven", "Sun Bakery"], ["fresh rolls"])!; assert.deepEqual([x.sites, x.text, x.alone], [3, 2, 1]); assert.deepEqual(x.words, [{ word: "bread", sites: 2, follow: false }, { word: "fresh", sites: 2, follow: true }]); assert.deepEqual(x.rivals, [{ word: "good oven", sites: 1 }].map((y) => ({ ...y, word: "Good Oven" }))); assert.deepEqual(x.topics, [{ word: "Food/Baking", sites: 2 }]);
+  assert.equal(qyAroundLinks([{ from: "https://a.example/", to: null }], [], [], []), null); const long = Array(40).fill("bread").join(" "); assert.equal(qyBesideLink(long, true), Array(16).fill("bread").join(" ")); assert.equal(qyBesideLink(long, false), Array(16).fill("bread").join(" "));
+  const { v, w } = make(); v.page = "links"; const html = v.draw(); assert.ok(/<b>[\u2066]?bread[\u2069]?<\/b>/.test(html.slice(html.indexOf(W["qy_lra_words"]!), html.indexOf(W["qy_lra_rivals"]!))), "a word of the own name stands here when it is said without the name"); for (const k of ["qy_lra", "qy_lra_text", "qy_lra_words", "qy_lra_rivals", "qy_lra_topics"]) assert.ok(html.includes(W[k]!.replace(/'/g, "&#39;")) || html.includes(W[k]!), k); v.f["lraof"] = "Good Oven"; assert.ok(v.draw().includes(W["qy_lra_need"]!)); assert.ok(w.live.links(w.site).get("")!.links.some((y) => y.around));
 });
