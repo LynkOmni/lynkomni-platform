@@ -10376,6 +10376,58 @@
    "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
   },
   {
+   "id": "CRT-29",
+   "title": "Sixty by the month and forty by the year",
+   "does": "100 readers join on one day, 60 by the month and 40 by the year; the monthly price goes up in April and every day of the year is worked through.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-30",
+   "title": "A thousand try it and seven hundred go",
+   "does": "1,000 people start free days without a way to pay, 300 say yes, 5 of them are refused by the provider, and the rest hear once and pay nothing.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-31",
+   "title": "The machine and the coffee",
+   "does": "A machine paid once and coffee by the month in one go, with the first card declined.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-32",
+   "title": "A price for Paris and one for nowhere",
+   "does": "Euro prices set by hand with a code, with delivery at the day's rate, with a new price while the buyer reads, and a currency without a rate.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
    "id": "DEV-01",
    "title": "Roll one app out to 120 businesses that allow different things",
    "does": "360 calls across 120 businesses; 40 allow one thing, 40 two and 40 three",

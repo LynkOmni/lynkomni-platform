@@ -1,4 +1,4 @@
-"""Johnny's CRT-01 to CRT-28 (section 7, beat the leader for LynkCart): twenty-eight difficult days at a checkout, on LynkCart's real engine used
+"""Johnny's CRT-01 to CRT-32 (section 7, beat the leader for LynkCart): thirty-two difficult days at a checkout, on LynkCart's real engine used
 on its own. Johnny works at Microsoft; the shops, buyers and figures are invented samples in US cents. Every expected figure is worked by
 hand beside it (TST-001)."""
 import json, os, unittest, uuid
@@ -284,6 +284,49 @@ class Crt(unittest.TestCase):
         L.tick(T0 + D - 1); self.assertEqual(self.of("CheckoutReminderSent"), []); L.tick(T0 + D); L.tick(T0 + 2 * D); self.assertEqual(len(self.of("CheckoutReminderSent")), 1)      # only Maria, once
         self.assertEqual(go("adele@contoso.com", "Counter", "ONCE", T0 + D)["refused"], [["code", "already_used"]]); self.assertEqual(go("maria@contoso.com", "Courier", "ONCE", T0 + D, address="One Microsoft Way", country="XX")["amount"], 1100)      # 1,250 - 500 + 350
         self.assertNotIn("contoso.com", json.dumps(self.p.c.store.since(self.m)))
+
+    # ---- LynkCart options, piece 3: subscriptions and currencies
+    def test_crt_29_sixty_by_the_month_and_forty_by_the_year(self):
+        """100 readers join on one day: 60 pay 12.00 a month, 40 pay 120.00 a year. In April the month goes up to 13.00."""
+        self.tier(2); code = self.c.make_plan(self.m, "owner", "Newsletter", 1200, "month", 0, 1500, T0, other={"every": "year", "amount": 12000, "most": 12000})["code"]
+        self.assertEqual(self.c.plan_page(code)["compare"], {"this": 14400, "other": 12000, "less": 2400})
+        for n in range(100): self.c.instruction_answer(self.c.join_plan(code, f"b{n}", True, T0, every="month" if n < 60 else "year")["plan"], True, T0)
+        i = self.c.sold_plans(self.m, T0)[0]["id"]; asked = 0
+        for d in range(365):
+            if d == 162: self.c.price_plan(self.m, i, 1300)                                              # 20 April, between the sixth payment and the seventh
+            asked += sum(x["amount"] for x in self.c.plans_day(self.m, T0 + d * D) if x["what"] == "pay")
+        self.assertEqual(asked, 60 * (6 * 1200 + 6 * 1300) + 40 * 12000)                                 # 900,000 by the month and 480,000 by the year, which kept its price
+        self.assertEqual(sum(x["amount"] for x in self.c.plans_day(self.m, T0 + 365 * D) if x["what"] == "pay"), 60 * 1300 + 40 * 12000)                       # 9 November again: both pay
+
+    def test_crt_30_a_thousand_try_it_and_seven_hundred_go(self):
+        """1,000 people start 14 free days without a way to pay; 300 say yes during them, 5 of those with a way the provider refuses."""
+        self.tier(2); code = self.c.make_plan(self.m, "owner", "Course", 1000, "month", 14, 1000, T0, no_way=True)["code"]; ids = [self.c.join_plan(code, f"b{n}", None, T0)["plan"] for n in range(1000)]
+        for n in range(300): self.c.go_on(f"b{n}", ids[n], True, T0 + (n % 14) * D); self.c.instruction_answer(ids[n], n >= 5, T0 + (n % 14) * D)
+        told, asked = [], []
+        for d in range(16): done = self.c.plans_day(self.m, T0 + d * D); told += [x["plan"] for x in done if x["why"] == "free_ends"]; asked += [x for x in done if x["what"] == "pay"]
+        # those not on by the notice are told once: the 700, the 5 refused, and nobody twice; 295 pay 10.00 on the day the free days end
+        self.assertEqual((len(told), len(set(told)), sum(x["amount"] for x in asked)), (705, 705, 295000))
+        self.assertEqual(sum(self.c.plans[i]["state"] == "stopped" for i in ids), 705); self.assertEqual(self.c.join_plan(code, "b999", None, T0 + 20 * D), {"refused": "not_agreed"})      # free days are given once
+
+    def test_crt_31_the_machine_and_the_coffee(self):
+        """A machine for 349.00 and coffee for 24.50 a month in one go; the first card is declined."""
+        self.tier(2); code = self.c.make_plan(self.m, "owner", "Coffee", 2450, "month", 30, 2450, T0, once=[{"ref": "machine", "name": "Machine", "price": 34900}])["code"]
+        r = self.c.join_plan(code, "maria", True, T0); way = self.c.ways(r["today"], None, T0)["ways"][0]; ask = lambda n: self.c.pay(r["today"], 34900, way, now=T0 + n)["payment"]
+        self.co.provider_answer(ask(1), False, "declined", now=T0 + 2)
+        with self.assertRaises(ValueError): self.c.instruction_answer(r["plan"], True, T0 + 3)
+        self.assertEqual(self.c.plans_day(self.m, T0 + 30 * D), []); self.co.provider_answer(ask(4), True, now=T0 + 5); self.c.instruction_answer(r["plan"], True, T0 + 6)
+        self.c.plans_day(self.m, T0 + 27 * D); self.assertEqual([(x["what"], x["amount"]) for x in self.c.plans_day(self.m, T0 + 30 * D)], [("pay", 2450)]); self.assertEqual(self.c.join_plan(code, "maria", True, T0 + 7)["refused"], "already_on")
+
+    def test_crt_32_a_price_for_paris_and_one_for_nowhere(self):
+        """A shop sells at 21.90 and sets 19.99 in euros by hand; with a code of 15 %, with delivery, and with a new price while the buyer reads."""
+        L, cur = self.p.checkout_links, self.co._biz(self.m)["currency"]; self.c.set_code(self.m, "SAVE15", now=T0, off_bp=1500); self.c.set_rate(cur, "EUR", 9137, 10000, "sample bank", T0)
+        ways = [{"name": "Courier", "kind": "delivery", "fee": 350, "first": 1, "last": 3}, {"name": "Counter", "kind": "pickup", "fee": 0, "first": 0, "last": 0}]; lamp = lambda eur: {"receive": ways, "goods": [{"ref": "lamp", "name": "Lamp", "price": 2190, "least": 1, "most": 9, "prices": {"EUR": eur}}]}
+        made = self.link("sale", lamp(1999)); code = made["code"]; see = lambda how, promo=None: L.in_currency(code, "EUR", {"lamp": 3}, None, how, promo, T0); buy = lambda how, promo=None, n=0: L.order(code, {}, {"lamp": 3}, receive=how, promo=promo, currency="EUR", now=T0 + n)
+        self.assertEqual((see("Counter")["amount"], see("Counter", "SAVE15")["amount"]), (5997, 5097))                 # 3 x 19.99; 15 % of 59.97 is 8.9955, so 9.00 off
+        self.assertEqual((see("Courier")["amount"], see("Courier")["by"]), (6323, "rate"))                              # (6,570 + 350) x 0.9137 = 6,322.8
+        r = buy("Counter", "SAVE15"); self.assertEqual((r["amount"], r["charged"]["amount"]), (5584, 5097))               # 65.70 less 9.855 (9.86) stays the shop's own figure in the books
+        see("Counter"); self.assertEqual(L.change(self.m, "own", "owner", made["link"], lamp(2099), now=T0 + 5), {}); self.assertEqual(buy("Counter", n=6)["refused"], [["currency", "rate_ended"]])
+        self.assertEqual(buy("Courier", n=16 * 60)["refused"], [["currency", "rate_ended"]]); self.assertIsNone(L.in_currency(code, "JPY", {"lamp": 3}, None, "Counter", None, T0))
 
 
 if __name__ == "__main__": unittest.main()

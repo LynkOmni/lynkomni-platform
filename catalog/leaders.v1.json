@@ -7139,9 +7139,8 @@
     {
      "id": "link_subscriptions",
      "leader": "Free days without a way to pay, one subscription for each customer, a longer subscription offered, goods and a subscription in one basket, a card charge, and a price set by hand in several currencies",
-     "lynkomni": "Not yet: piece 3 of claude/lynkomni-options-lynkcart.md",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "A month and a year side by side for the same 12 months with nothing chosen, free days without a way to pay that end by themselves and are told once, items paid once together with a subscription that begins only when they are paid, one subscription for each buyer, and prices set by hand in up to three currencies with the dated rate for the rest. A charge for paying by card is built in LynkInv and stays off until a country's rule is confirmed",
+     "built": true
     },
     {
      "id": "tax_handled",
@@ -7187,7 +7186,11 @@
     "CRT-25",
     "CRT-26",
     "CRT-27",
-    "CRT-28"
+    "CRT-28",
+    "CRT-29",
+    "CRT-30",
+    "CRT-31",
+    "CRT-32"
    ],
    "status": "building",
    "compared": "2026-12-22"

@@ -357,5 +357,10 @@
  "ckd_p_noway": "Free days start without a way to pay",
  "ckd_p_noway_note": "They end by themselves. Nothing is taken without a new yes.",
  "ckd_p_once": "Paid once, on the first day",
- "ckd_p_infree": "In free days: {n}"
+ "ckd_p_infree": "In free days: {n}",
+ "ckd_l_prices": "Prices in other currencies",
+ "ckd_l_prices_note": "Buyers see your own price first. Where you set none, the day’s rate is used.",
+ "ckd_l_add_price": "Add a currency",
+ "ck_l_own_price": "This is the shop’s own price in this currency.",
+ "ckd_l_currency": "Currency"
 }
