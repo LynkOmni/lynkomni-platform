@@ -244,3 +244,12 @@ button.secondary.oc-opt { display: grid; grid-template-columns: minmax(0, 1fr) a
 .gc-hi p { margin: 0; }
 .gc-hi-at { position: sticky; inset-block-end: 0; display: grid; justify-items: end; padding-block: 8px; }
 .gc-hi-at:empty { display: none; }
+.cc-big { position: fixed; inset: 0; z-index: 60; overflow: auto; display: grid; align-content: start; gap: 20px; padding: 24px; box-sizing: border-box; background: var(--bg-base); container-type: inline-size; }
+.cc-tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); }
+.cc-tile { display: grid; gap: 4px; align-content: start; min-inline-size: 0; padding: 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); overflow-wrap: anywhere; }
+.cc-tile strong { font-size: clamp(28px, 5cqi + 16px, 72px); line-height: 1.1; }
+.cc-tile[data-bad="yes"] { border-width: 3px; }
+.cc-big .of-table { font-size: clamp(16px, 1.2cqi + 12px, 28px); }
+.cc-prop { display: grid; gap: 8px; }
+.cc-prop p { margin: 0; }
+#screen:has(.cc-big), #display:has(.cc-big) { transform: translateZ(0); }   /* the big screen fills the app, whatever frame it stands in */

@@ -582,6 +582,7 @@
   ]
  },
  "team": {
+  "planned": {"days_max": 90, "max": 20, "chars": 500, "zones_after": 720, "rule": "News and offers may be written now for a day and an hour to come. They go out at that hour on each reader's own clock, never in the quiet hours, only to who says yes at that moment, with the same limits as an offer sent at once. A planned one can be changed or taken back until the first reader's hour has come; after that it stops for everybody it has not reached."},
   "call_break_minutes": 30,
   "pins_max": 3,
   "later": {

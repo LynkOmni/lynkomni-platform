@@ -8,7 +8,7 @@ import { Branches, ChatPaths, openAtClose, week } from "../src/chatteam.js";
 import type { ChatPath } from "../src/chatteam.js";
 import { Agreements, RefundMirror, SharedBaskets, ShopRequests, zoneDayEnd } from "../src/chatdeal.js";
 import type { DeTerms } from "../src/chatdeal.js";
-import { Senders, closeBusiness, fairHour, scam, trTakeBack } from "../src/chattrust.js";
+import { Senders, atPlace, closeBusiness, fairHour, placesDue, plannedWhy, scam, trTakeBack } from "../src/chattrust.js";
 import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
@@ -136,4 +136,12 @@ test("what a visitor finds beside the chat is the same on the device and in the 
   for (const [ahead, waits, waited, had, want] of v["line"]!) assert.deepEqual(cvLine(ahead, waits, waited, had), want);
   for (const [text, lang, want] of v["find"]!) assert.deepEqual(cvFind(v["cards"] as never, text, lang), want, text);
   assert.ok(v["find"]!.some((x) => x[2].length) && v["line"]!.some((x) => x[4].minutes) && v["why"]!.some((x) => x[2] === "day"));
+});
+
+test("planned news arrives at the same hour on each reader's own clock", () => {
+  const p = V["planned"] as unknown as Record<string, Any[]>; for (const [w, z, want] of p["place"]!) assert.equal(atPlace(w, z), want, `${w} ${z}`); for (const [w, zs, now, want] of p["due"]!) assert.deepEqual(placesDue(w, zs, now), want); for (const [t, w, n, want] of p["why"]!) assert.equal(plannedWhy(t, w, 1000, n), want);
+  const S = new Senders(), T = Date.UTC(2026, 11, 30, 12, 0) / 60_000, wall = Date.UTC(2026, 11, 31, 9, 0) / 60_000; S.add("me", [], 0); for (const [n, z] of [["Aya", "Asia/Tokyo"], ["Ben", "Africa/Douala"], ["Cy", "America/New_York"]] as const) { S.person({ person: n, zone: z }, 0); S.follow(n, "me", "news", true); S.follow(n, "me", "offers", true); }
+  const o = S.planLater("me", "offers", "New bread", wall, T).id!, n = S.planLater("me", "news", "We moved", wall, T).id!; assert.equal(S.planLater("me", "news", "x", T, T).why, "past"); assert.deepEqual(S.planTick("max", wall - 541), []);
+  assert.deepEqual(S.planTick("max", wall - 540).map((x) => x.send.map((y) => y.person)), [["Aya"]]); assert.deepEqual(S.planTick("max", wall - 540), []); assert.deepEqual([S.newsFor("Aya", wall - 540).length, S.newsFor("Ben", wall - 540).length], [1, 0]);
+  S.follow("Ben", "me", "offers", false); assert.deepEqual(S.planTick("max", wall - 60), [], "no longer a yes"); assert.equal(S.newsFor("Ben", wall - 60).length, 1); assert.ok(S.stopPlan("me", o).ok); assert.deepEqual(S.planTick("max", wall + 400), []); assert.ok(!S.stopPlan("me", o).ok); S.planTick("max", wall + 720); assert.deepEqual([S.plans[1]!.id, S.plans[1]!.state, S.plans[1]!.sent], [n, "sent", 3]);
 });

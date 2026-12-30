@@ -63,6 +63,29 @@ def fair_hour(at, zone):
     return t + to - local_minute(t, zone)
 
 
+PLANNED = RULES["team"]["planned"]
+
+
+def at_place(wall, zone):
+    """The minute (UTC) at which the clock of a place shows this day and hour (wall: whole minutes since 1970 on that clock)."""
+    at = wall
+    for _ in range(3): at = wall - (_wall(at, zone) - at)
+    return at
+
+
+def planned_why(text, wall, now, waiting):
+    """wall is read on the business's own clock; now is the same clock."""
+    if not text.strip(): return "empty"
+    if len(text.strip()) > PLANNED["chars"]: return "long"
+    if waiting >= PLANNED["max"]: return "many"
+    return "past" if wall <= now else "far" if wall - now > PLANNED["days_max"] * DAY else ""
+
+
+def places_due(wall, zones, now):
+    """The places where the planned hour has come, and whether it has come everywhere on earth."""
+    return sorted(z for z in set(zones) if at_place(wall, z) <= now), now >= wall + PLANNED["zones_after"]
+
+
 # ---- the scam shield ----------------------------------------------------------------------------------------------------------------
 def _plain(s):
     return " " + re.sub(r"\s+", " ", re.sub("[’‘]", "'", unicodedata.normalize("NFKC", s).lower())) + " "

@@ -131,6 +131,27 @@ class ContactCentre:
         if r["ok"] and step in ("correct", "take_back", "hide", "join"): s.bridge.to_visitor(m, conv)
         if r["ok"]: s._settle(m, at)
         return r
+    def team(s, m, by, step, value=None, conv=None, now=None):
+        """The team's own steps (contact_centre.work): hours (value: person and a calendar), shifts (value: person and LynkHR's shifts), here, status_many
+        (value: people, status, custom; each is told), told_read, label_words (value: label, words), not_label, proposed, big."""
+        b, at, v = s.of(m), minute(time.time() if now is None else now), value or {}
+        if by not in b.agents or b.agents[by]["gone"]: return {"ok": False, "why": "agent"}
+        r = {"hours": lambda: b.work_hours(by, v["person"], v["hours"]), "shifts": lambda: b.work_shifts(v["person"], v["shifts"]) if b._lead(by) else {"ok": False, "why": "role"}, "here": lambda: b.here(by, bool(v["yes"]), at), "told_read": lambda: b.told_read(by),
+             "status_many": lambda: b.status_many(by, v["people"], v["status"], at, v.get("custom")), "label_words": lambda: b.set_label_words(by, v["label"], v["words"]), "not_label": lambda: b.not_label(conv, v["label"], by),
+             "proposed": lambda: {"ok": True, "labels": b.proposed(conv)}, "big": lambda: {"ok": True, **b.big(at)}}[step]()
+        if step == "status_many" and r["ok"]:
+            told = [x for x in r["done"] if x != by]
+            if told: s._event(m, "AlertSent", kind="chat_status", ref=by, detail={"to": told, "by": by})
+        if r["ok"] and step in ("status_many", "here"): b.route(at)
+        return r
+    def orders(s, m, by, conv, now=None):
+        """The customer's orders beside the chat, read now from LynkMarket and never copied. Only for a chat of a signed-in customer: a name somebody
+        typed proves nothing."""
+        b, at = s.of(m), int(time.time() if now is None else now); c = b.convs.get(conv)
+        if not c or (b.agents.get(by) or {"gone": True})["gone"]: return {"ok": False, "why": "conversation"}
+        if s.p.chat_world._guest_of(m, conv): return {"ok": True, "at": at, "rows": []}
+        rows = [{k: o[k] for k in ("code", "step", "total", "currency")} | {"at": o["placed_at"]} for o in s.p.market.orders.values() if o["merchant"] == m and o["buyer"] == c["customer"] and o["placed_at"]]
+        return {"ok": True, "from": "LynkMarket", "at": at, "rows": sorted(rows, key=lambda o: -o["at"])[:5]}
     def start(s, m, by, channel, customer, text, lang="en", now=None):
         """The business writes first, only to a customer who wrote to it before (core/inbox.py start)."""
         b, at = s.of(m), minute(time.time() if now is None else now); r = b.start(by, channel, customer, m, lang, text, at)

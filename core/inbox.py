@@ -34,6 +34,7 @@ class Inbox:
         s.convs, s.saved, s.agents, s.queues, s.calendars, s.custom = {}, [], {}, [], [bizcal.ALWAYS], []
         s.targets = json.loads(json.dumps(targets or CC["targets"]))
         s.msgs, s.by_msg, s.refs, s.seen, s.lists, s.named, s.states, s.n = {}, {}, {}, {}, [], [], [], 0
+        s.label_words = []
     def _id(s, p): s.n += 1; return f"{p}-{s.n}"
     def _hide(s, c, text): r = mask(text, [*(WORDS.get(c["lang"]) or WORDS.get(base(c["lang"])) or []), *WORDS["en"]]); return r["text"], r["found"]
     def _keep(s, m): s.by_msg[m["id"]] = m; s.msgs.setdefault(m["conv"], []).append(m)
@@ -383,12 +384,96 @@ class Inbox:
         a = s.agents.get(agent)
         if not a or a["gone"]: return no("agent")
         if custom is not None and (status != "away" or custom not in s.custom): return no("custom")
-        a["status"], a["custom"] = status, custom
+        a["status"], a["custom"], a["ending"] = status, custom, False
         if status == "online": a["last_active"] = at; return {"ok": True}
         for c in s._held(agent):
             if (c["offered"] or {}).get("to") == agent: s._give(c, None); s._mark(c, at, "returned", agent)
             if c["assignee"] == agent and c["state"] in OPEN and live(c["channel"]): s._give(c, None); c["waiting_since"] = s._wait(c["id"], at); s._mark(c, at, "returned", agent)
         return {"ok": True}
+    # ---- working hours, several people at once, proposed labels and the big screen (contact_centre.work)
+    def work_hours(s, by, agent, hours):
+        """hours: a calendar (days, open, close, offset, holidays, changes), or None for none."""
+        a = s.agents.get(agent)
+        if not s._lead(by): return no("role")
+        if not a or a["gone"]: return no("agent")
+        cal = {"id": "work", "holidays": [], "changes": [], **hours} if hours else None
+        if cal and bizcal.problems(cal): return no("hours")
+        a["hours"], a["on"] = cal, None; return {"ok": True}
+    def work_shifts(s, agent, shifts):
+        """The shifts of LynkHR, when the business has it: [[from, to], ...]; they stand before the hours. None takes them away."""
+        a = s.agents.get(agent)
+        if not a or a["gone"]: return no("agent")
+        if shifts is not None and (len(shifts) > CC["work"]["shifts_max"] or any(x >= y for x, y in shifts)): return no("hours")
+        a["shifts"], a["on"] = None if shifts is None else sorted([x, y] for x, y in shifts), a.get("on"); return {"ok": True}
+    @staticmethod
+    def works(a, now):
+        """At work now by their hours; None when nobody set any."""
+        if a.get("shifts") is not None: return any(x <= now < y for x, y in a["shifts"])
+        return bizcal.minutes(a["hours"], now, now + 1) > 0 if a.get("hours") else None
+    def here(s, agent, yes, now):
+        """LynkChat is open on this person's device, or not any more."""
+        a = s.agents.get(agent)
+        if not a or a["gone"]: return no("agent")
+        a["here"] = yes; late = yes and a.get("wait_on") and s.works(a, now)
+        if late: a["wait_on"] = False; s.set_status(agent, "online", now)
+        return {"ok": True, "online": bool(late)}
+    def _hours(s, now):
+        for a in s.agents.values():
+            w = None if a["gone"] else s.works(a, now)
+            if w is None: a["on"] = None; a["ending"] = False; continue
+            if a.get("on") is not None and w != a["on"]:
+                a["wait_on"] = False
+                if w:
+                    a["ending"] = False
+                    if a.get("here") and a["status"] == "offline": s.set_status(a["id"], "online", now)
+                    elif a["status"] == "offline": a["wait_on"] = True
+                elif a["status"] != "offline": a["ending"] = True
+            a["on"] = w
+            if a.get("ending"):
+                for c in s._held(a["id"]):                       # an offer nobody took yet goes to a colleague
+                    if (c["offered"] or {}).get("to") == a["id"]: s._give(c, None); s._mark(c, now, "returned", a["id"])
+                if not any(c["assignee"] == a["id"] and live(c["channel"]) and c["state"] in OPEN for c in s._held(a["id"])): s.set_status(a["id"], "offline", now)
+    def status_many(s, by, agents, status, at, custom=None):
+        """A lead sets several people at once; each is told who did it. What could not be done is said."""
+        if not s._lead(by): return no("role")
+        if status not in CC["statuses"]: return no("status")
+        done, left = [], []
+        for i in dict.fromkeys(agents):
+            r = no("agent") if (s.agents.get(i) or {}).get("role") == "observer" else s.set_status(i, status, at, custom)
+            if not r["ok"]: left.append([i, r["why"]]); continue
+            done.append(i)
+            if i != by: s.agents[i]["told"] = {"by": by, "status": status, "custom": custom, "at": at}
+        return {"ok": bool(done), "done": done, "left": left, **({} if done else {"why": left[0][1] if left else "empty"})}
+    def told_read(s, agent):
+        a = s.agents.get(agent)
+        if a: a["told"] = None
+        return {"ok": bool(a)}
+    def set_label_words(s, by, label, words):
+        """The business's own words for a label; none takes it off the list."""
+        W, t = CC["work"], D.label(label); ws = list(dict.fromkeys(w for w in (" ".join(x.split()) for x in words) if w))
+        if not s._lead(by): return no("role")
+        if D.label_why(label, []): return no("label")
+        if len(ws) > W["words_max"] or any(len(w) > W["word_chars"] for w in ws): return no("words")
+        rest = [x for x in s.label_words if x["label"].casefold() != t.casefold()]
+        if ws and len(rest) >= W["sets_max"]: return no("limit")
+        s.label_words = rest + ([{"label": t, "words": ws}] if ws else []); return {"ok": True}
+    def proposed(s, conv):
+        """Labels whose words the customer wrote lately, the newest list order first; a person adds them."""
+        from core.chat_answers import match, tokens              # the answers use this file too
+        c, W = s.convs.get(conv), CC["work"]
+        if not c or not s.label_words: return []
+        ms = [m["text"] for m in s.of(conv) if m["from_customer"] and not m.get("removed")][-W["look_back"]:]; has = {x.casefold() for x in [*c["tags"], *c.get("no_labels", [])]}
+        said = [tokens(x, c["lang"]) for x in ms]
+        return [x["label"] for x in s.label_words if x["label"].casefold() not in has and any(match(w, t, c["lang"]) == 10000 for w in x["words"] for t in said)][:W["proposed_max"]]
+    def not_label(s, conv, label, by):
+        why = s._step(conv, by, False)
+        if why: return why
+        c = s.convs[conv]; c["no_labels"] = [*c.get("no_labels", []), D.label(label)]; return {"ok": True}
+    def big(s, now):
+        """The big screen for the whole team: numbers only, nobody by name."""
+        b = s.board(now); qs = b["queues"]; st = [a["status"] for a in s.agents.values() if a["role"] != "observer" and not a["gone"]]
+        return {"waiting": sum(q["waiting"] for q in qs), "longest": max([q["longest"] for q in qs] + [0]), "at_risk": sum(q["at_risk"] for q in qs), "missed": sum(q["missed"] for q in qs), "open": b["open"], "online": st.count("online"), "away": st.count("away"),
+                "queues": [{"id": q["id"], "name": q["name"], "waiting": q["waiting"], "longest": q["longest"], "state": "missed" if q["missed"] else "at_risk" if q["at_risk"] else "ok"} for q in qs]}
     def load(s, agent, ch, now):
         quiet = live(ch) and ch != "phone"
         return sum(1 for c in s._held(agent) if c["channel"] == ch and ((c["offered"] or {}).get("to") == agent or (c["state"] in ("new", "open") and not (quiet and now - c["last"] >= CC["inactive_minutes"]))))
@@ -424,7 +509,7 @@ class Inbox:
     def _speaks(a, lang): return not a["langs"] or any(l == lang or base(l) == base(lang) for l in a["langs"])
     def _could(s, a, c, q): return a["role"] != "observer" and not a["gone"] and s._speaks(a, c["lang"]) and all(k in a["skills"] for k in (q["skills"] if q else ()))
     def _eligible(s, a, c, q, now):
-        if a["status"] != "online" or a["id"] in c["declined"] or not s._could(a, c, q): return False
+        if a["status"] != "online" or a.get("ending") or a["id"] in c["declined"] or not s._could(a, c, q): return False
         if q and now - c["waiting_since"] < CC["skills_timeout_minutes"] and not all(k in a["skills"] for k in q["optional"]): return False
         return s.spare(a["id"], c["channel"], now) > 0
     @staticmethod
@@ -494,9 +579,9 @@ class Inbox:
         c["group"] = c["handed"] = group; s._give(c, None); c["declined"] = [by] if any(a["id"] != by for a in there) else []; c["waiting_since"] = at; s._mark(c, at, "transferred", by); return {"ok": True}
     def tick(s, now):
         """People who stayed idle go away (never while on a call); then routing runs."""
-        away = 0
+        away = 0; s._hours(now)
         for a in s.agents.values():
-            if a["status"] == "online" and now - a["last_active"] >= CC["idle_minutes"] and not any(c["channel"] == "phone" and c["assignee"] == a["id"] and c["state"] in OPEN for c in s._held(a["id"])): s.set_status(a["id"], "away", now); away += 1
+            if a["status"] == "online" and now - a["last_active"] >= CC["idle_minutes"] and not any(c["channel"] == "phone" and c["assignee"] == a["id"] and c["state"] in OPEN for c in s._held(a["id"])): e = a.get("ending", False); s.set_status(a["id"], "away", now); a["ending"] = e; away += 1
         return {"away": away, "routed": s.route(now)}
 
     # ---- service levels

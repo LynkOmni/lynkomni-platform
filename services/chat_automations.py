@@ -116,4 +116,6 @@ def register(flow, platform):
     for aid, fn in {"chat-assistant-answer": a.answer, "chat-announcement": a.news_draft, "chat-rating": a.ask_rating}.items(): flow.handle(aid, fn)
     # paid advice (61): the clock ends talks that are used up and finds what is owed back; no automation, so nothing to switch off
     flow.on_tick.append(lambda kind, subjects, now: platform.chat_world.advice_tick(minute(now)) and [] if kind == "minutely" else [])
+    # answers written for later and planned news go out from the same clock; one that runs twice sends once
+    flow.on_tick.append(lambda kind, subjects, now: (platform.chat_world.later_tick(int(now // 60)), platform.chat_world.news_tick(int(now // 60))) and [] if kind == "minutely" else [])
     flow.on_tick.append(lambda kind, subjects, now: [a.answers(m).tick(minute(now)) for m in subjects if m in a.boxes or platform.contact.store.open(m, "assistant")] and [] if kind == "hourly" else [])

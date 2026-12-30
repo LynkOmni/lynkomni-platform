@@ -8,8 +8,8 @@ from core import chat_rules as R
 from core import inbox as I
 from identity.arrive_safe import uuid7
 
-CHAT = ("open", "assign", "from_customer", "write", "assist", "to_people", "remind", "set_state", "use_state", "give_to", "set_priority", "add_label", "drop_label", "correct", "take_back", "join", "hide_part", "tag", "use_saved", "accept", "decline", "to_lead", "transfer", "put_in", "fix", "erase", "look", "start", "shows", "place")
-SET = ("add_state", "drop_state", "set_hours", "add_list", "drop_list", "add_saved", "set_saved", "drop_saved", "add_agent", "add_custom", "leave", "set_status", "add_queue", "route", "tick")
+CHAT = ("open", "assign", "from_customer", "write", "assist", "to_people", "remind", "set_state", "use_state", "give_to", "set_priority", "add_label", "drop_label", "not_label", "correct", "take_back", "join", "hide_part", "tag", "use_saved", "accept", "decline", "to_lead", "transfer", "put_in", "fix", "erase", "look", "start", "shows", "place")
+SET = ("add_state", "drop_state", "set_hours", "add_list", "drop_list", "add_saved", "set_saved", "drop_saved", "add_agent", "add_custom", "leave", "set_status", "work_hours", "work_shifts", "here", "status_many", "told_read", "set_label_words", "add_queue", "route", "tick")
 RULES = ("add", "try_", "ask", "yes", "pause", "resume", "remove", "look")
 ANSWERS = ("save_card", "remove_card", "set_words", "set_tests", "test", "approve", "switch_on", "handle", "pick", "ask_person", "helped", "tick")
 PER_CHAT = ("convs", "msgs", "by_msg", "refs", "seen")              # the rest of an inbox is its settings; who looks at a chat just now is kept nowhere

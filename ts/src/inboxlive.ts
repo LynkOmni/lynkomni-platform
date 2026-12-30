@@ -11,6 +11,7 @@
 import { SERVICE } from "./service.generated.js";
 import { ALWAYS, bizAdd, bizMinutes, bizProblems } from "./bizcal.js";
 import { cvLine } from "./chatvisit.js";
+import { caTokens } from "./chatplain.js";
 import type { BizCalendar } from "./bizcal.js";
 import { CHAT } from "./chat.generated.js";
 import { mask } from "./chat.js";
@@ -36,14 +37,14 @@ export interface InMessage { id: string; conv: string; kind: InKind; author: str
 export interface InFile { id: string; kind: "photo" | "file"; name: string; size: number }
 export interface InList { id: string; owner: string; name: string; ask: { words: string; channel: string; state: string } }
 export interface Conversation {
-  /** Since when it waits, and the place in line its customer was shown last: it never goes back. */ place?: [number, number];
+  /** Since when it waits, and the place in line its customer was shown last: it never goes back. */ place?: [number, number]; /** Proposed labels somebody refused for this chat. */ noLabels?: string[];
   id: string; seq: number; /** The business's own name for its state. */ own: string | null; channel: InChannel; customer: string; org: string; lang: string; assignee: string | null; subject: string; opened: number; last: number;
   state: CcState; priority: CcPriority; tags: string[]; group: string | null; calendar: string; offered: { to: string; at: number } | null; declined: string[];
   waitingSince: number; log: { state: CcState; at: number }[]; solvedAt: number | null; history: { at: number; what: string; by: string }[];
   /** The group it was handed to; it wins over every queue's conditions. */ handed?: string | null; /** The closed conversation this one continues. */ follows?: string | null; /** The chat this one went into. */ joined?: string;
 }
 export interface SavedReply { id: string; title: string; text: string; variants: Record<string, string>; owner: string | null; state: CcState | null; tags: string[]; uses: number }
-export interface CcAgent { id: string; name: string; role: CcRole; groups: string[]; skills: string[]; langs: string[]; status: CcStatus; custom: string | null; capacity: Record<InChannel, number>; lastAssigned: Partial<Record<InChannel, number>>; lastActive: number; /** Left the organisation: never routed to again. */ gone?: boolean }
+export interface CcAgent { id: string; name: string; role: CcRole; groups: string[]; skills: string[]; langs: string[]; status: CcStatus; custom: string | null; capacity: Record<InChannel, number>; lastAssigned: Partial<Record<InChannel, number>>; lastActive: number; /** Working hours (contact_centre.work): a calendar, or LynkHR's shifts; at work when last looked; no new chats any more; LynkChat is open on their device; online as soon as they open it; who changed their status. */ hours?: BizCalendar | null; shifts?: [number, number][] | null; on?: boolean | null; ending?: boolean; here?: boolean; waitOn?: boolean; told?: { by: string; status: CcStatus; custom: string | null; at: number } | null; /** Left the organisation: never routed to again. */ gone?: boolean }
 export interface CcQueue { id: string; name: string; channels: InChannel[]; langs: string[]; tags: string[]; priorities: CcPriority[]; primary: string[]; fallback: string[]; skills: string[]; optional: string[]; mode: CcMode; last: string }
 export interface CcTarget { metric: CcMetric; start: number; end: number | null; target: number; elapsed: number; state: "running" | "at_risk" | "missed" | "met" | "paused"; due: number | null }
 
@@ -65,7 +66,7 @@ export class LiveInbox {
   agents: CcAgent[] = [];
   queues: CcQueue[] = [];
   calendars: BizCalendar[] = [ALWAYS];
-  customStatuses: string[] = [];
+  customStatuses: string[] = []; /** The business's own words for a label. */ labelWords: { label: string; words: string[] }[] = [];
   /** The organisation's own targets, in business minutes, starting from the register's sample defaults. */
   targets: Record<CcPriority, Record<CcMetric, number>> = JSON.parse(JSON.stringify(CC.targets));
   /** who opened or started answering each conversation, and when (the collision guard) */
@@ -452,7 +453,7 @@ export class LiveInbox {
   setStatus(agent: string, status: CcStatus, at: number, custom: string | null = null): InRes {
     const a = this.agent(agent); if (!a || a.gone) return { ok: false, why: "agent" };
     if (custom !== null && (status !== "away" || !this.customStatuses.includes(custom))) return { ok: false, why: "custom" };
-    a.status = status; a.custom = custom; if (status === "online") a.lastActive = at;
+    a.status = status; a.custom = custom; a.ending = false; if (status === "online") a.lastActive = at;
     if (status !== "online") this.giveBack(a, at);
     return { ok: true };
   }
@@ -500,11 +501,63 @@ export class LiveInbox {
     const r = cvLine(l.filter((x) => who(x) === mine).indexOf(c), done.map((x) => x[1]), bizMinutes(this.cal(c.calendar), c.waitingSince, now), c.place?.[0] === c.waitingSince ? c.place[1] : null);
     c.place = [c.waitingSince, r.place]; return r;
   }
+  // ---- working hours, several people at once, proposed labels and the big screen (contact_centre.work; core/inbox.py is the reference)
+  /** hours: a calendar, or null for none. */
+  workHours(by: string, agent: string, hours: Omit<BizCalendar, "id" | "holidays"> & { holidays?: string[] } | null): InRes {
+    const a = this.agent(agent); if (!this.lead(by)) return { ok: false, why: "role" }; if (!a || a.gone) return { ok: false, why: "agent" };
+    const cal: BizCalendar | null = hours ? { id: "work", ...hours, holidays: hours.holidays ?? [], changes: hours.changes ?? [] } : null; if (cal && bizProblems(cal)) return { ok: false, why: "hours" };
+    a.hours = cal; a.on = null; return { ok: true };
+  }
+  /** The shifts of LynkHR, when the business has it; they stand before the hours. */
+  workShifts(agent: string, shifts: [number, number][] | null): InRes {
+    const a = this.agent(agent); if (!a || a.gone) return { ok: false, why: "agent" }; if (shifts && (shifts.length > CC.work.shifts_max || shifts.some(([x, y]) => x >= y))) return { ok: false, why: "hours" };
+    a.shifts = shifts ? shifts.map(([x, y]): [number, number] => [x, y]).sort((x, y) => x[0] - y[0] || x[1] - y[1]) : null; return { ok: true };
+  }
+  /** At work now by their hours; null when nobody set any. */
+  works(a: CcAgent, now: number): boolean | null { return a.shifts ? a.shifts.some(([x, y]) => x <= now && now < y) : a.hours ? bizMinutes(a.hours, now, now + 1) > 0 : null; }
+  /** LynkChat is open on this person's device, or not any more. */
+  here(agent: string, yes: boolean, now: number): InRes & { online?: boolean } {
+    const a = this.agent(agent); if (!a || a.gone) return { ok: false, why: "agent" }; a.here = yes; const late = !!(yes && a.waitOn && this.works(a, now)); if (late) { a.waitOn = false; this.setStatus(agent, "online", now); } return { ok: true, online: late };
+  }
+  private hoursTick(now: number): void {
+    for (const a of this.agents) {
+      const w = a.gone ? null : this.works(a, now); if (w === null) { a.on = null; a.ending = false; continue; }
+      if (typeof a.on === "boolean" && w !== a.on) { a.waitOn = false; if (w) { a.ending = false; if (a.status === "offline") { if (a.here) this.setStatus(a.id, "online", now); else a.waitOn = true; } } else if (a.status !== "offline") a.ending = true; }
+      a.on = w; if (!a.ending) continue;
+      const mine = [...(this.held.get(a.id) ?? [])]; for (const c of mine) if (c.offered?.to === a.id) { this.give(c, null); c.history.push({ at: now, what: "returned", by: a.id }); }   // an offer nobody took yet goes to a colleague
+      if (!mine.some((c) => c.assignee === a.id && isLive(c.channel) && OPEN_STATES.includes(c.state))) this.setStatus(a.id, "offline", now);
+    }
+  }
+  /** A lead sets several people at once; each is told who did it. What could not be done is said. */
+  statusMany(by: string, agents: readonly string[], status: CcStatus, at: number, custom: string | null = null): InRes & { done?: string[]; left?: [string, string][] } {
+    if (!this.lead(by)) return { ok: false, why: "role" }; if (!(CC.statuses as readonly string[]).includes(status)) return { ok: false, why: "status" }; const done: string[] = [], left: [string, string][] = [];
+    for (const i of new Set(agents)) { const r: InRes = this.agent(i)?.role === "observer" ? { ok: false, why: "agent" } : this.setStatus(i, status, at, custom); if (!r.ok) { left.push([i, r.why!]); continue; } done.push(i); if (i !== by) this.agent(i)!.told = { by, status, custom, at }; }
+    return { ok: done.length > 0, done, left, ...(done.length ? {} : { why: left[0]?.[1] ?? "empty" }) };
+  }
+  toldRead(agent: string): InRes { const a = this.agent(agent); if (a) a.told = null; return { ok: !!a }; }
+  /** The business's own words for a label; none takes it off the list. */
+  setLabelWords(by: string, label: string, words: readonly string[]): InRes {
+    const W = CC.work, t = dkLabel(label), ws = [...new Set(words.map((x) => x.split(/\s+/).filter(Boolean).join(" ")).filter(Boolean))]; if (!this.lead(by)) return { ok: false, why: "role" }; if (dkLabelWhy(label, [], IN_DESK)) return { ok: false, why: "label" };
+    if (ws.length > W.words_max || ws.some((w) => [...w].length > W.word_chars)) return { ok: false, why: "words" }; const rest = this.labelWords.filter((x) => x.label.toLowerCase() !== t.toLowerCase()); if (ws.length && rest.length >= W.sets_max) return { ok: false, why: "limit" };
+    this.labelWords = [...rest, ...(ws.length ? [{ label: t, words: ws }] : [])]; return { ok: true };
+  }
+  /** Labels whose words the customer wrote lately; a person adds them. */
+  proposed(conv: string): string[] {
+    const c = this.conv(conv), W = CC.work; if (!c || !this.labelWords.length) return []; const has = new Set([...c.tags, ...(c.noLabels ?? [])].map((x) => x.toLowerCase()));
+    const said = this.of(conv).filter((m) => m.fromCustomer && !m.removed).slice(-W.look_back).map((m) => caTokens(m.text, c.lang)), fits = (w: string): boolean => { const p = [...caTokens(w, c.lang)]; return p.length > 0 && said.some((t) => p.every((x) => t.has(x))); };
+    return this.labelWords.filter((x) => !has.has(x.label.toLowerCase()) && x.words.some(fits)).map((x) => x.label).slice(0, W.proposed_max);
+  }
+  notLabel(conv: string, label: string, by: string): InRes { const why = this.step(conv, by, false); if (why) return why; const c = this.conv(conv)!; c.noLabels = [...(c.noLabels ?? []), dkLabel(label)]; return { ok: true }; }
+  /** The big screen for the whole team: numbers only, nobody by name. */
+  big(now: number): { waiting: number; longest: number; atRisk: number; missed: number; open: number; online: number; away: number; queues: { id: string; name: string; waiting: number; longest: number; state: "missed" | "at_risk" | "ok" }[] } {
+    const b = this.board(now), qs = b.queues, sum = (k: "waiting" | "atRisk" | "missed"): number => qs.reduce((s, q) => s + q[k], 0), st = (x: CcStatus): number => b.agents.filter((a) => a.status === x).length;
+    return { waiting: sum("waiting"), longest: Math.max(0, ...qs.map((q) => q.longest)), atRisk: sum("atRisk"), missed: sum("missed"), open: b.open, online: st("online"), away: st("away"), queues: qs.map((q) => ({ id: q.id, name: q.name, waiting: q.waiting, longest: q.longest, state: q.missed ? "missed" : q.atRisk ? "at_risk" : "ok" })) };
+  }
   private speaks(a: CcAgent, lang: string): boolean { return !a.langs.length || a.langs.some((l) => l === lang || inBase(l) === inBase(lang)); }
   /** Could this person ever take it: their role, language and the skills it needs, whatever they are doing now. */
   private could(a: CcAgent, c: Conversation, q: CcQueue | null): boolean { return a.role !== "observer" && !a.gone && this.speaks(a, c.lang) && (q?.skills ?? []).every((s) => a.skills.includes(s)); }
   private eligible(a: CcAgent, c: Conversation, q: CcQueue | null, now: number): boolean {
-    if (a.status !== "online" || c.declined.includes(a.id) || !this.could(a, c, q)) return false;
+    if (a.status !== "online" || a.ending || c.declined.includes(a.id) || !this.could(a, c, q)) return false;
     const need = [...(q?.skills ?? []), ...(q && now - c.waitingSince < CC.skills_timeout_minutes ? q.optional : [])];
     if (!need.every((s) => a.skills.includes(s))) return false;
     return this.spare(a.id, c.channel, now) > 0;
@@ -580,9 +633,9 @@ export class LiveInbox {
   }
   /** People who stayed idle for idle_minutes go away; then routing runs. */
   tick(now: number): { away: number; routed: number } {
-    let away = 0;
+    let away = 0; this.hoursTick(now);
     for (const a of this.agents) if (a.status === "online" && now - a.lastActive >= CC.idle_minutes && ![...(this.held.get(a.id) ?? [])].some((c) => c.channel === "phone" && c.assignee === a.id && OPEN_STATES.includes(c.state)))   // on a call is never idle
-      { this.setStatus(a.id, "away", now); away++; }
+      { const e = a.ending ?? false; this.setStatus(a.id, "away", now); a.ending = e; away++; }   // idle or not, the end of the hours still counts
     return { away, routed: this.route(now) };
   }
 

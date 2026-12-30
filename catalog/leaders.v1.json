@@ -1572,50 +1572,44 @@
     {
      "id": "chat_news_later",
      "leader": "News planned for a later time",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "News and offers are planned for a day and an hour and reach each reader at that hour on their own clock, only with a yes at that moment, within the weekly limit and never at night; taken back at any time for those not reached yet",
+     "built": true,
+     "where": "catalog/chat-world.v1.json team.planned; core/chat_world.py; ts/src/chattrust.ts planLater, planTick; ts/src/cwmore.ts; services/chat_world.py plan_news, news_tick"
     },
     {
      "id": "chat_big_board",
      "leader": "The live board on a big screen for the whole team",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "The live board in large numbers for the whole team, naming no customer and nobody of the team",
+     "built": true,
+     "where": "catalog/service.v1.json contact_centre.work; core/inbox.py; ts/src/inboxlive.ts; ts/src/ccwork.ts; services/contact_centre.py team; tests/test_chat_team_plus.py"
     },
     {
      "id": "chat_person_hours",
      "leader": "Working hours of each person, so the status changes by itself",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "A lead sets each person's hours, or LynkHR's shifts count when the business has it; at the end nobody loses a chat already begun, at the start nobody is shown who is not there, and being late is written nowhere",
+     "built": true,
+     "where": "catalog/service.v1.json contact_centre.work; core/inbox.py; ts/src/inboxlive.ts; ts/src/ccwork.ts; services/contact_centre.py team; tests/test_chat_team_plus.py"
     },
     {
      "id": "chat_status_many",
      "leader": "A lead sets the status of several people at once",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "A lead sets several people at once; each is told who did it, and what could not be done is said",
+     "built": true,
+     "where": "catalog/service.v1.json contact_centre.work; core/inbox.py; ts/src/inboxlive.ts; ts/src/ccwork.ts; services/contact_centre.py team; tests/test_chat_team_plus.py"
     },
     {
      "id": "chat_labels_proposed",
      "leader": "Labels proposed from what was written",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "Labels are proposed by words the business gave itself, in any language, and a person adds them; a refused one does not come back in that chat",
+     "built": true,
+     "where": "catalog/service.v1.json contact_centre.work; core/inbox.py; ts/src/inboxlive.ts; ts/src/ccwork.ts; services/contact_centre.py team; tests/test_chat_team_plus.py"
     },
     {
      "id": "chat_orders_beside",
      "leader": "The customer's orders beside the chat",
-     "lynkomni": "Not built yet",
-     "built": false,
-     "build_in": "14",
-     "where": "claude/lynkomni-options-lynkchat.md"
+     "lynkomni": "The customer's orders stand beside the chat, read each time from LynkInv or LynkMarket with the time, and never for a name somebody only typed",
+     "built": true,
+     "where": "ts/src/ccwork.ts orders; ts/src/officeview.ts; services/contact_centre.py orders"
     },
     {
      "id": "chat_reword",

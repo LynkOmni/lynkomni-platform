@@ -17,7 +17,7 @@ NAMED = ["@Ama hi", "@ama doe, look", "@Ama Does", "x@Ama", "@Amara", "@Yaa é a
 def picture(b, now):
     """Everything both engines must agree on after a step."""
     return {"convs": [[c["id"], c["state"], c["assignee"], (c["offered"] or {}).get("to"), c["waiting_since"], c["priority"], len(c["history"])] for c in b.convs.values()],
-            "waiting": [c["id"] for c in b.waiting(now)], "nobody": b.nobody(now), "board": b.board(now), "report": b.report(now),
+            "waiting": [c["id"] for c in b.waiting(now)], "nobody": b.nobody(now), "work": [[a["id"], a["status"], a.get("on"), bool(a.get("ending")), bool(a.get("wait_on")), a.get("told")] for a in b.agents.values()], "board": b.board(now), "report": b.report(now),
             "words": [[m["id"], m["text"], m["answered_by"], m.get("edited"), m.get("removed"), m["conv"], m.get("hidden"), m.get("reply_to"), len(m.get("files") or [])] for m in b.by_msg.values()][-40:],
             "own": [[c["id"], c["own"], c["calendar"]] for c in b.convs.values()], "ways": [[c, b.ways(c)] for c in list(b.convs)[-6:]], "sent_by": [[m["id"], m["channel"]] for m in list(b.by_msg.values())[-10:]], "named": [[x["to"], x["conv"], x["msg"], x["by"], x["at"]] for x in b.named], "saved": [[x["id"], x["title"], x["owner"]] for x in b.saved],
             "sla": [[c, m, t["elapsed"], t["state"], t["due"]] for c in b.convs for m in METRICS for t in b.sla_all(c, m, now)]}
@@ -70,6 +70,17 @@ def story(seed, steps):
             elif j < .92: do("add_list", p, r.choice(["Late", "late", "Parcels", "", "x" * 31]), r.choice([{"words": "parcel"}, {"channel": "chat", "state": "open"}, {}]))
             elif b.lists: do("drop_list", r.choice([p, b.lists[0]["owner"]]), b.lists[0]["id"])
         if seed % 2 and b.waiting(now) and r.random() < .2: do("place", r.choice([x["id"] for x in b.waiting(now)] + [c]), now)   # the place in line, as a visitor reads it
+        if seed % 2 and r.random() < .16:                        # working hours, several at once, proposed labels, the big screen
+            j = r.random(); by = r.choice(["lea", "lea", p]); h = {"days": [1, 2, 3, 4, 5, 6, 7], "open": 480, "close": 1080, "offset": 60}
+            if j < .2: do("work_hours", by, r.choice([*people, "nobody"]), r.choice([h, {**h, "open": 1100}, None]))
+            elif j < .35: do("work_shifts", r.choice(people), r.choice([None, [[now + 5, now + 60], [now - 9, now + 2]], [[now, now]], [[now + 100, now + 200]]]))
+            elif j < .5: do("here", p, r.random() < .7, now)
+            elif j < .65: do("status_many", by, r.sample([*people, "nobody"], 3), r.choice(["away", "online", "gone"]), now, r.choice([None, "Lunch"]))
+            elif j < .7: do("told_read", p)
+            elif j < .85: do("set_label_words", by, r.choice(["Refund", "Late parcel", ""]), r.choice([["refund"], ["order", "my  parcel"], [], ["x" * 41]]))
+            elif c and j < .92: do("not_label", c, r.choice(["Refund", "Late parcel"]), p)
+            if c: do("proposed", c)
+            do("big", now)
         if seed % 2 and r.random() < .1:                         # a colleague named in a note, saved replies of one's own
             j = r.random(); x = r.choice(b.saved)["id"] if b.saved else "sr-0"
             if j < .4 and c: do("write", c, p, "note", r.choice(["@Ama please look", "Ask @eva, @Ben and @Lea", "@Benno or me@ola.com", "@" + p.title()]), now, True, None)
@@ -99,6 +110,11 @@ def story(seed, steps):
         for n in range(3): i = b.open("chat", f"next{n}", "org", "en", "", now + n)["id"]; out.append(["open", ["chat", f"next{n}", "org", "en", "", now + n], {"ok": True, "id": i}]); do("from_customer", i, "Hello", now + n, None, None); ids.append(i)
         for m in (3, 5, 9, 40): [do("place", i, now + m) for i in ids]
         do("set_priority", ids[2], "urgent", "lea", now + 40); [do("place", i, now + 41) for i in ids]
+    if seed % 2:                                                    # the end of the hours comes softly: what is begun is finished first
+        now += 60; do("work_shifts", "ama", [[now - 5, now + 10], [now + 90, now + 200]]); do("set_status", "ama", "online", now, None); do("here", "ama", True, now); do("tick", now); i = b.open("chat", "soft", "org", "en", "", now)["id"]; out.append(["open", ["chat", "soft", "org", "en", "", now], {"ok": True, "id": i}])
+        do("from_customer", i, "Hello", now, None, None); do("give_to", i, "ama", "lea", now)
+        for m in (9, 10, 25): do("tick", now + m); out.append(["picture", [now + m], picture(b, now + m)])
+        do("set_state", i, "solved", "ama", now + 26); do("tick", now + 27); do("tick", now + 90); now += 91
     out.append(["picture", [now], picture(b, now)]); return out
 
 

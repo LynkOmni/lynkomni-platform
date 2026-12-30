@@ -42,6 +42,14 @@ export function fairHour(at: number, zone: string): number {
   const quiet = (t: number): boolean => { const m = localTime(t, zone).minute; return m >= TRU.quiet_from || m < TRU.quiet_to; }; if (!quiet(at)) return at;
   const m = localTime(at, zone).minute; let t = at + (m < TRU.quiet_to ? TRU.quiet_to - m : 1440 - m + TRU.quiet_to); const l = localTime(t, zone).minute; t += TRU.quiet_to - l; return t;   // a clock change in the night is put right
 }
+const TR_PLAN = CHAT_WORLD.team.planned;
+/** The minute (UTC) at which the clock of a place shows this day and hour (wall: whole minutes since 1970 on that clock). */
+export function atPlace(wall: number, zone: string): number { let at = wall; for (let i = 0; i < 3; i++) { const l = localTime(at, zone); at = wall - (Date.parse(`${l.day}T00:00:00Z`) / 60_000 + l.minute - at); } return at; }
+/** wall and now on the business's own clock. */
+export const plannedWhy = (text: string, wall: number, now: number, waiting: number): string => (!text.trim() ? "empty" : [...text.trim()].length > TR_PLAN.chars ? "long" : waiting >= TR_PLAN.max ? "many" : wall <= now ? "past" : wall - now > TR_PLAN.days_max * 1440 ? "far" : "");
+/** The places where the planned hour has come, and whether it has come everywhere on earth. */
+export const placesDue = (wall: number, zones: Iterable<string>, now: number): [string[], boolean] => [[...new Set(zones)].filter((z) => atPlace(wall, z) <= now).sort(), now >= wall + TR_PLAN.zones_after];
+export interface TrPlan { id: string; by: string; what: "news" | "offers"; text: string; wall: number; state: "waiting" | "going" | "sent" | "stopped"; sent: number; /** Where it went out already. */ done: string[] }
 export class Senders {
   all = new Map<string, TrSender>(); people = new Map<string, TrYes>(); private written = new Map<string, Set<string>>();
   /** marks are fingerprints of the owner, the device and the payout place: never the things themselves. */
@@ -76,21 +84,43 @@ export class Senders {
   /** Someone else hears the appeal, never the person who decided. */
   hear(id: string, staff: string, lift: boolean): CwRes { const s = this.all.get(id); if (!s || s.appeal !== "open") return { ok: false, why: "state" }; if (staff === s.decidedBy) return { ok: false, why: "same_person" }; s.appeal = lift ? "lifted" : "kept"; if (lift) { s.state = "ok"; s.bad = 0; } return { ok: true }; }
   /** An offer to many: each person at most once, only with their yes, within their week's limit from every business of LynkOmni together, at a fair hour of their own. */
-  offer(id: string, offerId: string, plan: CwPlan, at: number): { send: { person: string; at: number }[]; why: Record<string, number> } {
+  offer(id: string, offerId: string, plan: CwPlan, at: number, places?: readonly string[]): { send: { person: string; at: number }[]; why: Record<string, number> } {
     const send: { person: string; at: number }[] = [], why: Record<string, number> = {}, no = (k: string): void => { why[k] = (why[k] ?? 0) + 1; }, max = CHAT_WORLD.plans[plan].offer_people, hours = new Map<string, number>();
     if (this.linked(id).some((g) => this.all.get(g)?.state !== "ok")) return { send, why: { held: 1 } };
     for (const p of this.people.values()) {
-      if (!p.offers.has(id)) { no("no_yes"); continue; } if (p.child) { no("child"); continue; } if (this.offered.has(`${offerId}|${p.person}`)) { no("once"); continue; }
+      if (places && !places.includes(p.zone)) continue; if (!p.offers.has(id)) { no("no_yes"); continue; } if (p.child) { no("child"); continue; } if (this.offered.has(`${offerId}|${p.person}`)) { no("once"); continue; }
       const when = hours.get(p.zone) ?? hours.set(p.zone, fairHour(at, p.zone)).get(p.zone)!, week = [...p.got.values()].flat().filter((t) => when - t < 7 * 1440).length; if (week >= TRU.offers_per_week) { no("weekly"); continue; } if (send.length >= max) { no("plan"); continue; }
       this.offered.add(`${offerId}|${p.person}`); (p.got.get(id) ?? p.got.set(id, []).get(id)!).push(when); send.push({ person: p.person, at: when });
     }
     return { send, why };
   }
   /** News goes to its own place, never as a message: only the people who follow see it, and nobody is counted by name. */
-  posts: { id: string; by: string; text: string; at: number }[] = [];
+  posts: { id: string; by: string; text: string; at: number; /** Shown in a place from this hour of its own clock. */ wall?: number }[] = [];
+  // ---- news and offers planned for a later time (team.planned)
+  plans: TrPlan[] = [];
+  /** wall and here on the business's own clock. */
+  planLater(id: string, what: "news" | "offers", text: string, wall: number, here: number): CwRes {
+    const why = this.all.get(id)?.state !== "ok" ? "held" : plannedWhy(text, wall, here, this.plans.filter((p) => p.by === id && (p.state === "waiting" || p.state === "going")).length); if (why) return { ok: false, why };
+    const n = `pn-${this.plans.length + 1}`; this.plans.push({ id: n, by: id, what, text: text.trim(), wall, state: "waiting", sent: 0, done: [] }); return { ok: true, id: n };
+  }
+  stopPlan(id: string, plan: string): CwRes { const p = this.plans.find((x) => x.id === plan && x.by === id); if (!p || p.state === "sent" || p.state === "stopped") return { ok: false, why: "state" }; p.state = "stopped"; this.posts = this.posts.filter((x) => x.id !== p.id || p.done.length > 0); return { ok: true }; }
+  /** From the clock: each planned one goes out in the places where its hour has come. A clock that runs twice sends once. */
+  planTick(plan: CwPlan, now: number): { plan: string; send: { person: string; at: number }[] }[] {
+    const out: { plan: string; send: { person: string; at: number }[] }[] = [];
+    for (const p of this.plans) {
+      if (p.state !== "waiting" && p.state !== "going") continue; const zones = [...this.people.values()].filter((x) => x[p.what].has(p.by)).map((x) => x.zone), [due, all] = placesDue(p.wall, zones, now), fresh = due.filter((z) => !p.done.includes(z));
+      if (fresh.length && this.linked(p.by).every((g) => this.all.get(g)?.state === "ok")) {
+        if (p.what === "offers") { const r = this.offer(p.by, p.id, plan, now, fresh); p.sent += r.send.length; if (r.send.length) out.push({ plan: p.id, send: r.send }); }
+        else { if (!this.posts.some((x) => x.id === p.id)) this.posts.push({ id: p.id, by: p.by, text: p.text, at: now, wall: p.wall }); p.sent += [...this.people.values()].filter((x) => x.news.has(p.by) && fresh.includes(x.zone)).length; }
+        p.done.push(...fresh); p.state = "going";
+      }
+      if (all) p.state = "sent";
+    }
+    return out;
+  }
   post(id: string, text: string, at: number): CwRes & { readers?: number } { if (!text.trim()) return { ok: false, why: "empty" }; if (this.all.get(id)?.state !== "ok") return { ok: false, why: "held" }; const n = `nw-${this.posts.length + 1}`; this.posts.push({ id: n, by: id, text: text.trim(), at }); return { ok: true, id: n, readers: [...this.people.values()].filter((p) => p.news.has(id)).length }; }
   /** What a person sees in the news place: only of the businesses they follow, newest first. */
-  newsFor(person: string): { by: string; text: string; at: number }[] { const p = this.people.get(person); return p ? this.posts.filter((x) => p.news.has(x.by)).map((x) => ({ by: x.by, text: x.text, at: x.at })).reverse() : []; }
+  newsFor(person: string, now = Infinity): { by: string; text: string; at: number }[] { const p = this.people.get(person); return p ? this.posts.filter((x) => p.news.has(x.by) && (x.wall === undefined || now === Infinity || atPlace(x.wall, p.zone) <= now)).map((x) => ({ by: x.by, text: x.text, at: x.at })).reverse() : []; }
   private offered = new Set<string>();
   /** Counted in real sales: paid orders the payment partner confirmed, within a week of the offer, each order once. */
   results(sent: readonly { person: string; at: number; version?: string }[], sales: readonly { order: string; person: string; paidAt: number | null; amount: number }[]): Record<string, { sent: number; buyers: number; amount: number }> {

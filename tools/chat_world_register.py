@@ -162,7 +162,10 @@ def vectors():
              "own": [[h, x, VI.own(h, x)] for h in ([], ["contoso.com"]) for x in ("", "https://contoso.com/a", "https://shop.contoso.com", "https://notcontoso.com", "https://fabrikam.com", "nothing")],
              "line": [[a, w, d, had, VI.line(a, w, d, had)] for a, d, had in [(rnd.randrange(9), rnd.randrange(40), rnd.choice([None, rnd.randrange(1, 9)])) for _ in range(40)] for w in [[rnd.randrange(60) for _ in range(rnd.choice([0, 4, 5, 12, 30]))]]],
              "cards": cards, "find": [[x, l, VI.find(cards, x, l)] for x, l in [("sunday", "en"), ("do you open on sunday", "en"), ("deliver", "en"), ("payment ways", "en"), ("weather", "en"), ("", "en"), ("the", "en"), ("ouvrez dimanche", "fr"), ("livrez", "fr"), ("ร้านเปิดวันไหน", "th"), ("จัดส่ง", "th"), ("deliver", "sw")]]}
-    return json.dumps({"register": "catalog/chat-world.v1.json", "visit": visit, "branches": places, "closing": closes, "week": weeks, "at_close": ends_, "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
+    walls = [W.day_end(d, "UTC") + 540 for d in days]
+    planned = {"place": [[w, z, W.at_place(w, z)] for w in walls for z in zones], "due": [[w, zones, w + m, W.places_due(w, zones, w + m)] for w in walls[:3] for m in (-900, -300, -60, 0, 180, 719, 720)],
+               "why": [[t_, w, n, W.planned_why(t_, w, 1000, n)] for t_ in ("Hello", " ", "é" * 500, "é" * 501) for w in (1000, 1001, 1000 + 90 * 1440, 1001 + 90 * 1440) for n in (0, 20)]}
+    return json.dumps({"register": "catalog/chat-world.v1.json", "planned": planned, "visit": visit, "branches": places, "closing": closes, "week": weeks, "at_close": ends_, "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
                        "linked": [{"marks": m, "out": W.linked(m, "s0")} for m in marks], "daily": [{"days": d, "out": W.daily(0, d * 1440)} for d in (0, 6, 7, 29, 30, 89, 90, 1000)], **job_vectors()}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

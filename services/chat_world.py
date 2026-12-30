@@ -69,6 +69,8 @@ class ChatWorld:
         create table if not exists cw_person(person text primary key, zone text, child int);
         create table if not exists cw_yes(person text, business text, what text, primary key(person, business, what));
         create table if not exists cw_reached(id text, day int, person text, primary key(id, day, person));
+        create table if not exists cw_plan(id text primary key, business text, what text, words text, by_whom text, wall int, state text default 'waiting', sent int default 0, done text default '[]');
+        create table if not exists cw_news(id text primary key, business text, words text, at int, wall int);
         create table if not exists cw_got(person text, offer text, business text, at int, primary key(person, offer, business));
         create table if not exists cw_job(id text primary key, kind text, business text, about text, sealed text, open int default 1, link text);
         create table if not exists cw_side(id text primary key, business text, conv text, with_kind text, with_id text);
@@ -912,7 +914,7 @@ class ChatWorld:
         s.p.cloud.fact(business, "SenderAppealHeard", {"sender": _key(business), "decision": "ok" if lift else "limited"})
         return {"ok": True}
 
-    def offer(s, business, offer, at):
+    def offer(s, business, offer, at, places=None):
         """An offer to many: each person at most once, only with their yes, within their week's limit from every business together, at a
         fair hour of their own. Someone who stopped or blocked the business is left out quietly, and the business is not told."""
         if not s._one("select 1 from cw_sender where id=?", business): return {"send": [], "why": {"sender": 1}}
@@ -921,6 +923,7 @@ class ChatWorld:
 
         def no(k): why[k] = why.get(k, 0) + 1
         for person, zone, child in s.db.execute("select p.person, p.zone, p.child from cw_person p join cw_yes y on y.person=p.person and y.business=? and y.what='offers' order by p.rowid", (business,)).fetchall():
+            if places is not None and zone not in places: continue
             if child: no("child"); continue
             if s._one("select 1 from cw_got where person=? and offer=? and business=?", person, offer, business): no("once"); continue
             if zone not in hours: hours[zone] = W.fair_hour(at, zone)
@@ -934,6 +937,54 @@ class ChatWorld:
         # the count takes in those left out quietly, so the record never says that somebody stopped the business
         if send or quiet: s.p.cloud.fact(business, "ChatOfferSent", {"offer": _key(offer), "sent": len(send) + len(quiet)})
         return {"send": send, "why": why, "counted": len(send) + len(quiet)}
+
+    # ---- news and offers planned for a later time (team.planned)
+    def plan_news(s, business, role, what, text, wall, by, at):
+        """A lead or the owner plans it for a day and an hour of the business's own clock (wall); each reader gets it at that hour on theirs."""
+        if role not in ("owner", "manager", "lead"): return {"ok": False, "why": "role"}
+        if what not in ("news", "offers"): return {"ok": False, "why": "choice"}
+        r = s._one("select state from cw_sender where id=?", business)
+        if not r: return {"ok": False, "why": "sender"}
+        if s._held(business)[0]: return {"ok": False, "why": "held"}
+        cal = s.p.contact.of(business).calendars[0]; off = next((c["offset"] for c in reversed(cal.get("changes") or []) if at >= c["from"]), cal["offset"])
+        why = W.planned_why(text, wall, at + off, s._one("select count(*) from cw_plan where business=? and state in ('waiting','going')", business)[0])
+        if why: return {"ok": False, "why": why}
+        i = "pn-" + secrets.token_hex(8)
+        with s.db: s.db.execute("insert into cw_plan(id, business, what, words, by_whom, wall) values(?,?,?,?,?,?)", (i, business, what, s.p.vault.put(i, "chat_news", text.strip()), by, wall))
+        return {"ok": True, "id": i}
+    def stop_news(s, business, role, plan):
+        """It stops for everybody it has not reached yet."""
+        if role not in ("owner", "manager", "lead"): return {"ok": False, "why": "role"}
+        with s.db: done = s.db.execute("update cw_plan set state='stopped' where id=? and business=? and state in ('waiting','going')", (plan, business)).rowcount == 1
+        if done and s._one("select done from cw_plan where id=?", plan)[0] == "[]": s.p.vault.delete_subject(plan)
+        return {"ok": done, **({} if done else {"why": "state"})}
+    def planned(s, business):
+        return [{"id": i, "what": w, "text": s.p.vault.get(t) or "", "wall": at, "state": st, "sent": n} for i, w, t, at, st, n in s.db.execute("select id, what, words, wall, state, sent from cw_plan where business=? order by wall, id", (business,)).fetchall()]
+    def news_tick(s, at):
+        """From the clock: each planned one goes out in the places where its hour has come. A clock that runs twice sends once."""
+        out = []
+        for i, business, what, words, wall, sent, done in s.db.execute("select id, business, what, words, wall, sent, done from cw_plan where state in ('waiting','going') and wall<=? order by wall, id", (at + 840,)).fetchall():
+            done = json.loads(done); zones = [z for (z,) in s.db.execute("select distinct p.zone from cw_person p join cw_yes y on y.person=p.person where y.business=? and y.what=?", (business, what))]
+            due, everywhere = W.places_due(wall, zones, at); fresh = [z for z in due if z not in done]
+            if fresh and not s._held(business)[0]:
+                with s.db: mine = s.db.execute("update cw_plan set state='going', done=? where id=? and done=? and state in ('waiting','going')", (json.dumps(done + fresh), i, json.dumps(done))).rowcount == 1
+                if mine and what == "offers":
+                    r = s.offer(business, i, at, fresh); n = r.get("counted", 0); out += [{"plan": i, "text": s.p.vault.get(words), **x} for x in r["send"]]
+                elif mine:
+                    marks = ",".join("?" * len(fresh)); n = s._one(f"select count(*) from cw_yes y join cw_person p on p.person=y.person where y.business=? and y.what='news' and p.zone in ({marks})", business, *fresh)[0]
+                    with s.db: s.db.execute("insert or ignore into cw_news values(?,?,?,?,?)", (i, business, words, at, wall))
+                if mine:
+                    with s.db: s.db.execute("update cw_plan set sent=sent+? where id=?", (n, i))
+            if everywhere:
+                with s.db: s.db.execute("update cw_plan set state='sent' where id=? and state in ('waiting','going')", (i,))
+        return out
+    def offers_for(s, person, at):
+        """The planned offers that have reached this person, newest first."""
+        return [{"business": b, "text": s.p.vault.get(w) or "", "at": t} for b, w, t in s.db.execute("select g.business, p.words, g.at from cw_got g join cw_plan p on p.id=g.offer where g.person=? and g.at>0 and g.at<=? order by g.at desc, g.offer", (person, at)).fetchall()]
+    def news_for(s, person, at):
+        """What a person sees in the news place: only of the businesses they follow, newest first, each from its hour where they live."""
+        z = s._one("select zone from cw_person where person=?", person)
+        return [] if not z else [{"business": b, "text": s.p.vault.get(w) or "", "at": W.at_place(wall, z[0])} for b, w, wall in s.db.execute("select n.business, n.words, n.wall from cw_news n join cw_yes y on y.business=n.business and y.person=? and y.what='news' order by n.at desc, n.id", (person,)).fetchall() if W.at_place(wall, z[0]) <= at]
 
     # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
     # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.

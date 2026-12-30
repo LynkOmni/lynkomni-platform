@@ -157,6 +157,8 @@ export interface OfficeCtx {
   contractModel?: () => ((p: { system: string; user: string }) => Promise<string>) | null;
   /** What LynkAssist's chat needs from the page (ts/src/riandemo.ts): the reader's language, the ready answers, places to open and a redraw. */
   chat?: Omit<RoCtx, "t" | "icon" | "day" | "picture">;
+  /** LynkHR's shifts of a person by name, for LynkChat's working hours; null when there are none for them. */
+  staffShifts?: (name: string) => { day: string; start: number; end: number }[] | null;
   /** LynkHR's payroll runs, for LynkAcc's cash forecast. */
   payroll?: () => { runs: readonly { id: string; period: string; state: string; total: { net: number; tax: number; social: number; benefits: number } }[] } | null;
 }
@@ -344,7 +346,7 @@ export class OfficeView {
     this.gv = new GvView({ t: c.t, icon: c.icon, today: c.today, own: () => ({ books: this.acc.books, crm: this.crm.crm, leads: this.pipe.leads, deals: this.pipe.deals, stock: this.sales.stock, service: this.sd.X }), ...(c.country ? { country: c.country } : {}) });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
     if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => ofLocale(c.lang?.()), redraw: () => c.redraw?.(), currency: () => this.acc.books.gl.entity.currency, ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
-    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.chatWords ? { words: c.chatWords } : {}), guest: (id) => this.cw.reach.guestName(id), linkName: (id) => this.cw.reach.links.find((l) => l.id === id)?.name ?? "", zone: (id) => this.crm.crm.liveContacts().find((x) => x.id === id)?.tz ?? "", ownZone: () => this.acc.books.gl.entity.time_zone, ...(c.business ? { business: c.business } : {}),
+    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.chatWords ? { words: c.chatWords } : {}), guest: (id) => this.cw.reach.guestName(id), linkName: (id) => this.cw.reach.links.find((l) => l.id === id)?.name ?? "", zone: (id) => this.crm.crm.liveContacts().find((x) => x.id === id)?.tz ?? "", ownZone: () => this.acc.books.gl.entity.time_zone, orders: (_id, name) => { const l = this.sales.sales.statusFor(name).orders; return l.length ? { from: "LynkInv", rows: l.slice().reverse().map((o) => ({ no: o.no, state: c.t(`so_o_${o.state}`) })) } : null; }, ...(c.staffShifts ? { shifts: c.staffShifts } : {}), ...(c.business ? { business: c.business } : {}),
       bill: (name, what, amount, by) => {                                    // a draft only: LynkInv's own rules, numbers and approval follow
         const L = this.inv.L, cur = this.acc.books.gl.entity.currency, minor = flMinor(amount, INV_DECIMALS[cur] ?? 2); if (!what) return { ok: false, why: "sd_why_empty" }; if (!minor) return { ok: false, why: "cw_why_number" };
         const had = L.customers.find((x) => x.name === name)?.id, made = had ? null : L.addCustomer({ name, currency: cur }); if (made && !made.ok) return { ok: false, why: made.why! };
