@@ -989,11 +989,44 @@
   }
  },
  "room": {
-  "write": ["owner", "head", "office", "teacher"],
-  "seats": {"rows": [1, 12], "columns": [1, 12], "apart_most": 20, "rule": "The class teacher and the teachers of the class place learners by touch or by keys. A learner can be kept near the front, or two apart, and nobody has to write why. LynkOmni may suggest a plan; it is a suggestion until a teacher keeps it. It never uses marks, behaviour or anything about a person."},
-  "several": {"most": 200, "what": ["move", "help"], "rule": "One action for several learners shows first who it reaches and who it does not, and why. It is done only for the learners shown, and only once."},
-  "help": {"learners": [1, 40], "days_most": 366, "group_floor": 5, "rule": "Extra help for a small group has an aim, a teacher and a last day. Whether it worked is read from two pieces of work a teacher names, before and after; a learner without both marks is shown as not known. Learners are listed by name, never by result, and an average is shown only from five learners up."},
-  "advice": {"rule": "For each course the student sees what it adds to what they still need, or what stops them now. A teacher of the student may write one word of advice for a course. The choice stays the student's."}
+  "write": [
+   "owner",
+   "head",
+   "office",
+   "teacher"
+  ],
+  "seats": {
+   "rows": [
+    1,
+    12
+   ],
+   "columns": [
+    1,
+    12
+   ],
+   "apart_most": 20,
+   "rule": "The class teacher and the teachers of the class place learners by touch or by keys. A learner can be kept near the front, or two apart, and nobody has to write why. LynkOmni may suggest a plan; it is a suggestion until a teacher keeps it. It never uses marks, behaviour or anything about a person."
+  },
+  "several": {
+   "most": 200,
+   "what": [
+    "move",
+    "help"
+   ],
+   "rule": "One action for several learners shows first who it reaches and who it does not, and why. It is done only for the learners shown, and only once."
+  },
+  "help": {
+   "learners": [
+    1,
+    40
+   ],
+   "days_most": 366,
+   "group_floor": 5,
+   "rule": "Extra help for a small group has an aim, a teacher and a last day. Whether it worked is read from two pieces of work a teacher names, before and after; a learner without both marks is shown as not known. Learners are listed by name, never by result, and an average is shown only from five learners up."
+  },
+  "advice": {
+   "rule": "For each course the student sees what it adds to what they still need, or what stops them now. A teacher of the student may write one word of advice for a course. The choice stays the student's."
+  }
  },
  "public": {
   "write": [
@@ -1273,8 +1306,162 @@
     "tutoring",
     "university",
     "vocational"
+   ],
+   "sch_fields": [
+    "adult_literacy",
+    "boarding",
+    "centres",
+    "college",
+    "double_shift",
+    "further",
+    "home_schooling",
+    "international",
+    "language",
+    "mobile",
+    "music",
+    "online_only",
+    "other",
+    "refugee",
+    "schools",
+    "secondary",
+    "technical",
+    "tutoring",
+    "university",
+    "vocational"
+   ],
+   "sch_shop": [
+    "adult_literacy",
+    "boarding",
+    "centres",
+    "college",
+    "double_shift",
+    "further",
+    "home_schooling",
+    "international",
+    "language",
+    "mobile",
+    "music",
+    "online_only",
+    "other",
+    "refugee",
+    "schools",
+    "secondary",
+    "technical",
+    "tutoring",
+    "university",
+    "vocational"
+   ],
+   "sch_lockers": [
+    "adult_literacy",
+    "boarding",
+    "centres",
+    "college",
+    "double_shift",
+    "further",
+    "home_schooling",
+    "international",
+    "language",
+    "mobile",
+    "music",
+    "online_only",
+    "other",
+    "refugee",
+    "schools",
+    "secondary",
+    "technical",
+    "tutoring",
+    "university",
+    "vocational"
+   ],
+   "sch_reports": [
+    "adult_literacy",
+    "boarding",
+    "centres",
+    "college",
+    "double_shift",
+    "further",
+    "home_schooling",
+    "international",
+    "language",
+    "mobile",
+    "music",
+    "online_only",
+    "other",
+    "refugee",
+    "schools",
+    "secondary",
+    "technical",
+    "tutoring",
+    "university",
+    "vocational"
    ]
   },
   "rule": "The owner or a head says what kind of school it is, and the menu shows the pages such a school needs. Nothing is deleted and no page is closed: a page outside the menu stays one tap away, says when it holds records, and may be put into the menu by hand. Health, the gate, the register and the records are always in the menu. Until a kind is chosen every page is there. Prices, limits and rules never change by kind."
+ },
+ "own": {
+  "fields": {
+   "write": [
+    "owner",
+    "head"
+   ],
+   "kinds": [
+    "text",
+    "number",
+    "day",
+    "yes_no",
+    "choice"
+   ],
+   "most": 40,
+   "choices_most": 30,
+   "text_max": 300,
+   "rule": "The school names its own fields and says who may see each one and who may fill it in. A teacher sees only the learners they teach. Taking a field away takes away what was written in it. A card number is refused. Health, safety and family limits have their own pages with their own rules and are never kept here."
+  },
+  "reports": {
+   "write": [
+    "owner",
+    "head",
+    "office",
+    "bursar",
+    "teacher"
+   ],
+   "most": 60,
+   "columns": [
+    "class",
+    "here",
+    "missing",
+    "owed",
+    "locker"
+   ],
+   "money": [
+    "owner",
+    "head",
+    "bursar"
+   ],
+   "rule": "A report is a list of learners by name with the columns somebody chose, never put in order by marks. Whoever opens it sees only the learners and columns they may see themself, also when somebody else made it. A report set for a day of the week waits on the page of whoever made it."
+  },
+  "shop": {
+   "write": [
+    "owner",
+    "head",
+    "office",
+    "bursar"
+   ],
+   "each": [
+    1,
+    10
+   ],
+   "sizes_most": 20,
+   "swap_days": 30,
+   "rule": "The school sells its own things, such as uniforms and books, to its own families. The price a family saw is the price it pays. It is put on the family's bill only when the thing is ready, and until then the family can call it off. What is second hand says so. A size can be changed for another one for 30 days. No learner is refused a lesson for not having a thing."
+  },
+  "lockers": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "most": 5000,
+   "rule": "One learner for each locker, until a last day. A locker is chosen by its number, never by marks or behaviour. The code or key number is never written here. A locker of somebody who left is named, so it can be emptied."
+  }
  }
 }

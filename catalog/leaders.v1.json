@@ -6389,6 +6389,34 @@
      "lynkomni": "Shows what each course adds to what is still needed, or what stops it, with a teacher's own words",
      "built": true,
      "where": "ts/src/schoolroom.ts (ts/test/schoolroom.test.ts) and ts/src/schoolroomview.ts"
+    },
+    {
+     "id": "own_fields",
+     "leader": "The school's own fields",
+     "lynkomni": "The school says who may see and who may fill in each; a teacher only for those they teach; a card number refused",
+     "built": true,
+     "where": "ts/src/schoolown.ts and ts/src/schoolownview.ts (ts/test/schoolown.test.ts)"
+    },
+    {
+     "id": "own_reports",
+     "leader": "Reports the school makes itself, and each week",
+     "lynkomni": "Whoever opens one sees only the learners and columns they may see, also when somebody else made it",
+     "built": true,
+     "where": "ts/src/schoolown.ts and ts/src/schoolownview.ts (ts/test/schoolown.test.ts)"
+    },
+    {
+     "id": "school_shop",
+     "leader": "A school shop",
+     "lynkomni": "The price the family saw, on the bill only when it is ready; second hand and another size for 30 days",
+     "built": true,
+     "where": "ts/src/schoolown.ts and ts/src/schoolownview.ts (ts/test/schoolown.test.ts)"
+    },
+    {
+     "id": "lockers",
+     "leader": "Lockers",
+     "lynkomni": "A whole class at once; lockers to empty are named; codes are never written down",
+     "built": true,
+     "where": "ts/src/schoolown.ts and ts/src/schoolownview.ts (ts/test/schoolown.test.ts)"
     }
    ],
    "tasks_target": 20,
