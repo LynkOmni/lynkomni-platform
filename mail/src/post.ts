@@ -9,7 +9,7 @@ import { turned } from "./turn.js";
 import { linkTo } from "./place.js"; import { POLL, pollAgain, pollPart, type PollAsked } from "./poll.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
 import { readIcs, type IcsFile } from "./ics.js";
-import { bookedLetter, bookLetter, type BookNews } from "./booking.js"; import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
+import { bookedLetter, bookLetter, type BookNews } from "./booking.js"; import { LINES, READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
 import type { Gone } from "./office.js"; import { moanIn } from "./doctor.js"; import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
 import { addressesIn, type Letter, type LetterRow, type Trip } from "./letter.js";
@@ -179,10 +179,12 @@ export class PostRoom {
   private async aimed(c: string, box: string, from: string): Promise<{ tight?: true; home?: true }> { if (this.w.has && !await this.w.has(c, "attack_mode")) return {}; const co = this.w.company(c); return await co.targetBox(box) ? { tight: true, ...((await co.domains()).some((d) => d.state === "on" && d.name === from) ? { home: true } : {}) } : {}; }
   /** Does what a mailbox wrote down. Safe to stop at any moment and to run twice. Returns how many jobs were done; what is left comes in the next round. A block of 200 mailboxes counts as 200, so one round never calls on more others than a server allows. */
   async work(company: string, mailbox: string, now: number, most = 1000): Promise<number> {
-    const box = this.w.mailbox(company, mailbox), me = await this.w.company(company).mailbox(mailbox); let n = 0, calls = 0;
+    const box = this.w.mailbox(company, mailbox), me = await this.w.company(company).mailbox(mailbox), down = new Set<string>(), sure = new Set<string>(), tried = new Set<number>(); let n = 0, calls = 0;
+    const go = async (j: Job): Promise<boolean> => { try { await box.done(j.n, now, await this.one(company, me, j, now)); n++; if (LINES.includes(j.kind) && !sure.has(j.kind)) { sure.add(j.kind); await box.lineUp(j.kind, now); } return true; } catch (e) { await box.failed(j.n, e instanceof Error ? e.message : String(e), now); return e instanceof MailError; } };
     while (calls < most) {
       const jobs = await box.jobs(now, 50); if (!jobs.length) break;
-      for (const j of jobs) { if (calls >= most) break; calls += j.kind === "must" || j.kind === "drill" || j.kind === "must_again" ? BLOCK : 1; try { await box.done(j.n, now, await this.one(company, me, j, now)); n++; } catch (e) { await box.failed(j.n, e instanceof Error ? e.message : String(e), now); } }
+      for (const j of jobs) { if (calls >= most) break; calls += j.kind === "must" || j.kind === "drill" || j.kind === "must_again" ? BLOCK : 1; if (down.has(j.kind) || tried.has(j.n) || await go(j) || !LINES.includes(j.kind) || sure.has(j.kind)) continue;
+        const other = await box.lineOther(j.n, j.kind, j.tries); if (other) { calls++; tried.add(other.n); } if (other && !await go(other)) { down.add(j.kind); await box.lineDown(j.kind); } }
     }
     return n;
   }

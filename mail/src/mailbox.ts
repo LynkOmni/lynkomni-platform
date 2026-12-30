@@ -44,6 +44,8 @@ export interface Delivered { fresh: boolean; place: Place; id: string; jobs: num
 export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "chat" | "came" | "bell" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
+/** Jobs that need another service which may be away for hours. */
+export const LINES: JobKind[] = ["ticket", "chat"];
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
 /** Which emails are taken back: of one address or a whole domain (as @name), since a moment, perhaps only with these words in the subject. */
 export interface PullAsk { from: string; subject: string; since: number }
@@ -1102,7 +1104,10 @@ export class Mailbox {
 
   // ---- jobs and time -------------------------------------------------------------------------------------------------------------
   private made = 0;
-  private job(kind: JobKind, key: string, data: Record<string, unknown>, due: number): void { this.made += this.s.run("INSERT OR IGNORE INTO jobs (key, kind, data, due) VALUES (?, ?, ?, ?)", key, kind, JSON.stringify(data), due); }
+  private job(kind: JobKind, key: string, data: Record<string, unknown>, due: number): void {
+    if (LINES.includes(kind)) due = Math.max(due, one<{ due: number | null }>(this.s, "SELECT max(due) due FROM jobs WHERE state = 'open' AND kind = ? AND error = 'line'", kind)?.due ?? 0);      // the line to it is down: it stands behind those who wait already
+    this.made += this.s.run("INSERT OR IGNORE INTO jobs (key, kind, data, due) VALUES (?, ?, ?, ?)", key, kind, JSON.stringify(data), due);
+  }
   jobs(now: number, limit = 50): Job[] { return this.s.all<Row>("SELECT n, key, kind, data, tries FROM jobs WHERE state = 'open' AND due <= ? ORDER BY due, n LIMIT ?", now, limit).map((r) => ({ n: r["n"] as number, key: r["key"] as string, kind: r["kind"] as JobKind, data: JSON.parse(r["data"] as string) as Record<string, unknown>, tries: r["tries"] as number })); }
   /** A job that is done stays written down for a month, so the same thing is never done again. `children` are mailboxes that now have a copy. */
   done(n: number, now: number, children: { family: string; mailbox: string }[] = []): void {
@@ -1111,11 +1116,16 @@ export class Mailbox {
       for (const c of children) this.join(c.family, c.mailbox, now);
     });
   }
-  /** Tries again after 1, 2, 4... minutes, at most 6 hours apart, for five days; then a person has to look (state 'stuck'). Nothing is thrown away. A ticket is asked for every 15 minutes, for as long as it takes. */
+  /** Tries again after 1, 2, 4... minutes, at most 6 hours apart, for five days; then a person has to look (state 'stuck'). Nothing is thrown away. What waits for the help desk or for LynkChat is tried every 15 minutes, for as long as it takes. */
   failed(n: number, error: string, now: number): void {
-    const j = one<{ tries: number; kind: JobKind }>(this.s, "SELECT tries, kind FROM jobs WHERE n = ?", n)!, t = j.tries + 1, most = j.kind === "ticket" || j.kind === "chat" ? 900_000 : 6 * 3_600_000;
-    this.s.run("UPDATE jobs SET tries = ?, error = ?, due = ?, state = CASE WHEN ? >= 28 AND kind != 'ticket' THEN 'stuck' ELSE 'open' END WHERE n = ?", t, error.slice(0, 300), now + Math.min(most, 60_000 * 2 ** (t - 1)), t, n);
+    const j = one<{ tries: number; kind: JobKind }>(this.s, "SELECT tries, kind FROM jobs WHERE n = ?", n)!, t = j.tries + 1, most = LINES.includes(j.kind) ? 900_000 : 6 * 3_600_000;
+    this.s.run("UPDATE jobs SET tries = ?, error = ?, due = ?, state = CASE WHEN ? >= 28 AND kind NOT IN ('ticket', 'chat') THEN 'stuck' ELSE 'open' END WHERE n = ?", t, error.slice(0, 300), now + Math.min(most, 60_000 * 2 ** (t - 1)), t, n);
   }
+  /** Another email that waits for the same service: when it can't get through either, the trouble is the line and not the email. First the next one, and from the third time on the newest, so two emails that never get through can't stop the rest. */
+  lineOther(n: number, kind: JobKind, tries: number): Job | null { const r = one<Row>(this.s, "SELECT n, key, kind, data, tries FROM jobs WHERE state = 'open' AND kind = ? AND n != ? ORDER BY n * ? LIMIT 1", kind, n, tries < 3 ? 1 : -1); return r ? { n: r["n"] as number, key: r["key"] as string, kind, data: JSON.parse(r["data"] as string) as Record<string, unknown>, tries: r["tries"] as number } : null; }
+  /** The service can't be reached: everything for it waits together, and later it goes in the order it came. */
+  lineDown(kind: JobKind): void { this.s.run("UPDATE jobs SET error = 'line', due = (SELECT max(due) FROM jobs WHERE state = 'open' AND kind = ?) WHERE state = 'open' AND kind = ?", kind, kind); }
+  lineUp(kind: JobKind, now: number): void { this.s.run("UPDATE jobs SET error = '', due = ? WHERE state = 'open' AND kind = ? AND error = 'line'", now, kind); }
   /** What the words say, from what the owner of this mailbox called spam or good before. */
   private sayOf(subject: string, words: string): number { const n = this.taught(); if (n.bad < 5 || n.good < 5) return 0; return like([...pieces(marksOf(subject, words))].flatMap((g) => this.s.all<{ bad: number; good: number }>(`SELECT bad, good FROM lore WHERE word IN (${marks(g.length)})`, ...g)), n.bad, n.good); }
   private taught(): { bad: number; good: number } { const n = (k: string): number => one<{ n: number }>(this.s, "SELECT count(*) n FROM lessons WHERE kind = ?", k)!.n; return { bad: n("bad"), good: n("good") }; }
