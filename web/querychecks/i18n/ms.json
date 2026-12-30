@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Tambah ini",
   "qc_about_missing_s": "Tiada halaman yang menyebut siapa anda",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Satu kuki tidak ditanda selamat",
   "qc_data_address_short_f": "Tulis dengan penuh",
   "qc_data_address_short_s": "Alamat dalam data halaman tidak lengkap",
+  "qc_data_coded_f": "Tulis tanda seperti yang dibaca",
+  "qc_data_coded_s": "Data halaman mengandungi kod dan bukan tanda biasa",
   "qc_data_date_wrong_f": "Tulis tahun, bulan dan hari",
   "qc_data_date_wrong_s": "Tarikh dalam data halaman tidak sebenar",
   "qc_data_money_wrong_f": "Gunakan kod tiga huruf",

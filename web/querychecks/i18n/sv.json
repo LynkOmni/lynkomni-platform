@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Lägg till detta",
   "qc_about_missing_s": "Ingen sida säger vem du är",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "En kaka är inte märkt som säker",
   "qc_data_address_short_f": "Skriv den i sin helhet",
   "qc_data_address_short_s": "En adress i siddata är inte fullständig",
+  "qc_data_coded_f": "Skriv tecknen som de läses",
+  "qc_data_coded_s": "I siddatan står koder i stället för vanliga tecken",
   "qc_data_date_wrong_f": "Skriv år, månad och dag",
   "qc_data_date_wrong_s": "Ett datum i siddata finns inte på riktigt",
   "qc_data_money_wrong_f": "Använd koden med tre bokstäver",

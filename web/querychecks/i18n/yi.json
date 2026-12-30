@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "לייגט דאָס צו",
   "qc_about_missing_s": "קיין בלאַט זאָגט נישט ווער איר זענט",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "אַ קוקי איז נישט באַצייכנט ווי זיכער",
   "qc_data_address_short_f": "שרײַבט אים אין גאַנצן",
   "qc_data_address_short_s": "דער אַדרעס אין די בלאַט־דאַטן איז נישט פֿול",
+  "qc_data_coded_f": "שרײַבט די צייכנס ווי מען לייענט זיי",
+  "qc_data_coded_s": "אין די דאַטן פֿון בלאַט שטייען קאָדן אָנשטאָט פּשוטע צייכנס",
   "qc_data_date_wrong_f": "שרײַבט דאָס יאָר, דעם חודש און דעם טאָג",
   "qc_data_date_wrong_s": "די דאַטע אין די בלאַט־דאַטן איז נישט קיין אמתע",
   "qc_data_money_wrong_f": "ניצט אַ קאָד פֿון דרײַ אותיות",

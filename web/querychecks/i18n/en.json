@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Add one",
   "qc_about_missing_s": "No page says who you are",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "A cookie is not marked secure",
   "qc_data_address_short_f": "Write it in full",
   "qc_data_address_short_s": "An address in the page data is not in full",
+  "qc_data_coded_f": "Write the signs as they are read",
+  "qc_data_coded_s": "The page data holds codes where plain signs should stand",
   "qc_data_date_wrong_f": "Write year, month and day",
   "qc_data_date_wrong_s": "A date in the page data is not a real date",
   "qc_data_money_wrong_f": "Use the three-letter code",

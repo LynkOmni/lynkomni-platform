@@ -270,16 +270,20 @@ class QueryAsk:
         return {"all": len(l), "rows": sorted(l, key=lambda x: (-x[2], -x[3], -(x[1] or 0), x[0]))[:R["paths_shown"]]} if l else None
 
     def _inside(s, owner, site, now=None):
-        """Among the answers of 28 days that show sources: in how many a page of each own group is one, and own pages high in search that none of them uses. Silent under five answers."""
-        since = _today(Q._now(now) - 27 * Q.DAY); l = [json.loads(o) for o, in s.db.execute("select own from qy_answer where owner=? and site=? and day>=? and cited<>'[]'", (owner, site, since))]; out = {"inside": [], "unused": None}
+        """Among the answers of 28 days that show sources: in how many a page of each own group is one, and own pages high in search that none of them uses. Silent under five answers. four: own pages in both, high in search only, a source only, neither."""
+        since = _today(Q._now(now) - 27 * Q.DAY); l = [json.loads(o) for o, in s.db.execute("select own from qy_answer where owner=? and site=? and day>=? and cited<>'[]'", (owner, site, since))]; out = {"inside": [], "unused": None, "four": None}
         if len(l) < Q.REG["privacy"]["min_group"]: return out
         out["inside"] = [[n, sum(any(in_group(json.loads(b), p) for p in x) for x in l), len(l)] for n, b in s.db.execute("select name, begins from qy_bunch where owner=? and site=? order by name", (owner, site))]
-        used, best = {p for x in l for p in x}, {}; at = s.q.keep.standing(owner, site, [w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))])
+        used, best, tops = {}, {}, set(); [used.__setitem__(p, used.get(p, 0) + 1) for x in l for p in set(x)]; at = s.q.keep.standing(owner, site, [w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))])
         high = sorted(((n, w) for w, n in at.items() if n <= R["unused_place"]))
         for n, w in high:
-            r = s.db.execute("select page, sum(shows) from qy_shown where owner=? and site=? and word=? and day>=? group by page order by sum(shows) desc, page limit 1", (owner, site, w, since)).fetchone(); p = r and (urllib.parse.urlsplit(r[0]).path or "/")
+            r = s.db.execute("select page, sum(shows) from qy_shown where owner=? and site=? and word=? and day>=? group by page order by sum(shows) desc, page limit 1", (owner, site, w, since)).fetchone(); p = r and (urllib.parse.urlsplit(r[0]).path or "/"); tops.add(p)
             if p and p not in used and p not in best: best[p] = [p, w, n]
         out["unused"] = {"all": len(best), "rows": list(best.values())[:R["paths_shown"]], "high": len(high)}
+        seen = {}
+        for a, w in s.db.execute("select page, word from qy_shown where owner=? and site=? and day>=? group by page, word having sum(shows)>0 order by page, sum(shows) desc, word", (owner, site, since)): seen.setdefault(urllib.parse.urlsplit(a).path or "/", w)
+        tops.discard(None); low = sorted((p for p in used if p not in tops), key=lambda p: (-used[p], p))
+        if seen or low: out["four"] = {"n": [len(tops & set(used)), len(tops - set(used)), len(low), len(set(seen) - tops - set(used))], "rows": [[p, used[p], seen.get(p, ""), at.get(seen.get(p, ""))] for p in low[:R["paths_shown"]]]}
         return out
 
     def _clubs(s, owner, site, since, least):
@@ -303,22 +307,22 @@ class QueryAsk:
         return sorted(([k, len(a), len(b)] for k, (a, b) in l.items() if len(b) > 1), key=lambda x: (-x[1], x[0]))[:R["both_shown"]]
 
     def between(s, owner, site, line):
-        """Answers of days a person chose, all of them or only those with one website among their sources, beside as many days before and the same days a year ago. line: "ai:first day:last day:website"."""
-        a, b, host = (line[3:].split(":", 2) + ["", "", ""])[:3]; host = s.q.host_of(host if "://" in host else f"https://{host}") if host else ""
+        """Answers of days a person chose, all of them or only those with one website among their sources, beside as many days before and the same days a year ago. line: "ai:first day:last day:website:own group of questions"."""
+        a, b, host, grp = (line[3:].split(":", 3) + ["", "", "", ""])[:4]; host = s.q.host_of(host if "://" in host else f"https://{host}") if host else ""
         try: a, b = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
         except ValueError: return {"line": line, "kind": "no"}
-        n = (b - a).days + 1
+        n = (b - a).days + 1; mine = {q for q, in s.db.execute("select question from qy_askwho where owner=? and site=? and grp=?", (owner, site, grp))}
         if not 1 <= n <= R["window_most"]: return {"line": line, "kind": "no"}
         def sums(x, y):
-            l = [r for r in s.db.execute("select assistant, named, rivals, cited from qy_answer where owner=? and site=? and day between ? and ?", (owner, site, x.isoformat(), y.isoformat())) if not host or any(h == host or h.endswith("." + host) for h in json.loads(r[3]))]
+            l = [r for r in s.db.execute("select assistant, named, rivals, cited, question from qy_answer where owner=? and site=? and day between ? and ?", (owner, site, x.isoformat(), y.isoformat())) if (not grp or r[4] in mine) and (not host or any(h == host or h.endswith("." + host) for h in json.loads(r[3])))]
             return l, [len(l), sum(r[1] for r in l)]
         l, now = sums(a, b); by, names, src = {}, {}, {}
-        for who, named, rv, ct in l:
+        for who, named, rv, ct, _ in l:
             g = by.setdefault(who, [0, 0]); g[0] += 1; g[1] += named
             for x in json.loads(rv): names[x] = names.get(x, 0) + 1
             for x in json.loads(ct): src[x] = src.get(x, 0) + 1
         top = lambda m: [[k, v] for k, v in sorted(m.items(), key=lambda x: (-x[1], x[0]))[:R["window_shown"]]]; year = lambda x: x - dt.timedelta(days=364)          # 52 weeks, so the same days of the week stand beside each other
-        return {"line": line, "kind": "ai", "from": a.isoformat(), "to": b.isoformat(), "site": host, "now": now, "before": sums(a - dt.timedelta(days=n), a - dt.timedelta(days=1))[1], "year": sums(year(a), year(b))[1], "by": [[s._title(owner, k), *v] for k, v in sorted(by.items())], "names": top(names), "sources": top(src)}
+        return {"line": line, "kind": "ai", "from": a.isoformat(), "to": b.isoformat(), "site": host, "group": grp, "now": now, "before": sums(a - dt.timedelta(days=n), a - dt.timedelta(days=1))[1], "year": sums(year(a), year(b))[1], "by": [[s._title(owner, k), *v] for k, v in sorted(by.items())], "names": top(names), "sources": top(src)}
 
     def _facts(s, owner, site, end, since):
         """Answers that state one of the business's facts for certain: how many say it right, by week and by fact. What nobody could read counts nowhere."""

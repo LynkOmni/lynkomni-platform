@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "이것을 추가하세요",
   "qc_about_missing_s": "누구인지 알려 주는 페이지가 없습니다",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "안전하다고 표시되지 않은 쿠키가 있습니다",
   "qc_data_address_short_f": "빠짐없이 쓰세요",
   "qc_data_address_short_s": "페이지 데이터의 주소가 완전하지 않습니다",
+  "qc_data_coded_f": "기호를 읽는 그대로 쓰세요",
+  "qc_data_coded_s": "페이지 데이터에 일반 기호 대신 코드가 들어 있습니다",
   "qc_data_date_wrong_f": "연도, 월, 일을 쓰세요",
   "qc_data_date_wrong_s": "페이지 데이터의 날짜가 실제 날짜가 아닙니다",
   "qc_data_money_wrong_f": "세 글자 코드를 사용하세요",

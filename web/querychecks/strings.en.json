@@ -429,6 +429,8 @@
  "qc_data_money_wrong_f": "Use the three-letter code",
  "qc_data_stock_wrong_s": "The stock word in the page data is not a known one",
  "qc_data_stock_wrong_f": "Use a known word",
+ "qc_data_coded_s": "The page data holds codes where plain signs should stand",
+ "qc_data_coded_f": "Write the signs as they are read",
  "qc_data_twice_s": "The page describes two different products as its main one",
  "qc_data_twice_f": "Keep one",
  "qc_video_no_data_s": "A video without page data",

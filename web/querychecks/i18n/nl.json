@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Voeg dit toe",
   "qc_about_missing_s": "Geen pagina zegt wie u bent",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Een cookie is niet als veilig gemarkeerd",
   "qc_data_address_short_f": "Schrijf het volledig",
   "qc_data_address_short_s": "Een adres in de paginagegevens is niet volledig",
+  "qc_data_coded_f": "Schrijf de tekens zoals men ze leest",
+  "qc_data_coded_s": "In de paginagegevens staan codes in plaats van gewone tekens",
   "qc_data_date_wrong_f": "Schrijf jaar, maand en dag",
   "qc_data_date_wrong_s": "Een datum in de paginagegevens bestaat niet",
   "qc_data_money_wrong_f": "Gebruik de code van drie letters",

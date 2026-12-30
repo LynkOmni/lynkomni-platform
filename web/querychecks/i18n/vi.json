@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Thêm phần này",
   "qc_about_missing_s": "Không trang nào nói bạn là ai",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Một cookie không được đánh dấu là an toàn",
   "qc_data_address_short_f": "Viết cho đầy đủ",
   "qc_data_address_short_s": "Địa chỉ trong dữ liệu trang không đầy đủ",
+  "qc_data_coded_f": "Viết dấu đúng như khi đọc",
+  "qc_data_coded_s": "Dữ liệu trang chứa mã thay vì dấu thông thường",
   "qc_data_date_wrong_f": "Viết năm, tháng và ngày",
   "qc_data_date_wrong_s": "Ngày trong dữ liệu trang không có thật",
   "qc_data_money_wrong_f": "Dùng mã ba chữ cái",

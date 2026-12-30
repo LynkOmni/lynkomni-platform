@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Προσθέστε το",
   "qc_about_missing_s": "Καμία σελίδα δεν λέει ποιοι είστε",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Ένα cookie δεν σημειώνεται ως ασφαλές",
   "qc_data_address_short_f": "Γράψτε την ολόκληρη",
   "qc_data_address_short_s": "Η διεύθυνση στα δεδομένα σελίδας δεν είναι πλήρης",
+  "qc_data_coded_f": "Γράψτε τα σημεία όπως διαβάζονται",
+  "qc_data_coded_s": "Τα δεδομένα της σελίδας έχουν κωδικούς αντί για απλά σημεία",
   "qc_data_date_wrong_f": "Γράψτε έτος, μήνα και ημέρα",
   "qc_data_date_wrong_s": "Η ημερομηνία στα δεδομένα σελίδας δεν είναι πραγματική",
   "qc_data_money_wrong_f": "Χρησιμοποιήστε κωδικό με τρία γράμματα",

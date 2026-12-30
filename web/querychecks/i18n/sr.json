@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Додајте то",
   "qc_about_missing_s": "Ниједна страница не каже ко сте",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Колачић није означен као безбедан",
   "qc_data_address_short_f": "Напишите је у целини",
   "qc_data_address_short_s": "Адреса у подацима странице није потпуна",
+  "qc_data_coded_f": "Упишите знакове онако како се читају",
+  "qc_data_coded_s": "У подацима странице стоје кодови уместо обичних знакова",
   "qc_data_date_wrong_f": "Напишите годину, месец и дан",
   "qc_data_date_wrong_s": "Датум у подацима странице није стваран",
   "qc_data_money_wrong_f": "Користите код од три слова",

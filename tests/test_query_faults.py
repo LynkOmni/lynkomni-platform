@@ -24,7 +24,7 @@ BAD = ('<html lang="xx-yyyyyyy"><head><meta name="viewport" content="width=900, 
   '<meta property="og:image" content="/i.png"><meta property="og:url" content="https://bad.example/else"><style>' + "a" * 50_001 + '</style><script>' + "b" * 100_001 + '</script>'
   + "".join(f'<script src="https://cdn{i}.example/a.js"></script>' for i in range(16)) + "".join(f'<link rel="stylesheet" href="/s{i}.css">' for i in range(7)) + "".join(f'<link rel="preload" as="font" href="/f{i}.woff2">' for i in range(5)) +
   '<script src="http://bad.example/unsafe.js"></script><script src="/shut/a.js"></script><script type="application/ld+json">{broken</script>'
-  '<script type="application/ld+json">[{"@type":"Product","url":"/p","offers":{"@type":"Offer","price":"12,50 euro","priceCurrency":"EURO","availability":"Maybe"}},{"@type":"Product","offers":{"@type":"Offer","price":"98765.00"}},{"@type":"Article","datePublished":"2026-13-40"},{"@type":"AggregateRating","ratingValue":"9"}]</script><div>in head</div></head>'
+  '<script type="application/ld+json">[{"@type":"Product","name":"Bread &amp; Cake","url":"/p","offers":{"@type":"Offer","price":"12,50 euro","priceCurrency":"EURO","availability":"Maybe"}},{"@type":"Product","offers":{"@type":"Offer","price":"98765.00"}},{"@type":"Article","datePublished":"2026-13-40"},{"@type":"AggregateRating","ratingValue":"9"}]</script><div>in head</div></head>'
   '<body><title>late</title><link rel="canonical" href="/late"><h1>' + "long " * 20 + '</h1><h1>b</h1><h4></h4><p>Lorem ipsum. Call +250 788 000 000</p><p style="text-indent:-9999px">hidden</p><object></object><marquee>go</marquee>'
   '<img src="http://bad.example/a.gif" loading="lazy"><img alt="photo.jpg" src="/gone.png"><img alt="' + "x" * 251 + '" src="/big.png"><img alt="" src=""><img alt="d" src="data:image/png;base64,' + "A" * 8_001 + '">' + "<img alt='x' src='/ok.png'>" * 11 +
   '<a href="/gone">gone</a><a href="/moved">moved</a><a href="https://dead.example/">dead</a><a href="/e"></a><a href="/c">Click here</a><a href="javascript:go()">go</a><a href="http://bad.example/old">old</a><a href="/n" rel="nofollow">n</a><a href="http://localhost/x">test</a><a href="#nothing">part</a><a href="/a b">space</a><a href="tel:abc">call</a><a href="mailto:x">mail</a><a href="https://o.example/" target="_blank">o</a><a href="/s1">same</a><a href="/s2">same</a>'
@@ -113,8 +113,8 @@ def scenes():
 
 class EveryCheck(unittest.TestCase):
     def test_every_check_fires_through_the_service(self):
-        """361 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
-        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 361)
+        """362 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
+        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 362)
         got = {}
         for name, w, seen in scenes(): got[name] = fired(w, seen)
         self.assertEqual([i for i in every if not any(i in g for g in got.values())], []); self.assertEqual(set().union(*got.values()) - set(every), set())

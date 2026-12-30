@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "এটি যোগ করুন",
   "qc_about_missing_s": "কোনো পাতা বলে না আপনি কে",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "একটি কুকি নিরাপদ বলে চিহ্নিত নয়",
   "qc_data_address_short_f": "এটি পুরো লিখুন",
   "qc_data_address_short_s": "পাতার ডেটার ঠিকানা পূর্ণ নয়",
+  "qc_data_coded_f": "চিহ্নগুলো যেমন পড়া যায় তেমনই লিখুন",
+  "qc_data_coded_s": "পাতার তথ্যে সাধারণ চিহ্নের জায়গায় কোড আছে",
   "qc_data_date_wrong_f": "বছর, মাস ও দিন লিখুন",
   "qc_data_date_wrong_s": "পাতার ডেটার তারিখ আসল নয়",
   "qc_data_money_wrong_f": "তিন অক্ষরের কোড ব্যবহার করুন",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "ئەمە زیاد بکە",
   "qc_about_missing_s": "هیچ پەڕەیەک ناڵێت تۆ کێیت",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "کوکییەک بە پارێزراو نیشانە نەکراوە",
   "qc_data_address_short_f": "بە تەواوی بینووسە",
   "qc_data_address_short_s": "ناونیشانی ناو داتای پەڕە تەواو نییە",
+  "qc_data_coded_f": "نیشانەکان وەک دەخوێنرێنەوە بنووسە",
+  "qc_data_coded_s": "داتای پەڕەکە لە جیاتی نیشانەی ئاسایی کۆدی تێدایە",
   "qc_data_date_wrong_f": "ساڵ، مانگ و ڕۆژ بنووسە",
   "qc_data_date_wrong_s": "بەرواری ناو داتای پەڕە ڕاستەقینە نییە",
   "qc_data_money_wrong_f": "کۆدێکی سێ پیتی بەکاربهێنە",

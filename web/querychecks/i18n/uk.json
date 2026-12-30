@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Додайте це",
   "qc_about_missing_s": "На жодній сторінці не сказано, хто ви",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Файл cookie не позначено як захищений",
   "qc_data_address_short_f": "Напишіть її повністю",
   "qc_data_address_short_s": "Адреса в даних сторінки неповна",
+  "qc_data_coded_f": "Запишіть знаки так, як їх читають",
+  "qc_data_coded_s": "У даних сторінки стоять коди замість звичайних знаків",
   "qc_data_date_wrong_f": "Напишіть рік, місяць і день",
   "qc_data_date_wrong_s": "Дата в даних сторінки несправжня",
   "qc_data_money_wrong_f": "Використовуйте код із трьох літер",

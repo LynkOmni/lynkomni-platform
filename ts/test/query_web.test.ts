@@ -65,7 +65,7 @@ const BAD = `<html lang="xx-yyyyyyy"><head><meta name="viewport" content="width=
 <meta property="og:image" content="/i.png"><meta property="og:url" content="https://bad.example/else"><style>${"a".repeat(50_001)}</style><script>${"b".repeat(100_001)}</script>
 ${Array.from({ length: 16 }, (_, i) => `<script src="https://cdn${i}.example/a.js"></script>`).join("")}${Array.from({ length: 7 }, (_, i) => `<link rel="stylesheet" href="/s${i}.css">`).join("")}${Array.from({ length: 5 }, (_, i) => `<link rel="preload" as="font" href="/f${i}.woff2">`).join("")}
 <script src="http://bad.example/unsafe.js"></script><script type="application/ld+json">{broken</script>
-<script type="application/ld+json">[{"@type":"Product","url":"/p","offers":{"@type":"Offer","price":"12,50 euro","priceCurrency":"EURO","availability":"Maybe"}},{"@type":"Product","offers":{"@type":"Offer","price":"98765.00"}},{"@type":"Article","datePublished":"2026-13-40"},{"@type":"AggregateRating","ratingValue":"9"}]</script><div>in head</div></head>
+<script type="application/ld+json">[{"@type":"Product","name":"Bread &amp; Cake","description":"Fish & chips","url":"/p","offers":{"@type":"Offer","price":"12,50 euro","priceCurrency":"EURO","availability":"Maybe"}},{"@type":"Product","offers":{"@type":"Offer","price":"98765.00"}},{"@type":"Article","datePublished":"2026-13-40"},{"@type":"AggregateRating","ratingValue":"9"}]</script><div>in head</div></head>
 <body><title>late</title><link rel="canonical" href="/late"><h1>${"long ".repeat(20)}</h1><h1>b</h1><h4></h4><p>${"Lorem"} ipsum. Call +250 788 000 000</p><p style="text-indent:-9999px">hidden</p><object></object><marquee>go</marquee>
 <img src="${"http"}://bad.example/a.gif" loading="lazy"><img alt="photo.jpg" src="/gone.png"><img alt="${"x".repeat(251)}" src="/big.png"><img alt="" src=""><img alt="d" src="data:image/png;base64,${"A".repeat(8_001)}">${"<img alt='x' src='/ok.png'>".repeat(11)}
 <a href="/gone">gone</a><a href="/moved">moved</a><a href="https://dead.example/">dead</a><a href="/e"></a><a href="/c">Click here</a><a href="javascript:go()">go</a><a href="http://bad.example/old">old</a><a href="/n" rel="nofollow">n</a><a href="http://localhost/x">test</a><a href="#nothing">part</a><a href="/a b">space</a><a href="tel:abc">call</a><a href="mailto:x">mail</a><a href="https://o.example/" target="_blank">o</a><a href="/s1">same</a><a href="/s2">same</a>
@@ -101,7 +101,7 @@ test("every check of the register fires on a page or a website that has the faul
   site({ ...S, robots_status: 404 }); site({ ...S, robots_status: 503 }); site({ ...S, list_status: 404, list: null }); site({ ...S, list: null }); site({ ...S, list: [{ address: "https://w.example/", changed: "2027-01-01" }] }); site({ ...S, list: Array.from({ length: 50_001 }, (_, i) => ({ address: `https://w.example/${i}`, changed: "2026-01-01" })) });
   const all = [...QUERY_REG.checks.map((c) => c.id), ...Object.entries(QUERY_REG.page_data).flatMap(([t, v]) => Object.keys(v).map((p) => `data_${t}_${p}`)), ...QUERY_REG.answers_robots.map((b) => `reader_${b}`)];
   assert.deepEqual(all.filter((i) => !fired.has(i)), [], "checks that never fired");
-  assert.equal(all.length, 361); assert.equal(qyChecksTotal(), 361); assert.equal(new Set(all).size, 361);
+  assert.equal(all.length, 362); assert.equal(qyChecksTotal(), 362); assert.equal(new Set(all).size, 362);
 });
 
 test("a good page is quiet, a check with no figure is not counted as passed, and the first fix is the one worth most", () => {

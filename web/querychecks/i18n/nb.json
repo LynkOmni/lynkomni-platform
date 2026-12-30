@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Legg til dette",
   "qc_about_missing_s": "Ingen side sier hvem du er",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "En informasjonskapsel er ikke merket som sikker",
   "qc_data_address_short_f": "Skriv den fullt ut",
   "qc_data_address_short_s": "En adresse i sidedataene er ikke fullstendig",
+  "qc_data_coded_f": "Skriv tegnene slik de leses",
+  "qc_data_coded_s": "Sidedataene har koder i stedet for vanlige tegn",
   "qc_data_date_wrong_f": "Skriv år, måned og dag",
   "qc_data_date_wrong_s": "En dato i sidedataene er ikke en ekte dato",
   "qc_data_money_wrong_f": "Bruk koden med tre bokstaver",

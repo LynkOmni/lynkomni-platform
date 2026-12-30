@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Ƙara wannan",
   "qc_about_missing_s": "Babu shafin da ya faɗi ko wane ne kai",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Ba a yi wa wani kuki alamar tsaro ba",
   "qc_data_address_short_f": "Rubuta shi cikakke",
   "qc_data_address_short_s": "Adireshin da ke bayanan shafi bai cika ba",
+  "qc_data_coded_f": "Rubuta alamomin yadda ake karanta su",
+  "qc_data_coded_s": "Bayanan shafin suna ɗauke da kodi maimakon alamomi na yau da kullum",
   "qc_data_date_wrong_f": "Rubuta shekara, wata da rana",
   "qc_data_date_wrong_s": "Kwanan wata a bayanan shafi ba na gaskiya ba ne",
   "qc_data_money_wrong_f": "Yi amfani da lamba mai haruffa uku",

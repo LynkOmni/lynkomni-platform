@@ -2582,6 +2582,14 @@
    "value": 0
   },
   {
+   "id": "data_coded",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_coded",
+   "op": "gt",
+   "value": 0
+  },
+  {
    "id": "data_twice",
    "group": "trust",
    "level": "medium",

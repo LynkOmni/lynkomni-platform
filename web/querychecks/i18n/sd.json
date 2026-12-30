@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "هي شامل ڪريو",
   "qc_about_missing_s": "ڪو به صفحو نٿو ٻڌائي ته توهان ڪير آهيو",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "هڪ ڪوڪي محفوظ نشان ٿيل ناهي",
   "qc_data_address_short_f": "ان کي پورو لکو",
   "qc_data_address_short_s": "صفحي جي ڊيٽا ۾ پتو مڪمل ناهي",
+  "qc_data_coded_f": "نشان ائين لکو جيئن پڙهيا وڃن ٿا",
+  "qc_data_coded_s": "صفحي جي ڊيٽا ۾ سادن نشانن بدران ڪوڊ آهن",
   "qc_data_date_wrong_f": "سال، مهينو ۽ ڏينهن لکو",
   "qc_data_date_wrong_s": "صفحي جي ڊيٽا ۾ تاريخ اصلي ناهي",
   "qc_data_money_wrong_f": "ٽن اکرن وارو ڪوڊ استعمال ڪريو",

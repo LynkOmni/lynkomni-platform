@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "これを追加してください",
   "qc_about_missing_s": "あなたが誰かを示すページがありません",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "安全と印の付いていない Cookie があります",
   "qc_data_address_short_f": "省略せずに書いてください",
   "qc_data_address_short_s": "ページデータのアドレスが不完全です",
+  "qc_data_coded_f": "記号を読むとおりに書いてください",
+  "qc_data_coded_s": "ページデータで、普通の記号の代わりにコードが入っています",
   "qc_data_date_wrong_f": "年、月、日を書いてください",
   "qc_data_date_wrong_s": "ページデータの日付が実在しません",
   "qc_data_money_wrong_f": "三文字のコードを使ってください",

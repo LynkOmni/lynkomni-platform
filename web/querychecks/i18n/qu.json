@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Kayta yapay",
   "qc_about_missing_s": "Pi kasqaykita niq p'anqa mana kanchu",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Huk cookie mana amachasqa nispa unanchasqachu",
   "qc_data_address_short_f": "Hunt'asqata qillqay",
   "qc_data_address_short_s": "P'anqa datokunapi direccion mana hunt'achu",
+  "qc_data_coded_f": "Unanchakunata ñawinchasqayman hina qillqay",
+  "qc_data_coded_s": "P'anqap willayninkunapi códigokuna kan, mana sapsi unanchakunachu",
   "qc_data_date_wrong_f": "Watata, killata, p'unchawta qillqay",
   "qc_data_date_wrong_s": "P'anqa datokunapi p'unchaw mana chiqapchu",
   "qc_data_money_wrong_f": "Kimsa sananpayuq codigota llamk'achiy",

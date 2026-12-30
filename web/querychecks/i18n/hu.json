@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Adja hozzá ezt",
   "qc_about_missing_s": "Egyetlen oldal sem mondja el, ki Ön",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Egy süti nincs biztonságosnak jelölve",
   "qc_data_address_short_f": "Írja ki teljesen",
   "qc_data_address_short_s": "Egy cím az oldaladatokban nem teljes",
+  "qc_data_coded_f": "Írja a jeleket úgy, ahogy olvassák őket",
+  "qc_data_coded_s": "Az oldal adataiban kódok állnak az egyszerű jelek helyett",
   "qc_data_date_wrong_f": "Írjon évet, hónapot és napot",
   "qc_data_date_wrong_s": "Egy dátum az oldaladatokban nem valódi",
   "qc_data_money_wrong_f": "Használja a hárombetűs kódot",

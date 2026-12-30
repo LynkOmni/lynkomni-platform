@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "ይህን ያክሉ",
   "qc_about_missing_s": "እርስዎ ማን እንደሆኑ የሚናገር ገጽ የለም",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "አንድ ኩኪ ደህንነቱ የተጠበቀ ተብሎ አልተመለከተም",
   "qc_data_address_short_f": "ሙሉ በሙሉ ይጻፉት",
   "qc_data_address_short_s": "በገጹ ውሂብ ያለው አድራሻ ሙሉ አይደለም",
+  "qc_data_coded_f": "ምልክቶቹን እንደሚነበቡ ይጻፉ",
+  "qc_data_coded_s": "የገጹ ውሂብ ግልጽ ምልክቶች ሊኖሩ በሚገባበት ኮዶችን ይዟል",
   "qc_data_date_wrong_f": "ዓመት፣ ወር እና ቀን ይጻፉ",
   "qc_data_date_wrong_s": "በገጹ ውሂብ ያለው ቀን እውነተኛ አይደለም",
   "qc_data_money_wrong_f": "ባለ ሦስት ፊደል ኮድ ይጠቀሙ",

@@ -214,3 +214,14 @@ test("who stands at each spot around a branch, and another business's spots besi
   v.act("nsat:0"); h = plain(); assert.match(h, /aria-pressed="true" aria-label="Row 1 from the north, spot 1 from the west: 5"/); v.f["nsriv"] = "1"; h = plain(); assert.ok(h.includes('aria-label="Sunrise Bakery: Spot by spot, north at the top"'));
   v.f["nspick"] = `Old Market:${w.near!.words[0]!.word}`; v.act("nswho"); assert.match(plain(), /<h3>Old Market · /); assert.equal(v.f["nsriv"], "", "another branch begins anew");
 });
+test("own pages in search and in AI answers, one group for chosen days, and what people who find a page want", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain();
+  assert.match(h, /High in search, and used by AI assistants<\/span><b>2<\/b><i style="inline-size:29%/, "2 of 7 pages"); assert.match(h, /<b>\/order<\/b><span>Answers: 2 · order bread online · Place 18</);
+  const q = w.live.questions(w.site)[0]!.question; assert.ok(w.live.askGroup("Ama", w.site, q, "Kimironko").ok); v.f["aufrom"] = "2026-12-01"; v.f["auto"] = "2026-12-28"; v.f["augrp"] = "Kimironko"; v.act("aidays"); h = plain(); assert.match(h, / · Kimironko<\/p><p>In 2 of 5 answers/); v.f["augrp"] = ""; v.act("aidays"); assert.match(plain(), /In 7 of 12 answers/);
+  v.act("onepage:/rye"); h = plain(); assert.match(h, /What people who find this page want/); const part = h.slice(h.indexOf("What people who find this page want")).split("</ul>")[0]!; assert.equal([...part.matchAll(/(\d+)%/g)].reduce((a, m) => a + Number(m[1]), 0), 100, "the parts make the whole");
+});
+test("before and after one page, by hand", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); w.live.ways = () => [{ from: "/", to: "/rye", n: 30 }, { from: "/cakes", to: "/rye", n: 10 }, { from: "/rye", to: "/order", n: 12 }, { from: "/rye", to: "/x", n: 4 }, { from: "/", to: "/cakes", n: 9 }];
+  v.act("go:visitors"); let h = plain(), part = h.slice(h.indexOf("Before and after one page")); assert.match(part, /Where they came from<\/h3><ul class="qv-bars"><li><span>\/<\/span><b>30 · 75%<\/b>.*?<span>\/cakes<\/span><b>10 · 25%/); assert.match(part, /Where people go next<\/h3><ul class="qv-bars"><li><span>\/order<\/span><b>12 · 75%<\/b><i[^>]*><\/i><\/li><\/ul>/, "/x has too few people to be told");
+  v.f["erpage"] = "/cakes"; h = plain(); part = h.slice(h.indexOf("Before and after one page")); assert.match(part, /<span>\/<\/span><b>9 · 100%<\/b>[\s\S]*?Where people go next<\/h3><ul class="qv-bars"><li><span>\/rye<\/span><b>10 · 100%/);
+});

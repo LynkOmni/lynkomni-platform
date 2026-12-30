@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Ẹ fi èyí kún un",
   "qc_about_missing_s": "Kò sí ojú ìwé tó sọ ẹni tí ẹ jẹ́",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "A kò sàmì sí kúkì kan pé ó ní ààbò",
   "qc_data_address_short_f": "Ẹ kọ ọ́ ní kíkún",
   "qc_data_address_short_s": "Àdírẹ́sì inú détà ojú ìwé kò pé",
+  "qc_data_coded_f": "Kọ àwọn àmì bí a ṣe ń kà wọ́n",
+  "qc_data_coded_s": "Dátà ojú ìwé náà ní kóòdù dípò àmì lásán",
   "qc_data_date_wrong_f": "Ẹ kọ ọdún, oṣù àti ọjọ́",
   "qc_data_date_wrong_s": "Ọjọ́ inú détà ojú ìwé kì í ṣe òótọ́",
   "qc_data_money_wrong_f": "Ẹ lo kóòdù lẹ́tà mẹ́ta",

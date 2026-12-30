@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Добавьте это",
   "qc_about_missing_s": "Ни на одной странице не сказано, кто вы",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Файл cookie не отмечен как защищённый",
   "qc_data_address_short_f": "Напишите его полностью",
   "qc_data_address_short_s": "Адрес в данных страницы неполный",
+  "qc_data_coded_f": "Напишите знаки так, как их читают",
+  "qc_data_coded_s": "В данных страницы стоят коды вместо обычных знаков",
   "qc_data_date_wrong_f": "Напишите год, месяц и день",
   "qc_data_date_wrong_s": "Дата в данных страницы ненастоящая",
   "qc_data_money_wrong_f": "Используйте код из трёх букв",

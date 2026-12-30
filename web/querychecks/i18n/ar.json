@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "أضف هذا",
   "qc_about_missing_s": "لا صفحة تقول من أنت",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "ملف تعريف ارتباط غير معلَّم على أنه آمن",
   "qc_data_address_short_f": "اكتبه كاملًا",
   "qc_data_address_short_s": "العنوان في بيانات الصفحة غير كامل",
+  "qc_data_coded_f": "اكتب العلامات كما تُقرأ",
+  "qc_data_coded_s": "بيانات الصفحة تحوي رموزًا مكان العلامات العادية",
   "qc_data_date_wrong_f": "اكتب السنة والشهر واليوم",
   "qc_data_date_wrong_s": "التاريخ في بيانات الصفحة غير حقيقي",
   "qc_data_money_wrong_f": "استخدم رمزًا من ثلاثة أحرف",

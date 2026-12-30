@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Idagdag ito",
   "qc_about_missing_s": "Walang pahinang nagsasabi kung sino ka",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "May cookie na hindi minarkahang ligtas",
   "qc_data_address_short_f": "Isulat ito nang buo",
   "qc_data_address_short_s": "Hindi kumpleto ang address sa page data",
+  "qc_data_coded_f": "Isulat ang mga bantas ayon sa pagbasa",
+  "qc_data_coded_s": "May mga code ang datos ng pahina sa halip na karaniwang bantas",
   "qc_data_date_wrong_f": "Isulat ang taon, buwan at araw",
   "qc_data_date_wrong_s": "Hindi totoo ang petsa sa page data",
   "qc_data_money_wrong_f": "Gumamit ng code na may tatlong titik",

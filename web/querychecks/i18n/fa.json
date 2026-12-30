@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "این را بیفزایید",
   "qc_about_missing_s": "هیچ صفحه‌ای نمی‌گوید شما که هستید",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "یک کوکی امن علامت نخورده است",
   "qc_data_address_short_f": "آن را کامل بنویسید",
   "qc_data_address_short_s": "نشانی در دادهٔ صفحه کامل نیست",
+  "qc_data_coded_f": "نشانه‌ها را همان‌گونه که خوانده می‌شوند بنویسید",
+  "qc_data_coded_s": "داده‌های صفحه به‌جای نشانه‌های ساده کد دارد",
   "qc_data_date_wrong_f": "سال، ماه و روز را بنویسید",
   "qc_data_date_wrong_s": "تاریخ در دادهٔ صفحه واقعی نیست",
   "qc_data_money_wrong_f": "از کد سه‌حرفی استفاده کنید",

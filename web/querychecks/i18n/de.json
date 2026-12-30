@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Bitte ergänzen",
   "qc_about_missing_s": "Keine Seite sagt, wer Sie sind",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Ein Cookie ist nicht als sicher markiert",
   "qc_data_address_short_f": "Schreiben Sie diese vollständig",
   "qc_data_address_short_s": "Eine Adresse in den Seitendaten ist nicht vollständig",
+  "qc_data_coded_f": "Die Zeichen so schreiben, wie man sie liest",
+  "qc_data_coded_s": "In den Seitendaten stehen Codes statt der einfachen Zeichen",
   "qc_data_date_wrong_f": "Schreiben Sie Jahr, Monat und Tag",
   "qc_data_date_wrong_s": "Ein Datum in den Seitendaten ist kein echtes Datum",
   "qc_data_money_wrong_f": "Nutzen Sie den Code mit drei Buchstaben",

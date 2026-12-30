@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "添加此项",
   "qc_about_missing_s": "没有页面说明您是谁",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "有 Cookie 未标记为安全",
   "qc_data_address_short_f": "把它写完整",
   "qc_data_address_short_s": "页面数据中的网址不完整",
+  "qc_data_coded_f": "按读到的样子写出符号",
+  "qc_data_coded_s": "页面数据里是代码，而不是普通符号",
   "qc_data_date_wrong_f": "写出年、月、日",
   "qc_data_date_wrong_s": "页面数据中的日期不真实",
   "qc_data_money_wrong_f": "使用三个字母的代码",

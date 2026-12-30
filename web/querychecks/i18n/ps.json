@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "دا زیات کړئ",
   "qc_about_missing_s": "هېڅ پاڼه نه وايي چې تاسو څوک یاست",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "یوه کوکي خوندي نه ده نښه شوې",
   "qc_data_address_short_f": "بشپړه یې ولیکئ",
   "qc_data_address_short_s": "د پاڼې په ډاټا کې پته بشپړه نه ده",
+  "qc_data_coded_f": "نښې هماغسې ولیکئ لکه څنګه چې لوستل کېږي",
+  "qc_data_coded_s": "د پاڼې معلومات د ساده نښو پر ځای کوډونه لري",
   "qc_data_date_wrong_f": "کال، میاشت او ورځ ولیکئ",
   "qc_data_date_wrong_s": "د پاڼې په ډاټا کې نېټه رښتینې نه ده",
   "qc_data_money_wrong_f": "د دریو تورو کوډ وکاروئ",

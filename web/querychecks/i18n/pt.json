@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Acrescente isto",
   "qc_about_missing_s": "Nenhuma página diz quem é",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Um cookie não está marcado como seguro",
   "qc_data_address_short_f": "Escreva-o por completo",
   "qc_data_address_short_s": "Um endereço nos dados de página não está completo",
+  "qc_data_coded_f": "Escreva os sinais tal como se leem",
+  "qc_data_coded_s": "Os dados da página têm códigos em vez de sinais normais",
   "qc_data_date_wrong_f": "Escreva ano, mês e dia",
   "qc_data_date_wrong_s": "Uma data nos dados de página não é verdadeira",
   "qc_data_money_wrong_f": "Use o código de três letras",

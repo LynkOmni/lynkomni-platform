@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "بۇنى قوشۇڭ",
   "qc_about_missing_s": "ھېچقانداق بەت سىزنىڭ كىم ئىكەنلىكىڭىزنى ئېيتمايدۇ",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "بىر cookie بىخەتەر دەپ بەلگە قىلىنمىغان",
   "qc_data_address_short_f": "ئۇنى تولۇق يېزىڭ",
   "qc_data_address_short_s": "بەت سانلىق مەلۇماتىدىكى ئادرېس تولۇق ئەمەس",
+  "qc_data_coded_f": "بەلگىلەرنى ئوقۇلغاندەك يېزىڭ",
+  "qc_data_coded_s": "بەت سانلىق مەلۇماتىدا ئادەتتىكى بەلگىلەرنىڭ ئورنىدا كودلار بار",
   "qc_data_date_wrong_f": "يىل، ئاي ۋە كۈننى يېزىڭ",
   "qc_data_date_wrong_s": "بەت سانلىق مەلۇماتىدىكى چېسلا ھەقىقىي ئەمەس",
   "qc_data_money_wrong_f": "ئۈچ ھەرپلىك كود ئىشلىتىڭ",

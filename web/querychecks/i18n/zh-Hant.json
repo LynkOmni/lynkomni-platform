@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "新增此項",
   "qc_about_missing_s": "沒有頁面說明您是誰",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "有 Cookie 未標記為安全",
   "qc_data_address_short_f": "把它寫完整",
   "qc_data_address_short_s": "頁面資料中的網址不完整",
+  "qc_data_coded_f": "按讀到的樣子寫出符號",
+  "qc_data_coded_s": "頁面資料裡是代碼，而不是普通符號",
   "qc_data_date_wrong_f": "寫出年、月、日",
   "qc_data_date_wrong_s": "頁面資料中的日期不真實",
   "qc_data_money_wrong_f": "使用三個字母的代碼",

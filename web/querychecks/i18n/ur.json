@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "یہ شامل کریں",
   "qc_about_missing_s": "کوئی صفحہ نہیں بتاتا کہ آپ کون ہیں",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "ایک کوکی محفوظ نشان زد نہیں ہے",
   "qc_data_address_short_f": "اسے پورا لکھیں",
   "qc_data_address_short_s": "صفحے کے ڈیٹا میں پتہ مکمل نہیں ہے",
+  "qc_data_coded_f": "نشان ویسے ہی لکھیں جیسے پڑھے جاتے ہیں",
+  "qc_data_coded_s": "صفحے کے ڈیٹا میں سادہ نشانوں کی جگہ کوڈ ہیں",
   "qc_data_date_wrong_f": "سال، مہینہ اور دن لکھیں",
   "qc_data_date_wrong_s": "صفحے کے ڈیٹا میں تاریخ اصلی نہیں ہے",
   "qc_data_money_wrong_f": "تین حروف کا کوڈ استعمال کریں",

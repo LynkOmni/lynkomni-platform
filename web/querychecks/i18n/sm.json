@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Faʻaopoopo lenei mea",
   "qc_about_missing_s": "E leai se itulau e taʻu mai ai po o ai oe",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "E leʻi faʻailogaina se kuki e saogalemu",
   "qc_data_address_short_f": "Tusi atoatoa",
   "qc_data_address_short_s": "E lē atoa le tuatusi i faʻamaumauga o le itulau",
+  "qc_data_coded_f": "Tusi faʻailoga e pei ona faitauina",
+  "qc_data_coded_s": "O faʻamatalaga o le itulau o loʻo iai ni kode nai lo faʻailoga masani",
   "qc_data_date_wrong_f": "Tusi le tausaga, masina ma le aso",
   "qc_data_date_wrong_s": "E lē moni le aso i faʻamaumauga o le itulau",
   "qc_data_money_wrong_f": "Faʻaaogā se code e tolu mataʻitusi",

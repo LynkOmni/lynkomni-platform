@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Adăugați acest lucru",
   "qc_about_missing_s": "Nicio pagină nu spune cine sunteți",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Un cookie nu este marcat ca sigur",
   "qc_data_address_short_f": "Scrieți-o complet",
   "qc_data_address_short_s": "O adresă din datele paginii nu este completă",
+  "qc_data_coded_f": "Scrieți semnele așa cum se citesc",
+  "qc_data_coded_s": "Datele paginii conțin coduri în locul semnelor obișnuite",
   "qc_data_date_wrong_f": "Scrieți anul, luna și ziua",
   "qc_data_date_wrong_s": "O dată din datele paginii nu este reală",
   "qc_data_money_wrong_f": "Folosiți codul din trei litere",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "05030e8a77f613bc046a9e0d7d9c24ca7f756752a938f75c1ee7cf67b99c514c",
+ "source_sha256": "750fc3ada1c610d261dea47176239076b15da95a40e9af54c265650300afcaa4",
  "texts": {
   "qc_about_missing_f": "Bunu ekleyin",
   "qc_about_missing_s": "Hiçbir sayfa kim olduğunuzu söylemiyor",
@@ -46,6 +46,8 @@
   "qc_cookie_unsafe_s": "Bir çerez güvenli olarak işaretlenmemiş",
   "qc_data_address_short_f": "Tam olarak yazın",
   "qc_data_address_short_s": "Sayfa verilerindeki adres tam değil",
+  "qc_data_coded_f": "İşaretleri okunduğu gibi yazın",
+  "qc_data_coded_s": "Sayfa verilerinde sıradan işaretler yerine kodlar var",
   "qc_data_date_wrong_f": "Yılı, ayı ve günü yazın",
   "qc_data_date_wrong_s": "Sayfa verilerindeki tarih gerçek değil",
   "qc_data_money_wrong_f": "Üç harfli bir kod kullanın",
