@@ -529,7 +529,7 @@ const mvPage = (): string => myVotesHtml(Object.assign(Object.create(MV) as MyVo
 // My learning (LynkAcademy, ACADEMY UPDATE 78.4): a sample business's courses for this person; in use the cloud sends them
 const ptCash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
 const lvDay = (): string => new Date(T_NOW() * 1000).toISOString().slice(0, 10);
-const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, late<typeof acSample>("acSample")(lvDay()), "amina"));
+const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now(), redraw: () => draw() }, late<typeof acSample>("acSample")(lvDay()), "amina"));
 // My points, stamps, rewards and clubs (LynkRewards, SERVICES UPDATE 67.4): a sample café and pharmacy; in use the cloud sends them (services/rewards.py mine)
 const mrDec = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mrMoney = (n: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: pack().currency }).format(n / 10 ** mrDec());

@@ -4,6 +4,8 @@
  *  payment page is the host's shared one. Words: web/academy (prefix cs_) and web/market. Every name here starts with "cs". */
 import { ACADEMY_RULES } from "./academy.generated.js";
 import { acPrint, acTidy } from "./academy.js";
+import { CpPlayer } from "./acplay.js";
+import type { AcMedia } from "./academylive.js";
 import { LiveCourseShop } from "./academyshop.js";
 import type { AsOffer, AsOrder } from "./academyshop.js";
 import { dayNumber, fromDayNumber } from "./books.js";
@@ -13,7 +15,7 @@ import { menuOrder } from "./navigation.js";
 const CSR = ACADEMY_RULES.shop, CSM = ACADEMY_RULES.market;
 export interface CsLesson { title: string; kind: string; minutes: number; free: boolean; text?: string }
 /** What a course says about itself: from its seller, looked at by a person at LynkOmni. */
-export interface CsInfo { offer: string; topic: string; level: string; lang: string; learn: string[]; needs: string[]; who: string[]; teacher: { name: string; about: string }; handle: string; shop: string; lessons: CsLesson[]; changed: string; certificate: boolean }
+export interface CsInfo { offer: string; topic: string; level: string; lang: string; learn: string[]; needs: string[]; who: string[]; teacher: { name: string; about: string }; handle: string; shop: string; lessons: CsLesson[]; changed: string; certificate: boolean; /** a short film about the course */ film?: AcMedia }
 export interface CsFilters { topic: string; level: string; lang: string; long: string; free: boolean; stars: number }
 export const csNone = (): CsFilters => ({ topic: "", level: "", lang: "", long: "", free: false, stars: 0 });
 export const csMinutes = (c: CsInfo): number => c.lessons.reduce((a, l) => a + l.minutes, 0);
@@ -47,7 +49,8 @@ const csLetter = (c: string): string => c.toUpperCase().replace(/[^A-Z0-9]/g, ""
 export class CourseShopView {
   place: CsPlace = { at: "list" }; query = ""; filters = csNone(); sort = "best"; open = false; kind: "self" | "gift" | "seats" = "self"; places = 5; code = ""; typed = ""; gift = ""; step: CsStep = "review"; saved = new Set<string>(); stars = 0; text = ""; why = ""; person = "";
   private said: { ok: boolean; text: string; how?: string } | null = null; private order = ""; /** Codes of presents, shown once to the buyer and kept only as prints. */ private given = new Map<string, string>(); private seen = new Map<string, string>();
-  constructor(readonly L: LiveCourseShop, readonly all: readonly CsInfo[], readonly me: string, private readonly c: CsLook) {}
+  private readonly P: CpPlayer;
+  constructor(readonly L: LiveCourseShop, readonly all: readonly CsInfo[], readonly me: string, private readonly c: CsLook) { this.P = new CpPlayer({ t: c.t, lang: c.lang, say: (s) => this.say(s), prefix: "cs:pl:", redraw: c.redraw }); }
   private t(k: string, v?: Record<string, string | number>): string { return this.c.t(k, v); }
   /** A sample's text is a word name and reads in the reader's language; what a seller typed shows as typed. */
   private say = (s: string): string => (/^(ac|cs)_[a-z0-9_]+$/.test(s) ? this.t(s) : s);
@@ -66,7 +69,9 @@ export class CourseShopView {
   /** The page's address below shop.lynkomni.com. */
   address(): string { const p = this.place; return p.at === "list" ? "/explore/courses" : p.at === "mine" ? "/explore/courses?step=mine" : `/${this.info(p.id).handle}/courses/${p.id}${p.at === "course" ? "" : p.at === "lesson" ? `?step=lesson-${p.n + 1}` : `?step=${p.at}`}`; }
   name(): string { const p = this.place; return p.at === "list" ? this.t("cs_title") : p.at === "mine" ? this.t("cs_mine") : this.say(this.L.offer(p.id)!.title); }
-  go(place: CsPlace): void { this.place = place; this.said = null; if (place.at === "buy") { this.kind = this.has(place.id) ? "gift" : "self"; this.code = ""; this.typed = ""; this.step = "review"; } if (place.at === "review") { const r = this.L.ratings.find((x) => x.offer === place.id && x.person === this.me); this.stars = r?.stars ?? 0; this.text = r?.words ?? ""; } if (place.at === "report") this.why = ""; }
+  /** The film about a course: it never starts by itself. */
+  private film(c: CsInfo): string { if (!c.film) return ""; this.P.open(`film-${c.offer}`, c.film, "video"); return `<section class="cs-part"><h2>${csEsc(this.t("cs_film"))}</h2>${this.P.html()}</section>`; }
+  go(place: CsPlace): void { this.P.close(); this.place = place; this.said = null; if (place.at === "buy") { this.kind = this.has(place.id) ? "gift" : "self"; this.code = ""; this.typed = ""; this.step = "review"; } if (place.at === "review") { const r = this.L.ratings.find((x) => x.offer === place.id && x.person === this.me); this.stars = r?.stars ?? 0; this.text = r?.words ?? ""; } if (place.at === "report") this.why = ""; }
 
   html(): string {
     const p = this.place, up = p.at === "list" || this.c.way?.() ? "" : `<div class="cs-acts">${this.btn(p.at === "course" || p.at === "mine" ? "list" : `open:${p.id}`, this.t(p.at === "course" || p.at === "mine" ? "cs_all" : "cs_back_course"), "link")}</div>`;
@@ -94,7 +99,7 @@ export class CourseShopView {
     const inside = c.lessons.map((l, n) => `<li><span class="cs-n">${csEsc(this.c.num(n + 1))}</span><span class="cs-l"><strong>${csEsc(this.say(l.title))}</strong><span class="note">${csEsc(`${t(`cs_k_${l.kind}`)} · ${t("cs_minutes", { n: this.c.num(l.minutes) })}`)}</span></span>${l.free ? this.btn(`look:${id}:${n}`, t("cs_look"), "link", ` aria-label="${csEsc(`${t("cs_look")}: ${this.say(l.title)}`)}"`) : ""}</li>`).join("");
     const reviews = `<section class="cs-part"><h2>${csEsc(t("mk_reviews"))}</h2><p>${this.starsHtml(id)}</p>${s.tenths === null ? "" : `<ul class="cs-points">${rs.map((r) => `<li><strong>${csEsc(t("mk_out_of", { stars: this.c.num(r.stars) }))}</strong> <bdi data-names="off">${csEsc(this.say(r.words))}</bdi></li>`).join("")}</ul>`}${have ? `<div class="cs-acts">${this.btn(`review:${id}`, t("mk_review"))}</div>` : ""}</section>`;
     return `<h1 data-names="off">${csEsc(this.say(o.title))}</h1><p class="note">${csEsc(`${this.topic(c.topic)} · ${t(`cs_l_${c.level}`)} · ${this.tongue(c.lang)}`)}</p>${this.starsHtml(id)}<p>${csEsc(about)}</p>${this.c.aloud?.(`cs-${id}`, `${this.say(o.title)}. ${about}`) ?? ""}<section class="cs-buy">${buy}</section>
-      ${this.points("cs_learn", c.learn)}<section class="cs-part"><h2>${csEsc(t("cs_inside"))}</h2><p class="note">${csEsc(this.long(c))}${c.certificate ? ` · ${csEsc(t("cs_cert"))}` : ""}</p><ol class="cs-inside">${inside}</ol></section>${this.points("cs_needs", c.needs, "cs_needs_none")}${this.points("cs_who", c.who)}
+      ${this.film(c)}${this.points("cs_learn", c.learn)}<section class="cs-part"><h2>${csEsc(t("cs_inside"))}</h2><p class="note">${csEsc(this.long(c))}${c.certificate ? ` · ${csEsc(t("cs_cert"))}` : ""}</p><ol class="cs-inside">${inside}</ol></section>${this.points("cs_needs", c.needs, "cs_needs_none")}${this.points("cs_who", c.who)}
       <section class="cs-part"><h2>${csEsc(t("cs_teacher"))}</h2><p><strong data-names="off">${csEsc(c.teacher.name)}</strong> <span class="note" dir="ltr">@${csEsc(c.handle)}</span></p><p>${csEsc(this.say(c.teacher.about))}</p></section>${reviews}<p class="note">${csEsc(t("cs_changed", { day: this.day(c.changed) }))}</p><div class="cs-acts">${this.btn(`report:${id}`, t("cs_report"), "link")}</div>`;
   }
   private lesson(id: string, n: number): string { const l = this.info(id).lessons[n]!; return `<h1 data-names="off">${csEsc(this.say(l.title))}</h1>${this.say(l.text ?? "").split(/\n+/).map((x) => `<p>${csEsc(x)}</p>`).join("")}<div class="cs-acts">${this.has(id) ? this.c.learn() : this.btn(`buy:${id}`, this.t(this.L.offer(id)!.price ? "cs_buy" : "cs_start"), "primary")}</div>`; }
@@ -136,7 +141,7 @@ export class CourseShopView {
   act(a: string): boolean {
     const [ns = "", k = "", x = "", y = ""] = a.split(":"), day = this.c.today(), t = this.c.t, ok = (text: string, how = ""): void => { this.said = { ok: true, text, ...(how ? { how } : {}) }; }, no = (text: string, how: string): void => { this.said = { ok: false, text, how }; };
     if (ns === "pay") { const id = this.place.at === "pay" ? this.place.id : ""; if (!id) return false; if (k === "send" && this.c.online()) this.start(id); if (k === "again") { this.step = "review"; this.order = ""; } if (k === "close") { const done = this.step === "done"; this.go({ at: done ? "mine" : "course", id } as CsPlace); } return true; }
-    if (ns !== "cs") return false; if (!["filters"].includes(k)) this.said = null;
+    if (ns !== "cs") return false; if (k === "pl") return this.P.act(x, y); if (!["filters"].includes(k)) this.said = null;
     if (k === "list" || k === "mine") this.go({ at: k }); else if (k === "open") this.go({ at: "course", id: x }); else if (k === "look") this.go({ at: "lesson", id: x, n: Number(y) }); else if (k === "buy" || k === "review" || k === "report") this.go({ at: k, id: x });
     else if (k === "filters") this.open = !this.open; else if (k === "topic") this.filters.topic = this.filters.topic === x ? "" : x; else if (k === "free") this.filters.free = !this.filters.free; else if (k === "clear") { this.filters = csNone(); this.query = ""; } else if (k === "find") this.place = { at: "list" };
     else if (k === "keep") { if (!this.saved.delete(x)) this.saved.add(x); } else if (k === "kind") this.kind = x as typeof this.kind; else if (k === "star") this.stars = Number(x); else if (k === "why") this.why = x;
@@ -152,6 +157,7 @@ export class CourseShopView {
   }
   /** Typing keeps the page still, except where a choice changes the list. */
   input(k: string, v: string): boolean {
+    if (k.startsWith("pl:")) return this.P.input(k.slice(3), v);
     if (k === "query") { this.query = v.slice(0, 120); return false; } if (k === "sort") this.sort = v; else if (k === "level" || k === "lang" || k === "long") this.filters[k] = v; else if (k === "least") this.filters.stars = Number(v); else if (k === "places") { const n = v.replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).trim(); this.places = /^\d{1,4}$/.test(n) ? Number(n) : 0; return false; }
     else { if (k === "typed") this.typed = v.slice(0, 24); if (k === "gift") this.gift = v.slice(0, 16); if (k === "person") this.person = v.slice(0, 60); if (k === "text") this.text = v.slice(0, 1000); return false; } return true;
   }
@@ -165,7 +171,7 @@ export function csSample(day: string, currency: string, unit: (major: number) =>
   L.addCode("kitchen", fire, "SPRING10", 1000, fromDayNumber(dayNumber(day) + 20), 50, day); L.codes.push({ offer: fire, digest: acPrint("code", fire, "AUTUMN"), bp: 1000, until: ago(5), left: 5 });
   const kitchen = { teacher: { name: "Tom", about: "cs_x_teacher" }, handle: "mamas.kitchen", shop: "Mama's Kitchen" }, lake = { teacher: { name: "Sara", about: "cs_x_teacher" }, handle: "lake.school", shop: "Lake School" };
   return { L, seen, ids: { fire, care, code }, all: [
-    { offer: fire, topic: "health", level: "start", lang: "en", learn: ["cs_x_q1e", "cs_x_q2e", "cs_x_f2t"], needs: [], who: ["cs_x_who"], ...kitchen, changed: ago(12), certificate: true, lessons: [l("cs_x_f1t", "text", 5, "cs_x_f1"), l("cs_x_f2t", "text", 5), l("cs_x_f3t", "quiz", 5)] },
+    { offer: fire, topic: "health", level: "start", lang: "en", learn: ["cs_x_q1e", "cs_x_q2e", "cs_x_f2t"], needs: [], who: ["cs_x_who"], ...kitchen, changed: ago(12), certificate: true, film: { seconds: 24, cues: { x: [{ at: 0, text: "cs_x_about1" }, { at: 7, text: "cs_x_q1e" }, { at: 13, text: "cs_x_q2e" }, { at: 19, text: "cs_x_f2t" }] }, sizes: [{ id: "full", bytes: 9000000 }, { id: "light", bytes: 3000000 }, { id: "words", bytes: 1000 }] }, lessons: [l("cs_x_f1t", "text", 5, "cs_x_f1"), l("cs_x_f2t", "text", 5), l("cs_x_f3t", "quiz", 5)] },
     { offer: care, topic: "business", level: "middle", lang: "fr", learn: ["cs_x_c1x", "cs_x_c1y", "cs_x_c1z"], needs: ["cs_x_fire"], who: ["cs_x_who"], ...kitchen, changed: ago(40), certificate: true, lessons: [l("cs_x_c1t", "talk", 40, "cs_x_about2"), l("cs_x_c2t", "assignment", 50)] },
     { offer: code, topic: "computers", level: "start", lang: "en", learn: ["cs_x_d1t", "cs_x_d2t"], needs: [], who: [], ...lake, changed: ago(3), certificate: false, lessons: [l("cs_x_d1t", "text", 5, "cs_x_d1"), l("cs_x_d2t", "code", 20)] } ] };
 }

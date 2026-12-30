@@ -232,7 +232,7 @@ const CS = { s: null as ReturnType<typeof csSample> | null, v: null as CourseSho
 function csFresh(): CourseShopView {
   CS.s = csSample(csDay(), cur(), unit, () => publicId("LST")); CS.cur = cur();
   return CS.v = new CourseShopView(CS.s.L, CS.s.all, "me", { t, icon: (id) => icon(id), lang: () => W.htmlLang(), num: (n) => look().num(n), money: (n) => C.money(n), today: csDay, online: () => S.online, ready, way: () => !!TRAIL && !!wayBackTo(TRAIL), redraw: () => draw(), draw: randomBelow, aloud: (id, text) => look().aloud!(id, text), note: (type, id) => LOG.emit(type, { order_id: id }, "server"),
-    learn: () => `<a class="primary cs-learnlink" href="https://account.lynkomni.com/learning">${esc(t("cs_go_on"))}</a>`,
+    learn: () => outLinkHtml({ href: "https://account.lynkomni.com/learning", label: t("cs_go_on"), cls: "primary cs-learnlink" }),
     pay: (step, v) => { const pl = { t, icon, lang: W.htmlLang() }, list = ways(); return (step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step, ...v, ways: list, way: P.way || list[0]?.id || "", online: S.online }); },
     ask: (_o, answer) => { window.setTimeout(() => answer(!S.fail), 1200); } });
 }

@@ -9,15 +9,15 @@ import { loadPrefs } from "./soundprefs.js";
 import { keepValue, keptValue } from "./storage.js";
 
 type RaT = (k: string, v?: Record<string, string | number>) => string;
-export interface RaVoice { speak: (text: string, lang: string, done: () => void) => boolean; stop: () => void }
+export interface RaVoice { speak: (text: string, lang: string, done: () => void, /** 1 is the voice as it is */ rate?: number) => boolean; stop: () => void }
 /** The device's voice. speak answers false when it has none for this language. */
 export function deviceVoice(): RaVoice {
   const S = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
   return {
-    speak: (text, lang, done) => {
+    speak: (text, lang, done, rate = 1) => {
       const base = lang.toLowerCase().split("-")[0]!, voice = S?.getVoices().find((v) => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base);
       if (!S || !voice) return false;
-      const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.volume = { low: 0.4, medium: 0.7, high: 1 }[loadPrefs().volume]; u.onend = done; u.onerror = done;
+      const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.volume = { low: 0.4, medium: 0.7, high: 1 }[loadPrefs().volume]; u.rate = rate; u.onend = done; u.onerror = done;
       S.cancel(); S.speak(u); return true;
     },
     stop: () => S?.cancel(),

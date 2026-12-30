@@ -20,9 +20,16 @@ export type AcProblem = { why: (typeof AL.course.checks)[number]; lesson?: strin
 export interface AcRes { ok: boolean; why?: string; id?: string }
 /** A person. boss: whose team they are in. group: null for the organisation's own people, else an outside group. extra: more exam time, in hundredths, never shown to others. */
 export interface AcPerson { id: string; name: string; role: AcRole; job: string; unit: string; boss: string | null; group: string | null; adult: boolean; extra: number; from: string; left: string | null }
+export interface AcCue { at: number; text: string }
+/** A film, a sound or slides: its length in seconds, its words in time for each language, and what each size takes. */
+export interface AcMedia { seconds: number; cues: Record<string, AcCue[]>; sizes: { id: "full" | "light" | "sound" | "words"; bytes: number }[] }
+export interface AcPaperToKeep { id: string; name: string; lines: string[] }
+export interface AcWorkFile { name: string; kind: string; bytes: number }
+export interface AcNews { id: string; course: string; by: string; text: string; day: string }
 export interface AcLesson {
   id: string; title: string; kind: AcLessonKind; minutes: number; release: AcRelease; text: Record<string, string>; simple?: Record<string, string>;
   picks?: AcPick[]; pass?: number; attempts?: number; limit?: number; supervised?: boolean; talk?: AcTurn[]; code?: AcCodeTest[]; points?: number; preview?: boolean;
+  /** a film, a sound or slides with their words (ts/src/acplay.ts) */ media?: AcMedia; /** papers to keep */ papers?: AcPaperToKeep[];
 }
 export interface AcCourse {
   id: string; title: string; by: string; teachers: string[]; langs: string[]; state: AcCourseState; lessons: AcLesson[]; bank: AcQuestion[]; versions: AcVersion[]; note: string;
@@ -31,14 +38,14 @@ export interface AcCourse {
 export interface AcVersion { n: number; day: string; by: string; print: string; lessons: readonly AcLesson[]; retake: string | null }
 export interface AcTry { id: string; lesson: string; paper: { ids: string[]; options: Record<string, number[]> }; bank: readonly AcQuestion[]; answers: Record<string, AcAnswer>; by: Record<string, number>; start: number; ends: number | null; sent: number | null; mark: AcMark | null; day: string; flags: { why: string; note: string; settled: "stands" | "sit_again" | null; by: string | null }[]; place: string | null; watcher: string | null; late: string[]; void: boolean; marker: string | null; second: { asked: string; by: string | null; was: number } | null }
 export interface AcEnrol { id: string; person: string; course: string; version: number; started: string; lessons: Record<string, string>; tries: AcTry[]; work: Record<string, AcWork>; done: string | null; seen: string }
-export interface AcWork { lesson: string; text: string; day: string; points: number | null; note: string; by: string | null; suggested: { points: number; note: string } | null; second: { asked: string; by: string | null; was: number } | null }
+export interface AcWork { lesson: string; text: string; day: string; file?: AcWorkFile; points: number | null; note: string; by: string | null; suggested: { points: number; note: string } | null; second: { asked: string; by: string | null; was: number } | null }
 export interface AcCert { id: string; person: string; course: string; version: number; day: string; until: string | null; code: string; withdrawn: { day: string; reason: string; by: string; second: string } | null; asked: { by: string; reason: string } | null }
 export interface AcAssign { id: string; by: string; courses: string[]; to: { kind: (typeof AL.compliance.to)[number]; id: string }; days: number; from: string; renew: boolean; told: Record<string, string[]>; stopped: string | null }
 export interface AcExempt { id: string; person: string; course: string; reason: string; asked: string; until: string; by: string | null; day: string | null }
 export type AcDuty = { person: string; course: string; assign: string; due: string; state: "to_do" | "late" | "done" | "exempt" | "renew"; until: string | null };
-export interface AcTell { kind: "remind" | "late" | "manager" | "renew"; to: string; about: string; course: string; due: string; day: string }
-export interface AcNote { lesson: string; text: string; device: string; n: number }
-export interface AcRecord { device: string; n: number; kind: (typeof AL.offline.kinds)[number]; course: string; lesson: string; day: string; text?: string; card?: { box: number; due: string }; answers?: Record<string, AcAnswer>; paper?: string }
+export interface AcTell { kind: "remind" | "late" | "manager" | "renew" | "own"; to: string; about: string; course: string; due: string; day: string }
+export interface AcNote { lesson: string; text: string; device: string; n: number; /** the second of the film it belongs to */ at?: number }
+export interface AcRecord { device: string; n: number; kind: (typeof AL.offline.kinds)[number]; course: string; lesson: string; day: string; text?: string; card?: { box: number; due: string }; at?: number; answers?: Record<string, AcAnswer>; paper?: string }
 export interface AcLive { id: string; course: string; lesson: string; teacher: string; start: number; minutes: number; seats: number; children: boolean; going: string[]; waiting: string[]; there: Record<string, [number, number][]>; room: string | null; over: boolean; approved: boolean; place: string | null }
 export interface AcHrDoor { join(person: string, skill: string, course: string, day: string, until: string | null): AcRes }
 export interface AcVideoDoor { open(seats: number): string | null }
@@ -60,6 +67,7 @@ export class LiveAcademy {
   courses: AcCourse[] = []; enrols = new Map<string, AcEnrol[]>(); certs: AcCert[] = []; assigns: AcAssign[] = []; exempts: AcExempt[] = []; paths: { id: string; title: string; steps: string[][] }[] = [];
   told: AcTell[] = []; notes = new Map<string, AcNote[]>(); marks = new Map<string, string[]>(); cards = new Map<string, Record<string, { box: number; due: string }>>(); lives: AcLive[] = []; places: { id: string; name: string }[] = [];
   asks: { id: string; person: string; course: string; lesson: string; text: string; answer: string | null; day: string }[] = []; skills: { person: string; skill: string; course: string; day: string; until: string | null }[] = [];
+  news: AcNews[] = []; /** the days (1 is Monday) and the time a person wants to be reminded of learning */ study = new Map<string, { days: number[]; at: string; told: string }>(); /** where a person is in a film, in seconds */ spots = new Map<string, Record<string, number>>();
   log: { day: string; by: string; what: string; about: string; ok: boolean }[] = [];
   /** The next number for a record made on the page itself. */
   seq = 0;
@@ -252,7 +260,7 @@ export class LiveAcademy {
   }
 
   // ---- assignments ----------------------------------------------------------------------------------------------------------------
-  giveWork(person: string, id: string, lesson: string, text: string, day: string): AcRes { const e = this.enrol(person, id); if (!e) return acNo("not_yours"); const l = this.lessonsOf(e).find((x) => x.id === lesson); if (l?.kind !== "assignment") return acNo("lesson"); if (!text.trim()) return acNo("empty"); if (e.lessons[lesson]) return acNo("passed"); if (e.work[lesson] && e.work[lesson]!.points === null && e.work[lesson]!.suggested === null && e.work[lesson]!.text === text) return acYes(e.id); e.work[lesson] = { lesson, text, day, points: null, note: "", by: null, suggested: null, second: null }; this.touch(person, day); return acYes(e.id); }
+  giveWork(person: string, id: string, lesson: string, text: string, day: string, file: AcWorkFile | null = null): AcRes { const e = this.enrol(person, id); if (!e) return acNo("not_yours"); const l = this.lessonsOf(e).find((x) => x.id === lesson); if (l?.kind !== "assignment") return acNo("lesson"); if (!text.trim() && !file) return acNo("empty"); if (file && acFileProblem(file)) return acNo(acFileProblem(file)!); if (e.lessons[lesson]) return acNo("passed"); if (e.work[lesson] && e.work[lesson]!.points === null && e.work[lesson]!.suggested === null && e.work[lesson]!.text === text && e.work[lesson]!.file?.name === file?.name) return acYes(e.id); e.work[lesson] = { lesson, text, day, ...(file ? { file: { ...file } } : {}), points: null, note: "", by: null, suggested: null, second: null }; this.touch(person, day); return acYes(e.id); }
   /** LynkAssist's idea of a mark: shown to the teacher only, labelled a suggestion, and it moves nothing. */
   suggest(person: string, id: string, lesson: string, points: number, note: string): AcRes { const w = this.enrol(person, id)?.work[lesson]; if (!w || w.points !== null) return acNo("state"); w.suggested = { points, note }; return acYes(); }
   markWork(by: string, person: string, id: string, lesson: string, points: number, note: string, day: string): AcRes {
@@ -314,6 +322,10 @@ export class LiveAcademy {
       if (left >= 0) { const step = AL.compliance.remind_days.filter((n) => left <= n).pop(); if (step !== undefined) { const fresh = !seen.includes(`b${step}`); for (const n of AL.compliance.remind_days) if (n > step && !seen.includes(`b${n}`)) seen.push(`b${n}`); if (fresh) say(`b${step}`, d.state === "renew" ? "renew" : "remind", p.id); } }
       else { const step = AL.compliance.late_days.filter((n) => -left >= n).pop(); if (step !== undefined) { const fresh = !seen.includes(`l${step}`); for (const n of AL.compliance.late_days) if (n < step && !seen.includes(`l${n}`)) seen.push(`l${n}`); if (fresh) say(`l${step}`, "late", p.id); } if (-left >= AL.compliance.tell_manager_after && p.boss) say("m", "manager", p.boss); }
     }
+    for (const [who, s] of this.study) {   // the days a person chose for themselves: never twice, never when they already learned that day
+      const p = this.people.get(who), e = (this.enrols.get(who) ?? []).filter((x) => !x.done).sort((a, b) => (a.seen < b.seen ? 1 : -1))[0]; if (!p || p.left || !e || s.told === day || !this.studyDay(who, day)) continue;
+      s.told = day; out.push({ kind: "own", to: who, about: who, course: e.course, due: day, day });
+    }
     this.told.push(...out); return out;
   }
   /** The proof for an inspector: every person who had to be trained on that day, how it stood, and a fingerprint that changes with any row. */
@@ -322,6 +334,18 @@ export class LiveAcademy {
     const rows = all.flatMap((p) => { const d = this.duties(p.id, day).find((x) => x.course === id); if (!d) return []; const x = this.certsOf(p.id).filter((c) => c.course === id && c.day <= day && !(c.withdrawn && c.withdrawn.day <= day)).pop(); return [{ person: p.id, state: d.state, done: x?.day ?? null, until: x?.until ?? null, version: x?.version ?? null, code: x?.code ?? null }]; });
     return { rows, print: acPrint(id, day, rows) };
   }
+
+  // ---- news from the teacher, and the days a person chose ----------------------------------------------------------------------------
+  /** News for everyone who learns a course, from somebody who teaches it: short, and at most a few in a week. */
+  tell(by: string, id: string, text: string, day: string): AcRes {
+    const c = this.course(id), x = text.trim(); if (!c?.versions.length) return acNo("course"); if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by) && !this.may(by, "approves"))) return acNo("role"); if (!x) return acNo("empty"); if ([...x].length > AL.news.letters) return acNo("news_long");
+    if (this.news.filter((n) => n.course === id && dayNumber(day) - dayNumber(n.day) < AL.news.most_days).length >= AL.news.most) return acNo("news_many"); const n = this.id("news"); this.news.push({ id: n, course: id, by, text: x, day }); return acYes(n);
+  }
+  /** What a learner reads: the news of a course since they started it, newest first. */
+  newsFor(person: string, id: string): AcNews[] { const e = this.enrol(person, id); return e ? this.news.filter((n) => n.course === id && dayNumber(n.day) >= dayNumber(e.started) - AL.news.most_days).reverse() : []; }
+  setStudy(person: string, days: readonly number[], at: string): AcRes { const d = [...new Set(days)].filter((x) => Number.isInteger(x) && x >= 1 && x <= 7).sort((a, b) => a - b); if (!this.people.has(person)) return acNo("not_yours"); if (!d.length) { this.study.delete(person); return acYes(); } if (!(AL.study.times as readonly string[]).includes(at)) return acNo("empty"); this.study.set(person, { days: d, at, told: this.study.get(person)?.told ?? "" }); return acYes(); }
+  /** Whether today is a day the person chose and they have not learned anything on it yet. */
+  studyDay(person: string, day: string): boolean { const s = this.study.get(person); return !!s && s.days.includes(((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7) + 1) && !(this.enrols.get(person) ?? []).some((e) => e.seen === day); }
 
   // ---- certificates and skills ----------------------------------------------------------------------------------------------------
   /** What anyone sees who checks a certificate: the course, who issued it, the days and whether it still counts. Never a mark or a contact. */
@@ -364,8 +388,9 @@ export class LiveAcademy {
       if (!why) switch (r.kind) {
         case "opened": this.touch(person, r.day); break;
         case "finished": { const x = this.finish(person, r.course, r.lesson, r.day); if (!x.ok) why = x.why!; break; }
-        case "note": { const mine = this.notes.get(person) ?? [], same = mine.find((x) => x.lesson === r.lesson && x.device === r.device); if (mine.some((x) => x.lesson === r.lesson && x.text === r.text)) break; if (same) { same.text = r.text ?? ""; same.n = r.n; } else mine.push({ lesson: r.lesson, text: r.text ?? "", device: r.device, n: r.n }); this.notes.set(person, mine); break; }
+        case "note": { const mine = this.notes.get(person) ?? [], same = mine.find((x) => x.lesson === r.lesson && x.device === r.device && x.at === r.at); if (mine.some((x) => x.lesson === r.lesson && x.text === r.text && x.at === r.at)) break; if (same) { same.text = r.text ?? ""; same.n = r.n; } else mine.push({ lesson: r.lesson, text: r.text ?? "", device: r.device, n: r.n, ...(r.at === undefined ? {} : { at: r.at }) }); this.notes.set(person, mine); break; }
         case "bookmark": { const m = this.marks.get(person) ?? []; this.marks.set(person, r.text === "off" ? m.filter((x) => x !== r.lesson) : m.includes(r.lesson) ? m : [...m, r.lesson]); break; }
+        case "spot": { const m = this.spots.get(person) ?? {}; m[r.lesson] = Math.max(0, Math.floor(r.at ?? 0)); this.spots.set(person, m); break; }
         case "card": { const m = this.cards.get(person) ?? {}, k = `${r.lesson}|${r.text}`; if (r.card && (!m[k] || m[k]!.due < r.card.due)) m[k] = { ...r.card }; this.cards.set(person, m); break; }
         case "quiz": { if (l!.kind !== "quiz") { why = "online"; break; } if (e!.lessons[r.lesson]) break; const s = this.sit(person, r.course, r.lesson, 0, r.day); if (!s.ok) { why = s.why!; break; } const t = this.tryOf(s.id!)!.t; if (r.paper !== undefined && r.paper !== acPrint(t.paper.ids)) { e!.tries = e!.tries.filter((x) => x !== t); why = "paper"; break; } this.handIn(s.id!, Object.fromEntries(Object.entries(r.answers ?? {}).map(([q, a]) => [q, { a, at: 0 }])), 1, r.day, 1); break; }
       }
@@ -435,3 +460,5 @@ export function acQuestionOk(q: AcQuestion): boolean {
     case "open": return true;
   }
 }
+/** Why a file cannot be handed in, or nothing. The kind comes from what is inside the file. */
+export function acFileProblem(f: AcWorkFile): string | null { return f.bytes > AL.work_files.most_bytes ? "file_big" : (AL.work_files.types as readonly string[]).includes(f.kind) ? null : "file_kind"; }

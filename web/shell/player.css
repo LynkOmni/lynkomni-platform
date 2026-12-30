@@ -1,0 +1,23 @@
+/* A lesson's player: a film, a sound or slides with their words (ts/src/acplay.ts). Tokens only. */
+.cp { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; border-radius: var(--radius-card); }
+.cp:focus-visible { outline: 3px solid var(--focus-ring, var(--brand-ink)); outline-offset: 3px; }
+.cp-stage { display: grid; place-items: center; min-block-size: 180px; padding: 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); text-align: center; }
+.cp-stage p { margin: 0; font: 700 1.35em/1.35 var(--font-heading); overflow-wrap: anywhere; max-inline-size: 30ch; }
+.cp-quiet p { visibility: hidden; }
+.cp input[type="range"] { inline-size: 100%; block-size: 44px; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--brand-ink); cursor: pointer; }
+.cp .cp-time { margin: -6px 0 0; font-variant-numeric: tabular-nums; }
+.cp-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-acts button { inline-size: auto; }
+.cp-acts [aria-pressed="true"] { border-color: var(--brand-ink); color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
+.cp-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.cp-pick { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; font-weight: 600; }
+.cp-pick select, .cp-pick input { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 0 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 1em var(--font-body); }
+.cp-more { border-block-start: 1px solid var(--border-subtle); }
+.cp-more > summary { display: flex; align-items: center; min-block-size: 48px; font-weight: 600; color: var(--brand-ink); cursor: pointer; }
+.cp-words { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 0; padding: 0; list-style: none; }
+.cp-words li button { display: flex; gap: 12px; align-items: baseline; inline-size: 100%; min-block-size: 44px; padding: 10px 12px; border: 1px solid transparent; border-radius: var(--radius-small); background: none; color: var(--text-primary); font: 400 1em/1.4 var(--font-body); text-align: start; cursor: pointer; }
+.cp-words li button[aria-current] { background: var(--brand-subtle); border-color: var(--brand-ink); font-weight: 600; }
+.cp-words li button span { min-inline-size: 0; overflow-wrap: anywhere; } .cp-words .cp-at { flex: none; font-variant-numeric: tabular-nums; color: var(--brand-ink); }
+.cp-keys { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; } .cp-keys div { display: flex; gap: 12px; align-items: baseline; } .cp-keys dt { flex: 0 0 5.5rem; } .cp-keys dd { margin: 0; min-inline-size: 0; }
+.cp-keys kbd { padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); background: var(--bg-subtle); color: var(--text-primary); font: 600 .9em var(--font-body); }
+.cp:fullscreen, .cp-large { background: var(--bg-surface); padding: 24px; box-sizing: border-box; overflow: auto; } .cp:fullscreen .cp-stage, .cp-large .cp-stage { flex: 1; } .cp:fullscreen .cp-stage p { font-size: clamp(1.6em, 5vw, 3.4em); }

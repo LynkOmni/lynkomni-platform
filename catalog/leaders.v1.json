@@ -6207,9 +6207,9 @@
     {
      "id": "lesson_player",
      "leader": "The lesson itself: film and sound with speed and words, papers, notes at a moment, timed practice tests, reminders, a certificate page and a way to check it",
-     "lynkomni": "Not yet: piece 2 of LynkAcademy's options",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Films, sound and slides with their words in time, in more than one language, to search and to press; speed, a smaller size said before it is taken, words only, full screen and keys; it opens where the person stopped; notes at a moment; papers to keep; practice tests with a time; work with a checked file; live classes with a waiting list; paths; news from the teacher; reminders only on chosen days and never after learning; a certificate page and a check by its code. A film file itself plays once LynkOmni has its place for films",
+     "built": true,
+     "where": "ts/src/acplay.ts, ts/src/academymore.ts, ts/src/academylearn.ts, catalog/academy.v1.json player, study, news, work_files"
     },
     {
      "id": "course_details",
@@ -6251,7 +6251,15 @@
     "ACA-21",
     "ACA-22",
     "ACA-23",
-    "ACA-24"
+    "ACA-24",
+    "ACA-25",
+    "ACA-26",
+    "ACA-27",
+    "ACA-28",
+    "ACA-29",
+    "ACA-30",
+    "ACA-31",
+    "ACA-32"
    ],
    "status": "compared",
    "compared": "2026-12-22"
