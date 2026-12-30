@@ -11,6 +11,7 @@ import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
+from core import health_cloud as H
 from core import health_automations as R
 from merchant.cloud import SIGNALS
 
@@ -524,7 +525,7 @@ class HealthAutomations:
         mine = s._of(p["place"], p["record"])
         left = {o["id"] for o in mine if o["kind"] == "rx"} - {o["d"]["rx"] for o in mine if o["kind"] == "dispensed"}
         open_ = {o["id"] for o in mine if o["kind"] == "order"} - {o["d"]["order"] for o in mine if o["kind"] == "result"}
-        owed = sum(o["d"]["cents"] * (1 if o["kind"] == "bill" else -1) for o in mine if o["kind"] in ("bill", "cash"))
+        owed = sum(max(0, H.bill_left(mine, o["id"]) or 0) for o in mine if o["kind"] == "bill")
         return {"task": s.task(p["place"], "going_home", "nurse", p["record"], "health-discharge-bundle", now, medicines=len(left), tests=len(open_), owed_cents=owed), "why": "somebody may go home: papers, medicines, bill and follow-up are together on one list"}
 
     def staff_new(s, m, p, now):
@@ -616,10 +617,13 @@ class HealthAutomations:
         return s._local(m, now).day == 1
 
     def _counts(s, place, a, b, now):
-        rows = [o for o in s._rows(place, now) if a <= o["at"] * 60 < b]
+        all_ = s._rows(place, now)
+        wrong = {o["d"].get("bill") for o in all_ if o["kind"] == "bill_off"}
+        rows = [o for o in all_ if a <= o["at"] * 60 < b]
         n = lambda *k: sum(o["kind"] in k for o in rows)
         return {"visits": n("arrived"), "vaccines": n("vaccine"), "red": sum(o["kind"] == "signs" and o["d"].get("colour") == "red" for o in rows),
-                "billed_cents": sum(o["d"]["cents"] for o in rows if o["kind"] == "bill"), "cash_cents": sum(o["d"]["cents"] for o in rows if o["kind"] == "cash")}
+                "billed_cents": sum(o["d"]["cents"] for o in rows if o["kind"] == "bill" and o["id"] not in wrong),
+                "cash_cents": sum(o["d"]["cents"] * (1 if o["kind"] == "cash" else -1) for o in rows if o["kind"] in ("cash", "back"))}
 
     def ministry(s, m, place, now):
         w = s._month(m, now, "ministry", place) if s._first_day(m, now) else None

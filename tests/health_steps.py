@@ -132,7 +132,7 @@ class Steps(unittest.TestCase):
     def test_take_cash(self):
         h = self.start("take_cash")
         h.tap('.row:has(strong:text-is("Lina")) button')
-        h.act("cash")
+        h.tap('[data-act^="mb:cash:"]')
         self.end(h, "Saved.", "$0.00")
 
     def test_release_result(self):

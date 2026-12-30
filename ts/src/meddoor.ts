@@ -94,6 +94,7 @@ export class MedDoor extends MedDoorBase implements MedDeskDoor, MedNamesDoor, M
   async handName(p: string, name: string, born: string): Promise<void> { await this.ask("hand_name", { p, name, born }); }
   names() { return this.ask<Record<string, string>>("names"); }
   async handDetails(by: string, p: string, details: MedDetails): Promise<void> { await this.ask("hand_details", { by, p, details }); }
+  payLink(by: string, p: string, bill: string) { return this.ask<{ url: string; cents: number; ready: boolean }>("pay_link", { by, p, bill }); }
   details(by: string) { return this.ask<Record<string, MedDetails>>("details", { by }); }
   asides(by: string) { return this.ask<MedAside[]>("asides", { by }); }
   async settle(by: string, ref: string, takeIn: boolean): Promise<void> { await this.ask("settle", { by, ref, take_in: takeIn }); }
@@ -142,6 +143,8 @@ export class MedMyDoor extends MedDoorBase {
   async more(place: string, rx: string): Promise<void> { await this.ask("my_more", { who: this.whose, place, rx }); }
   /** Something here is wrong, in one of the ways the register names. */
   async mend(place: string, entry: string, why: MedWrong): Promise<void> { await this.ask("my_mend", { who: this.whose, place, entry, why }); }
+  /** The address of the page where the person pays this bill to the place, through its payment partner. */
+  pay(place: string, bill: string) { return this.ask<{ url: string; cents: number; ready: boolean }>("my_pay", { who: this.whose, place, bill }); }
   /** Please ask the insurer to look again: it goes to the billing of the place that sent the claim. */
   async askLook(place: string, claim: string): Promise<void> { await this.ask("my_look", { who: this.whose, place, claim }); }
   shares() { return this.ask<{ place: string; until: number; topics: string[] }[]>("my_shares", { who: this.whose }); }

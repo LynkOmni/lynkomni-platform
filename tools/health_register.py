@@ -76,6 +76,8 @@ def problems(r):
     ch = r["chart"]
     if not all(ch[x] is True for x in ("details_never_in_the_record", "sick_note_never_says_why", "a_yes_can_be_taken_back")) or any(set(x) != {"id", "unit", "places"} for x in ch["signs"]):
         out.append("chart: details stay beside the record, a sick note never says why, a yes can be taken back, and no limit of a sign is written here")
+    if ch["bills"]["paid_only_by_the_partner"] is not True or not {"what", "patient", "reason"} <= set(ch["bills"]["link_never_says"]):
+        out.append("bills: only the payment partner says paid, and a pay link never says for whom or for what")
     sd = r["supply_desk"]
     if not all(sd[x] is True for x in ("licence_stops", "a_flag_is_a_question", "ends_first_leaves_first", "every_batch_read", "two_people_for_controlled", "courier_never_told_what", "less_says_why", "recall_open_until_all_answer")):
         out.append("supply_desk: an ended licence stops, every batch is read, two people pack a controlled medicine, and a recall stays open until every place has answered")

@@ -5,12 +5,14 @@
 import type { MedOp, MedOrder } from "./medcare.js";
 import { LiveMed } from "./medcare.js";
 import type { MedFound, MedMyAll, MedMyCover, MedMyDoor, MedMyLook, MedMyRecord, MedChild  } from "./meddoor.js";
+import { medBills } from "./medbill.js";
+import type { MedBill } from "./medbill.js";
 import { MP_NO } from "./medalert.js";
 
 /** The three ways in which something in a record can be wrong (catalog/health-cloud.v1.json person.wrong). */
 export const MED_WRONG = ["somebody_else", "day", "words"] as const;
 export type MedWrong = (typeof MED_WRONG)[number];
-export type MedMineDoor = Pick<MedMyDoor, "all" | "find" | "share" | "stop" | "link" | "newCard" | "askWhy" | "askLook" | "more" | "mend">;
+export type MedMineDoor = Pick<MedMyDoor, "all" | "find" | "share" | "stop" | "link" | "newCard" | "askWhy" | "askLook" | "more" | "mend" | "pay">;
 export type MedMyStep = { do: "share"; place: string; until: number } | { do: "stop"; place: string } | { do: "why"; place: string; by: string; at: number } | { do: "look"; place: string; claim: string } | { do: "more"; place: string; rx: string } | { do: "mend"; place: string; entry: string; wrong: MedWrong };
 export interface MedMineKept extends MedMyAll { at: number; out: MedMyStep[]; asked: string[] }
 const mnEmpty = (): MedMineKept => ({ cover: { covers: [], claims: [] }, records: [], looks: [], shares: [], coming: [], names: {}, people: {}, family: [], at: 0, out: [], asked: [] });
@@ -60,6 +62,11 @@ export class LiveMedMine {
   /** Something at this entry is wrong. "waits" until the cloud has it, then "asked"; the old entry stays. */
   mending(place: string, entry: string): "waits" | "asked" | "not_taken" | null { const k = `mend|${place}|${entry}`; return this.k.out.some((y) => mnAbout(y) === k) ? "waits" : this.no.has(k) ? "not_taken" : this.k.asked.includes(k) ? "asked" : null; }
   mend(place: string, entry: string, wrong: MedWrong): void { const k = `mend|${place}|${entry}`; this.no.delete(k); this.k.asked = [...this.k.asked.filter((x) => x !== k), k]; this.put({ do: "mend", place, entry, wrong }); }
+  /** What the person owes and paid, at every place, the newest first. A page to pay counts only for the amount it was made for. */
+  private toPay = new Map<string, { url: string; cents: number; ready: boolean }>();
+  bills(): { key: string; place: string; bill: MedBill; page: { url: string; ready: boolean } | null }[] { return this.records().flatMap((r) => medBills(r.M, r.p).map((bill) => { const key = `${r.place}/${bill.id}`, x = this.toPay.get(key); return { key, place: r.place, bill, page: x && x.cents === bill.left && bill.left > 0 ? { url: x.url, ready: x.ready } : null }; })).sort((a, b) => b.bill.at - a.bill.at); }
+  /** The page where the person pays the place, through its payment partner. Never queued: with no internet nothing is asked. */
+  async pay(key: string): Promise<{ ok: true } | { ok: false; why: string }> { const b = this.bills().find((x) => x.key === key); if (!b || b.bill.left <= 0) return { ok: false, why: "unknown" }; return this.now1(async () => { const r = await this.door.pay(b.place, b.bill.id); this.toPay.set(key, { url: r.url, cents: r.cents, ready: r.ready !== false }); }); }
   problems(): { what: string; place: string; since: number; over: number | null }[] { return this.records().flatMap((r) => r.M.problems(r.p).map((x) => ({ what: x.what, place: r.place, since: x.since, over: x.over }))).sort((a, b) => Number(a.over !== null) - Number(b.over !== null) || b.since - a.since); }
   /** Past visits, the newest first. `day` tells the person's own day of a minute. */
   visits(day: (minute: number) => number = (m) => Math.floor(m / 1440)): MedMyVisit[] {
@@ -123,7 +130,11 @@ export class MedSandMine implements MedMineDoor {
   async mend(place: string, entry: string, why: string) { this.net(entry); this.mended.push(`${place}|${entry}|${why}`); } readonly no = new Map<string, string>(); private n = 0; private seq = 0;
   constructor(private readonly online: () => boolean, private readonly now: () => number, private readonly make: () => string) {}
   private net(place = ""): void { if (!this.online()) throw new Error("offline"); const w = this.no.get(place); if (w) throw new Error(w); }
-  async all() { this.net(); return structuredClone({ records: this.records, looks: this.seen, shares: this.on.filter((x) => x.until > this.now()), cover: this.sure, coming: this.next, names: this.names, people: this.people, family: this.kids.map((c) => ({ who: c.who, name: c.name })) }); }
+  /** The payment partner, played here: it says yes a few seconds later, and only then the bill counts as paid. */
+  private asks: { place: string; bill: string; cents: number; at: number }[] = [];
+  async pay(place: string, bill: string) { this.net(`pay|${bill}`); const r = this.records.find((x) => x.place === place); if (!r) throw new Error("unknown"); const M = new LiveMed("s", [], () => 0); M.log.join(r.entries); const cents = M.owed(bill); if (cents <= 0) throw new Error("nothing"); this.asks = [...this.asks.filter((x) => x.bill !== bill), { place, bill, cents, at: this.now() }]; return { url: `https://pay.lynkomni.com/link#SAMPLE${++this.seq}`, cents, ready: true }; }
+  private partner(): void { for (const x of this.asks.filter((y) => this.now() - y.at >= 8)) this.records.find((r) => r.place === x.place)!.entries.push({ id: `cl:${++this.seq}`, at: Math.floor(this.now() / 60), by: "cloud", p: this.records.find((r) => r.place === x.place)!.p, kind: "paid", d: { bill: x.bill, cents: x.cents, ref: "SAMPLE" } }); this.asks = this.asks.filter((y) => this.now() - y.at < 8); }
+  async all() { this.net(); this.partner(); return structuredClone({ records: this.records, looks: this.seen, shares: this.on.filter((x) => x.until > this.now()), cover: this.sure, coming: this.next, names: this.names, people: this.people, family: this.kids.map((c) => ({ who: c.who, name: c.name })) }); }
   async find(name: string) { this.net(); const w = medPlain(name); if (w.replace(/ /g, "").length < 3) throw new Error("name"); return Object.entries(this.names).filter(([, n]) => w.split(" ").every((q) => medPlain(n).split(" ").some((x) => x.startsWith(q)))).map(([place, n]) => ({ place, name: n, country: "" })); }
   async share(to: string, until: number) { this.net(to); this.on = [...this.on.filter((x) => x.place !== to), { place: to, until, topics: [] }]; }
   async stop(to: string) { this.net(); this.on = this.on.filter((x) => x.place !== to); }

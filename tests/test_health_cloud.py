@@ -367,6 +367,47 @@ class Letters(Case):
     def claim(self, i, cents=5000, **k):
         return self.h.send(self.place, "claim", "ins", dict({"id": i, "member": "M-1", "code": "C1", "day": 20000, "cents": cents}, **k))
 
+    def test_a_bill_is_paid_by_cash_the_insurer_and_the_payment_partner_and_never_twice(self):
+        """300 + 2 x 1 500 = 3 300 is billed; the insurer pays 240 of the first line; 1 000 is paid in cash: 2 060 is left for the card."""
+        os.environ["LYNK_MODE"] = "sandbox"
+        self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        h, co, tab = self.h, self.p.checkout, "dev-d1"
+        shop = "7d1f3f4e-0c55-4a3e-9a55-0d6a2b3c4d5e"
+        self.h.db.execute("update hc_places set merchant=?", (shop,))
+        self.p.business.create(shop, "North", "no_till", "XX", "USD", now=T)
+        self.day()
+        op = lambda n, kind, d, by="rex": {"id": f"d1:{900 + n}", "at": T // 60, "by": by, "p": ALMA, "kind": kind, "d": d}
+        take = lambda *l: h.take(tab, list(l), now=T)
+        self.assertEqual(take(op(1, "bill", {"cents": 3300, "lines": [{"code": "C1", "what": "Visit", "n": 1, "cents": 300}, {"code": "T1", "what": "Test", "n": 2, "cents": 3000}]}))["aside"], [])
+        self.assertEqual(take(op(2, "paid", {"bill": "d1:901", "cents": 3300}))["aside"][0]["why"], "role", "a tablet never says that the partner was paid")
+        self.assertEqual((H.claim_of("d1:901"), H.claim_of("d1:901", 1)), ("K-D1-901", "K-D1-901-2"))
+        self.claim("K-D1-901", 300)
+        h.answer("ins", "claim", "K-D1-901", self.place, "part_approved", {"pays": 240, "by": "ines", "why": "Above the plan"})
+        with self.assertRaises(PermissionError):
+            h.desk_pay(tab, "ama", ALMA, "d1:901", now=T)      # a doctor writes no bills
+        first = h.desk_pay(tab, "rex", ALMA, "d1:901", now=T)
+        self.assertEqual((first["cents"], first["ready"]), (3060, True))
+        take(op(3, "cash", {"bill": "d1:901", "cents": 1000}))
+        self.assertEqual(co.open(first["url"].split("#")[1], T)["state"], "stopped", "the old amount is never asked for again")
+        h.link("acc-alma", h.person_code(self.place, "rex", ALMA, now=T), now=T)
+        with self.assertRaises(KeyError):
+            h.my_pay("acc-jean", self.place, "d1:901", now=T)
+        mine = h.my_pay("acc-alma", self.place, "d1:901", now=T)
+        self.assertEqual(mine["cents"], 2060)
+        said = json.dumps(co.links, default=str)
+        for word in ("Visit", "Test", "Alma", ALMA, "901"):
+            self.assertNotIn(word, said)
+        pid = co.ask(mine["url"].split("#")[1], now=T)
+        with self.assertRaisesRegex(ValueError, "wait"):
+            h.desk_pay(tab, "rex", ALMA, "d1:901", now=T)
+        co.provider_answer(pid, True, now=T)
+        co.provider_answer(pid, True, now=T)
+        paid = [o for o in self.all(tab) if o["kind"] == "paid"]
+        self.assertEqual([(o["by"], o["p"], o["d"]["cents"]) for o in paid], [("cloud", ALMA, 2060)])
+        self.assertEqual(H.bill_left(h._record(self.place, ALMA), "d1:901"), 0)
+        with self.assertRaisesRegex(ValueError, "nothing"):
+            h.desk_pay(tab, "rex", ALMA, "d1:901", now=T)
+
     def test_nothing_goes_to_an_organisation_nobody_checked_or_whose_licence_ended(self):
         with self.assertRaises(PermissionError):
             self.h.send(self.place, "claim", "someone", {"id": "1", "member": "M", "code": "C", "day": 1, "cents": 1})

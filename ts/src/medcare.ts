@@ -373,7 +373,7 @@ export class LiveMed {
   }
 
   // ---- money: a bill line carries a care code, never why
-  bill(by: string, p: string, lines: readonly { code: string; cents: number }[]): MedR<{ id: string; cents: number }> {
+  bill(by: string, p: string, lines: readonly { code: string; cents: number; what?: string; n?: number }[]): MedR<{ id: string; cents: number }> {
     if (!this.can(by, "bill")) return mcNo("role");
     if (!lines.length || lines.some((l) => !Number.isSafeInteger(l.cents) || l.cents < 0)) return mcNo("whole_number");
     const cents = lines.reduce((a, l) => a + l.cents, 0);
@@ -386,7 +386,7 @@ export class LiveMed {
     this.put(by, o.p, "cash", { bill, cents });
     return { ok: true, left: left - cents };
   }
-  owed(bill: string): number { let c = 0; for (const o of this.all()) { if (o.id === bill) c += mcN(o.d.cents); if (o.kind === "cash" && o.d.bill === bill) c -= mcN(o.d.cents); } return c; }
+  owed(bill: string): number { let c = 0; const part = new Map<string, number>(); for (const o of this.all()) { if (o.id === bill) c += mcN(o.d.cents); if (o.d.bill !== bill) continue; if (o.kind === "bill_off") return 0; if (o.kind === "cash" || o.kind === "paid") c -= mcN(o.d.cents); if (o.kind === "back") c += mcN(o.d.cents); if (o.kind === "covered") part.set(mcS(o.d.line ?? ""), mcN(o.d.cents)); } for (const v of part.values()) c -= v; return c; }
 
   // ---- who sees what
   /** Each person sees only their part, and every look is written down. Extra-locked notes need a reason when life is at risk. */

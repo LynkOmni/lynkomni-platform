@@ -116,6 +116,11 @@
     "consent": {"act": ["note"], "part": "notes"},
     "ready": {"act": ["note"], "part": "stock"},
     "ready_off": {"act": ["note"], "part": "stock"},
+    "price": {"act": ["prices"], "part": "stock"},
+    "bill_off": {"act": ["bill"], "part": "money"},
+    "back": {"act": ["bill"], "part": "money"},
+    "paid": {"by": "cloud", "part": "money"},
+    "covered": {"by": "cloud", "part": "money"},
   "order": {
    "act": [
     "order"

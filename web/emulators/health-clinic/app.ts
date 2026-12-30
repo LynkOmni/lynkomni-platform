@@ -27,7 +27,6 @@ import type { MedStep } from "../../../ts/src/medpost.js";
 import { MedPostView, MedSandPost } from "../../../ts/src/medpostview.js";
 import { MedCoverAsk, MedSandBook } from "../../../ts/src/medbook.js";
 import { LiveCoverDesk } from "../../../ts/src/medcover.js";
-import { medClaimId } from "../../../ts/src/medlink.js";
 import type { MedCoverState } from "../../../ts/src/medlink.js";
 import { LiveBoard } from "../../../ts/src/medboard.js";
 import type { MedCalled } from "../../../ts/src/medboard.js";
@@ -41,6 +40,9 @@ import { LiveCallBacks } from "../../../ts/src/medcalls.js";
 import type { MedBack } from "../../../ts/src/medcalls.js";
 import { LiveMedDetails, MED_NOTE_PARTS, MED_SEXES, MED_SIGNS, medLetter, medLetterOff, medLetters, medLinePoints, medNoteParts, medReady, medReadyAdd, medReadyOff, medSaid, medSaidNow, medSick, medSignLine, medSignsRead, medWasHere } from "../../../ts/src/medchart.js";
 import type { MedDetails, MedDetailField, MedLetterOut, MedNotePart, MedSignId } from "../../../ts/src/medchart.js";
+import { medClaimId, medBills, medPricesAdd } from "../../../ts/src/medbill.js";
+import { MedMoneyView } from "../../../ts/src/medmoney.js";
+import type { MedMoneyClaim } from "../../../ts/src/medmoney.js";
 import { deliverOutput } from "../../../ts/src/outputs.js";
 import type { DocSection } from "../../../ts/src/outputs.js";
 import { countryNamer, phoneDisplay, phoneFieldHtml, phoneValue, wireFields } from "../../../ts/src/fields.js";
@@ -65,7 +67,7 @@ import { SPEECH_LANGUAGES } from "../../../ts/src/speech.generated.js";
 import { MED_SAMPLE_LIMITS, MED_SAMPLE_SIGN_HINT, MED_SAMPLE_SIGNS, MED_SAMPLE_TALK, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "waiting" | "patient" | "tests" | "medicines" | "open" | "calls" | "tasks" | "links" | "devices";
+type View = "money" | "waiting" | "patient" | "tests" | "medicines" | "open" | "calls" | "tasks" | "links" | "devices";
 type Part = "visit" | "person" | "lines" | "papers";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; p: string; part: Part; f: Record<string, string>; sure: boolean; msg: Msg; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "waiting", p: "", part: "visit", f: {}, sure: false, msg: null, ticks: 0 };
@@ -108,7 +110,7 @@ function seed(): void {
   for (const [item, batch, qty, days] of [["Amoxicillin", "A-114", 300, 200], ["Paracetamol", "P-220", 500, 90], ["Paracetamol", "P-198", 40, 20], ["Ibuprofen", "I-031", 200, 300], ["Warfarin", "W-007", 60, 150]] as const) M.receive("paul", item, batch, qty, now() + days * CLINIC_DAY);
   const alma = add("Alma", "yellow", 96), jean = add("Jean", "red", 128); add("Bea", null, 0); const omar = add("Omar", "green", 74), lina = linaP; KIOSK.atDesk("rosa", lina, { lang: "en" }); M.signs("nia", lina, { pulse: 80 }, "green"); at += 6;
   { const old = M.prescribe("ama", omar, "Amoxicillin", 21, undefined, t("hc_take_hint")); if (old.ok) { M.allergy("nia", omar, "penicillin"); P.ask("paul", old.id, t("ma_question_hint")); } }
-  M.allergy("nia", alma, "penicillin"); M.prescribe("ama", jean, "Warfarin", 10, undefined, t("hc_take_hint")); M.order("ama", omar, "glucose"); M.seen("ama", omar); M.seen("ama", lina); M.prescribe("ama", lina, "Paracetamol", 20, undefined, t("hc_take_hint")); M.bill("rosa", lina, [{ code: "C1", cents: VISIT }, { code: "M1", cents: 1_500 }]); M.refer("ama", omar, "eye_clinic");
+  M.allergy("nia", alma, "penicillin"); M.prescribe("ama", jean, "Warfarin", 10, undefined, t("hc_take_hint")); M.order("ama", omar, "glucose"); M.seen("ama", omar); M.seen("ama", lina); M.prescribe("ama", lina, "Paracetamol", 20, undefined, t("hc_take_hint")); medPricesAdd(M, "olu", [{ code: "C1", what: t("hx_visit"), cents: VISIT }, { code: "L1", what: t("hc_t_glucose"), cents: 2_000 }, { code: "M1", what: "Paracetamol", cents: 1_500 }, { code: "S1", what: t("hc_cv_scan"), cents: 8 * VISIT }]); M.bill("rosa", lina, [{ code: "C1", what: t("hx_visit"), n: 1, cents: VISIT }, { code: "M1", what: "Paracetamol", n: 1, cents: 1_500 }]); M.refer("ama", omar, "eye_clinic");
   at = now(); KIOSK.withoutName({ lang: "sw", needs: ["wheelchair", "sign_language"] }); KIOSK.help("fr");
   const d0 = coverDay(), cover = (p: string, member: string): void => { M.put("rosa", p, "cover_link", { insurer: "sample", member }); };
   DESK = new LiveCoverDesk([{ id: "Ines", insurer: "sample", role: "senior" }], coverDay); COV = new MedCoverAsk(new MedSandBook(() => S.online, DESK), () => S.online, () => Date.now() / 1000); DESK.plan("Ines", { insurer: "sample", id: "std", pays_bp: { C1: 8_000, S1: 9_000 }, needs_yes: ["S1"], limit_cents: 150_000 });
@@ -118,7 +120,7 @@ function seed(): void {
   LETTERS = new MedSandPost(() => S.online, () => Math.floor(Date.now() / 1000)); LETTERS.fromCover(DESK, "sample"); const always = (): boolean => true, desk = LETTERS.door("sample", always);
   POST = new LiveMedPost("north", LETTERS.door("north"), (by) => M.roleOf(by) ?? "", () => S.online, LETTERS.kept("north", TEAM.map((x) => x.role))); BILLS = new MedPlacePost(POST);
   INSURER = new MedCoverPost(DESK, new LiveMedPost("sample", desk, () => "senior", always, LETTERS.kept("sample", ["senior"])), desk); INSURER.sync();
-  at = 0; sent = M.log.size; LISTEN = new LiveListening(M, now); TALK = null; BACKS = new LiveCallBacks(M); TEL = {}; cloudSeed(omar, alma); detailSeed(alma, omar); taskSeed(omar, alma, lina);
+  at = 0; sent = M.log.size; PAYS = []; LISTEN = new LiveListening(M, now); TALK = null; BACKS = new LiveCallBacks(M); TEL = {}; cloudSeed(omar, alma); detailSeed(alma, omar); taskSeed(omar, alma, lina);
 }
 /** The insurer's own desk, played here: its rule says yes to a usual visit, and Ines answers what the clinic asked first. */
 async function insurerSays(): Promise<void> { const was = DESK.log.length; const I = INSURER; await I.P.round("Ines"); I.sync(); const n = I.runRule().yes.length, q = DESK.waitingApprovals("sample").filter((x) => !I.P.waits("approval", x.id)); for (const x of q) I.answerApproval("Ines", x.id, true); if (n || q.length) { await I.P.round("Ines"); I.sync(); } if (DESK.log.length !== was || n) for (const m of DESK.L.members.values()) COV.stale(m.insurer, m.member); }
@@ -200,10 +202,10 @@ function tell(): void {
   sent = all.length;
 }
 const role = (): MedRole => M.roleOf(me()) ?? "reception";
-const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { owner: ["links", "devices", "tasks"], clinical_lead: ["waiting", "tasks", "calls", "open", "links", "devices"], doctor: ["waiting", "tasks", "calls", "open"], nurse: ["waiting", "tasks", "calls", "open"], reception: ["waiting", "tasks", "links"], pharmacist: ["medicines", "tasks", "calls", "links"], laboratory: ["tests"] };
+const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { owner: ["money", "links", "devices", "tasks"], clinical_lead: ["waiting", "tasks", "calls", "open", "money", "links", "devices"], doctor: ["waiting", "tasks", "calls", "open"], nurse: ["waiting", "tasks", "calls", "open"], reception: ["waiting", "tasks", "money", "links"], billing: ["money", "tasks"], pharmacist: ["medicines", "tasks", "calls", "links"], laboratory: ["tests"] };
 const tabs = (): View[] => CLINIC_TABS[role()] ?? ["waiting"];
-const PATH: Record<View, string> = { waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open", calls: "/health/calls", tasks: "/health/for-you", links: "/health/connections", devices: "/health/devices" };
-const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : v === "links" ? MEDLINKS.tab() : v === "devices" ? t("hd_tab") : t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : v === "calls" ? "hc_cb" : "hc_open");
+const PATH: Record<View, string> = { money: "/health/money", waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open", calls: "/health/calls", tasks: "/health/for-you", links: "/health/connections", devices: "/health/devices" };
+const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : v === "links" ? MEDLINKS.tab() : v === "devices" ? t("hd_tab") : t(v === "money" ? "mb_money" : v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : v === "calls" ? "hc_cb" : "hc_open");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? String(M.of(p, "patient")[0]?.d["tag"] ?? "");
 const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
 /** A value with its unit, in the reader's own way of writing numbers. */
@@ -220,6 +222,26 @@ const TODO = new MedTodoView({ t, esc, me, open: () => GATE.open, hidden, online
 const MEDLINKS = new MedLinksView({ t, esc, num, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), date: (s) => C.date(s * 1000), f: () => S.f, saved: (text) => { S.msg = { level: "success", text }; },
   moment: (s) => new Intl.DateTimeFormat(C.locale(), { timeZone: C.pack().tz, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(s * 1000),
   ours: (kind) => kind === "staff" ? TEAM.map((x) => ({ id: x.id, label: x.name })) : kind === "item" ? ITEMS.map((x) => ({ id: x, label: x })) : kind === "customer" ? M.patients().map((p) => ({ id: p, label: [name(p), bornOf(p)].filter(Boolean).join(" · ") })) : [] }, MEDSENDS);
+
+/** Bills, cash, card and phone, the claims and the price list (ts/src/medmoney.ts). In this demo the payment partner is played here: it
+ *  says yes a few seconds after the code was made, and only its yes counts. */
+let PAYS: { p: string; bill: string; cents: number; at: number }[] = [], PAYRUN = 0;
+const claimsOf = (): MedMoneyClaim[] => { const by = new Map(M.patients().flatMap((p) => { const l = coverOf(p); return l ? [[l.member, p] as const] : []; })); return POST.letters("claim").map((c) => { const h = c.history.at(-1)!, pays = [...c.history].reverse().find((x) => typeof x.d["pays"] === "number")?.d["pays"]; const p = by.get(String(c.body["member"])); return { id: c.id, name: p ? name(p) : String(c.body["member"]), cents: Number(c.body["cents"]), day: cvDay(Number(c.body["day"])), state: ["approved", "part_approved"].includes(c.state) ? "yes" : c.state, word: c.state === "appealed" ? t("hc_cv_again") : claimWord(c.state), more: h.by && typeof h.d["why"] === "string" ? `${h.by}: ${h.d["why"]}` : pays !== undefined ? t("mb_insurer", { amount: C.money(Number(pays)) }) : "" }; }); };
+/** Every line of every bill that the insurer has not had yet, for people with a cover. */
+function claimsLeft(only?: string): { p: string; insurer: string; id: string; member: string; code: string; day: number; cents: number }[] {
+  return medBills(M).filter((b) => b.off === null && (only === undefined || M.id(b.p) === M.id(only))).flatMap((b) => { const l = coverOf(b.p); return l ? b.lines.map((x, i) => ({ p: b.p, insurer: l.insurer, id: medClaimId(b.id, i), member: l.member, code: x.code, day: Math.floor(b.at / 1440), cents: x.cents })).filter((x) => !POST.letter("claim", x.id) && !POST.waits("claim", x.id)) : []; });
+}
+const sendClaims = (only?: string): void => { for (const { p: _, insurer, ...c } of claimsLeft(only)) BILLS.claim(me(), insurer, c); };
+const MONEY = new MedMoneyView({ t, esc, num: (n) => num(n), money: (c) => C.money(c), date: (m) => C.date(m * 60_000), places: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, dir: () => W.dir(), lang: () => S.lang,
+  M: () => M, me: () => me(), hidden: () => hidden(), online: () => S.online, draw: () => draw(), f: () => S.f, plain, name: (p) => name(p), place: () => t("hc_place"), say: (m) => { S.msg = m; }, print: (d) => deliverOutput(d, "print"),
+  claims: () => claimsOf(), unsent: () => claimsLeft().length, sendAll: () => sendClaims(), sent: (c) => !!POST.letter("claim", c) || !!POST.waits("claim", c),
+  pay: async (p, bill) => { const cents = M.owed(bill); PAYS = [...PAYS.filter((x) => x.bill !== bill), { p, bill, cents, at: Date.now() }]; return { url: `https://pay.lynkomni.com/link#SAMPLE${++PAYRUN}`, cents }; } });
+function partnerSays(): void {
+  for (const b of medBills(M)) b.lines.forEach((_, line) => { const c = POST.letter("claim", medClaimId(b.id, line)), pays = c && ["approved", "part_approved"].includes(c.state) ? [...c.history].reverse().find((x) => typeof x.d["pays"] === "number")?.d["pays"] : undefined; if (typeof pays === "number" && !M.of(b.p, "covered").some((o) => o.d["claim"] === c!.id && o.d["cents"] === pays)) { M.put("cloud", b.p, "covered", { bill: b.id, line, cents: pays, claim: c!.id }); if (GATE.open) medDrawSoon(() => $("#screen"), draw); } });
+  const ready = PAYS.filter((x) => S.online && Date.now() - x.at > 8_000); if (!ready.length) return; PAYS = PAYS.filter((x) => !ready.includes(x));
+  for (const x of ready) if (M.owed(x.bill) === x.cents) M.put("cloud", x.p, "paid", { bill: x.bill, cents: x.cents, ref: `SAMPLE-${PAYRUN}` });
+  tell(); if (!GATE.open) return; if (S.view === "patient" && ready.some((x) => M.id(x.p) === M.id(S.p))) draw(); else medDrawSoon(() => $("#screen"), draw);   // the bill on the screen is paid: said at once, even with the finger in the cash box
+}
 
 /** The devices of this place, and the page of a new one (ts/src/meddevices.ts). */
 const DEVHOST: MedDevicesHost = { t, esc, hint: () => roomWord("2"), me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), f: () => S.f, saved: (text) => { S.msg = { level: "success", text }; },
@@ -364,7 +386,7 @@ function coverCard(p: string): string {
   if (!M.allows("insurer_link")) return card("cover", t("hc_cover"), `<p class="sub">${esc(t("hc_soon"))}</p>`);
   const l = coverOf(p); if (!l) return card("cover", t("hc_cover"), `<div class="inline">${field("member", t("hc_cv_number"), "M-1041", { max: 20 })}${btn("cv_link", t("hc_add"))}</div>`);
   const { answer: a, fresh, why: noAnswer } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = POST.letter("approval", scan, l.insurer), claims = POST.letters("claim").filter((c) => c.to === l.insurer && c.body["member"] === l.member), pays = M.can(me(), "bill");
-  const bill = M.of(p, "bill").some((b) => { const id = medClaimId(b.id); return !POST.letter("claim", id) && !POST.waits("claim", id); }), on = a && (a.state === "covered" || a.state === "grace"), free = (state: string) => claims.find((c) => c.state === state && !POST.waits("claim", c.id));
+  const bill = claimsLeft(p).length > 0, on = a && (a.state === "covered" || a.state === "grace"), free = (state: string) => claims.find((c) => c.state === state && !POST.waits("claim", c.id));
   const row = (c: (typeof claims)[number]): string => { const h = c.history.at(-1)!, said = [...c.history].reverse().find((x) => typeof x.d["pays"] === "number"), why = h.by && typeof h.d["why"] === "string" ? `${h.by}: ${h.d["why"]}` : ""; return line(`${C.money(Number(c.body["cents"]))} · ${cvDay(Number(c.body["day"]))}`, why || (said ? C.money(Number(said.d["pays"])) : ""), `<span class="tag">${esc(c.state === "appealed" ? t("hc_cv_again") : claimWord(c.state))}</span>`); };
   return `${card("cover", t("hc_cover"), `<p><strong>${esc(`${t("hc_cv_insurer")} · ${l.member}`)}</strong> ${a ? `<span class="tag">${esc(coverWord(a.state))}</span>` : ""}</p>${noAnswer ? `<p class="sub" role="status">${esc(t(noAnswer === "wait" ? "fd_wait_retry" : "td_po_refused"))}</p>` : a ? (fresh || S.online ? "" : `<p class="sub">${esc(t("hc_cv_old", { day: cvDay(a.day) }))}</p>`) : S.online ? "" : `<p class="sub">${esc(t("hc_cv_waits"))}</p>`}
     ${price && on ? `<p>${esc(t("hc_cv_about", { a: C.money(price.insurer), b: C.money(price.person) }))}</p><p class="sub">${esc(t("hc_cv_decides"))}</p>` : ""}
@@ -448,8 +470,7 @@ function patient(): string {
   if (v.medicines) parts.push(card("meds", t("hc_medicines"), `${list(M.rx(p).map((x) => line(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<span class="tag">${esc(t(x.left < 1 ? "hc_given" : x.stopped ? "ma_stopped" : "hc_to_do"))}</span>${can("prescribe") && x.left < 1 && !M.rx(p).some((y) => y.item === x.item && y.at > x.at) ? `<button class="secondary" data-act="rx_again:${esc(x.id)}">${esc(t("ma_again"))}</button>` : ""}`)), t("hc_none"))}
     ${can("prescribe") ? `${WARN ? `${alertNoteHtml(t, { word: "please_check", text: warnWords(WARN), how: t("hc_warn_how") })}${field("reason", t("hc_reason"), t("hc_reason_hint"))}` : ""}<div class="inline">${choice("item", t("hc_medicines"), ITEMS, (x) => x)}${field("qty", t("hc_how_many"), num(20), { whole: true, max: 4 })}${field("days", t("hc_days"), num(7), { whole: true, max: 3 })}</div><div class="inline">${field("take", t("hc_take"), t("hc_take_hint"), { max: 120 })}${btn("prescribe", t("hc_prescribe"), !WARN)}</div>` : ""}`));
   if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
-  if (can("bill")) { const bills = M.of(p, "bill"), owed = bills.reduce((n, b) => n + M.owed(b.id), 0);
-    parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(t("hc_owed", { amount: C.money(owed) }))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div>`)); }
+  if (can("bill")) parts.push(MONEY.patient(p));
   if (can("prescribe") || can("question")) parts.push(planCard(p));
   if (can("cover")) parts.push(coverCard(p));
   if (can("register")) parts.push(codeCard(p));
@@ -493,7 +514,7 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(MEDJOIN.on ? "LynkOmni" : t("hc_place"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${MEDJOIN.on ? MEDJOIN.html(`<button class="link" data-act="hd:sample">${esc(t("hc_samples"))}</button>`) : GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : S.view === "calls" ? people() : S.view === "tasks" ? TODO.html() : S.view === "links" ? notice() + MEDLINKS.html() : S.view === "devices" ? notice() + MEDDEVS.html() : waiting();
+  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : S.view === "calls" ? people() : S.view === "money" ? MONEY.page(notice()) : S.view === "tasks" ? TODO.html() : S.view === "links" ? notice() + MEDLINKS.html() : S.view === "devices" ? notice() + MEDDEVS.html() : waiting();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("hc_place"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${calls()}${body}<p class="sub">${esc(t("hc_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireFields(el, fieldCtx()); wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -513,10 +534,10 @@ const need = (k: string, text = t("hc_need")): void => { S.msg = { level: "error
 const done = (...k: string[]): void => { for (const x of k) delete S.f[x]; S.msg = { level: "success", text: t("hc_saved") }; };
 function act(a: string): void {
   if (a === "hd:sample") { void JOINDESK.deviceInvite("cleo", "staff", "").then((c) => { S.f.hd_code = c; draw(); }); return; } if (MEDJOIN.act(a)) return; if (MEDJOIN.on) return;
-  if (GATE.act(a)) { if (!GATE.open) { S.f = {}; S.msg = null; WARN = null; S.p = ""; S.view = "waiting"; SHOWN = {}; CDESK.clear(); } draw(); return; }
+  if (GATE.act(a)) { if (!GATE.open) { S.f = {}; S.msg = null; WARN = null; S.p = ""; S.view = "waiting"; SHOWN = {}; CDESK.clear(); MONEY.clear(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
   if (PO.act(a)) return;
-  if (TODO.act(a)) return; if (a.startsWith("hl:")) { S.msg = null; MEDLINKS.act(a); return; } if (a.startsWith("hd:")) { S.msg = null; MEDDEVS.act(a); return; }
+  if (TODO.act(a)) return; if (a.startsWith("mb:")) { S.msg = null; MONEY.act(a); refresh(); tell(); draw(); void PO.kick(); return; } if (a.startsWith("hl:")) { S.msg = null; MEDLINKS.act(a); return; } if (a.startsWith("hd:")) { S.msg = null; MEDDEVS.act(a); return; }
   { const r = medAlertAct(KIOSK.calls().some((x) => a.split(":")[2] === x.number) ? KIOSK : BACKS.open().some((x) => a.split(":")[2] === x.id) ? BACKS : M, me(), a, S.f.al_text ?? ""); if (r) { BOX = r.box; if (!BOX) delete S.f.al_text; if (r.wrote) S.msg = null; tell(); draw(); return; } }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), p = S.p, f = (x: string): string => (S.f[x] ?? "").trim();
   if (k === "back") { back(); return; }
@@ -554,7 +575,7 @@ function act(a: string): void {
   else if (k === "rd_keep") { const y = MED_NOTE_PARTS.find((z) => NOTE_BOX[z] === S.f.n_last && f(NOTE_BOX[z])) ?? MED_NOTE_PARTS.find((z) => f(NOTE_BOX[z])); if (!y) need("note"); else { const r = medReadyAdd(M, u, y, f(NOTE_BOX[y]), M.patients().map(name)); if (r.ok) done(); else if (r.why === "name") need(NOTE_BOX[y], t("hx_noname")); } }
   else if (k.startsWith("c_")) { const R = myRoom(); S.msg = null; if (k === "c_next") BOARD.next(u, R); else if (k === "c_again") BOARD.again(u, R); else if (k === "c_came") BOARD.came(u, R); else if (k === "c_missed") BOARD.missed(u, R); else if (k === "c_later") BOARD.later(u, R); else if (k === "c_fetch") BOARD.bring(u, R, v); else if (k === "c_back") BOARD.back(u, v); else BOARD.setRoom(u, R, k === "c_open" ? "open" : k === "c_soon" ? "soon" : "closed"); }
   else if (k === "cv_link") { const m = plain(f("member")).toUpperCase(); if (!m) need("member"); else { M.put(u, p, "cover_link", { insurer: "sample", member: m }); done("member"); askCover(); } }
-  else if (k === "cv_claim") { const l = coverOf(p); if (l) for (const b of M.of(p, "bill")) if (!POST.letter("claim", medClaimId(b.id)) && !POST.waits("claim", medClaimId(b.id))) BILLS.claim(u, l.insurer, { id: medClaimId(b.id), member: l.member, code: "C1", day: Math.floor(b.at / 1440), cents: Number(b.d.cents) }); done(); }
+  else if (k === "cv_claim") { sendClaims(p); done(); }
   else if (k === "cv_scan") { const l = coverOf(p); if (l) BILLS.approval(u, l.insurer, { id: `Q-${l.member}`, member: l.member, code: "S1", cents: 8 * VISIT, emergency: false }); done(); }
   else if (k === "cv_appeal" || k === "cv_mend") { const l = coverOf(p), w = k === "cv_mend", box = w ? "cv_answer" : "cv_why", c = POST.letters("claim").find((x) => x.body["member"] === l?.member && x.state === (w ? "asked" : "refused") && !POST.waits("claim", x.id)); if (!f(box)) need(box); else if (c && (w ? BILLS.mend(u, c.id, f(box)) : BILLS.appeal(u, c.id, f(box))).ok) done(box); }
   else if (k === "again") { const n = M.patients().includes(v) ? KIOSK.atDesk(u, v, { lang: S.lang }) : null; if (n?.ok) { done("name", "born"); S.msg = { level: "success", text: `${t("hc_saved")} ${name(v)} · ${n.ticket.number}` }; } }
@@ -587,8 +608,6 @@ function act(a: string): void {
   else if (k === "refer") { if (!f("to")) need("to"); else if (M.refer(u, p, f("to")).ok) done("to"); }
   else if (k === "closeref") { if (M.closeReferral(u, v, "came_back").ok) done(); }
   else if (k === "finish") { M.seen(u, p); S.view = "waiting"; S.p = ""; S.f = {}; done(); }
-  else if (k === "bill") { if (M.bill(u, p, [{ code: "C1", cents: VISIT }]).ok) done(); }
-  else if (k === "cash") { for (const b of M.of(p, "bill")) { const o = M.owed(b.id); if (o > 0) M.cash(u, b.id, o); } done(); }
   else if (k === "dispense") { const r = M.dispense(u, v); if (r.ok) S.msg = { level: "success", text: `${t("hc_given")}: ${r.from.map((x) => `${x.batch} · ${num(x.qty)}`).join(", ")}` }; else S.msg = { level: "error", text: t("hc_not_enough"), how: t("hc_not_enough_how") }; }
   else if (k === "askdoc") { const x = M.rx().find((y) => y.id === v); if (x && P.ask(u, v, warnWords(M.news(x))).ok) done(); }
   else if (k === "hold") { if (M.hold(u, v, "checked_by_hand").ok) done(); }
@@ -599,7 +618,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "person", "over_time", "papers", "heard", "cover", "cover_no", "insurer_asks", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "person", "over_time", "papers", "money", "bill", "heard", "cover", "cover_no", "insurer_asks", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
     MEDJOIN.on = false; if (k === "new_device") { GATE.lockNow(); S.view = "waiting"; S.p = ""; S.f = {}; seed(); MEDJOIN.start(); draw(); return; }
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
     GATE.goAfterPin(() => { S.online = k !== "waits_to_go"; panel(); seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = k === "set_aside" ? "open" : (k === "medicines" || k === "tests" || k === "open" || k === "calls") ? k : k === "for_you" ? "tasks" : k === "links" ? "links" : k === "devices" ? "devices" : k === "feels_ill" ? "calls" : "waiting"; const byName = (x: string): string => M.patients().find((q) => NAMES[q] === x) ?? "", alma = byName("Alma"), omar = byName("Omar");
@@ -613,6 +632,7 @@ function panel(): void {
       if (k === "waits_to_go" || k === "not_accepted") { S.view = "patient"; S.p = alma; S.part = "visit"; const id = medClaimId("tab:1"); if (k === "not_accepted") LETTERS.no.set(id, "changed"); BILLS.claim("rosa", "sample", { id, member: "M-1041", code: "C1", day: coverDay(), cents: VISIT }); BILLS.approval("rosa", "sample", { id: "Q-M-1041", member: "M-1041", code: "S1", cents: 8 * VISIT, emergency: false }); look(); void PO.kick(); }
       if (k === "insurer_asks") { S.view = "patient"; S.p = omar; S.part = "visit"; const d = coverDay(); LETTERS.put("claim", "K-2", "north", "sample", { id: "K-2", member: "M-1042", code: "C1", day: d - 4, cents: VISIT }, [["sent", d - 3, null, {}], ["asked", d - 1, "Ines", { why: t("hc_cv_why") }]]); look(); void PO.kick(); }
       if (k === "cover" || k === "cover_no") { S.view = "patient"; S.p = k === "cover" ? alma : omar; S.part = "visit"; look(); }
+      if (k === "money" || k === "bill") { if (k === "money") act("view:money"); else { const lina = byName("Lina"); act(`open:${lina}`); act(`mb:pay:${M.of(lina, "bill")[0]!.id}`); } }
       if (k === "critical") { M.order("ama", omar, "potassium"); M.result("leo", M.orders(omar).at(-1)!.id, 68); }
       tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
@@ -621,10 +641,10 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k === "room") { const room = ROOMS.find((x) => x === el.value); if (e.type === "change" && room && ROOM_OF[me()] !== room) { ROOM_OF[me()] = room; S.msg = null; draw(); } return; } if (k && el.type === "checkbox") { S.f[k] = el.checked ? "1" : ""; return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k && Object.values(NOTE_BOX).includes(k)) S.f.n_last = k; if (k === "ill" && e.type === "input") { const b = document.getElementById("illCodes"); if (b) b.innerHTML = codesHtml(); } if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
+  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; if (el.dataset?.["in"]) { MONEY.input(el.dataset["in"], el.value); return; } const k = el.dataset?.["field"]; if (k === "room") { const room = ROOMS.find((x) => x === el.value); if (e.type === "change" && room && ROOM_OF[me()] !== room) { ROOM_OF[me()] = room; S.msg = null; draw(); } return; } if (k && el.type === "checkbox") { S.f[k] = el.checked ? "1" : ""; return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k && Object.values(NOTE_BOX).includes(k)) S.f.n_last = k; if (k === "ill" && e.type === "input") { const b = document.getElementById("illCodes"); if (b) b.innerHTML = codesHtml(); } if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); if (S.ticks % 15 === 0) void insurerSays(); PO.tick(Date.now()); if (S.ticks % 12 === 0) askCover(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) { CDESK.clear(); draw(); } listening(); cloudRound(); if (S.online && S.ticks % 5 === 0 && GATE.open && D.waits()) void D.round(me()); ringNow(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); if (S.ticks % 15 === 0) void insurerSays(); PO.tick(Date.now()); if (S.ticks % 12 === 0) askCover(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) { CDESK.clear(); MONEY.clear(); draw(); } listening(); cloudRound(); partnerSays(); if (S.online && S.ticks % 5 === 0 && GATE.open && D.waits()) void D.round(me()); ringNow(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

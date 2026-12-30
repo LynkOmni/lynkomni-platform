@@ -59,6 +59,8 @@ function seed(): void {
   M.receive("paul", "Paracetamol", "P-220", 500, now() + 90 * MY_DAY); M.receive("paul", "tetanus", "T-1", 5, now() + 90 * MY_DAY); M.vaccinate("nia", P, "tetanus");
   at += 5; M.signs("nia", P, { pulse: 84, breaths: 16 }, "green"); M.note("ama", P, t("mh_note_sample")); M.problem("ama", P, t("mh_ill_hint")); const rx = M.prescribe("ama", P, "Paracetamol", 20, undefined, t("mh_take_hint")); at += 5; if (rx.ok) M.dispense("paul", rx.id);
   const a = M.order("ama", P, "glucose"), b = M.order("ama", P, "potassium"); at += MY_DAY; if (a.ok) { M.result("leo", a.id, 92); M.confirm("ama", a.id); } if (b.ok) M.result("leo", b.id, 68);
+  // the bill of that visit: the insurer paid its part, the rest is still open
+  { const b = M.bill("rosa", P, [{ code: "C1", what: t("mh_cv_visit"), n: 1, cents: 5_000 }, { code: "L1", what: t("mh_t_glucose"), n: 1, cents: 2_000 }]); if (b.ok) M.put("cloud", P, "covered", { bill: b.id, line: 0, cents: 4_000, claim: "K-1" }); }
   at += 60; M.view("ama", P); at += 2 * MY_DAY; M.view("rosa", P);          // nobody treated her that day: an odd look
   clock.on = false;
   // the cloud, played here: this person's record at North Clinic, and a code that brings the one of Lake Hospital
@@ -110,8 +112,8 @@ const card = (id: string, title: string, body: string): string => `<section clas
 const ul = (rows: string[], none: string): string => (rows.length ? `<ul data-order="fixed" data-why="time_size">${rows.join("")}</ul>` : `<p class="note">${esc(none)}</p>`);
 
 function records(): string {
-  const al = M.allergies(P);
-  return `${al.length ? alertNoteHtml(t, { word: "allergy", text: al.join(", "), how: t("mh_allergic_how") }) : ""}
+  const al = M.allergies(P), due = MINE.bills().reduce((n, x) => n + Math.max(0, x.bill.left), 0);
+  return `${al.length ? alertNoteHtml(t, { word: "allergy", text: al.join(", "), how: t("mh_allergic_how") }) : ""}${due ? `<ul class="mdue" data-order="fixed" data-why="most_used">${row(t("mb_bills"), `${t("mb_due")}: ${C.money(due)}`, `<button class="secondary" data-act="view:cover">${esc(t("mh_open"))}</button>`)}</ul>` : ""}
     ${card("meds", t("mh_medicines"), ul(MINE.medicines().map((x) => row(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.more === "no" ? x.why ?? "" : ""].filter(Boolean).join(" · "), x.more === "may" || x.more === "not_taken" ? `<button class="secondary" data-act="more:${esc(x.place)}|${esc(x.id)}">${esc(t("mh_more"))}</button>` : x.more && x.more !== "yes" ? `<span class="tag">${esc(t(x.more === "waits" ? "mh_waits" : x.more === "asked" ? "mh_more_wait" : "mh_cv_no"))}</span>` : "")), t("mh_none")))}
     ${card("tests", t("mh_tests"), ul(MINE.tests().map(testRow), t("mh_none")))}
     ${card("ill", t("mh_ill"), ul(MINE.problems().map((x) => row(x.what, [placeWord(x.place), t("mh_since", { day: day(x.since) })].join(" · "), x.over === null ? "" : `<span class="tag">${esc(t("mh_ill_over"))}</span>`)), t("mh_none")))}
@@ -186,6 +188,15 @@ function cover(): string {
   if (S.show && c0) return `${card("mycard", MINE.nameOf(c0.insurer) ?? t("mh_cover"), `<p class="bigcode" dir="ltr">${esc(c0.member)}</p><div class="qr">${qrSvg(`${MINE.nameOf(c0.insurer) ?? ""}\n${c0.member}`, `${t("mh_cv_number")}: ${c0.member}`, esc)}</div>${c0.paid_to === null ? "" : `<p>${esc(t("mh_cv_until", { day: dt(c0.paid_to) }))}</p>`}<p class="note">${esc(t("mh_read", { date: when(MINE.at) }))}</p>`)}<button class="secondary" data-act="showcard">${esc(t("mh_back"))}</button>`;
   return `${own || `<p class="note">${esc(t("mh_none"))}</p>`}${`${c0 ? `<button class="secondary" data-act="showcard">${esc(t("mh_cv_card"))}</button>` : ""}`}${card("claims", t("mh_cv_claims"), ul(rows, t("mh_none")))}<p class="note">${esc(t("mh_cv_note"))}</p>`;
 }
+/** Bills of every place, with what the insurer pays and what is left. The person pays the place, through its payment partner, never LynkOmni. */
+function bills(): string {
+  const l = MINE.bills(); if (!l.length) return "";
+  return card("bills", t("mb_bills"), `<ul data-order="fixed" data-why="time_size">${l.map(({ key, place, bill: b, page }) => {
+    const rows: [string, string][] = [...b.lines.map((x): [string, string] => [`${x.what || (x.code === "C1" ? t("mh_cv_visit") : x.code)}${x.n > 1 ? ` × ${num(x.n)}` : ""}`, C.money(x.cents)]), ...(b.covered ? [[t("mb_insurer", { amount: "" }).replace(/[\s:：]+$/, ""), C.money(-b.covered)] as [string, string]] : []), ...b.paid.map((x): [string, string] => [`${t(x.how === "cash" ? "mb_cash" : "mb_el")} · ${day(x.at)}`, C.money(-x.cents)])];
+    const left = b.off !== null ? "" : b.left < 0 ? t("mb_back", { amount: C.money(-b.left) }) : b.left > 0 ? `${t("mb_due")}: ${C.money(b.left)}` : "";
+    return `<li class="mbill"><strong>${esc(`${placeWord(place)} · ${day(b.at)}`)}</strong><dl>${rows.map(([a, x]) => `<div><dt>${esc(a)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl><div class="mrow"><div><strong>${esc(left)}</strong></div>${b.left > 0 ? `<span class="tag">${esc(t(page ? (page.ready ? "mb_wait" : "mh_soon") : "mb_unpaid"))}</span>${page ? "" : `<button class="primary" data-act="pay:${esc(key)}">${esc(t("mb_pay"))}</button>`}` : `<span class="tag">${esc(t(b.off !== null ? "mb_off" : "mh_cv_paid"))}</span>`}</div></li>`;
+  }).join("")}</ul><p class="note">${esc(t("mb_how"))}</p>`);
+}
 function sharing(): string {
   const on = MINE.shares(), waits = `<span class="tag">${esc(t("mh_waits"))}</span>`, mine = new Set([...MINE.records().map((x) => x.place), ...on.map((x) => x.place)]);
   const ids = [...new Set([...MINE.keep().out.filter((x) => x.do === "share").map((x) => x.place), ...[...MINE.no.keys()].filter((x) => !x.includes("|")), ...(S.found ?? []).map((x) => x.place)])].filter((x) => !mine.has(x));
@@ -211,7 +222,7 @@ const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document
 function draw(): void {
   const el = $("#screen"); if (!el) return; const keep = el.querySelector(".rbody")?.scrollTop ?? 0;
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  const body = S.view === "card" ? emergency() : S.view === "cover" ? cover() : S.view === "sharing" ? sharing() : S.view === "looks" ? looks() : S.view === "visits" ? visits() : S.view === "visit" ? visit() : S.view === "test" ? oneTest() : records();
+  const body = S.view === "card" ? emergency() : S.view === "cover" ? bills() + cover() : S.view === "sharing" ? sharing() : S.view === "looks" ? looks() : S.view === "visits" ? visits() : S.view === "visit" ? visit() : S.view === "test" ? oneTest() : records();
   el.innerHTML = `<header class="rtop"><strong>${esc(t("mh_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(tabWord(S.view))}</h2>${switcher()}${S.online ? "" : `<p class="note" role="status">${esc(t("mh_read", { date: `${day(MINE.at / 60)}, ${C.clock(MINE.at * 1000)}` }))}</p>`}${S.said ? noticeHtml(t, { level: "success", text: S.said }) : ""}${S.msg ? noticeHtml(t, { level: "error", text: S.msg.text, how: S.msg.how }) : ""}${body}<p class="note">${esc(t("mh_sample"))}</p></div>
     <nav class="mtabs" aria-label="${esc(t("mh_title"))}" data-order="fixed" data-why="most_used">${MY_TABS.map(([v]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : (v === "sharing" && S.view === "looks") || (v === "visits" && S.view === "visit") || (v === "records" && S.view === "test") ? "true" : "false"}">${icon(v === "records" ? "ui-doc" : v === "visits" ? "ui-clock" : v === "card" ? "ui-qr" : v === "cover" ? "ui-pay-card" : "ui-lock")}<span>${esc(tabWord(v))}</span></button>`).join("")}</nav>`;
   const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep;
@@ -236,13 +247,14 @@ function act(a: string): void {
   else if (k === "link") { if (!S.code.trim()) S.msg = { text: t("mh_code"), how: t("mh_link") }; else void ME.link(S.code, S.child).then((r) => { if (r.ok) { S.code = ""; family(); if (S.child) { S.child = false; S.who = ME.family().at(-1)?.who ?? ""; family(); void round(); } whole(); } else S.msg = no(r.why); draw(); }); }
   else if (k === "newcard") void MINE.card().then((r) => { if (r.ok) S.card = r.code; else S.msg = no(r.why); draw(); });
   else if (k === "look") { const c = MINE.cover().claims.find((x) => x.id === v); if (c) MINE.lookAgain(c.place, c.id); }
+  else if (k === "pay") void MINE.pay(v).then((r) => { if (!r.ok) S.msg = r.why === "wait" ? { text: t("mb_wait"), how: t("fd_wait_retry") } : no(r.why); draw(); });   // in the real app the place's pay page opens here
   else if (k === "ask") for (const x of MINE.looks()) if (x.odd) MINE.why(x);
   draw(); if (!["view", "days", "visit", "test", "find", "showcard", "all", "one"].includes(k)) void round();   // looking at another page never waits for the cloud
 }
 const no = (why: string): { text: string; how: string } => (why === "offline" ? { text: t("offline"), how: t("fd_go_online") } : why === "wait" ? { text: t("mh_code_bad"), how: t("fd_wait_retry") } : why === "decides_alone" ? { text: t("mh_alone"), how: t("mh_link") } : why === "unknown" ? { text: t("mh_code_bad"), how: t("mh_link") } : { text: t("mh_not_taken"), how: t("fd_try_again") });
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), ["records", "visits", "visit", "test", "card", "cover", "sharing", "cover_waits", "cover_card", "child", "looks", "waits_to_go", "not_accepted"], (k) => { S.online = k !== "waits_to_go" && k !== "cover_waits"; panel(); seed(); S.said = ""; TOLD = null; S.view = k === "waits_to_go" || k === "not_accepted" ? "sharing" : k === "cover_waits" || k === "cover_card" ? "cover" : k === "child" ? "records" : k as View; if (k === "cover_waits") act("look:K-2"); if (k === "not_accepted") SAND.no.set("lake", "soon"); if (k === "cover_card") S.show = true; if (k === "child") { S.code = CODE; S.child = true; act("link"); } if (k === "visit") S.id = MINE.visits(dayOf)[0]?.id ?? ""; if (k === "test") { SAND.records.push(SAND.codes.get(CODE)!); void round(); S.id = MINE.tests().find((x) => x.test === "glucose")?.id ?? ""; } draw(); if (S.view === "sharing" && k !== "sharing") act("share:lake"); });
+  stateButtons($("#stateButtons"), ["records", "visits", "visit", "test", "card", "cover", "bills", "sharing", "cover_waits", "cover_card", "child", "looks", "waits_to_go", "not_accepted"], (k) => { S.online = k !== "waits_to_go" && k !== "cover_waits"; panel(); seed(); S.said = ""; TOLD = null; S.view = k === "waits_to_go" || k === "not_accepted" ? "sharing" : k === "bills" || k === "cover_waits" || k === "cover_card" ? "cover" : k === "child" ? "records" : k as View; if (k === "cover_waits") act("look:K-2"); if (k === "not_accepted") SAND.no.set("lake", "soon"); if (k === "cover_card") S.show = true; if (k === "child") { S.code = CODE; S.child = true; act("link"); } if (k === "visit") S.id = MINE.visits(dayOf)[0]?.id ?? ""; if (k === "test") { SAND.records.push(SAND.codes.get(CODE)!); void round(); S.id = MINE.tests().find((x) => x.test === "glucose")?.id ?? ""; } draw(); if (S.view === "sharing" && k !== "sharing") act("share:lake"); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();

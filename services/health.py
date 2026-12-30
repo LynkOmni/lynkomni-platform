@@ -25,6 +25,7 @@ import time
 from contract.tools.validate_contract import uuid7
 from core import health_cloud as H
 from core import health_rules as HR
+from core import regions
 from core.secrethash import lookup_digest
 from services import speech
 
@@ -75,6 +76,8 @@ class HealthCloud:
         create table if not exists hc_fresh(n integer primary key autoincrement, owner text, box blob);
         create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
         create table if not exists hc_names(place text, p text, box blob, primary key(place, p));
+        create table if not exists hc_claimed(place text, claim text, p text, bill text, line integer, primary key(place, claim));
+        create table if not exists hc_pay(link text primary key, place text, p text, bill text);
         create table if not exists hc_details(place text, p text, box blob, primary key(place, p));
         create table if not exists hc_joined(place text, gone text, keep text, at integer, dev text, num integer, primary key(place, gone));
         create table if not exists hc_moved(place text, oid text, owner text, box blob, primary key(place, oid));
@@ -251,6 +254,11 @@ class HealthCloud:
                 s.db.execute("insert or replace into hc_joined values(?,?,?,?,?,?)", (place, gone, op["p"] if op["kind"] == "joined" else None, *key))
             if op["kind"] == "parted":
                 s._part(place, op, gone)
+        if op["kind"] in ("cash", "back", "bill_off", "covered"):      # what is owed has changed, so an address that asks for the old amount stops
+            s._stop_links(place, str(op["d"].get("bill")), op["by"], s._t(None))
+        if op["kind"] == "bill" and isinstance(op["d"].get("lines"), list):
+            for i in range(min(len(op["d"]["lines"]), H.CARE["chart"]["bills"]["most_lines"])):
+                s.db.execute("insert or ignore into hc_claimed values(?,?,?,?,?)", (place, H.claim_of(op["id"], i), op["p"], op["id"], i))
         s._new(place, "entry", place, op)
         return n
 
@@ -811,7 +819,7 @@ class HealthCloud:
             s.db.execute("update hc_rows set box=null where owner=?", (o,))
             s.db.execute("update hc_moved set box=null where owner=?", (o,))
             s.db.execute("delete from hc_keys where owner=?", (o,))
-            for table in ("hc_names", "hc_details"):
+            for table in ("hc_names", "hc_details", "hc_claimed", "hc_pay"):
                 s.db.execute(f"delete from {table} where place=? and p=?", (place, o.rsplit("/", 1)[1]))
         s.db.execute("delete from hc_links where place=? and p=?", (place, p))
         for f in s.on_erase:
@@ -999,6 +1007,10 @@ class HealthCloud:
             raise ValueError(why)
         x["history"].append({"state": to, "at": t, "by": d.get("by"), "d": d})
         s._write(kind, lid, sender, receiver, to, x, t)
+        if kind == "claim" and to in ("approved", "part_approved"):       # the person owes only what the insurer does not pay
+            r = s.db.execute("select p, bill, line from hc_claimed where place=? and claim=?", (sender, lid)).fetchone()
+            if r:
+                s._own(sender, "cloud", r[0], "covered", {"bill": r[1], "line": r[2], "cents": d["pays"], "claim": lid}, t)
         s.db.commit()
         s.flush(t)
         return {"state": to, "again": False}
@@ -1088,8 +1100,8 @@ class HealthCloud:
             if link and s.allows(place, "insurer_link"):
                 insurer, member = str(link.get("insurer")), str(link.get("member"))
                 covers.setdefault((insurer, member.strip().upper()), {"insurer": insurer, "member": member, **s._my_state(insurer, member, t)})
-            for bill in (op["id"] for op in ops if op["kind"] == "bill"):
-                claims += s._my_claims(place, H.claim_of(bill))
+            for lid in s._claims_of(ops):
+                claims += s._my_claims(place, lid)
         return {"covers": list(covers.values()), "claims": sorted(claims, key=lambda c: (-c["day"], c["id"]))}
 
     def _my_state(s, insurer, member, t):
@@ -1102,6 +1114,59 @@ class HealthCloud:
         m = s._cover(insurer, "member", k)
         a = H.cover_answer(insurer, m, s._cover(insurer, "plan", m["plan"]) if m else None, "", day, s._used(insurer, k, m, day))
         return {"state": a["state"], "paid_to": m["paid_to"] if m else None, "left_cents": a["left_cents"]}
+
+    @staticmethod
+    def _claims_of(ops):
+        return [H.claim_of(op["id"], i) for op in ops if op["kind"] == "bill" for i in range(len(op["d"].get("lines") or [0]))]
+
+    # ---- paying a bill: the person pays the place through its licensed payment partner, never LynkOmni
+    def pay_link(s, place, by, p, bill, now=None):
+        """A pay link for what is still owed on one bill. It carries an amount and the place's name, never for whom or for what. The code is
+        in the address only; an older link of the same bill stops, unless a payment on it still waits for the partner."""
+        t = s._t(now)
+        left = H.bill_left(s._record(place, p), bill)
+        if left is None:
+            raise KeyError("unknown")
+        if left <= 0:
+            raise ValueError("nothing")
+        m = s._place(place)["merchant"]
+        if not s._stop_links(place, bill, by, t):
+            raise ValueError("wait")
+        r = s.p.checkout.make(m, "pay_link", by, amount=left, ref=f"HB-{secrets.token_hex(6)}", now=t)
+        s.db.execute("insert into hc_pay values(?,?,?,?)", (r["link"], place, p, bill))
+        s.db.commit()
+        return {"url": r["url"], "cents": left, "ready": bool(regions.enabled(s._place(place)["country"], "paylinks"))}
+
+    def _stop_links(s, place, bill, by, t):
+        """False while a payment on one of them still waits for the partner's answer."""
+        co, free = getattr(s.p, "checkout", None), True
+        for link, in s.db.execute("select link from hc_pay where place=? and bill=?", (place, bill)).fetchall():
+            if any(x["link"] == link and x["state"] == "asked" for x in co.pays.values()):
+                free = False
+            elif link in co.links and co.state(link, t) in ("open", "part_paid"):
+                co.stop(s._place(place)["merchant"], link, by, now=t)
+        return free
+
+    def desk_pay(s, device, by, p, bill, now=None):
+        return s.pay_link(s._staff_may(device, by, "bill", s._t(now)), by, p, bill, now)
+
+    def my_pay(s, account, place, bill, now=None):
+        """The same from the person's own phone, only for a bill of their own record."""
+        t = s._t(now)
+        for a, p in s._links(account, t):
+            if a == place:
+                op = next((o for o in s._record(a, p) if o["kind"] == "bill" and o["id"] == bill), None)
+                if op:
+                    return s.pay_link(place, "person", op["p"], bill, now)
+        raise KeyError("unknown")
+
+    def paid(s, pay, t):
+        """The payment partner said yes (services/checkout.py on_answer). Written once, by the cloud alone."""
+        r = s.db.execute("select place, p, bill from hc_pay where link=?", (pay["link"],)).fetchone()
+        if r and pay["state"] == "confirmed":
+            s._own(r[0], "cloud", r[1], "paid", {"bill": r[2], "cents": pay["amount"], "ref": pay["id"]}, int(t))
+            s.db.commit()
+            s.flush(int(t))
 
     def _my_claims(s, place, lid):
         out = []
@@ -1119,7 +1184,7 @@ class HealthCloud:
         once while it waits."""
         t = s._t(now)
         for a, p in s._links(account, t):
-            if a == place and any(op["kind"] == "bill" and H.claim_of(op["id"]) == claim for op in s._record(a, p)):
+            if a == place and claim in s._claims_of(s._record(a, p)):
                 break
         else:
             raise KeyError("unknown")

@@ -123,5 +123,17 @@
  "mh_lower": "Blood pressure, lower",
  "mh_oxygen": "Oxygen in the blood",
  "mh_weight": "Weight",
- "mh_height": "Height"
+ "mh_height": "Height",
+ "mb_insurer": "The insurer pays {amount}",
+ "mb_back": "To give back: {amount}",
+ "mb_wait": "Waiting for the payment partner",
+ "mb_cash": "Cash",
+ "mb_el": "Electronic payment",
+ "mb_total": "Total",
+ "mb_pay": "Pay",
+ "mb_due": "Still to pay",
+ "mb_bills": "Bills",
+ "mb_unpaid": "Unpaid",
+ "mb_how": "You pay through a licensed payment provider. LynkOmni never holds your money.",
+ "mb_off": "No longer valid"
 }

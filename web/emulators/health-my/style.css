@@ -53,3 +53,5 @@
 .tag .up { transform: rotate(180deg); }
 .tick { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; } .tick input { inline-size: 22px; block-size: 22px; accent-color: var(--brand-primary); }
 .out-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .out-row .out-label { flex: 1 0 100%; color: var(--text-secondary); font-size: 13px; }
+/* a bill on the phone: the amounts stand under each other */
+.mbill { display: flex; flex-direction: column; gap: 6px; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); } .mbill dl { margin: 0; } .mbill dl > div { display: flex; justify-content: space-between; gap: 12px; padding-block: 3px; } .mbill dt { min-inline-size: 0; overflow-wrap: anywhere; } .mbill dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; } .mbill .mrow { border: 0; padding: 0; }

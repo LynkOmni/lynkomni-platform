@@ -180,6 +180,7 @@ class Platform(_Base):
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
         from services.health import HealthCloud
+        s.checkout.on_answer.append(lambda pay, t: s.health.paid(pay, t))      # a person's bill at a health place, once the payment partner said yes
         s.health = HealthCloud(s)                             # LynkMedix in the cloud: one safe record per place, and letters to insurers and suppliers (MED, section 9C)
         from services.plan_calls import PlanCalls
         s.plan_calls = PlanCalls(s.health)                    # a clinic's medicine plan by phone call, for a person with a button phone (MED-31)

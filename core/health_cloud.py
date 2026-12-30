@@ -247,10 +247,30 @@ def member_ok(x):
             and all(_count(x[k]) and x[k] < 1_000_000 for k in ("from", "paid_to", "grace")) and (x["ended"] is None or (_count(x["ended"]) and x["ended"] < 1_000_000)) and (x["employer"] is None or _word(x["employer"])))
 
 
-def claim_of(bill):
+def claim_of(bill, line=0):
     """The number of the claim that belongs to one bill (ts/src/medlink.ts medClaimId): so a person's claims are found by their own bills,
     never by a member number that somebody may have typed wrongly."""
-    return f"K-{bill.replace(':', '-', 1).upper()}"
+    return f"K-{bill.replace(':', '-', 1).upper()}" + (f"-{line + 1}" if line else "")
+
+
+def bill_left(ops, bill):
+    """What the person still owes on one bill (ts/src/medbill.ts medBills); None when there is no such bill or it was made invalid."""
+    left, part = None, {}
+    for o in ops:
+        if o["id"] == bill and o["kind"] == "bill":
+            left = o["d"]["cents"]
+    for o in ops:
+        if left is None or o["d"].get("bill") != bill:
+            continue
+        if o["kind"] == "bill_off":
+            return None
+        if o["kind"] in ("cash", "paid"):
+            left -= o["d"]["cents"]
+        elif o["kind"] == "back":
+            left += o["d"]["cents"]
+        elif o["kind"] == "covered":
+            part[str(o["d"].get("line", ""))] = o["d"]["cents"]
+    return None if left is None else left - sum(part.values())
 
 
 def cover_state(m, plan, code, day):

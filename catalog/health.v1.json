@@ -226,6 +226,11 @@
   "letter": [
    "doctor",
    "clinical_lead"
+  ],
+  "prices": [
+   "owner",
+   "clinical_lead",
+   "billing"
   ]
  },
  "always_together": [
@@ -1328,6 +1333,18 @@
   ],
   "most_ready": 40,
   "sick_note_never_says_why": true,
-  "a_yes_can_be_taken_back": true
+  "a_yes_can_be_taken_back": true,
+  "bills": {
+   "note": "The person pays the place, never LynkOmni. Cash counts at once; a card or phone payment only when the payment partner confirmed it, and the insurer's part only when the insurer said yes.",
+   "most_lines": 40,
+   "most_of_one": 999,
+   "most_prices": 2000,
+   "paid_only_by_the_partner": true,
+   "link_never_says": [
+    "what",
+    "patient",
+    "reason"
+   ]
+  }
  }
 }
