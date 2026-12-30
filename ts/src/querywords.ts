@@ -64,6 +64,16 @@ const QW_JOINED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\
 const qwTerms = (w: string): string[] => {
   const cut = (x: string): string[] => (QW_JOINED.test(x) && "Segmenter" in Intl ? [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(x)].map((y) => y.segment).flatMap((y) => (/^[\u3400-\u9fff]{3,}$/.test(y) ? [y, ...Array.from({ length: y.length - 1 }, (_, i) => y.slice(i, i + 2))] : [y])) : [x]);
   return [...new Set(w.split(/[^\p{L}\p{N}\p{M}+#]+/u).flatMap(cut))].filter((x) => /[\u3400-\u9fff]/.test(x) || [...x].length > 2); };
+/** What changed between two texts: runs of words both hold, only the old one holds, and only the new one holds. Writing without spaces is compared letter by letter. */
+export function qyTextRuns(was: string, now: string): [kind: "same" | "out" | "in", text: string][] {
+  const cut = (x: string): string[] => x.split(/\s+/).filter(Boolean).flatMap((w) => (QW_JOINED.test(w) ? [...w].map((c, i) => (i ? "\u0000" : "") + c) : [w])), a = cut(was), b = cut(now), out: ["same" | "out" | "in", string][] = [];
+  const add = (k: "same" | "out" | "in", l: string[]): void => { if (!l.length) return; const last = out[out.length - 1]; if (last?.[0] === k) last[1] += ` ${l.join(" ")}`; else out.push([k, l.join(" ")]); };
+  let s = 0; while (s < a.length && s < b.length && a[s] === b[s]) s++; let e = 0; while (e < a.length - s && e < b.length - s && a[a.length - 1 - e] === b[b.length - 1 - e]) e++;
+  add("same", a.slice(0, s)); const x = a.slice(s, a.length - e), y = b.slice(s, b.length - e), W = y.length + 1;
+  if (x.length * y.length > 4_000_000) { add("out", x); add("in", y); }          // two texts with little in common: shown whole, so a weak phone never waits
+  else { const m = new Uint16Array((x.length + 1) * W); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) m[i * W + j] = x[i] === y[j] ? m[(i + 1) * W + j + 1]! + 1 : Math.max(m[(i + 1) * W + j]!, m[i * W + j + 1]!); let i = 0, j = 0; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { add("same", [x[i]!]); i++; j++; } else if (j >= y.length || (i < x.length && m[(i + 1) * W + j]! >= m[i * W + j + 1]!)) add("out", [x[i++]!]); else add("in", [y[j++]!]); } }
+  add("same", a.slice(a.length - e)); return out.map(([k, v]) => [k, v.replace(/ \u0000/g, "").replace(/\u0000/g, "")]);
+}
 /** Words that belong together by the terms they share (catalog "together"), the largest group first. The words keep the order they came in. */
 export function qyTogether(list: readonly string[], least: number = QUERY_REG.together.least): QyShare[] {
   const R = QUERY_REG.together, words = [...new Set(list)], by = new Map<string, Set<number>>(); words.forEach((w, i) => { for (const x of qwTerms(w)) (by.get(x) ?? by.set(x, new Set()).get(x)!).add(i); });

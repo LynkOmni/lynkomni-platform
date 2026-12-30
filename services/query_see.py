@@ -537,7 +537,7 @@ class QuerySee:
 
     def _page(s, owner, site, address, path, day, shown):
         """Everything known about one page, when it is asked for alone (catalog "table")."""
-        many = lambda sql, *a: s.db.execute(sql, a).fetchall(); me = (owner, site); T = Q.REG["table"]
+        many = lambda sql, *a: s.db.execute(sql, a).fetchall(); one_ = lambda sql, *a: s.db.execute(sql, a).fetchone(); me = (owner, site); T = Q.REG["table"]
         w = many("select title, about, own_title, own_about, picture, links, taps from qy_web where owner=? and site=? and address=?", *me, address)
         words = many("select word, sum(case when day>=? then shows else 0 end) n, sum(case when day>=? then clicks else 0 end) c, sum(case when day<? then clicks else 0 end) b from qy_shown where owner=? and site=? and page=? and day between ? and ? group by word order by max(c, b) desc, n desc, word limit ?", *[day(27)] * 3, *me, address, day(55), day(0), T["words"])
         own = many("select distinct 1 from qy_linklist where owner=? and site=? and of=''", *me); out = many("select address from qy_link where owner=? and site=? and of='' and target=? and last_day=(select day from qy_linklist where owner=? and site=? and of='')", *me, address, *me)
@@ -552,6 +552,7 @@ class QuerySee:
                 "named": [urllib.parse.urlsplit(a).path or "/" for a, in many("select address from qy_inside where owner=? and site=? and target=? order by address limit ?", *me, address, T["changes"])],
                 "twins": [p for p, in many("select path from qy_twin where owner=? and site=? and address<>? and own=(select own from qy_twin where owner=? and site=? and address=?) order by path limit ?", *me, address, *me, address, T["changes"])],
                 "out": s._links_of(owner, site, address),
+                "text": dict(zip(("day", "was", "now"), tw)) if (tw := one_("select w.day, w.words, l.words from qy_was w join qy_list l on l.owner=w.owner and l.address=w.address where w.owner=? and w.address=?", owner, address)) else None,
                 "outside": len({s.q.host_of(a) for a, in out}) if own else None}
 
     def _links_of(s, owner, site, address):

@@ -256,6 +256,7 @@ class QueryCloud:
         create table if not exists qy_elsewhere(owner text, site text, host text, day text, n integer, primary key(owner, site, host, day)) without rowid;
         create table if not exists qy_minute(site_key text primary key, minute integer, n integer);
         create table if not exists qy_key(site_key text primary key, owner text, site text, on_since integer);
+        create table if not exists qy_was(owner text, site text, address text, day text, words text, primary key(owner, address)) without rowid;
         create table if not exists qy_list(owner text, address text, site text, title text, heads text, words text, read_at integer, primary key(owner, address));
         create table if not exists qy_draft(id integer primary key, owner text, kind text, about text, made integer, state text, by_who text);""")
         from services.query_keep import QueryKeep
@@ -619,9 +620,12 @@ class QueryCloud:
     def _keep_page(s, owner, address, title, heads, words, hidden, now=None):
         site = (urllib.parse.urlsplit(address).hostname or "").lower().removeprefix("www.")
         s._site(owner, site)
+        old = s.db.execute("select words from qy_list where owner=? and address=?", (owner, address)).fetchone(); text = words.strip()[:REG["search_box"]["text_max"]]
+        if hidden or not title.strip(): s.db.execute("delete from qy_was where owner=? and address=?", (owner, address))
+        elif old and old[0] != text: s.db.execute("insert or replace into qy_was values(?,?,?,?,?)", (owner, site, address, time.strftime("%Y-%m-%d", time.gmtime(_now(now))), old[0]))          # the text before the last change, to set beside the new one
         s.db.execute("delete from qy_list where owner=? and address=?", (owner, address))
         if s.db.execute("select count(*) from qy_list where owner=? and site=?", (owner, site)).fetchone()[0] >= REG["search_box"]["pages"]: return
-        if not hidden and title.strip(): s.db.execute("insert into qy_list values(?,?,?,?,?,?,?)", (owner, address, site, title.strip()[:300], heads.strip()[:1000], words.strip()[:REG["search_box"]["text_max"]], _now(now)))
+        if not hidden and title.strip(): s.db.execute("insert into qy_list values(?,?,?,?,?,?,?)", (owner, address, site, title.strip()[:300], heads.strip()[:1000], text, _now(now)))
 
     def pages(s, key):
         """The list the search box reads: public pages only, already on the customer's website."""
@@ -668,7 +672,7 @@ class QueryCloud:
         for x, at in (("qy_log", "at"), ("qy_text", "at"), ("qy_run", "ended"), ("qy_once", "at"), ("qy_robots", "read_at")): s.db.execute(f"delete from {x} where {at}<?", (old,))
         for x in ("qy_used", "qy_reported", "qy_band"): s.db.execute(f"delete from {x} where month<?", (day[:7],))
         s.db.execute("delete from qy_draft where state<>'draft' and made<?", (old,)); s.db.execute("delete from qy_pace where next_at<?", (t - 30 * DAY,))
-        s.db.execute("delete from qy_letgo where at<?", (t - K["word_back_days"] * DAY,))
+        s.db.execute("delete from qy_letgo where at<?", (t - K["word_back_days"] * DAY,)); s.db.execute("delete from qy_was where day<?", (time.strftime("%Y-%m-%d", time.gmtime(t - REG["table"]["was_days"] * DAY)),))
         for x in ("qy_invite", "qy_ticket"): s.db.execute(f"delete from {x} where ends<?", (t,))
         s.db.execute("delete from qy_page where seen_at<? and json_extract(answer,'$.status')>=400", (t - K["gone_page_days"] * DAY,))
         s.db.execute("delete from qy_change where rowid in (select c.rowid from qy_change c join (select owner, device, max(seq) m from qy_change group by owner, device) d on d.owner=c.owner and d.device=c.device where c.seq<=d.m-?)", (K["changes_a_device"],)); s.db.commit()

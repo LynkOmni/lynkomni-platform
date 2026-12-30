@@ -244,7 +244,7 @@
   "rows": 50
  },
  "answers": {
-  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "every": [7, 14, 28], "both_shown": 20,
+  "quote_letters": 300, "quotes_shown": 5, "searches_most": 10, "searches_shown": 20, "lost_days": 28, "groups_max": 20, "paths_shown": 50, "every": [7, 14, 28], "both_shown": 20,
   "repeat_min": 3,
   "weeks": 13,
   "again_days": 14,
@@ -311,7 +311,7 @@
    "ip": ["clientip", "c-ip", "cliip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
    "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts", "reqtimesec"]
   },
-  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
+  "search": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot"], "assistant": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot"], "page_weeks": 60, "page_rule": "Which own pages search robots read, as totals for each page and week, only for pages the website check knows and never for a visit whose address shows that the name is false. A page counts as not read only when the log reaches back the whole 28 days.", "batch_bytes": 5000000,
   "batch_open_bytes": 50000000,
   "line_letters": 20000,
   "days_back": 7,
@@ -3916,7 +3916,7 @@
   "rule": "How the business's own pages hang together, from the last website check: how many taps each is from the start page, which pages are linked most, which are far away, and which no page links to. The most visited come first, because they lose most."
  },
  "table": {
-  "plain_letters": 1000000, "plain_about": 160,
+  "was_days": 180, "plain_letters": 1000000, "plain_about": 160,
   "beside_shown": 50, "beside_words_pct": 30, "flow_pages": 200,
   "words": 10,
   "group_pages": 20,

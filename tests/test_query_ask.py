@@ -126,6 +126,23 @@ class Ask(unittest.TestCase):
         self.s.say = {"A": w("menu.good-oven.example", "a.example", "b.example"), "B": w("news.example", f"not{S}")}; self.a.step("m", T + 7 * Q.DAY); r = self.a.result("m", S, T + 7 * Q.DAY)["whose"]; self.assertEqual((r["now"], [x[1:] for x in r["weeks"]]), ([2, 3, 5], [[2, 2, 1], [0, 1, 4]]))
         self.assertIsNone(self.a.result("m", S, T + 120 * Q.DAY)["whose"], "nothing in the time looked at")
 
+    def test_own_pages_facts_told_right_and_groups_beside_the_time_before(self):
+        """By hand. Three questions about one fact in two rounds 28 days apart: 3 right of 3, then 1 right, 1 other, 1 unsure: 4 of 5. In the last round /rye is a source of two answers (twice in one counts once), and one answer neither names the business nor uses its pages."""
+        self.go("name", name="Ama's Bread", mine=True); self.go("fact", name="Price", value="3,500", pages=[]); w = lambda t, *l: {"ok": True, "text": t, "cited": [f"https://{S}{p}" for p in l]}
+        for i in range(3): self.go("question", question=f"Q{i}?", fact=None); self.go("askwho", question=f"Q{i}?", assistants=None, group="Bread")
+        self.on(); self.assertIsNone(self.a.paths("m", S, T)); self.s.say = {f"Q{i}?": w("Ama's Bread.", "/cakes") for i in range(3)}; self.a.step("m", T)
+        set_ = lambda day, how: [self.q.db.execute("update qy_answer set fact='Price', how=?, said=? where question=? and day=?", (h, x, f"Q{i}?", day)) for i, (h, x) in enumerate(how)]; d = lambda n: self.q.db.execute("select max(day) from qy_answer").fetchone()[0]
+        set_(d(0), [("right", "3,500")] * 3); self.assertIsNone(self.a.result("m", S, T)["facts"], "three answers are too few"); self.assertNotIn("month", self.a.result("m", S, T)["groups"][0])
+        later = T + 28 * Q.DAY; self.s.say = {"Q0?": w("Ama's Bread.", "/rye", "/rye"), "Q1?": w("Nobody.", "/rye", "/"), "Q2?": w("Nobody.")}; self.a.step("m", later); set_(d(0), [("by_hand", "3,500"), ("other", "3,200"), ("unsure", None)])
+        r = self.a.result("m", S, later); self.assertEqual((r["facts"]["now"], r["facts"]["by"], r["facts"]["weeks"]), ([4, 5], [["Price", 4, 5]], []))
+        self.q.db.execute("insert into qy_visit(owner, site, day, page, source, device, views, visits) values('m',?,?,'/rye','assistant','phone',4,3)", (S, d(0))); self.q.db.execute("insert into qy_visit(owner, site, day, page, source, device, views, visits) values('m',?,?,'/rye','search','phone',9,9)", (S, d(0)))
+        self.assertEqual(self.a.paths("m", S, later), {"all": 2, "rows": [["/rye", None, 2, 3], ["/", None, 1, 0]]}, "without a log nobody says a robot read nothing")
+        self.q.logs.by_assistants = lambda *x: {"/rye": 7, "/old": 2}; self.assertEqual(self.a.paths("m", S, later)["rows"], [["/rye", 7, 2, 3], ["/", 0, 1, 0], ["/old", 2, 0, 0]])
+        for i in range(3, 6): self.go("question", question=f"Q{i}?", fact=None); self.go("askwho", question=f"Q{i}?", assistants=None, group="Bread")
+        l = self.q.db.execute("select * from qy_answer").fetchall(); at = [c[1] for c in self.q.db.execute("pragma table_info(qy_answer)")].index("question"); no = [c[1] for c in self.q.db.execute("pragma table_info(qy_answer)")].index("id")
+        for x in l: x = list(x); x[no] = None; x[at] = x[at].replace("0", "3").replace("1", "4").replace("2", "5"); self.q.db.execute(f"insert into qy_answer values({','.join('?' * len(x))})", x)
+        self.assertEqual(self.a.result("m", S, later)["groups"][0]["month"], [[6, 4], [6, 6]])
+
     def test_a_refused_key_stops_and_a_busy_one_waits(self):
         self.go("question", question="A", fact=None); self.on(); self.s.say = {"A": {"ok": False, "why": "busy"}}; self.assertEqual(self.a.step("m", T), 0); self.assertEqual(self.a.accounts("m", T)[0]["state"], "on"); self.s.say = {"A": {"ok": False, "why": "key"}}; self.a.step("m", T); self.assertEqual(self.a.accounts("m", T)[0]["state"], "key"); n = len(self.s.asked); self.a.step("m", T); self.assertEqual(len(self.s.asked), n)
         self.q.forget("m"); self.assertFalse([t for t in A.QueryAsk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])

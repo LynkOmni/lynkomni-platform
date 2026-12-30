@@ -126,6 +126,12 @@ class See(unittest.TestCase):
         self.go("unfollow", word="oat cake"); self.go("follow", words=["oat cake"]); self.assertEqual(k.let_go("m", S, T), [], "followed again by hand")
         self.go("unfollow", word="oat cake"); self.q.tidy_all(T + 31 * Q.DAY); self.assertEqual(d.execute("select count(*) from qy_letgo").fetchone()[0], 0)
 
+    def test_the_text_of_a_page_before_and_after_its_last_change(self):
+        at, keep = F + "rye", self.q._keep_page; self.q.db.execute("insert into qy_web(owner, site, address, path, title) values('m',?,?,'/rye','Rye')", (S, at)); text = lambda: self.s._page("m", S, at, "/rye", lambda n: day(n), False)["text"]
+        keep("m", at, "Rye", "", "One loaf costs 3,200.", False, T - Q.DAY); keep("m", at, "Rye", "", "One loaf costs 3,200.", False, T - Q.DAY); self.assertIsNone(text(), "read again, nothing changed")
+        keep("m", at, "Rye", "", "One loaf costs 3,500.", False, T); self.assertEqual(text(), {"day": day(0), "was": "One loaf costs 3,200.", "now": "One loaf costs 3,500."}); keep("m", at, "Rye", "", "One loaf costs 3,500.", False, T + Q.DAY); self.assertEqual(text()["day"], day(0))
+        self.q.tidy_all(T + 181 * Q.DAY); self.assertIsNone(text(), "after 180 days"); keep("m", at, "Rye", "", "Now 3,600.", False, T); keep("m", at, "Rye", "", "Hidden", True, T); self.assertEqual(self.q.db.execute("select count(*) from qy_was").fetchone()[0], 0, "a hidden page keeps no text")
+
     def test_own_groups_of_pages(self):
         """Cakes = /cakes and /easter; worked out by hand. A page counts once in a group and may stand in two."""
         db, day = self.q.db, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400))

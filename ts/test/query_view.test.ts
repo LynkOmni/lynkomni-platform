@@ -7,6 +7,7 @@ import { qyReadCites } from "../src/querycites.js";
 import { qySift } from "../src/querysift.js";
 import { qyBranchSpots } from "../src/queryrank.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
+import { qyTextRuns } from "../src/querywords.js";
 import { qsWorld } from "../src/querysample.js";
 import { qyLow } from "../src/querylive.js";
 
@@ -134,6 +135,18 @@ test("own groups of questions, who is ahead, words beside names, and websites be
   assert.match(h, /My business: 4 · Good Oven: 9 · Sun Bakery: 5 · Answers: 12/); assert.match(h, /Negative words · My business: 3 · Good Oven: 5 · Sun Bakery: 1/); assert.match(h, /Assistant A: In 9 of 14 answers · Assistant B: In 2 of 6 answers/); assert.match(h, /Only you: 1 · You and others: 5/);
   const one = q.questions(S)[0]!.question; v.f["xsq"] = one; v.f["xsgroup"] = "  Bread   and rolls "; v.act("xsgrp"); assert.equal(q.questions(S)[0]!.group, "Bread and rolls"); assert.equal(q.askWho("Ama", S, one, "sample-b", ["sample-a", "sample-b"]).ok, true); assert.equal(q.askFrom("Ama", S, one, "KE").ok, true);
   assert.deepEqual(q.questions(S)[0], { question: one, fact: q.questions(S)[0]!.fact, who: ["sample-a"], country: "KE", group: "Bread and rolls" }, "each part stays when another changes"); assert.match(plain(), /Bread and rolls · KE/); q.addQuestions("Ama", S, [one], null); assert.deepEqual(q.questions(S).find((x) => x.question === one), { question: one, fact: null, who: ["sample-a"], country: "KE", group: "Bread and rolls" }, "typed again it keeps its parts"); assert.equal(q.askGroup("Ama", S, one, "").ok, true); assert.equal("group" in q.questions(S).find((x) => x.question === one)!, false); assert.deepEqual(q.askGroup("Ama", S, "Not asked", "x"), { ok: false, why: "not_found" });
+});
+test("own pages and assistants, facts told right, groups beside the time before, and suggested groups", () => {
+  const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); const h = plain();
+  assert.match(h, /<th scope="row">\/rye<\/th><td class="n" data-l="Read by AI robots">34<\/td><td class="n" data-l="Answers that use it">9<\/td><td class="n" data-l="Visits from AI">12<\/td>/); assert.match(h, /Right in 4 of 7 answers/); assert.match(h, /Last 28 days: 5 of 7\. The 28 days before: 3 of 6\./);
+  w.ai!.result!.paths!.rows[0]![1] = null; assert.match(plain(), /data-l="Read by AI robots">–</, "no log: nothing is said");
+  q.addQuestions("Ama", S, ["Where is good oat bread?", "Who bakes oat bread at night?"], null); const at = plain(), i = Number(/data-qy="xsall:(\d+)" aria-label="Make this group: (?:[^"]*bread|oat[^"]*)"/.exec(at)?.[1]); assert.ok(i >= 0, "questions that share words are put forward"); q.log.length = 0; v.act(`xsall:${i}`);
+  const g = q.questions(S).filter((x) => x.group && /bread|oat/.test(x.group)); assert.ok(g.length >= 2); assert.equal(plain().includes(`Make this group: ${g[0]!.group}"`), false, "a group that exists is not put forward again");
+});
+test("the text of a page before and after its last change, side by side", () => {
+  assert.deepEqual(qyTextRuns("One loaf costs 3,200 today", "One rye loaf costs 3,500 today"), [["same", "One"], ["in", "rye"], ["same", "loaf costs"], ["out", "3,200"], ["in", "3,500"], ["same", "today"]]);
+  assert.deepEqual(qyTextRuns("今日はパン", "今日は米"), [["same", "今日は"], ["out", "パン"], ["in", "米"]]); assert.deepEqual(qyTextRuns("", "a"), [["in", "a"]]); assert.deepEqual(qyTextRuns("a b", "a b"), [["same", "a b"]]);
+  const v = make(); v.act("go:tools"); v.f["tbin"] = "/rye"; v.act("table"); const h = v.draw().replace(/[\u2066-\u2069]/g, ""); assert.match(h, /<del>3,200<\/del>/); assert.match(h, /<ins>3,500<\/ins>/); assert.doesNotMatch(h, /<ins>3,200/);
 });
 test("whole answers, questions people ask, answers without the own website, fading pages and pages only read", () => {
   const v = make(), w = (v as unknown as { w: ReturnType<typeof qsWorld> }).w, q = w.live, S = w.site, plain = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.act("go:answers"); let h = plain();
