@@ -18,6 +18,7 @@ const SHAPE = [[
   "CREATE INDEX goes_ref ON goes (ref) WHERE ref != ''",
   "CREATE INDEX outs_over ON outs (over) WHERE over IS NOT NULL",
 ], ["CREATE TABLE sums (day INTEGER NOT NULL, domain TEXT NOT NULL, cause TEXT NOT NULL, n INTEGER NOT NULL, words TEXT NOT NULL, fresh INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (day, domain, cause)) WITHOUT ROWID", "CREATE INDEX sums_fresh ON sums (day) WHERE fresh = 1", "CREATE INDEX goes_late ON goes (domain) WHERE state = 'open' AND told != ''", "CREATE TABLE sums_late (one INTEGER PRIMARY KEY CHECK (one = 1), was TEXT NOT NULL)"], ["ALTER TABLE goes ADD COLUMN line INTEGER"]];
+/** For the figures a closed mailbox is an address that nobody has any more. */ const outOf = (c: Cause): Cause => c === "shut" ? "nobody" : c;
 export class Outbox {
   constructor(private s: Sql) { shape(s, "outbox", SHAPE); }
   has(key: string): boolean { return one(this.s, "SELECT 1 FROM outs WHERE key = ?", key) !== undefined; }
@@ -69,14 +70,14 @@ export class Outbox {
     this.s.tx(() => {
       for (const n of t.news) {                                                                       // the sums change in the same moment, so nothing counts twice
         const g = one<{ domain: string; told: string; code: number; words: string }>(this.s, "SELECT domain, told, code, words FROM goes WHERE out = ? AND address = ?", t.out, n.address); if (!g) continue; const day = Math.floor(now / 86_400_000), add = (cause: Cause | "", c: number, words = ""): void => { this.s.run("INSERT INTO sums (day, domain, cause, n, words) VALUES (?, ?, ?, ?, ?) ON CONFLICT (day, domain, cause) DO UPDATE SET n = n + excluded.n, words = CASE WHEN excluded.words = '' THEN words ELSE excluded.words END, fresh = 1", day, g.domain, cause, c, words); };
-        if (n.state !== g.told && n.state !== "late") { if (n.state === "there") add("", 1); if (n.state === "refused") { if (g.told === "there") add("", -1); add(causeOf({ state: "refused", code: g.code, words: g.words }) || "other", 1, g.words); } }
+        if (n.state !== g.told && n.state !== "late") { if (n.state === "there") add("", 1); if (n.state === "refused") { if (g.told === "there") add("", -1); add(outOf(causeOf({ state: "refused", code: g.code, words: g.words }) || "other"), 1, g.words); } }
         this.s.run("UPDATE goes SET told = ? WHERE out = ? AND address = ?", n.state, t.out, n.address);
       }
       if (t.over) this.s.run("UPDATE outs SET over = ? WHERE n = ?", now, t.out); });
   }
   /** The sums that changed since they were last handed on, with how many wait for a slow service now. Null when nothing changed. */
   tally(): { rows: WentRow[]; mark: string } | null {
-    const late = new Map<string, WentRow>(); for (const g of this.s.all<{ domain: string; code: number; words: string }>("SELECT domain, code, words FROM goes WHERE state = 'open' AND told != '' LIMIT 20000")) { const cause = causeOf({ state: "late", code: g.code, words: g.words }) || "late", k = `${g.domain} ${cause}`, r = late.get(k); if (r) r.n++; else late.set(k, { day: 0, domain: g.domain, cause, n: 1, words: g.words }); }
+    const late = new Map<string, WentRow>(); for (const g of this.s.all<{ domain: string; code: number; words: string }>("SELECT domain, code, words FROM goes WHERE state = 'open' AND told != '' LIMIT 20000")) { const cause = outOf(causeOf({ state: "late", code: g.code, words: g.words }) || "late"), k = `${g.domain} ${cause}`, r = late.get(k); if (r) r.n++; else late.set(k, { day: 0, domain: g.domain, cause, n: 1, words: g.words }); }
     const waits = [...late.values()].sort((a, b) => a.domain.localeCompare(b.domain) || a.cause.localeCompare(b.cause)), mark = JSON.stringify(waits.map((r) => [r.domain, r.cause, r.n])), rows = this.s.all<WentRow>("SELECT day, domain, cause, n, words FROM sums WHERE fresh = 1 ORDER BY day LIMIT 2000").map((r) => ({ ...r }));
     return rows.length || mark !== (one<{ was: string }>(this.s, "SELECT was FROM sums_late")?.was ?? "[]") ? { rows: [...rows, ...waits], mark } : null;
   }

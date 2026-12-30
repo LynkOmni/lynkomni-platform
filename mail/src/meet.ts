@@ -25,7 +25,7 @@ export class Rooms {
   /** Takes a room away. Its times are given back, so the events that had it can be told. */
   drop(id: string): { home: string; uid: string }[] { need(this.all().some((r) => r.id === id), "room_unknown"); return this.s.tx(() => { const l = this.s.all<{ home: string; uid: string }>("SELECT DISTINCT home, uid FROM room_uses WHERE room = ?", id); this.s.run("DELETE FROM room_uses WHERE room = ?", id); this.s.run("DELETE FROM rooms WHERE id = ?", id); return l; }); }
   named(ids: string[]): RoomName[] { const l = this.all(); return [...new Set(ids)].map((id) => { const r = l.find((x) => x.id === id); need(r, "room_unknown"); return { id, name: r!.name }; }); }
-  private uses(room: string, from: number, to: number, but?: { home: string; uids: string[] }): { home: string; uid: string; taken: Taken[] }[] { return this.s.all<Row>("SELECT * FROM room_uses WHERE room = ? AND first < ? AND (last IS NULL OR last > ?)", room, to, from).filter((r) => !(but && r["home"] === but.home && but.uids.includes(r["uid"] as string))).map((r) => ({ home: r["home"] as string, uid: r["uid"] as string, taken: usedIn(JSON.parse(r["data"] as string) as RoomUse, from, to) })); }
+  private uses(room: string, from: number, to: number, but?: { home: string; uids: string[] }): { home: string; uid: string; taken: Taken[] }[] { return this.s.all<Row>("SELECT * FROM room_uses WHERE room = ? AND first < ? AND (last IS NULL OR last > ?) AND home NOT IN (SELECT id FROM mailboxes WHERE state = 'closed')", room, to, from).filter((r) => !(but && r["home"] === but.home && but.uids.includes(r["uid"] as string))).map((r) => ({ home: r["home"] as string, uid: r["uid"] as string, taken: usedIn(JSON.parse(r["data"] as string) as RoomUse, from, to) })); }
   taken(from: number, to: number, but?: { home: string; uids: string[] }): Map<string, Taken[]> { return new Map(this.all().map((r) => [r.id, joined(this.uses(r.id, from, to, but).flatMap((u) => u.taken))])); }
   /** What stands in a room from now on, for whoever looks after the rooms. */
   next(room: string, now: number, most = 50): { home: string; uid: string; start: number; end: number }[] { return this.uses(room, now, now + 60 * DAY).flatMap((u) => u.taken.map((t) => ({ home: u.home, uid: u.uid, start: t[0], end: t[1] }))).sort((a, b) => a.start - b.start).slice(0, most); }
@@ -41,6 +41,6 @@ export class Rooms {
     });
   }
   free(room: string, home: string, uid: string): void { this.s.run("DELETE FROM room_uses WHERE room = ? AND home = ? AND uid = ?", room, home, uid); }
-  /** A mailbox is gone, and with it what it had booked. */
-  gone(home: string): void { this.s.run("DELETE FROM room_uses WHERE home = ?", home); }
+  /** The rooms of a closed mailbox are free for the others. Opened again, it has them back, but not those somebody took meanwhile: the events that lost one. */
+  back(home: string, now: number): string[] { const l = this.s.all<Row>("SELECT uid, room, data FROM room_uses WHERE home = ? ORDER BY uid", home), by = new Map<string, RoomUse[]>(); for (const r of l) by.set(r["uid"] as string, [...(by.get(r["uid"] as string) ?? []), { ...JSON.parse(r["data"] as string) as RoomUse, rooms: [r["room"] as string] }]); return by.size ? this.keep(home, [...by].map(([uid, uses]) => ({ uid, uses })), now, true) : []; }
 }

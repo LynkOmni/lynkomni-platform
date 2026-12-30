@@ -11,7 +11,7 @@ import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward, type SealAt, SealsApart, type Whole } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
-import { Smarts, type SmartState } from "./smart.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
+import { Smarts, type SmartState } from "./smart.js"; import { Shut, type Missed, type ShutBox } from "./shut.js"; import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report, type LineRule } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -68,8 +68,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private keys: Keys; private sso: SsoBook; private plan: PlanBook; private grow: GrowBook; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private twos: Twos; private fences: FenceBook; private safe: SafeBook; private aims: TargetBook; private drill: DrillBook; private alikes: AlikeBook; private stoppedAt = new Map<string, number>(); private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private linked: Linked; private doors: Doors; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); shape(s, "bye", [BYE_STEP]); this.deeds = new Deeds(s); this.keys = new Keys(s); this.sso = new SsoBook(s); this.plan = new PlanBook(s); this.grow = new GrowBook(s); shape(s, "shared_own", [["CREATE TABLE shared_own (address TEXT PRIMARY KEY)"]]); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.fences = new FenceBook(s); this.safe = new SafeBook(s); this.aims = new TargetBook(s); this.drill = new DrillBook(s); this.alikes = new AlikeBook(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.linked = new Linked(s); this.doors = new Doors(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private shut: Shut; private keys: Keys; private sso: SsoBook; private plan: PlanBook; private grow: GrowBook; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private twos: Twos; private fences: FenceBook; private safe: SafeBook; private aims: TargetBook; private drill: DrillBook; private alikes: AlikeBook; private stoppedAt = new Map<string, number>(); private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private linked: Linked; private doors: Doors; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); shape(s, "bye", [BYE_STEP]); this.shut = new Shut(s); this.deeds = new Deeds(s); this.keys = new Keys(s); this.sso = new SsoBook(s); this.plan = new PlanBook(s); this.grow = new GrowBook(s); shape(s, "shared_own", [["CREATE TABLE shared_own (address TEXT PRIMARY KEY)"]]); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.fences = new FenceBook(s); this.safe = new SafeBook(s); this.aims = new TargetBook(s); this.drill = new DrillBook(s); this.alikes = new AlikeBook(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.linked = new Linked(s); this.doors = new Doors(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -165,7 +165,22 @@ export class Company {
   /** The addresses of the people here who carry this name, when the email does not come from one of them: a stranger who signs as the boss. */
   called(name: string, from: string): string[] { const n = name.normalize("NFKC").replace(/\s+/g, " ").trim(); if (n.length < 5 || !n.includes(" ") || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", plain(from))) return []; return this.s.all<{ address: string }>("SELECT address FROM mailboxes WHERE name = ? COLLATE NOCASE AND kind = 'person' AND state = 'on' LIMIT 5", n).map((r) => r.address); }
   mailboxes(): MailboxInfo[] { return this.s.all("SELECT * FROM mailboxes ORDER BY address").map(this.info); }
-  setState(id: string, state: MailboxInfo["state"]): void { this.mailbox(id); if (state === "closed") this.places.gone(id); this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); }
+  /** Closing takes nothing away: everything in it stays, and so do its names, its rights and its rooms, until it opens again. */
+  setState(id: string, state: MailboxInfo["state"], now = Date.now()): void { const was = this.mailbox(id).state; if (was === "closed" && state !== "closed") { this.openAgain([id], now, state); return; } this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); if (state === "closed" && was !== "closed") this.shut.put(id, now); }
+  /** Opens closed mailboxes, all of them or none. Answers with the meetings that lost their room to somebody else meanwhile. */
+  openAgain(ids: string[], now: number, state: "on" | "paused" = "on", by?: { who: string; device: string }): { count: number; lost: { home: string; uid: string }[] } {
+    return this.s.tx(() => {
+      const l = [...new Set(ids)].filter((id) => this.mailbox(id).state === "closed"), open = this.count("SELECT count(*) n FROM mailboxes WHERE state != 'closed'"); need(this.limits.mailboxes === null || open + l.length <= this.limits.mailboxes, "mailboxes_full", String(this.limits.mailboxes));
+      for (const id of l) { this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); this.shut.put(id, 0); if (by) this.deeds.note({ ...by, what: "run.box.state", about: { mailbox: id, state } }, now); } return { count: l.length, lost: l.flatMap((id) => this.places.back(id, now).map((uid) => ({ home: id, uid }))) };
+    });
+  }
+  shutBoxes(): { rows: ShutBox[]; again: ReturnType<Shut["again"]> } { return { rows: this.shut.boxes(), again: this.shut.again() }; }
+  shutAny(): boolean { return this.shut.any(); }
+  /** Who wrote to a mailbox while it was closed, and which of it arrived after all. */
+  missedIn(id: string, after = 0): { rows: Missed[]; next: number; missed: number; came: number } { this.mailbox(id); return this.shut.names(id, after); }
+  shutSoft(ids: string[], now: number): boolean { return this.shut.soft(ids, now); }
+  missed(ids: string[], family: string, sender: string, now: number): void { this.shut.miss(ids, family, sender, now); }
+  cameAfter(id: string, family: string, now: number): void { this.shut.came(id, family, now); }
   addAlias(mailbox: string, address: string): string {
     const o = this.ours(address); this.mailbox(mailbox); need(!this.isTaken(o.address), "address_taken", o.address);
     this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", o.address, mailbox); return o.address;
@@ -218,9 +233,9 @@ export class Company {
   stopsOut(): ReturnType<Stops["out"]> { return this.list.out(); }
   stopsTraded(sent: StopChange[], got: StopChange[], next: string): { more: boolean } { return this.list.traded(sent, got, next); }
 
-  /** Where an email to this address goes: the mailboxes of ours, and outside addresses a team holds. `found` false means nobody has it. */
-  route(address: string): { found: boolean; boxes: MailboxInfo[]; outside: string[]; via: "address" | "plus" | "team" | "catch_all" | "" } {
-    const boxes = new Map<string, MailboxInfo>(), outside = new Set<string>(), seen = new Set<string>();
+  /** Where an email to this address goes: the mailboxes of ours, and outside addresses a team holds. `found` false means that nobody gets it; `via` "" that nobody has it. `closed`: mailboxes it would have reached that are closed now. `waits`: one of these mailboxes still waits for an email that came while it was closed. */
+  route(address: string): { found: boolean; boxes: MailboxInfo[]; outside: string[]; closed: string[]; waits: boolean; via: "address" | "plus" | "team" | "catch_all" | "" } {
+    const boxes = new Map<string, MailboxInfo>(), outside = new Set<string>(), closed = new Set<string>(), seen = new Set<string>();
     let via: "address" | "plus" | "team" | "catch_all" | "" = "";
     const visit = (addr: string, top: boolean): void => {
       if (seen.has(addr) || seen.size > 20_000) return; seen.add(addr);                 // a team inside itself ends here
@@ -231,11 +246,11 @@ export class Company {
       const dom = one<{ catch_all: string | null }>(this.s, "SELECT catch_all FROM domains WHERE name = ?", domainOf(addr));
       if (!r && dom?.catch_all) { r = { mailbox: dom.catch_all, team: null }; if (top) via = "catch_all"; }
       if (r?.team) { for (const m of this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", r.team)) for (const to of this.filled(m.member)) visit(to, false); return; }
-      if (r?.mailbox) { const m = this.mailbox(r.mailbox); if (m.state !== "closed") boxes.set(m.id, m); return; }
+      if (r?.mailbox) { const m = this.mailbox(r.mailbox); if (m.state !== "closed") { boxes.set(m.id, m); return; } closed.add(m.id); const c = dom?.catch_all ? this.mailbox(dom.catch_all) : null; if (c && c.state !== "closed") { boxes.set(c.id, c); if (top) via = "catch_all"; } return; }
       if (!dom && !top) outside.add(addr);
     };
     visit(plain(address), true);
-    return { found: via !== "", boxes: [...boxes.values()], outside: [...outside], via };
+    return { found: boxes.size + outside.size > 0, boxes: [...boxes.values()], outside: [...outside], closed: [...closed], waits: [...boxes.keys()].some((id) => this.shut.awaits(id)), via };
   }
 
   /** Forwarding goes in levels: billing@ of a product to billing@ of the company, then finance@. Every level keeps its copy. */
@@ -276,7 +291,7 @@ export class Company {
   /** Whether an address may still be given to someone; says why not. */
   freeAddress(address: string): string { const o = this.ours(address); need(!this.isTaken(o.address), "address_taken", o.address); return o.address; }
   person(id: string): { id: string; name: string; role: string; phone: string; state: string; land: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
-  setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); if (state === "left") { this.roles.give(id, "", []); this.cases.left(id); this.aims.off(id); } this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
+  setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); if (state === "left") { this.roles.give(id, "", []); this.cases.left(id); this.aims.off(id); } this.s.tx(() => { if ((this.person(id)?.state ?? state) !== state) this.must.moved(id, state === "on"); this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
   /** A device that wants to be told while the app is closed. Ten for each person; the oldest makes room. */
   setPush(person: string, session: string, d: PushTo & { zone: string; words: { fresh: string; vip: string } }, now: number): void {
@@ -401,7 +416,7 @@ export class Company {
   dropKey(name: string): void { this.s.run("DELETE FROM keys WHERE name = ?", name); }
   claim(name: string, mailbox: string, now: number): boolean { this.s.run("INSERT OR IGNORE INTO claims (name, mailbox, at) VALUES (?, ?, ?)", name, mailbox, now); return one<{ mailbox: string }>(this.s, "SELECT mailbox FROM claims WHERE name = ?", name)!.mailbox === mailbox; }
   /** Once a day: what is over goes. `days` is how long the plan keeps the record of actions; null: always. */
-  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.s.run("DELETE FROM keys WHERE at < ?", now - 20 * 86_400_000); this.deeds.tidy(this.cases.any(now) ? null : days, now); }   // while a case is open the record of actions stays whole
+  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.s.run("DELETE FROM keys WHERE at < ?", now - 20 * 86_400_000); this.shut.tidy(now); this.deeds.tidy(this.cases.any(now) ? null : days, now); }   // while a case is open the record of actions stays whole
 
   // ---- who did what -------------------------------------------------------------------------------------------------------------------
   private nameOf = (person: string): string => this.person(person)?.name ?? person;
@@ -457,8 +472,8 @@ export class Company {
   mustReaders(id: string, read: boolean, after = "", limit = 200): { rows: MustReader[]; next: string } { return this.must.readers(id, read, after, limit); }
   /** Goes to everybody with a mailbox of their own, or to the people behind these group addresses; never to whoever sends it. */
   mustStart(id: string, mailbox: string, person: string, x: MustAsk, now: number): number {
-    need(Array.isArray(x.to) && x.to.length > 0 && x.to.length <= 500, "nobody_to_read"); const teams = this.teams(), all = x.to.includes("*"), own = this.s.all<{ person: string; mailbox: string }>("SELECT o.person, min(o.mailbox) mailbox FROM owners o JOIN people p ON p.id = o.person AND p.state = 'on' JOIN mailboxes m ON m.id = o.mailbox AND m.state != 'closed' WHERE o.person != ? GROUP BY o.person", person).map((r) => ({ ...r }));
-    const boxes = all ? null : new Set(x.to.flatMap((t) => { const g = teams.find((y) => y.id === t); need(g, "team_unknown", t); return this.route(g!.address).boxes.map((b) => this.holder(b.id)); })); return this.s.tx(() => this.must.start(id, mailbox, person, x, own.filter((r) => !boxes || boxes.has(r.person)), now));
+    need(Array.isArray(x.to) && x.to.length > 0 && x.to.length <= 500, "nobody_to_read"); const teams = this.teams(), all = x.to.includes("*");
+    const boxes = all ? null : new Set(x.to.flatMap((t) => { const g = teams.find((y) => y.id === t); need(g, "team_unknown", t); return this.route(g!.address).boxes.map((b) => this.holder(b.id)); })); return this.s.tx(() => this.must.start(id, mailbox, person, x, boxes, now));
   }
   // ---- names that look like ours
   private watched(): string[] { return this.domains().filter((d) => d.state === "on").map((d) => d.name); }
@@ -478,7 +493,8 @@ export class Company {
     const some = new Set([...past.flatMap((t) => this.drill.fell(t.slice(5))), ...x.to.filter((t) => t !== "*" && !t.startsWith("past:")).flatMap((t) => { const g = teams.find((y) => y.id === t); need(g, "team_unknown", t); return this.route(g!.address).boxes.map((b) => this.holder(b.id)).filter((p): p is string => !!p); })]);
     return this.s.tx(() => this.drill.start(id, person, x, x.to.includes("*") ? own : own.filter((r) => some.has(r.person)), (n, of) => (n + first) % of, now));
   }
-  drillNext(id: string, limit: number): { person: string; mailbox: string }[] { return this.drill.next(id, limit); }
+  drillNext(id: string, after: string, limit: number): { person: string; mailbox: string }[] { return this.drill.next(id, after, limit); }
+  drillDays(id: string, now: number): number { return this.drill.days(id, now); }
   drillHanded(id: string, people: string[]): void { this.s.tx(() => this.drill.handed(id, people)); }
   drillCopy(id: string, mailbox: string, now: number): { kind: Trick; name: string } | null { return this.drill.copy(id, mailbox, now); }
   drillCame(id: string, mailbox: string, now: number): void { this.drill.came(id, mailbox, now); }
@@ -486,13 +502,15 @@ export class Company {
   drillAnswered(person: string, kind: Trick, now: number): boolean { return this.drill.answered(person, kind, now); }
   drillMine(id: string, person: string, now: number): Practice | null { return this.drill.mine(id, person, now); }
   drillEnd(id: string): void { this.drill.end(id); }
-  mustNext(id: string, limit: number): { person: string; mailbox: string }[] { return this.must.next(id, limit); }
+  mustNext(id: string, after: string, limit: number): { person: string; mailbox: string }[] { return this.must.next(id, after, limit); }
+  mustEveryone(id: string, after: string, limit: number): MustReader[] { return this.must.everyone(id, after, limit); }
   mustHanded(id: string, people: string[]): void { this.s.tx(() => this.must.handed(id, people)); }
   mustCopy(id: string, mailbox: string): Must | null { return this.must.copy(id, mailbox); }
-  mustCame(id: string, mailbox: string, family: string, now: number): void { this.must.came(id, mailbox, family, now); }
-  mustRead(id: string, person: string, now: number): number { return this.must.read(id, person, now); }
+  mustCame(id: string, mailbox: string, family: string, now: number): void { this.s.tx(() => this.must.came(id, mailbox, family, now)); }
+  mustRead(id: string, person: string, now: number): number { return this.s.tx(() => this.must.read(id, person, now)); }
   mustMine(id: string, person: string): { mine: boolean; read: number | null; over: boolean } | null { return this.must.mine(id, person); }
-  mustLate(id: string, by: number): { person: string; mailbox: string; family: string }[] { return this.must.late(id, by); }
+  mustLate(id: string, by: number, after: string, limit: number): { person: string; mailbox: string; family: string }[] { return this.must.late(id, by, after, limit); }
+  mustLateCount(id: string, by: number): number { return this.must.lateCount(id, by); }
   mustAsked(id: string, people: string[]): void { this.s.tx(() => this.must.asked(id, people)); }
   mustOver(id: string): void { this.must.over(id); }
   // ---- automatic emails in the business's own name

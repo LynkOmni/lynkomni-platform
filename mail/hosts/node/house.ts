@@ -60,7 +60,7 @@ export class House implements World {
   async run(now: number): Promise<number> {
     let n = 0;
     while (this.queue.size || this.going.size) {
-      for (const k of [...this.queue]) { this.queue.delete(k); const [c, b] = k.split("/") as [string, string]; n += await this.post.work(c, b, now); }
+      for (const k of [...this.queue]) { this.queue.delete(k); const [c, b] = k.split("/") as [string, string]; n += await this.post.work(c, b, now); if (this.mailboxHere(c, b).jobs(now, 1).length) this.queue.add(k); }
       for (const k of [...this.going]) { this.going.delete(k); const [c, l] = k.split("/") as [string, string]; n += (await this.office?.work(c, l, now)) ?? 0; }
     }
     return n;

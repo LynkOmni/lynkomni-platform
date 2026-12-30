@@ -1310,20 +1310,20 @@ export class Mailbox {
     const w = this.rota.waiting(now, limit), given = this.talk.onThreads(w.rows.map((r) => r.thread)); return { count: w.count, late: w.late, kept: this.rota.report(30, now), rows: w.rows.map((r) => { const m = one<{ subject: string; from_name: string; from_address: string }>(this.s, "SELECT subject, from_name, from_address FROM messages WHERE id = ?", r.family); return { ...r, subject: m?.subject ?? "", from: { name: m?.from_name ?? "", address: m?.from_address ?? "" }, given: given.get(r.thread) ?? null }; }) };
   }
   /** A company message goes out from here: its people are asked for block by block. */
-  mustGo(id: string, step: number, now: number): void { this.s.tx(() => this.job("must", `must:${id}:${step}`, { id, step }, now)); }
+  mustGo(id: string, step: number, now: number, after = ""): void { this.s.tx(() => this.job("must", `must:${id}:${step}`, { id, step, after }, now)); }
   /** One is on its way to this mailbox: it comes at once, or in the morning on this person's own clock. */
   mustDue(id: string, morning: boolean, now: number): void { let at = now; if (morning) { const z = this.zone(), day = Math.floor(wallOf(now, z) / DAY) * DAY, hour = 3_600_000, eight = momentOf(day + 8 * hour, z); at = now < eight ? eight : now < momentOf(day + 17 * hour, z) ? now : momentOf(day + DAY + 8 * hour, z); } this.s.tx(() => this.job("must_mine", `must_mine:${id}`, { id }, at)); }
   /** One more look at the names that look like ours. */
   alikeGo(step: number, now: number): void { this.s.tx(() => this.job("alike", `alike:${Math.floor(now / DAY)}:${step}`, { step }, now)); }
   /** A practice of the company sets out from here, block by block. */
-  drillGo(id: string, step: number, now: number): void { this.s.tx(() => this.job("drill", `drill:${id}:${step}`, { id, step }, now)); }
+  drillGo(id: string, step: number, now: number, after = ""): void { this.s.tx(() => this.job("drill", `drill:${id}:${step}`, { id, step, after }, now)); }
   /** One comes to this mailbox on one of the next working days, at an hour people work, on this person's own clock. The day and the minute follow from the number, so asking twice gives the same. */
   drillDue(id: string, days: number, now: number): void {
     let h = 2166136261; for (const c of `${id}/${this.id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h = Math.imul(h ^ h >>> 15, 2246822507) >>> 0; h = (h ^ h >>> 13) >>> 0; const z = this.zone(), today = Math.floor(wallOf(now, z) / DAY) * DAY; let day = today, left = h % days; const minute = 540 + Math.floor(h / days) % 450, at = (): number => momentOf(day + minute * 60_000, z), free = (): boolean => { const w = new Date(day).getUTCDay(); return w === 0 || w === 6 || at() <= now; };
     while (free()) day += DAY; while (left-- > 0) { day += DAY; while (free()) day += DAY; } this.s.tx(() => this.job("drill_mine", `drill_mine:${id}`, { id }, at()));
   }
   /** Those who haven't read it are asked again at this time. */
-  mustAgain(id: string, n: number, at: number, once = false): void { this.s.tx(() => this.job("must_again", `must_again:${id}:${once ? "now" : "by"}:${n}`, { id, n, once }, at)); }
+  mustAgain(id: string, n: number, at: number, once = false, after = "", by = 0): void { this.s.tx(() => this.job("must_again", `must_again:${id}:${once ? "now" : "by"}:${n}${after ? `:${after}` : ""}`, { id, n, once, after, by }, at)); }
   /** It comes back to the top of the inbox, unread, and says so. */
   mustBack(family: string, now: number): void { const m = one<{ n: number; thread: number }>(this.s, "SELECT n, thread FROM messages WHERE id = ?", family); if (!m) return; this.s.tx(() => { this.past.now(now); this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, gone_at = NULL, read = 0 WHERE n = ?", m.n); this.settle([m.thread]); this.job("alert", `alert:must:${family}:${Math.floor(now / 60_000)}`, { family, vip: true }, now); }); }
   waitOf(thread: number, now: number): Waiter | null { return this.rota.of(thread, now); }

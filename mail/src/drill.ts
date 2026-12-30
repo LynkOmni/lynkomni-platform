@@ -32,7 +32,7 @@ const sums = (r: S): Sums => ({ all: r.a, came: r.c, pressed: r.p, answered: r.w
 export class DrillBook {
   constructor(private s: Sql) {
     shape(s, "drills", [["CREATE TABLE drills (id TEXT PRIMARY KEY, person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER NOT NULL, days INTEGER NOT NULL, names INTEGER NOT NULL, over INTEGER NOT NULL DEFAULT 0, kinds TEXT NOT NULL)",
-      "CREATE TABLE drill_people (drill TEXT NOT NULL, person TEXT NOT NULL, mailbox TEXT NOT NULL, kind TEXT NOT NULL, handed INTEGER NOT NULL DEFAULT 0, came INTEGER, pressed INTEGER, answered INTEGER, told INTEGER, PRIMARY KEY (drill, person)) WITHOUT ROWID", "CREATE INDEX drill_whose ON drill_people (person, kind)"]]);
+      "CREATE TABLE drill_people (drill TEXT NOT NULL, person TEXT NOT NULL, mailbox TEXT NOT NULL, kind TEXT NOT NULL, handed INTEGER NOT NULL DEFAULT 0, came INTEGER, pressed INTEGER, answered INTEGER, told INTEGER, PRIMARY KEY (drill, person)) WITHOUT ROWID", "CREATE INDEX drill_whose ON drill_people (person, kind)"], ["CREATE INDEX drill_box ON drill_people (drill, mailbox)"]]);
   }
   start(id: string, person: string, x: DrillAsk, people: { person: string; mailbox: string }[], pick: (n: number, of: number) => number, now: number): number {
     const kinds = TRICKS.filter((k) => x.kinds.includes(k)); need(kinds.length, "drill_kinds"); need(Number.isInteger(x.days) && x.days >= 1 && x.days <= 30, "days_wrong"); need(people.length, "nobody_to_read"); need(x.names || people.length >= DRILL_FEW, "drill_few"); need(!this.open(now).length, "drill_runs");
@@ -48,7 +48,9 @@ export class DrillBook {
   /** Who did what, only when the company chose names before it began. */
   people(id: string): DrillPerson[] { return one<{ names: number }>(this.s, "SELECT names FROM drills WHERE id = ?", id)?.names === 1 ? this.s.all<Row>(`SELECT t.person, p.name, t.kind, t.came, t.pressed, t.answered, t.told ${HERE} WHERE t.drill = ? ORDER BY p.name, t.person LIMIT 20000`, id).map((r) => ({ ...r }) as unknown as DrillPerson) : []; }
   fell(id: string): string[] { return this.s.all<{ person: string }>(`SELECT t.person ${HERE} WHERE t.drill = ? AND (t.pressed IS NOT NULL OR t.answered IS NOT NULL)`, id).map((r) => r.person); }
-  next(id: string, limit: number): { person: string; mailbox: string }[] { return this.s.all<{ person: string; mailbox: string }>(`SELECT t.person, t.mailbox ${HERE} JOIN drills d ON d.id = t.drill AND d.over = 0 WHERE t.drill = ? AND t.handed = 0 ORDER BY t.person LIMIT ?`, id, limit).map((r) => ({ ...r })); }
+  /** Over how many days it goes, or 0 when it is over. */
+  days(id: string, now: number): number { return one<{ days: number }>(this.s, "SELECT days FROM drills WHERE id = ? AND over = 0 AND until > ?", id, now)?.days ?? 0; }
+  next(id: string, after: string, limit: number): { person: string; mailbox: string }[] { return this.s.all<{ person: string; mailbox: string }>(`SELECT t.person, t.mailbox ${HERE} JOIN drills d ON d.id = t.drill AND d.over = 0 WHERE t.drill = ? AND t.person > ? AND t.handed = 0 ORDER BY t.person LIMIT ?`, id, after, limit).map((r) => ({ ...r })); }
   handed(id: string, people: string[]): void { for (const p of people) this.s.run("UPDATE drill_people SET handed = 1 WHERE drill = ? AND person = ?", id, p); }
   /** What a mailbox gets now, or nothing when it has it, it is over, or the person left. */
   copy(id: string, mailbox: string, now: number): { kind: Trick; name: string } | null { const r = one<{ kind: string; name: string }>(this.s, `SELECT t.kind, p.name ${HERE} JOIN drills d ON d.id = t.drill AND d.over = 0 AND d.until > ? WHERE t.drill = ? AND t.mailbox = ? AND t.came IS NULL`, now, id, mailbox); return r ? { kind: r.kind as Trick, name: r.name } : null; }
